@@ -7,11 +7,7 @@
     "rootDir": "../..",
     "tsBuildInfoFile": "./.tsbuildinfo.client",
     "paths": {
-      "@space/server/*": ["../server/src/*"],
-      "react": ["../node_modules/@types/react/index.d.ts"],
-      "react/jsx-runtime": ["../node_modules/@types/react/jsx-runtime.d.ts"],
-      "react/jsx-dev-runtime": ["../node_modules/@types/react/jsx-dev-runtime.d.ts"],
-      "three": ["../node_modules/@types/three/index.d.ts"]
+      "@space/server/*": ["../server/src/*"]
     }
   },
   "include": ["src/**/*", "../server/src/**/*", "../../q-safe/**/*"]
