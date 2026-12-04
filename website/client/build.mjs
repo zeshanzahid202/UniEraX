@@ -66,12 +66,20 @@ const result = await Bun.build({
       name: "resolve-qsafe-deps",
       setup(build) {
         const qsafeRoot = path.resolve(ROOT_DIR, "..", "q-safe");
-        build.onResolve({ filter: /^(react|react\/jsx-runtime|react\/jsx-dev-runtime|three)$/ }, (args) => {
-          if (args.importer.startsWith(qsafeRoot)) {
-            return { path: Bun.resolveSync(args.path, ROOT_DIR) };
-          }
-          return undefined;
-        });
+        build.onResolve(
+          { filter: /^(react|react-dom|react\/jsx-runtime|react\/jsx-dev-runtime|three)$/ },
+          (args) => {
+            if (args.importer.startsWith(qsafeRoot)) {
+              if (args.path === "three") {
+                return {
+                  path: path.join(ROOT_DIR, "node_modules", "three", "build", "three.module.js"),
+                };
+              }
+              return { path: Bun.resolveSync(args.path, ROOT_DIR) };
+            }
+            return undefined;
+          },
+        );
       },
     },
   ],
