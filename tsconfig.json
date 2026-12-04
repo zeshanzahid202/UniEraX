@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["bun-types"],
+    "typeRoots": ["./website/node_modules", "./website/node_modules/@types"],
+    "baseUrl": ".",
+    "paths": {
+      "*": ["./website/node_modules/*", "./website/node_modules/@types/*"]
+    }
+  },
+  "include": ["api/**/*.ts"]
+}
