@@ -39,10 +39,10 @@ export function ProbabilityHistogram({
                     <span className="px-2 py-0.5 rounded bg-[#131820] border border-[#00D9FF]/30 text-[#00D9FF] font-bold">
                       |{bitStr}⟩
                     </span>
-                    <span className="text-[#94A3B8] text-[11px]">
+                    <span className="text-[#94A3B8] text-xs">
                       Amp: {Complex.format(amp, 3)}
                     </span>
-                    <span className="text-[#D4AF37] text-[11px] bg-[#D4AF37]/10 px-1.5 py-0.5 rounded">
+                    <span className="text-[#D4AF37] text-xs bg-[#D4AF37]/10 px-1.5 py-0.5 rounded">
                       ∠ {phaseDeg}°
                     </span>
                   </div>
@@ -52,7 +52,7 @@ export function ProbabilityHistogram({
                       {(prob * 100).toFixed(1)}%
                     </span>
                     {measuredCount !== null && (
-                      <span className="text-[11px] text-[#00D9FF] font-mono">
+                      <span className="text-xs text-[#00D9FF] font-mono">
                         {measuredCount} / {totalShots} ({measuredPct.toFixed(1)}%)
                       </span>
                     )}
@@ -84,8 +84,8 @@ export function ProbabilityHistogram({
 
       {/* Statevector Dirac Equation Banner */}
       <div className="p-3.5 rounded bg-[#131820]/80 border border-white/10 font-mono text-xs space-y-1 overflow-x-auto">
-        <span className="text-[#00D9FF] font-semibold block text-[11px]">// EXPANDED STATEVECTOR |ψ⟩</span>
-        <div className="text-white whitespace-nowrap text-[11px]">
+        <span className="text-[#00D9FF] font-semibold block text-xs">// EXPANDED STATEVECTOR |ψ⟩</span>
+        <div className="text-white whitespace-nowrap text-xs">
           |ψ⟩ = {statevector.map((amp, idx) => {
             const bitStr = idx.toString(2).padStart(bitWidth, '0');
             const mag = Complex.abs(amp);

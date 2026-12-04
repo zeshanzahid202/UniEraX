@@ -25,7 +25,7 @@ export function GatePalette({ selectedGate = 'H', onSelectGate = () => {} }) {
         <span className="font-display font-semibold text-xs text-white uppercase tracking-wider">
           Unitary Gate Palette
         </span>
-        <span className="text-[10px] font-mono text-[#00D9FF]">
+        <span className="text-xs font-mono text-[#00D9FF]">
           SELECTED: {selectedGate}
         </span>
       </div>

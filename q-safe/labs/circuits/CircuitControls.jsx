@@ -50,7 +50,7 @@ export function CircuitControls({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-0">
         {/* Template Selector */}
         <div className="space-y-1.5 min-w-0">
-          <label className="text-[11px] font-mono text-[#94A3B8] flex items-center gap-1">
+          <label className="text-xs font-mono text-[#94A3B8] flex items-center gap-1">
             <Layers className="w-3 h-3 text-[#00D9FF]" />
             Preset Experiment Template:
           </label>
@@ -70,7 +70,7 @@ export function CircuitControls({
 
         {/* Qubit Count */}
         <div className="space-y-1.5 min-w-0">
-          <label className="text-[11px] font-mono text-[#94A3B8] flex items-center gap-1">
+          <label className="text-xs font-mono text-[#94A3B8] flex items-center gap-1">
             <Sliders className="w-3 h-3 text-[#D4AF37]" />
             Quantum Register Dimension (Qubits):
           </label>
@@ -93,7 +93,7 @@ export function CircuitControls({
 
         {/* Monte Carlo Shot Count */}
         <div className="space-y-1.5 min-w-0">
-          <label className="text-[11px] font-mono text-[#94A3B8]">
+          <label className="text-xs font-mono text-[#94A3B8]">
             Measurement Shot Sampling Count:
           </label>
           <select

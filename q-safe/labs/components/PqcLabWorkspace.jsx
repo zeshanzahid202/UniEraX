@@ -109,7 +109,7 @@ export function PqcLabWorkspace({ onNextLab }) {
         <div className="glass rounded-2xl p-6 sm:p-8">
           <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="space-y-4">
-              <span className="inline-block rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-3 py-1 font-mono text-[11px] font-bold text-[#e5c453] uppercase">
+              <span className="inline-block rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
                 Hybrid Transition Strategy · Proposed
               </span>
               <h4 className="font-display text-xl font-bold text-white">

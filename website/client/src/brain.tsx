@@ -17,7 +17,7 @@ import { Evidence } from "./shared";
 /* The Research / Proposed chip carried by every section on this page. */
 function ResearchChip() {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-[var(--signature)] uppercase">
+    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[var(--signature)] uppercase">
       <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--signature)]" />
       Research · Proposed
     </span>
@@ -39,7 +39,7 @@ function Head({
         <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">{kicker}</p>
         <ResearchChip />
       </div>
-      <h2 className="font-display text-3d mt-2 text-2xl font-bold sm:text-3xl">{title}</h2>
+      <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">{title}</h2>
       {children ? (
         <div className="mt-3 body-copy">{children}</div>
       ) : null}
@@ -470,7 +470,7 @@ export function BrainPage() {
         <div className="mt-7 grid gap-3 md:grid-cols-3">
           {PILOT.map((a) => (
             <article key={a.code} className="glass rounded-2xl p-5">
-              <p className="mono-label text-[11px] font-bold text-[var(--signature)]">{a.code}</p>
+              <p className="mono-label text-xs font-bold text-[var(--signature)]">{a.code}</p>
               <h3 className="font-display mt-1.5 text-sm font-bold">{a.name}</h3>
               <p className="mt-1 text-[13px] font-bold text-[#e5c453]">{a.role}</p>
               <p className="mt-2 body-copy">{a.flow}</p>
@@ -483,7 +483,7 @@ export function BrainPage() {
           {LIFECYCLE.map((s, i) => (
             <li key={s} className="flex items-center gap-2">
               <span className="glass rounded-xl px-3.5 py-2 text-[13px] font-bold whitespace-nowrap">
-                <span className="mono-label mr-1.5 text-[10px] text-[var(--signature)]">
+                <span className="mono-label mr-1.5 text-xs text-[var(--signature)]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {s}
@@ -517,10 +517,10 @@ export function BrainPage() {
           {TOP5.map((r, i) => (
             <article key={r.name} className="glass rounded-2xl p-5">
               <div className="flex items-start justify-between gap-3">
-                <p className="mono-label text-[11px] font-bold text-[var(--signature)]">
+                <p className="mono-label text-xs font-bold text-[var(--signature)]">
                   STUDY {String(i + 1).padStart(2, "0")}
                 </p>
-                <span className="rounded-full border border-[rgba(255,195,0,0.4)] bg-[rgba(255,195,0,0.07)] px-2.5 py-0.5 text-[11px] font-bold text-[#e5c453]">
+                <span className="rounded-full border border-[rgba(255,195,0,0.4)] bg-[rgba(255,195,0,0.07)] px-2.5 py-0.5 text-xs font-bold text-[#e5c453]">
                   {r.score}
                 </span>
               </div>
@@ -578,7 +578,7 @@ export function BrainPage() {
                   <td className="px-5 py-3 font-bold text-[var(--text)]">
                     {r.name}
                     {r.note ? (
-                      <span className="ml-2 rounded-full border border-[rgba(255,138,112,0.55)] bg-[rgba(255,110,80,0.08)] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#ffab97] uppercase">
+                      <span className="ml-2 rounded-full border border-[rgba(255,138,112,0.55)] bg-[rgba(255,110,80,0.08)] px-2 py-0.5 text-xs font-bold tracking-wide text-[#ffab97] uppercase">
                         {r.note}
                       </span>
                     ) : null}
@@ -601,7 +601,7 @@ export function BrainPage() {
         <ol className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {OWN_BUILD.map((o, i) => (
             <li key={o} className="glass flex items-center gap-3 rounded-xl px-4 py-3">
-              <span className="mono-label text-[11px] font-bold text-[var(--signature)]">
+              <span className="mono-label text-xs font-bold text-[var(--signature)]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="text-sm font-bold">{o}</span>
@@ -642,7 +642,7 @@ export function BrainPage() {
             <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">06 · C5 warning</p>
             <ResearchChip />
           </div>
-          <h2 className="font-display text-3d mt-2 text-2xl font-bold sm:text-3xl">
+          <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">
             The riskiest assumption: more roles = less work
           </h2>
           <p className="mt-3 max-w-3xl body-copy">
@@ -679,7 +679,7 @@ export function BrainPage() {
         <div className="glass mt-7 rounded-2xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.08)] pb-4">
             <p className="font-display text-sm font-bold">Prototype verification checklist</p>
-            <span className="mono-label rounded-full border border-[rgba(0,217,255,0.45)] bg-[rgba(0,217,255,0.08)] px-3 py-1 text-[11px] font-bold text-[var(--signature)]">
+            <span className="mono-label rounded-full border border-[rgba(0,217,255,0.45)] bg-[rgba(0,217,255,0.08)] px-3 py-1 text-xs font-bold text-[var(--signature)]">
               0 / 15 PASSED
             </span>
           </div>
@@ -691,7 +691,7 @@ export function BrainPage() {
                   className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-[5px] border border-[rgba(255,255,255,0.35)]"
                 />
                 <span>
-                  <span className="mono-label mr-1.5 text-[10px] text-[var(--signature)]">
+                  <span className="mono-label mr-1.5 text-xs text-[var(--signature)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {a}

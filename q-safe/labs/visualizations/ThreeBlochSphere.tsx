@@ -261,10 +261,10 @@ export function ThreeBlochSphere({
   return (
     <div className="relative h-80 w-full overflow-hidden rounded-xl border border-white/10 bg-[#080A0F]/95 sm:h-96">
       <div ref={hostRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
-      <div className="pointer-events-none absolute bottom-2.5 left-3 rounded border border-white/10 bg-[#131820]/90 px-2.5 py-1 font-mono text-[10px] text-[#94A3B8]">
+      <div className="pointer-events-none absolute bottom-2.5 left-3 rounded border border-white/10 bg-[#131820]/90 px-2.5 py-1 font-mono text-xs text-[#94A3B8]">
         3D Bloch Sphere · Drag &amp; Scroll
       </div>
-      <div className="pointer-events-none absolute top-2.5 right-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
+      <div className="pointer-events-none absolute top-2.5 right-3 flex flex-wrap gap-1.5 font-mono text-xs">
         <span className="rounded border border-[rgba(0,217,255,0.4)] bg-[#131820]/90 px-1.5 py-0.5 text-[#00D9FF]">
           |0⟩ (+Z)
         </span>

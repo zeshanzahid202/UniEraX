@@ -78,7 +78,7 @@ export function CommonLabLayout({
             <span className="font-mono font-bold text-[#00D9FF]">Q-SAFE</span>
             <ChevronRight className="h-3.5 w-3.5 text-[#64748b]" />
             <span className="font-mono uppercase">Guided Laboratory</span>
-            <span className="ml-1 rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.1)] px-3 py-1 font-mono text-[10px] font-bold tracking-widest text-[#f5d77a] uppercase">
+            <span className="ml-1 rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.1)] px-3 py-1 font-mono text-xs font-bold tracking-widest text-[#f5d77a] uppercase">
               Proposed · In Development · Jan 2027
             </span>
           </div>

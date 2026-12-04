@@ -117,7 +117,7 @@ export function TeamSection() {
         <p className="text-xs font-bold tracking-[0.2em] text-[#e5c453] uppercase">
           The Team
         </p>
-        <h2 className="font-display text-3d mt-2 text-2xl font-bold sm:text-3xl">
+        <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">
           One sun. Every orbit earned.
         </h2>
         <p className="body-copy mt-3">
@@ -252,7 +252,7 @@ export function TeamSection() {
                     </span>
                   )}
                   <div>
-                    <h3 className="font-display text-3d text-xl font-bold">
+                    <h3 className="font-display text-xl font-bold">
                       {selectedMember.name}
                     </h3>
                     <p className="mt-0.5 font-semibold text-[#ffc300]">
@@ -296,7 +296,7 @@ export function TeamSection() {
                 <p className="text-xs font-bold tracking-[0.2em] text-[#e5c453] uppercase">
                   Open Orbit
                 </p>
-                <h3 className="font-display text-3d mt-2 text-xl font-bold">
+                <h3 className="font-display mt-2 text-xl font-bold">
                   {selection.division}
                 </h3>
                 <p className="body-copy mt-3">

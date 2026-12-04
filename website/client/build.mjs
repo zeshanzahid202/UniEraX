@@ -94,7 +94,74 @@ const preloadFonts = [
   .map((href) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${href}" />`)
   .join("\n    ");
 
-// 4. Emit dist/index.html
+// 4. Emit favicon.svg, sitemap.xml, and robots.txt (placeholder domain until founder sets custom domain)
+const SITE_BASE_URL = "https://unierax.vercel.app";
+
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <path d="M24 2.5 L41 8.5 V24 C41 34.5 33.8 41.8 24 45.5 C14.2 41.8 7 34.5 7 24 V8.5 Z" fill="#080a0f" stroke="#d4af37" stroke-width="2"/>
+  <path d="M15 13 L33 35 L27.8 35 L15 19.4 Z" fill="#f3d678"/>
+  <path d="M33 13 L15 35 L20.2 35 L33 19.4 Z" fill="#d4af37"/>
+  <circle cx="24" cy="24" r="3.4" fill="#00d9ff"/>
+</svg>`;
+fs.writeFileSync(path.join(DIST_DIR, "favicon.svg"), faviconSvg, "utf8");
+
+const indexablePaths = [
+  "/",
+  "/products/business-os",
+  "/products/creator-engine",
+  "/products/onecity",
+  "/products/aura-safe",
+  "/products/trade-os",
+  "/products/trust-shield",
+  "/qsafe",
+  "/services",
+  "/careers",
+  "/solutions",
+  "/pricing",
+  "/about",
+  "/developers",
+  "/strategy",
+  "/brain",
+  "/team",
+  "/resources",
+  "/downloads",
+  "/hub",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/disclosure",
+  "/accessibility",
+  "/contribution",
+];
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder base domain: https://unierax.vercel.app (update once custom domain is confirmed) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexablePaths
+  .map(
+    (p) => `  <url>
+    <loc>${SITE_BASE_URL}${p === "/" ? "" : p}</loc>
+    <changefreq>weekly</changefreq>
+  </url>`,
+  )
+  .join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), sitemapXml, "utf8");
+
+const robotsTxt = `# Placeholder domain until founder sets custom domain: ${SITE_BASE_URL}
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /bots
+Disallow: /researcher
+Disallow: /research
+
+Sitemap: ${SITE_BASE_URL}/sitemap.xml
+`;
+fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), robotsTxt, "utf8");
+
+// 5. Emit dist/index.html
 const htmlRaw = fs.readFileSync(path.join(CLIENT_DIR, "index.html"), "utf8");
 const htmlBuilt = htmlRaw
   .replace(

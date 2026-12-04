@@ -16,7 +16,7 @@ export function CalibrationCurveChart() {
           <h4 className="font-display font-semibold text-sm text-white">
             Model Confidence Calibration & Reliability Diagram (ECE)
           </h4>
-          <p className="text-[11px] font-mono text-[#00D9FF] mt-0.5">
+          <p className="text-xs font-mono text-[#00D9FF] mt-0.5">
             Expected Calibration Error (ECE) under Temperature Scaling T = {temperature.toFixed(2)}
           </p>
         </div>
@@ -42,7 +42,7 @@ export function CalibrationCurveChart() {
           return (
             <div key={bin.binIndex} className="flex flex-col items-center h-full justify-end group relative">
               {/* Tooltip on hover */}
-              <div className="absolute -top-12 z-20 hidden group-hover:flex flex-col items-center bg-[#131820] border border-[#00D9FF]/40 p-1.5 rounded text-[10px] font-mono text-white shadow-lg pointer-events-none whitespace-nowrap">
+              <div className="absolute -top-12 z-20 hidden group-hover:flex flex-col items-center bg-[#131820] border border-[#00D9FF]/40 p-1.5 rounded text-xs font-mono text-white shadow-lg pointer-events-none whitespace-nowrap">
                 <span>Conf: {(bin.confidence * 100).toFixed(0)}% | Acc: {(bin.accuracy * 100).toFixed(0)}%</span>
                 <span className="text-[#00D9FF]">Samples: {bin.samples}</span>
               </div>

@@ -2,7 +2,7 @@
 // never pulls standalone heavy pages (pages.tsx, strategy.tsx, brain.tsx)
 // into the initial public JS bundle.
 
-import { Evidence, type Product } from "./shared";
+import { Evidence } from "./shared";
 import { Tilt } from "./tilt";
 
 export type PageKey =
@@ -10,6 +10,7 @@ export type PageKey =
   | "brain"
   | "qsafe"
   | "services"
+  | "careers"
   | "contact"
   | "team"
   | "solutions"
@@ -31,6 +32,7 @@ export const PAGE_TITLES: Record<PageKey, string> = {
   brain: "Brain Blueprint",
   qsafe: "Q-Safe — Launching January 2027",
   services: "All 20 UniEraX Services",
+  careers: "Careers — Join UniEraX",
   contact: "Contact UniEraX",
   team: "Team Panel",
   solutions: "Solutions & Industries",
@@ -89,41 +91,37 @@ const GATES = [
 
 export function GatesRoadmap() {
   return (
-    <section id="roadmap" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
+    <section id="roadmap" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
       <div className="max-w-2xl">
         <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">Roadmap</p>
         <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
           Seven gates between here and launch
         </h2>
-        <p className="mt-3 flex flex-wrap items-center gap-2 body-copy">
-          <span>Products ship only when their gate check passes — each stage is a</span>
+        <p className="mt-2.5 flex flex-wrap items-center gap-2 body-copy">
+          <span>Each product ships only after passing its quality gate — marked</span>
           <Evidence kind="target" />
           <span>until evidence exists.</span>
         </p>
       </div>
-      <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {GATES.map((g) => (
-          <Tilt key={g.gate} max={5} className="h-full rounded-3xl">
-            <article className="glass h-full rounded-3xl p-6">
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-display text-lg font-bold text-[#e5c453]">Gate {g.gate}</p>
-                <span className="rounded-full border border-[rgba(255,195,0,0.35)] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#e5c453] uppercase">
-                  {g.state}
-                </span>
-              </div>
-              <h3 className="font-display mt-2 text-base font-bold text-white">{g.title}</h3>
-              <p className="mt-2 body-copy">{g.body}</p>
-            </article>
-          </Tilt>
-        ))}
-        <Tilt max={5} className="h-full rounded-3xl">
-          <article className="glass-gold flex h-full flex-col rounded-3xl p-6">
-            <p className="font-display text-base font-bold text-white">The Rule</p>
-            <p className="mt-2 body-copy">
-              Finish gates in order — design, security, persistence, real workflows, pilot, then scale.
-            </p>
+          <article key={g.gate} className="glass h-full rounded-2xl p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-display text-base font-bold text-[#e5c453]">Gate {g.gate}</p>
+              <span className="rounded-full border border-[rgba(255,195,0,0.35)] px-2.5 py-0.5 text-xs font-bold text-[#e5c453] uppercase">
+                {g.state}
+              </span>
+            </div>
+            <h3 className="font-display mt-1.5 text-base font-bold text-white">{g.title}</h3>
+            <p className="mt-1.5 text-sm leading-[1.6] text-[#cbd5e1]">{g.body}</p>
           </article>
-        </Tilt>
+        ))}
+        <article className="glass-gold flex h-full flex-col justify-center rounded-2xl p-5">
+          <p className="font-display text-base font-bold text-white">Launch Rule</p>
+          <p className="mt-1.5 text-sm leading-[1.6] text-[#e2e8f0]">
+            Pass gates in order: design, security, persistence, real flows, pilot, then scale.
+          </p>
+        </article>
       </div>
     </section>
   );
@@ -133,71 +131,37 @@ const FUTURE_CONCEPTS = [
   { name: "AI Hub", body: "Unified model routing and internal workflow tooling across UniEraX." },
   { name: "Cloud IDE", body: "Browser-first coding workspace in the broader UniEraX roadmap." },
   { name: "Sentinel", body: "Future defensive infrastructure monitoring concept." },
-  { name: "Academy", body: "Courses and applied engineering guides built alongside real launches." },
+  { name: "Academy", body: "Applied engineering guides built alongside real launches." },
 ];
 
-export function FutureSection({ marketplace }: { marketplace: Product | undefined }) {
+export function FutureSection() {
   return (
-    <section id="future" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
-      <div id="marketplace" className="scroll-mt-28">
-        <div className="max-w-2xl">
-          <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">
-            Future / On Hold
-          </p>
-          <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
-            Named, planned — and honestly parked
-          </h2>
-          <p className="mt-3 flex flex-wrap items-center gap-2 body-copy">
-            <span>These concepts wait on flagship quality gates — marked as</span>
-            <Evidence kind="target" />
-            <span>rather than active launches.</span>
-          </p>
+    <section id="future" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-8">
+      <div className="glass rounded-3xl p-6 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">
+              Future / On Hold
+            </p>
+            <h2 className="font-display mt-1.5 text-xl font-bold text-white sm:text-2xl">
+              Parked roadmap concepts — waiting on flagship gates
+            </h2>
+          </div>
+          <Evidence kind="target" />
         </div>
-        <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1.4fr]">
-          {marketplace ? (
-            <article className="glass-gold flex min-w-0 h-full flex-col justify-between rounded-3xl p-6">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-white">{marketplace.name}</h3>
-                  <Evidence kind="target" />
-                </div>
-                <p className="mt-2.5 body-copy">
-                  The future store for UI kits, templates, and business software — listings appear only as real products ship.
-                </p>
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {FUTURE_CONCEPTS.map((c) => (
+            <div
+              key={c.name}
+              className="rounded-2xl border border-[rgba(244,247,250,0.1)] bg-[#0b0f16] p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-sm font-bold text-white">{c.name}</h3>
+                <span className="font-mono text-xs font-bold text-[#e5c453]">On Hold</span>
               </div>
-              <p className="mt-4 text-xs font-semibold text-[var(--dim)]">
-                {marketplace.waitlist_count > 0
-                  ? `${marketplace.waitlist_count} on its waitlist`
-                  : "Waitlist open below"}
-              </p>
-            </article>
-          ) : null}
-          <article className="glass flex min-w-0 flex-col justify-between rounded-3xl p-6">
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {FUTURE_CONCEPTS.map((c) => (
-                <div
-                  key={c.name}
-                  className="rounded-2xl border border-[rgba(244,247,250,0.1)] bg-[rgba(14,19,27,0.6)] p-4"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-sm font-bold text-white">{c.name}</h3>
-                    <span className="font-mono text-[10px] font-bold text-[#e5c453] uppercase">
-                      On Hold
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#cbd5e1]">{c.body}</p>
-                </div>
-              ))}
+              <p className="mt-1.5 text-xs leading-relaxed text-[#cbd5e1]">{c.body}</p>
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-              <p className="text-xs text-[var(--dim)]">
-                Parked concepts activate only after flagship quality gates pass.
-              </p>
-              <a href="#waitlist" className="btn-gold rounded-xl px-4 py-2 text-xs font-bold">
-                Join the Waitlist
-              </a>
-            </div>
-          </article>
+          ))}
         </div>
       </div>
     </section>

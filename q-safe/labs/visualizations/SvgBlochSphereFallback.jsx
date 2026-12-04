@@ -55,7 +55,7 @@ export function SvgBlochSphereFallback({ x = 0, y = 0, z = 1 }) {
         <circle cx={screenX} cy={screenY} r={5} fill="#00D9FF" />
       </svg>
 
-      <div className="absolute bottom-3 text-center text-[11px] font-mono text-[#94A3B8]/80">
+      <div className="absolute bottom-3 text-center text-xs font-mono text-[#94A3B8]/80">
         Accessible Isometric 2D Fallback Mode
       </div>
     </div>

@@ -128,7 +128,7 @@ export function AiSecurityLabWorkspace({ onNextLab }) {
                   Synthetic Dataset Privacy Leakage Audit
                 </h4>
               </div>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#00D9FF]/10 text-[#7ce9ff] border border-[#00D9FF]/25">
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#00D9FF]/10 text-[#7ce9ff] border border-[#00D9FF]/25">
                 {datasetAudit.status}
               </span>
             </div>
@@ -155,19 +155,19 @@ export function AiSecurityLabWorkspace({ onNextLab }) {
 
               <div className="md:col-span-7 grid grid-cols-3 gap-3 text-center font-mono text-xs">
                 <div className="p-3 rounded-xl bg-[#0b0f16] border border-white/10 space-y-1">
-                  <span className="text-[11px] text-[#94A3B8] block">Leakage Risk</span>
+                  <span className="text-xs text-[#94A3B8] block">Leakage Risk</span>
                   <span className="text-sm font-bold text-rose-400">
                     {datasetAudit.membershipInferenceRiskPct}%
                   </span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#0b0f16] border border-white/10 space-y-1">
-                  <span className="text-[11px] text-[#94A3B8] block">Privacy Budget (ε)</span>
+                  <span className="text-xs text-[#94A3B8] block">Privacy Budget (ε)</span>
                   <span className="text-sm font-bold text-[#00D9FF]">
                     {datasetAudit.differentialPrivacyEpsilon}
                   </span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#0b0f16] border border-white/10 space-y-1">
-                  <span className="text-[11px] text-[#94A3B8] block">Feature Retention</span>
+                  <span className="text-xs text-[#94A3B8] block">Feature Retention</span>
                   <span className="text-sm font-bold text-[#00D9FF]">
                     {datasetAudit.featureVariancePreservationPct}%
                   </span>

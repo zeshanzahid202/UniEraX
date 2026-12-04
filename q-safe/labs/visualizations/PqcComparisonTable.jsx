@@ -22,7 +22,7 @@ export function PqcComparisonTable() {
               NIST Post-Quantum Cryptography Specifications (FIPS 203, 204, 205)
             </span>
           </div>
-          <span className="text-[11px] font-mono text-[#00D9FF]">
+          <span className="text-xs font-mono text-[#00D9FF]">
             CNSA 2.0 TIMELINE COMPLIANT
           </span>
         </div>
@@ -30,7 +30,7 @@ export function PqcComparisonTable() {
         <div className="overflow-x-auto">
           <table className="w-full text-left font-mono text-xs">
             <thead>
-              <tr className="border-b border-white/10 text-[#94A3B8] text-[11px]">
+              <tr className="border-b border-white/10 text-[#94A3B8] text-xs">
                 <th className="py-2.5 px-3">Algorithm</th>
                 <th className="py-2.5 px-3">Standard</th>
                 <th className="py-2.5 px-3">Category</th>
@@ -49,7 +49,7 @@ export function PqcComparisonTable() {
                   <td className="py-2.5 px-3 text-[#ffc300]">
                     {spec.ciphertextBytes ? `${spec.ciphertextBytes} B (CT)` : `${spec.signatureBytes} B (Sig)`}
                   </td>
-                  <td className="py-2.5 px-3 text-[11px] text-[#94A3B8]/80">{spec.hardness}</td>
+                  <td className="py-2.5 px-3 text-xs text-[#94A3B8]/80">{spec.hardness}</td>
                 </tr>
               ))}
             </tbody>
@@ -99,28 +99,28 @@ export function PqcComparisonTable() {
         {/* Calculated Results Ribbon */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded bg-[#080A0F] border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono text-[#94A3B8] block">Classical Wire Size:</span>
+            <span className="text-xs font-mono text-[#94A3B8] block">Classical Wire Size:</span>
             <span className="text-sm font-bold font-mono text-white">
               {migrationMetrics.classicalTotalBytes} Bytes
             </span>
           </div>
 
           <div className="p-3 rounded bg-[#080A0F] border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono text-[#94A3B8] block">PQC Wire Size:</span>
+            <span className="text-xs font-mono text-[#94A3B8] block">PQC Wire Size:</span>
             <span className="text-sm font-bold font-mono text-[#00D9FF]">
               {migrationMetrics.pqcTotalBytes} Bytes
             </span>
           </div>
 
           <div className="p-3 rounded bg-[#080A0F] border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono text-[#94A3B8] block">Wire Overhead Factor:</span>
+            <span className="text-xs font-mono text-[#94A3B8] block">Wire Overhead Factor:</span>
             <span className="text-sm font-bold font-mono text-[#D4AF37]">
               {migrationMetrics.overheadFactor}
             </span>
           </div>
 
           <div className="p-3 rounded bg-[#080A0F] border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono text-[#94A3B8] block">TCP/IP Fragmentation:</span>
+            <span className="text-xs font-mono text-[#94A3B8] block">TCP/IP Fragmentation:</span>
             <span className={`text-xs font-bold font-mono ${
               migrationMetrics.requiresFragmentation ? 'text-amber-400' : 'text-[#00D9FF]'
             }`}>

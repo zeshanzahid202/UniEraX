@@ -9,7 +9,7 @@
 
 import { useState } from "react";
 import { PRODUCT_IMAGES, QSAFE_IMAGES, ResponsiveImg } from "./shared";
-import { Tilt } from "./tilt";
+import { SectionReference } from "./reference";
 
 export function QSafePublicLaunch({
   onContact,
@@ -29,7 +29,7 @@ export function QSafePublicLaunch({
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="vault-chip">Q-Safe · Quantum Violet</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
               Launching January 2027 · In Development
             </span>
@@ -271,7 +271,7 @@ export function QSafePublicSections({
               />
             </div>
             <div className="space-y-5">
-              <span className="inline-block rounded-full border border-[rgba(124,58,237,0.42)] bg-[rgba(124,58,237,0.1)] px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#ddd6fe] uppercase">
+              <span className="inline-block rounded-full border border-[rgba(124,58,237,0.42)] bg-[rgba(124,58,237,0.1)] px-3.5 py-1.5 font-mono text-xs font-bold tracking-wider text-[#ddd6fe] uppercase">
                 {activeJourney.tag}
               </span>
               <h3 className="font-display text-2xl font-bold tracking-tight text-white">
@@ -348,7 +348,7 @@ export function QSafePublicSections({
                 Path to January 2027
               </h2>
             </div>
-            <span className="rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3 py-1 font-mono text-[11px] font-bold text-[#bdf4ff] uppercase">
+            <span className="rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3 py-1 font-mono text-xs font-bold text-[#bdf4ff] uppercase">
               Target · Not Finalized
             </span>
           </div>
@@ -416,43 +416,49 @@ export function QSafePublicSections({
 export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
   return (
     <section id="qsafe" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
-      <Tilt max={3} scale={1.004} className="rounded-[28px]">
-        <div className="vault-panel p-7 sm:p-11">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="min-w-0 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="vault-chip">Flagship · Q-Safe</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-                  Launching January 2027 · In Development
-                </span>
-              </div>
-              <h2 className="font-display max-w-2xl text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Securing the post-quantum future
-              </h2>
-              <p className="body-copy max-w-2xl leading-[1.75]">
-                UniEraX's quantum-safe research initiative — interactive cryptography, qubit, and defensive AI sandboxes are open publicly while private studies stay passcode-locked.
-              </p>
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={onOpen}
-                  className="btn-gold rounded-xl px-6 py-3 text-sm"
-                >
-                  Explore Q-Safe &amp; Interactive Labs →
-                </button>
-              </div>
+      <div className="vault-panel p-7 sm:p-11">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="min-w-0 space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="vault-chip">Independent Research · Q-Safe</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.08em] text-[#bdf4ff] uppercase">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                Launching January 2027 · Proposed · In Development
+              </span>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-[rgba(244,247,250,0.14)] bg-[#0b0f16]">
-              <ResponsiveImg
-                src={QSAFE_IMAGES.matters}
-                alt="Q-Safe quantum-safe security armor visual"
-                className="aspect-video w-full object-cover"
-              />
+            <h2 className="font-display max-w-2xl text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Independent post-quantum security research
+            </h2>
+            <p className="body-copy max-w-2xl leading-[1.75]">
+              Separate from our six commercial platforms: Q-Safe researches quantum-safe cryptography and defensive AI robustness, with 3 guided client-side sandboxes open publicly while internal studies stay passcode-locked.
+            </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={onOpen}
+                className="btn-gold rounded-xl px-6 py-3 text-sm"
+              >
+                Explore Q-Safe &amp; Interactive Labs →
+              </button>
             </div>
           </div>
+          <div className="overflow-hidden rounded-2xl border border-[rgba(244,247,250,0.14)] bg-[#0b0f16]">
+            <ResponsiveImg
+              src={QSAFE_IMAGES.matters}
+              alt="Q-Safe quantum-safe security armor visual"
+              className="aspect-video w-full object-cover"
+            />
+          </div>
         </div>
-      </Tilt>
+      </div>
+      <SectionReference
+        what="UniEraX's independent defensive quantum-safe security research initiative (not a commercial product for sale)."
+        who="Learners, developers and security teams preparing for NIST post-quantum encryption standards."
+        example="Try the interactive 3D Bloch sphere, NIST ML-KEM tamper check, or AI robustness curve inside the Guided Labs."
+        nextLabel="Open Q-Safe & 3 Interactive Labs →"
+        onAction={onOpen}
+        accentColor="#7c3aed"
+      />
     </section>
   );
 }

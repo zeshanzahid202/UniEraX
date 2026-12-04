@@ -55,7 +55,7 @@ export function DefensiveArchDiagram() {
             End-to-End Defensive AI Architecture
           </span>
         </div>
-        <span className="text-[11px] font-mono text-[#00D9FF]">
+        <span className="text-xs font-mono text-[#00D9FF]">
           ZERO-TRUST MODEL INFERENCE PIPELINE
         </span>
       </div>
@@ -74,7 +74,7 @@ export function DefensiveArchDiagram() {
                   : 'bg-[#080A0F]/80 border-white/5 text-[#94A3B8] hover:border-white/20'
               }`}
             >
-              <span className="text-[10px] font-mono text-[#00D9FF] block">
+              <span className="text-xs font-mono text-[#00D9FF] block">
                 STAGE 0{idx + 1}
               </span>
               <span className="text-xs font-bold font-display block mt-0.5 truncate">
@@ -92,12 +92,12 @@ export function DefensiveArchDiagram() {
             <span className="font-mono text-xs font-bold text-[#00D9FF]">
               {layers[selectedLayer].title}
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#ffc300] border border-[#D4AF37]/30">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#ffc300] border border-[#D4AF37]/30">
               {layers[selectedLayer].badge}
             </span>
           </div>
 
-          <span className="text-[10px] font-mono text-[#00D9FF] flex items-center gap-1">
+          <span className="text-xs font-mono text-[#00D9FF] flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             {layers[selectedLayer].status}
           </span>
@@ -107,7 +107,7 @@ export function DefensiveArchDiagram() {
           {layers[selectedLayer].desc}
         </p>
 
-        <div className="p-2.5 rounded bg-[#131820] border border-white/5 font-mono text-[11px] text-white flex items-center justify-between">
+        <div className="p-2.5 rounded bg-[#131820] border border-white/5 font-mono text-xs text-white flex items-center justify-between">
           <span className="text-[#94A3B8]">Defensive Protocol:</span>
           <span className="text-[#00D9FF] font-semibold">{layers[selectedLayer].technique}</span>
         </div>

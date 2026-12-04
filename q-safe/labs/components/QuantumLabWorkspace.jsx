@@ -239,7 +239,7 @@ export function QuantumLabWorkspace({ onNextLab }) {
                       {((currentBloch.phi * 180) / Math.PI).toFixed(1)}°
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#00D9FF]/10 text-[#7ce9ff] border border-[#00D9FF]/25">
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#00D9FF]/10 text-[#7ce9ff] border border-[#00D9FF]/25">
                     |ψ⟩ VECTOR
                   </span>
                 </div>
@@ -270,15 +270,15 @@ export function QuantumLabWorkspace({ onNextLab }) {
 
                 <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-[#0b0f16] font-mono text-xs text-center border border-white/10">
                   <div>
-                    <span className="text-[11px] text-[#94A3B8] block">X Axis</span>
+                    <span className="text-xs text-[#94A3B8] block">X Axis</span>
                     <span className="text-[#00D9FF] font-bold">{currentBloch.x.toFixed(3)}</span>
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#94A3B8] block">Y Axis</span>
+                    <span className="text-xs text-[#94A3B8] block">Y Axis</span>
                     <span className="text-[#00D9FF] font-bold">{currentBloch.y.toFixed(3)}</span>
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#94A3B8] block">Z Axis</span>
+                    <span className="text-xs text-[#94A3B8] block">Z Axis</span>
                     <span className="text-[#00D9FF] font-bold">{currentBloch.z.toFixed(3)}</span>
                   </div>
                 </div>

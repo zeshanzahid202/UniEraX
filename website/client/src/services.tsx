@@ -72,7 +72,7 @@ function ServiceCard({
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.75)] to-transparent" />
-            <span className="absolute bottom-2.5 left-4 rounded-full border border-white/20 bg-[rgba(14,19,27,0.88)] px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
+            <span className="absolute bottom-2.5 left-4 rounded-full border border-white/20 bg-[rgba(14,19,27,0.88)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
               {service.category}
             </span>
           </div>

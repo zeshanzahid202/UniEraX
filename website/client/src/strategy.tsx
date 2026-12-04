@@ -9,9 +9,9 @@
 // and verified. Statuses everywhere follow the document's own scale:
 // planned / prototype / tested / production.
 
+import { useState } from "react";
 import { Evidence } from "./shared";
-import { Tilt } from "./tilt";
-import type { PageKey } from "./pages";
+import type { PageKey } from "./home-blocks";
 
 /* ---------------- shared bits ---------------- */
 
@@ -27,7 +27,7 @@ function Head({
   return (
     <div className="max-w-3xl">
       <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">{kicker}</p>
-      <h2 className="font-display text-3d mt-2 text-2xl font-bold sm:text-3xl">{title}</h2>
+      <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">{title}</h2>
       {children ? (
         <div className="mt-3 body-copy">{children}</div>
       ) : null}
@@ -204,15 +204,6 @@ const CREATOR_FEATURES = [
   { name: "Content Calendar", value: "Content ideas, status, deadlines and the publishing plan." },
   { name: "Thumbnail Studio", value: "Thumbnail concepts, text layout and export workflow." },
   { name: "Local Rendering", value: "Supported operations processed on the local machine." },
-];
-
-const MARKETPLACE_FEATURES = [
-  "Interactive product previews and a compatibility checker",
-  "One-click install or guided setup, where technically possible",
-  "Licence verification, version history and secure downloads",
-  "Customer dashboard: purchases, updates, invoices and support",
-  "Developer workspace: API docs, SDKs, changelogs and test credentials",
-  "Template customization studio and requirements-based discovery",
 ];
 
 /* ---------------- 6. open-source stack ---------------- */
@@ -495,49 +486,35 @@ function scrollToId(id: string) {
 }
 
 export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
+  const [showFullSpec, setShowFullSpec] = useState(false);
+
   return (
-    <div className="space-y-16">
+    <div className="space-y-14">
       {/* Source + honesty banner */}
       <div>
         <PlannedNote>
           <span>
-            <strong className="text-[var(--text)]">Source:</strong> the founder's own
+            <strong className="text-[var(--text)]">Source:</strong> the founder&apos;s own
             document, <em>UniEraX — Complete Ecosystem Strategy &amp; Roadmap</em>{" "}
-            (Roman Urdu edition, 1 December 2026). It is a{" "}
+            (1 December 2026). It is a{" "}
             <strong className="text-[var(--text)]">strategic planning blueprint</strong> —
             recommendations and proposed architecture, not a substitute for
-            implementation evidence. The 150 agents, the 38 own APIs and every
-            proposed capability on this page are{" "}
-            <strong className="text-[var(--text)]">planning scope</strong>, not
-            completed software, until each item is implemented and verified.
+            implementation evidence. All proposed capabilities, APIs, and
+            six-product integrations remain{" "}
+            <strong className="text-[var(--text)]">planning scope</strong> until each item is built and verified.
           </span>
         </PlannedNote>
-        <nav aria-label="Blueprint contents" className="mt-5 flex flex-wrap gap-2">
-          {TOC.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => scrollToId(t.id)}
-              className="btn-ghost rounded-full px-3.5 py-1.5 text-xs font-bold"
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
       </div>
 
-      {/* 1 · Positioning */}
+      {/* 1 · Positioning (Always visible) */}
       <section id="bp-positioning" className="scroll-mt-28" aria-label="Strategic positioning">
-        <Head kicker="01 · Executive summary" title="One Intelligence Core. Four connected products.">
+        <Head kicker="01 · Executive summary" title="One Intelligence Core. Six commercial products.">
           <p>
-            Positioning UniEraX as only a software company or an AI tools
-            marketplace would shrink the vision. The stronger direction is a
-            connected technology ecosystem, where shared infrastructure,
-            reusable services and product-specific applications work together:{" "}
-            <strong className="text-[var(--text)]">
-              one Intelligence Core, multiple specialized products, shared
-              infrastructure — local-first and affordable by design.
-            </strong>
+            Instead of isolated one-off tools, UniEraX builds a shared engineering
+            foundation supporting six commercial software platforms (Business OS,
+            Creator Engine, OneCity, AURA SAFE, Trade OS, and Trust Shield), while
+            keeping Q-Safe Research separate as an independent non-commercial
+            research initiative.
           </p>
         </Head>
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -562,33 +539,106 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         </div>
       </section>
 
-      {/* 2 · Intelligence Core */}
-      <section id="bp-core" className="scroll-mt-28" aria-label="UniEraX Intelligence Core">
-        <Head kicker="02 · The shared brain" title="The UniEraX Intelligence Core">
+      {/* 10 · 7-phase roadmap (Always visible right after Story) */}
+      <section id="bp-roadmap" className="scroll-mt-28" aria-label="Development roadmap">
+        <Head kicker="02 · Delivery sequence" title="The 7-phase development roadmap">
           <p>
-            The single most important shared-platform recommendation: instead
-            of a separate AI assistant and duplicated agent logic inside every
-            product, build one shared intelligence layer that all four
-            products use.
+            This roadmap is a dependency-based sequence, not a calendar
+            estimate. A phase completes only when its exit criteria are met,
+            prioritizing reliable MVP execution across core platforms before
+            widening scope.
           </p>
         </Head>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CORE_MODULES.map((m, i) => (
-            <Tilt key={m.name} max={5} className="h-full rounded-2xl">
-              <article className="glass h-full rounded-2xl p-5">
-                <p className="mono-label text-[11px] font-bold text-[#e5c453]">
-                  CORE {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="font-display mt-1.5 text-sm font-bold">{m.name}</h3>
-                <p className="mt-1.5 body-copy">{m.job}</p>
-                <p className="mt-2.5 border-t border-[rgba(255,255,255,0.07)] pt-2.5 text-[12px] leading-relaxed text-[var(--dim)]">
-                  <span className="font-bold text-[var(--text)]">Required controls: </span>
-                  {m.controls}
-                </p>
-              </article>
-            </Tilt>
+        <div className="mt-7 space-y-3">
+          {PHASES.map((p) => (
+            <article key={p.phase} className="glass rounded-2xl p-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-display text-sm font-bold text-[#e5c453]">{p.phase}</h3>
+                <Evidence kind="target" />
+              </div>
+              <p className="mt-2 body-copy">
+                <span className="font-bold text-[var(--text)]">Scope: </span>
+                {p.scope}
+              </p>
+              <p className="mt-1.5 body-copy">
+                <span className="font-bold text-[var(--text)]">Exit criteria: </span>
+                {p.exit}
+              </p>
+            </article>
           ))}
         </div>
+      </section>
+
+      {/* Progressive disclosure CTA bar */}
+      <div className="glass-gold flex flex-col gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-display text-base font-bold text-white">
+            Full Architecture &amp; Technical Specification
+          </p>
+          <p className="mt-1 text-sm text-[var(--dim)]">
+            Expand the complete 12-part engineering specification below or open Downloads for full offline documentation.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => setShowFullSpec((v) => !v)}
+            className="btn-sig rounded-xl px-5 py-2.5 text-sm font-bold"
+          >
+            {showFullSpec ? "Hide full specification ↑" : "Read the full blueprint →"}
+          </button>
+          {onPage ? (
+            <button
+              type="button"
+              onClick={() => onPage("downloads")}
+              className="btn-ghost rounded-xl px-5 py-2.5 text-sm font-bold"
+            >
+              Open Downloads
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {showFullSpec ? (
+        <div className="space-y-16">
+          <nav aria-label="Blueprint contents" className="flex flex-wrap gap-2">
+            {TOC.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => scrollToId(t.id)}
+                className="btn-ghost rounded-full px-3.5 py-1.5 text-xs font-bold"
+              >
+                {t.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* 2 · Intelligence Core */}
+          <section id="bp-core" className="scroll-mt-28" aria-label="UniEraX Intelligence Core">
+            <Head kicker="02 · The shared brain" title="The UniEraX Intelligence Core">
+              <p>
+                The single most important shared-platform recommendation: instead
+                of a separate AI assistant and duplicated agent logic inside every
+                product, build one shared intelligence layer that all six commercial
+                products use.
+              </p>
+            </Head>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {CORE_MODULES.map((m, i) => (
+                <article key={m.name} className="glass h-full rounded-2xl p-5">
+                  <p className="mono-label text-xs font-bold text-[#e5c453]">
+                    CORE {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="font-display mt-1.5 text-sm font-bold">{m.name}</h3>
+                  <p className="mt-1.5 body-copy">{m.job}</p>
+                  <p className="mt-2.5 border-t border-[rgba(255,255,255,0.07)] pt-2.5 text-[12px] leading-relaxed text-[var(--dim)]">
+                    <span className="font-bold text-[var(--text)]">Required controls: </span>
+                    {m.controls}
+                  </p>
+                </article>
+              ))}
+            </div>
 
         <h3 className="font-display mt-10 text-lg font-bold">The task lifecycle</h3>
         <p className="mt-2 max-w-3xl body-copy">
@@ -601,7 +651,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
           {LIFECYCLE.map((s, i) => (
             <li key={s} className="flex items-center gap-2">
               <span className="glass rounded-xl px-3.5 py-2 text-[13px] font-bold whitespace-nowrap">
-                <span className="mono-label mr-1.5 text-[10px] text-[#e5c453]">
+                <span className="mono-label mr-1.5 text-xs text-[#e5c453]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {s}
@@ -710,7 +760,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
               <li><strong className="text-[var(--text)]">Specialized agents</strong> — limited scope, specific tools.</li>
               <li><strong className="text-[var(--text)]">Human owner</strong> — controls sensitive actions, policy exceptions and release approvals.</li>
             </ul>
-            <pre className="mono-label mt-4 overflow-x-auto rounded-xl bg-[rgba(0,0,0,0.45)] p-4 text-[11.5px] leading-relaxed text-[#e8e2d2]">
+            <pre className="mono-label mt-4 overflow-x-auto rounded-xl bg-[rgba(0,0,0,0.45)] p-4 text-xs leading-relaxed text-[#e8e2d2]">
               {AGENT_SCHEMA_CODE}
             </pre>
           </div>
@@ -741,7 +791,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FIRST_TEN.map((a, i) => (
             <article key={a.name} className="glass rounded-2xl p-5">
-              <p className="mono-label text-[11px] font-bold text-[#e5c453]">
+              <p className="mono-label text-xs font-bold text-[#e5c453]">
                 AGENT {String(i + 1).padStart(2, "0")}
               </p>
               <h4 className="font-display mt-1.5 text-sm font-bold">{a.name}</h4>
@@ -814,21 +864,13 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
           </p>
         </div>
 
-        <h3 className="font-display mt-10 text-lg font-bold">Digital Marketplace — recommended additions</h3>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {MARKETPLACE_FEATURES.map((f) => (
-            <span key={f} className={chip}>{f}</span>
-          ))}
-        </div>
+        <h3 className="font-display mt-10 text-lg font-bold">Expanded Commercial Lineup</h3>
         <div className="glass-gold mt-5 rounded-2xl p-5">
           <p className="body-copy">
-            <strong className="text-[var(--text)]">Proposed feature — UniEraX Product Builder:</strong>{" "}
-            understand a customer's requirements and suggest an initial project
-            configuration from available templates and modules. It launches
-            only with human review and explicit customer confirmation. The
-            marketplace's own initial strategy: complete one high-quality
-            product's full purchase → download → licence → update lifecycle
-            first.
+            <strong className="text-[var(--text)]">Catalog update:</strong>{" "}
+            The legacy marketplace catalog has been archived, and the active
+            commercial lineup focuses on six direct platforms: Business OS,
+            Creator Engine, OneCity, AURA SAFE, Trade OS, and Trust Shield.
           </p>
         </div>
       </section>
@@ -847,7 +889,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
           {STACK.map((s) => (
             <article key={s.layer} className="glass rounded-2xl p-5">
-              <p className="mono-label text-[11px] font-bold tracking-[0.14em] text-[var(--dim)] uppercase">
+              <p className="mono-label text-xs font-bold tracking-[0.14em] text-[var(--dim)] uppercase">
                 {s.layer}
               </p>
               <h3 className="font-display mt-1 text-sm font-bold text-[#e5c453]">{s.tech}</h3>
@@ -931,7 +973,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             <ol className="mt-3 space-y-2 body-copy">
               {SKILL_ORDER.map((s, i) => (
                 <li key={s} className="flex gap-2.5">
-                  <span className="mono-label shrink-0 text-[11px] font-bold text-[#e5c453]">
+                  <span className="mono-label shrink-0 text-xs font-bold text-[#e5c453]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>{s}</span>
@@ -1040,41 +1082,6 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         </div>
       </section>
 
-      {/* 10 · 7-phase roadmap */}
-      <section id="bp-roadmap" className="scroll-mt-28" aria-label="Development roadmap">
-        <Head kicker="10 · Delivery sequence" title="The 7-phase development roadmap">
-          <p>
-            This roadmap is a dependency-based sequence, not a calendar
-            estimate. A phase is complete only when its exit criteria are
-            met — and for a single founder, parallel work stays deliberately
-            limited. The blueprint's recommendation: complete Phases 1–2
-            first. The Marketplace can serve early commercial validation,
-            but the Intelligence Core must never grow so large that product
-            delivery stalls.
-          </p>
-        </Head>
-        <div className="mt-7 space-y-3">
-          {PHASES.map((p) => (
-            <Tilt key={p.phase} max={3} className="rounded-2xl">
-              <article className="glass rounded-2xl p-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#e5c453]">{p.phase}</h3>
-                  <Evidence kind="target" />
-                </div>
-                <p className="mt-2 body-copy">
-                  <span className="font-bold text-[var(--text)]">Scope: </span>
-                  {p.scope}
-                </p>
-                <p className="mt-1.5 body-copy">
-                  <span className="font-bold text-[var(--text)]">Exit criteria: </span>
-                  {p.exit}
-                </p>
-              </article>
-            </Tilt>
-          ))}
-        </div>
-      </section>
-
       {/* 11 · KPIs & release criteria */}
       <section id="bp-kpis" className="scroll-mt-28" aria-label="KPIs, testing and release criteria">
         <Head kicker="11 · Proof standards" title="KPIs, testing &amp; release criteria" />
@@ -1161,11 +1168,13 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             acceptance criteria are met — or user research clearly justifies
             a priority change.
           </p>
-          <p className="mono-label mt-5 text-[11px] font-bold tracking-[0.18em] text-[#e5c453] uppercase">
-            One Founder · One Intelligence Core · Four Connected Products · One Technology Ecosystem
+          <p className="mono-label mt-5 text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
+            One Founder · One Intelligence Core · Six Commercial Products · Separate Q-Safe Research
           </p>
         </div>
       </section>
+      </div>
+      ) : null}
 
       {/* Brain Blueprint teaser — the AIX-500 local AI brain research */}
       <section aria-label="Brain Blueprint">
@@ -1174,7 +1183,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             <span className="sig-chip">New · Research</span>
             <Evidence kind="target" />
           </div>
-          <h2 className="font-display text-3d mt-3 text-2xl font-bold">
+          <h2 className="font-display mt-3 text-2xl font-bold">
             The Brain Blueprint — the AIX-500's own local brain
           </h2>
           <p className="mt-3 max-w-3xl body-copy">

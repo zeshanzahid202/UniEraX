@@ -160,12 +160,12 @@ export function PqcWorkflowDiagram() {
                   <Key className="w-4 h-4" />
                   <span>01. KEYGEN (Alice)</span>
                 </div>
-                <p className="text-[11px] text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
                   Generates public key pk over polynomial ring R_q = Z_q[X]/(X^256 + 1) and secret key sk.
                 </p>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-white/5 font-mono text-[10px]">
+              <div className="space-y-2 pt-2 border-t border-white/5 font-mono text-xs">
                 <div className="bg-[#080A0F] p-2 rounded">
                   <span className="text-[#94A3B8] block">Public Key ({keyPair.publicKeyBytes} bytes):</span>
                   <span className="text-[#00D9FF] truncate block">{keyPair.publicKey.slice(0, 24)}...</span>
@@ -184,12 +184,12 @@ export function PqcWorkflowDiagram() {
                   <Lock className="w-4 h-4" />
                   <span>02. ENCAPS (Bob)</span>
                 </div>
-                <p className="text-[11px] text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
                   Bob samples random message m, computes shared secret ss = H(m), and encrypts m into ciphertext ct.
                 </p>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-white/5 font-mono text-[10px]">
+              <div className="space-y-2 pt-2 border-t border-white/5 font-mono text-xs">
                 <div className="bg-[#080A0F] p-2 rounded">
                   <span className="text-[#94A3B8] block">Ciphertext ({encapResult.ciphertextBytes} bytes):</span>
                   <span className="text-amber-400 truncate block">
@@ -210,12 +210,12 @@ export function PqcWorkflowDiagram() {
                   <Unlock className="w-4 h-4" />
                   <span>03. DECAPS (Alice)</span>
                 </div>
-                <p className="text-[11px] text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
                   Alice decrypts ct using sk. Re-encrypts to verify integrity. Derives identical shared secret ss′.
                 </p>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-white/5 font-mono text-[10px]">
+              <div className="space-y-2 pt-2 border-t border-white/5 font-mono text-xs">
                 <div className="bg-[#080A0F] p-2 rounded">
                   <span className="text-[#94A3B8] block">Alice's Recovered Secret:</span>
                   <span className={`truncate block font-bold ${decapResult.success ? 'text-[#00D9FF]' : 'text-rose-400'}`}>
@@ -224,11 +224,11 @@ export function PqcWorkflowDiagram() {
                 </div>
                 <div className="flex items-center gap-1.5 pt-1">
                   {decapResult.success ? (
-                    <span className="text-[#00D9FF] flex items-center gap-1 text-[11px] font-bold">
+                    <span className="text-[#00D9FF] flex items-center gap-1 text-xs font-bold">
                       <CheckCircle className="w-3.5 h-3.5" /> SECURE SESSION KEY ESTABLISHED
                     </span>
                   ) : (
-                    <span className="text-rose-400 flex items-center gap-1 text-[11px] font-bold">
+                    <span className="text-rose-400 flex items-center gap-1 text-xs font-bold">
                       <AlertTriangle className="w-3.5 h-3.5" /> IMPLICIT REJECTION TRIGGERED
                     </span>
                   )}
@@ -290,7 +290,7 @@ export function PqcWorkflowDiagram() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-mono text-[#94A3B8] block">
+                <label className="text-xs font-mono text-[#94A3B8] block">
                   Original Document Payload:
                 </label>
                 <textarea
@@ -304,7 +304,7 @@ export function PqcWorkflowDiagram() {
                 />
               </div>
 
-              <div className="p-2.5 rounded bg-[#080A0F] font-mono text-[10px] space-y-1">
+              <div className="p-2.5 rounded bg-[#080A0F] font-mono text-xs space-y-1">
                 <span className="text-[#94A3B8] block">
                   Generated Signature ({signature.signatureBytes} bytes):
                 </span>
@@ -320,7 +320,7 @@ export function PqcWorkflowDiagram() {
               </div>
 
               <div className="space-y-2">
-                <span className="text-[11px] font-mono text-[#94A3B8] block">
+                <span className="text-xs font-mono text-[#94A3B8] block">
                   Received Document:
                 </span>
                 <div className={`p-2 rounded font-mono text-xs border ${
@@ -337,7 +337,7 @@ export function PqcWorkflowDiagram() {
                     {dsaVerifyResult.status}
                   </span>
                 </div>
-                <div className="text-[10px] font-mono text-[#94A3B8]/70">
+                <div className="text-xs font-mono text-[#94A3B8]/70">
                   Verification latency: {dsaVerifyResult.verificationTimeMs} ms • Hardness: {dsaSpec.hardness}
                 </div>
               </div>

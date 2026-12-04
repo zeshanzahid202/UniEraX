@@ -2,8 +2,9 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { SiteFooter, SiteHeader, SiteView } from "./site";
-import type { PageKey } from "./pages";
-import type { Product } from "./shared";
+import type { PageKey } from "./home-blocks";
+import { PRODUCT_IMAGES, heroImg, type Product } from "./shared";
+import { applyDocumentSeo, parseRoutePath, resolveSeoConfig } from "./seo";
 
 /* Non-blocking seed data for instant (<1s) first render while live API
    counts & admin announcements hydrate silently in the background. */
@@ -12,105 +13,151 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 1,
     slug: "business-os",
     name: "UniEraX Business OS",
-    tagline: "One system to run the whole business",
+    tagline: "Your Entire Business. One Intelligent Operating System.",
     description:
-      "An all-in-one business management platform: dashboard, CRM, inventory, sales and purchase, accounting, expenses, HR, projects and tasks, documents, reporting, suppliers, invoices and POS — with an AI assistant, automation, notifications, multi-branch support and role-based access, in a premium modular interface.",
-    category: "Business Software",
+      "Unified enterprise operating system connecting finance, CRM, HR, commerce, inventory, projects, analytics and Business Autopilot into one modular platform — Phase 1 active development.",
+    category: "Enterprise Operating System",
     status: "in_development",
-    audience: "Businesses, retailers and growing teams",
+    audience: "Enterprises, manufacturers, software houses, agencies and growing teams",
     features: [
-      "Dashboard & business intelligence",
-      "CRM, customers & suppliers",
-      "Inventory, sales & purchase",
-      "Accounting, expenses & invoices",
-      "POS & multi-branch support",
-      "HR, projects & tasks",
-      "AI assistant & automation",
-      "Role-based access control",
+      "Executive Command Center",
+      "Business Autopilot USP",
+      "CRM, Sales & Pipeline",
+      "Commerce, POS & Inventory",
+      "Double-Entry Accounting & Invoicing",
+      "HR, Projects & Role Permissions",
     ],
-    price_label: "",
+    price_label: "Illustrative target after validation: $5,000–$25,000",
     image_key: "business-os",
     sort_order: 1,
     is_published: true,
     waitlist_count: 0,
-    created_at: "2026-11-30T00:00:00.000Z",
+    created_at: "2026-12-04T00:00:00.000Z",
   },
   {
     id: 2,
     slug: "creator-engine",
-    name: "Creator Engine",
-    tagline: "Turn long videos into content that travels",
+    name: "UniEraX Creator Engine",
+    tagline: "One Vision. Infinite Creative Possibilities.",
     description:
-      "An AI video and content platform for YouTubers, creators and agencies: smart clipping, highlight detection, long-to-short conversion, captions and subtitles, editing and repurposing, aspect-ratio conversion, silence and scene detection, thumbnail ideas, content suggestions and analytics. Local-first, built MVP-first.",
-    category: "Creator Tools",
+      "Intelligent creative production ecosystem turning one brief into videos, graphics, articles, voiceovers, social campaigns and presentations — Phase 1 active development.",
+    category: "Creative Production",
     status: "in_development",
-    audience: "YouTubers, creators & content agencies",
+    audience: "Creative agencies, production houses, brands, YouTubers and media teams",
     features: [
-      "AI clipping & highlights",
-      "Long-to-short conversion",
-      "Captions & subtitles",
-      "Silence & scene detection",
-      "Aspect-ratio conversion",
-      "Thumbnail suggestions",
-      "Content ideas & analytics",
-      "Local-first processing",
+      "One-Click Campaign Factory",
+      "Brand DNA Engine",
+      "Universal Creative Timeline",
+      "FFmpeg Clipping & Subtitles",
+      "15 Specialized Production Studios",
+      "Client Collaboration & Review",
     ],
-    price_label: "",
+    price_label: "Illustrative target after validation: $5,000–$20,000",
     image_key: "creator-engine",
     sort_order: 2,
     is_published: true,
     waitlist_count: 0,
-    created_at: "2026-11-30T00:00:00.000Z",
+    created_at: "2026-12-04T00:00:00.000Z",
   },
   {
     id: 3,
-    slug: "q-safe-research",
-    name: "Q-Safe Research",
-    tagline: "Quantum-safe security, researched today",
+    slug: "onecity",
+    name: "OneCity by UniEraX",
+    tagline: "One City. One Platform. Everything Connected.",
     description:
-      "A defensive research initiative on quantum computing, post-quantum cryptography and quantum-safe security, combined with AI and cybersecurity simulations and research documentation. Research and prototypes — presented honestly as research, not as validated products.",
-    category: "Research",
-    status: "research",
-    audience: "Security researchers & technology teams",
+      "White-label urban commerce and local services marketplace infrastructure with Customer, Provider, Delivery Partner and Admin apps — Phase 1 active development.",
+    category: "Urban Commerce",
+    status: "in_development",
+    audience: "Logistics companies, marketplace startups, retailers and city operators",
     features: [
-      "Post-quantum cryptography",
-      "Quantum-safe security research",
-      "AI & cybersecurity simulations",
-      "Research documentation",
-      "Interactive visualizations",
-      "Defensive security focus",
+      "City Marketplace in a Box",
+      "4 Apps: Customer, Provider, Delivery, Admin",
+      "Smart Service Matching",
+      "10-State Booking Lifecycle",
+      "Deterministic Commission Ledger",
+      "White-Label City Infrastructure",
     ],
-    price_label: "",
-    image_key: "q-safe",
+    price_label: "Illustrative target after validation: $5,000–$20,000",
+    image_key: "onecity",
     sort_order: 3,
     is_published: true,
     waitlist_count: 0,
-    created_at: "2026-11-30T00:00:00.000Z",
+    created_at: "2026-12-04T00:00:00.000Z",
   },
   {
     id: 4,
-    slug: "digital-marketplace",
-    name: "Digital Marketplace",
-    tagline: "Premium templates, kits & software — one store",
+    slug: "aura-safe",
+    name: "AURA SAFE by UniEraX",
+    tagline: "Your Safety. Always Connected.",
     description:
-      "The UniEraX store for digital products: website and dashboard templates, UI kits, landing pages, business software, desktop apps and productivity and AI templates — with previews, secure downloads, licensing, accounts, updates, documentation and support.",
-    category: "Marketplace",
-    status: "coming_soon",
-    audience: "Developers, businesses & creators",
+      "Intelligent personal safety and institutional response coordination platform — Phase 1 finalization (proposed workflow, does not guarantee rescue).",
+    category: "Personal Safety",
+    status: "in_development",
+    audience: "Universities, factories, corporations and security organizations",
     features: [
-      "Website & dashboard templates",
-      "UI kits & landing pages",
-      "Business software & desktop apps",
-      "Productivity & AI templates",
-      "Secure downloads & licensing",
-      "Updates, docs & support",
+      "Safety Response Network (Proposed)",
+      "Journey Guardian & Check-ins",
+      "Trusted Contacts & Live Coordinates",
+      "Intelligent Escalation Matrix",
+      "Institutional Safety Command Center",
+      "Privacy-First Protection",
     ],
-    price_label: "",
-    image_key: "marketplace",
+    price_label: "Illustrative target after validation: $3,000–$15,000",
+    image_key: "aura-safe",
     sort_order: 4,
     is_published: true,
     waitlist_count: 0,
-    created_at: "2026-11-30T00:00:00.000Z",
+    created_at: "2026-12-04T00:00:00.000Z",
+  },
+  {
+    id: 5,
+    slug: "trade-os",
+    name: "UniEraX Trade OS",
+    tagline: "Every Transaction. Every Document. Greater Confidence.",
+    description:
+      "Selected idea (development pending): intelligent trade, supply chain and compliance assistance operating system built around Evidence-to-Approval Gate verification.",
+    category: "Trade & Compliance",
+    status: "coming_soon",
+    audience: "Exporters, banks, textile mills and manufacturing companies",
+    features: [
+      "Evidence-to-Approval Gate",
+      "6 Specialized Intelligence Engines",
+      "Universal Document Scanner",
+      "Cross-Document & Rule Verification",
+      "Audit Dossier & Replay",
+      "Selected idea · Development pending",
+    ],
+    price_label: "Illustrative target after validation: $10,000–$40,000",
+    image_key: "trade-os",
+    sort_order: 5,
+    is_published: true,
+    waitlist_count: 0,
+    created_at: "2026-12-04T00:00:00.000Z",
+  },
+  {
+    id: 6,
+    slug: "trust-shield",
+    name: "UniEraX Trust Shield",
+    tagline: "Know Your Rights. Protect What Matters.",
+    description:
+      "Selected idea (development pending): intelligent digital, financial and consumer protection platform helping detect risks, explain agreements in Urdu & English and track verified disputes.",
+    category: "Digital & Financial Protection",
+    status: "coming_soon",
+    audience: "Banks, fintechs, telecom companies, insurers and consumers",
+    features: [
+      "Detect, Explain, Act & Track",
+      "8 Consumer Protection Engines",
+      "Before You Pay & Before You Sign",
+      "Bilingual Urdu & English Assistance",
+      "Evidence Vault & Complaint Router",
+      "Selected idea · Development pending",
+    ],
+    price_label: "Illustrative target after validation: $7,500–$30,000",
+    image_key: "trust-shield",
+    sort_order: 6,
+    is_published: true,
+    waitlist_count: 0,
+    created_at: "2026-12-04T00:00:00.000Z",
   },
 ];
 
@@ -147,10 +194,49 @@ const ResearcherPanel = lazy(async () => {
 });
 
 export function App() {
-  const [view, setView] = useState<"site" | "admin" | "researcher" | "bots">("site");
-  const [page, setPage] = useState<PageKey | null>(null);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const initialRoute = parseRoutePath(
+    typeof window !== "undefined" ? window.location.pathname : "/",
+  );
+  const [view, setView] = useState<"site" | "admin" | "researcher" | "bots">(
+    typeof window !== "undefined" && window.location.pathname === "/admin"
+      ? "admin"
+      : typeof window !== "undefined" && window.location.pathname === "/bots"
+        ? "bots"
+        : typeof window !== "undefined" &&
+            (window.location.pathname === "/researcher" ||
+              window.location.pathname === "/research")
+          ? "researcher"
+          : "site",
+  );
+  const [page, setPage] = useState<PageKey | null>(initialRoute.page);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(initialRoute.productSlug);
   const [sectionRequest, setSectionRequest] = useState<{ id: string; n: number } | null>(null);
+  const [mountBg, setMountBg] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setMountBg(true), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const cfg = resolveSeoConfig({ view, page, productSlug: selectedSlug });
+    const imgAsset =
+      selectedSlug && PRODUCT_IMAGES[selectedSlug]
+        ? PRODUCT_IMAGES[selectedSlug]
+        : heroImg;
+    applyDocumentSeo(cfg, imgAsset);
+  }, [view, page, selectedSlug]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const parsed = parseRoutePath(window.location.pathname);
+      setView("site");
+      setPage(parsed.page);
+      setSelectedSlug(parsed.productSlug);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const productsQuery = useQuery({
     queryKey: ["products"],
@@ -356,7 +442,7 @@ export function App() {
 
   return (
     <div className="public-site relative z-10 min-h-screen text-[var(--text)]">
-      {!page && !selected ? (
+      {mountBg && !page && !selected ? (
         <Suspense fallback={null}>
           <ThreeBackground variant="calm" />
         </Suspense>

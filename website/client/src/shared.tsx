@@ -7,6 +7,14 @@ import businessOsImg from "./assets/business-os.webp";
 import businessOsSmImg from "./assets/business-os-sm.webp";
 import creatorEngineImg from "./assets/creator-engine.webp";
 import creatorEngineSmImg from "./assets/creator-engine-sm.webp";
+import onecityImg from "./assets/onecity.webp";
+import onecitySmImg from "./assets/onecity-sm.webp";
+import auraSafeImg from "./assets/aura-safe.webp";
+import auraSafeSmImg from "./assets/aura-safe-sm.webp";
+import tradeOsImg from "./assets/trade-os.webp";
+import tradeOsSmImg from "./assets/trade-os-sm.webp";
+import trustShieldImg from "./assets/trust-shield.webp";
+import trustShieldSmImg from "./assets/trust-shield-sm.webp";
 import qSafeImg from "./assets/q-safe.webp";
 import qSafeSmImg from "./assets/q-safe-sm.webp";
 import qSafeMattersImg from "./assets/qsafe-matters.webp";
@@ -59,6 +67,10 @@ export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [heroImg]: heroSmImg,
   [businessOsImg]: businessOsSmImg,
   [creatorEngineImg]: creatorEngineSmImg,
+  [onecityImg]: onecitySmImg,
+  [auraSafeImg]: auraSafeSmImg,
+  [tradeOsImg]: tradeOsSmImg,
+  [trustShieldImg]: trustShieldSmImg,
   [qSafeImg]: qSafeSmImg,
   [qSafeMattersImg]: qSafeMattersSmImg,
   [qSafeQuantumLabImg]: qSafeQuantumLabSmImg,
@@ -142,6 +154,10 @@ export type ResearchField = ApiResponse<typeof api, "listResearchFields">["field
 export const PRODUCT_IMAGES: Record<string, string> = {
   "business-os": businessOsImg,
   "creator-engine": creatorEngineImg,
+  onecity: onecityImg,
+  "aura-safe": auraSafeImg,
+  "trade-os": tradeOsImg,
+  "trust-shield": trustShieldImg,
   "q-safe": qSafeImg,
   marketplace: marketplaceImg,
 };
@@ -188,7 +204,7 @@ export function StatusBadge({ status }: { status: ProductStatus }) {
   const meta = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase ${meta.classes}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold tracking-wide uppercase ${meta.classes}`}
     >
       {meta.label}
     </span>
@@ -228,10 +244,13 @@ export const PRODUCT_ACCENTS: Record<
   string,
   { color: string; label: string }
 > = {
-  "business-os": { color: "#2457ff", label: "Royal Sapphire" },
-  "creator-engine": { color: "#f43f8c", label: "Creator Pink" },
+  "business-os": { color: "#1261D6", label: "Royal Blue" },
+  "creator-engine": { color: "#7545C5", label: "Royal Violet" },
+  onecity: { color: "#087F72", label: "Emerald Teal" },
+  "aura-safe": { color: "#8957B5", label: "Orchid Mist" },
+  "trade-os": { color: "#0F766E", label: "Trade Mint" },
+  "trust-shield": { color: "#3267E3", label: "Royal Blue" },
   "q-safe-research": { color: "#7c3aed", label: "Quantum Violet" },
-  "digital-marketplace": { color: "#00bfa6", label: "Emerald Teal" },
 };
 
 /* The UniEraX logo — the "Nexus X" mark, an original design drawn in

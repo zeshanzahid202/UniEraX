@@ -24,7 +24,7 @@ export function CircuitGrid({
           <span className="font-display font-semibold text-sm text-white">
             Quantum Circuit Wire Canvas
           </span>
-          <span className="text-[11px] font-mono text-[#00D9FF] bg-[#00D9FF]/10 px-2 py-0.5 rounded border border-[#00D9FF]/20">
+          <span className="text-xs font-mono text-[#00D9FF] bg-[#00D9FF]/10 px-2 py-0.5 rounded border border-[#00D9FF]/20">
             {qubitCount} Qubits • {steps.length} Gates
           </span>
         </div>
@@ -45,7 +45,7 @@ export function CircuitGrid({
             {/* Qubit Label */}
             <div className="w-14 flex items-center gap-1.5 font-mono text-xs text-[#00D9FF] font-bold select-none">
               <span>q[{qIdx}]</span>
-              <span className="text-[#94A3B8]/60 text-[10px]">|0⟩</span>
+              <span className="text-[#94A3B8]/60 text-xs">|0⟩</span>
             </div>
 
             {/* Horizontal Wire Line */}
@@ -97,7 +97,7 @@ export function CircuitGrid({
                         className="w-7 h-7 rounded hover:bg-[#00D9FF]/20 border border-dashed border-white/10 hover:border-[#00D9FF]/60 flex items-center justify-center transition-colors group"
                         title={`Place ${selectedGate} gate`}
                       >
-                        <span className="text-[10px] font-mono text-white/20 group-hover:text-[#00D9FF] font-bold">
+                        <span className="text-xs font-mono text-white/20 group-hover:text-[#00D9FF] font-bold">
                           +
                         </span>
                       </button>
@@ -111,7 +111,7 @@ export function CircuitGrid({
       </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#94A3B8]/80 pt-2 border-t border-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#94A3B8]/80 pt-2 border-t border-white/10">
         <span>Click any dashed slot to drop the selected gate</span>
         <span>Drag or hover to inspect and delete</span>
       </div>

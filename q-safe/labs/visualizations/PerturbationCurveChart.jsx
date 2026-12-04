@@ -16,7 +16,7 @@ export function PerturbationCurveChart({ epsilon = 0.04, onChangeEpsilon = () =>
           <h4 className="font-display font-semibold text-sm text-white">
             Adversarial Perturbation Sensitivity Curves (L∞ Evasion)
           </h4>
-          <p className="text-[11px] font-mono text-[#00D9FF] mt-0.5">
+          <p className="text-xs font-mono text-[#00D9FF] mt-0.5">
             Empirical Comparison: Undefended vs Adversarially Trained vs Certified Defense
           </p>
         </div>
@@ -100,7 +100,7 @@ export function PerturbationCurveChart({ epsilon = 0.04, onChangeEpsilon = () =>
           })()}
         </svg>
 
-        <div className="flex justify-between text-[10px] font-mono text-[#94A3B8] pt-2">
+        <div className="flex justify-between text-xs font-mono text-[#94A3B8] pt-2">
           <span>ε = 0.00 (Clean)</span>
           <span>ε = 0.06 (Intermediate)</span>
           <span>ε = 0.12 (High Perturbation)</span>
@@ -127,15 +127,15 @@ export function PerturbationCurveChart({ epsilon = 0.04, onChangeEpsilon = () =>
 
         <div className="sm:col-span-6 grid grid-cols-3 gap-2 text-center font-mono">
           <div className="p-2 rounded bg-[#080A0F] border border-white/5">
-            <span className="text-[10px] text-[#94A3B8] block">Undefended:</span>
+            <span className="text-xs text-[#94A3B8] block">Undefended:</span>
             <span className="text-xs font-bold text-rose-400">{data.currentUndefended}%</span>
           </div>
           <div className="p-2 rounded bg-[#080A0F] border border-white/5">
-            <span className="text-[10px] text-[#94A3B8] block">Certified:</span>
+            <span className="text-xs text-[#94A3B8] block">Certified:</span>
             <span className="text-xs font-bold text-[#00D9FF]">{data.currentCertified}%</span>
           </div>
           <div className="p-2 rounded bg-[#080A0F] border border-white/5">
-            <span className="text-[10px] text-[#94A3B8] block">Certified Radius R:</span>
+            <span className="text-xs text-[#94A3B8] block">Certified Radius R:</span>
             <span className="text-xs font-bold text-[#00D9FF]">{data.certifiedRadius}</span>
           </div>
         </div>

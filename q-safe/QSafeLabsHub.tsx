@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { CommonLabLayout } from "./labs/components/CommonLabLayout";
+import { SectionReference } from "../website/client/src/reference";
 import quantumLabImg from "../website/client/src/assets/qsafe-quantum-lab.webp";
 import quantumLabSmImg from "../website/client/src/assets/qsafe-quantum-lab-sm.webp";
 import pqcLabImg from "../website/client/src/assets/qsafe-pqc-lab.webp";
@@ -73,7 +74,7 @@ export function QSafeLabsHub() {
         <div className="max-w-3xl space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="vault-chip">Q-Safe · Interactive Educational Wing</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
               Proposed · In Development · Launching January 2027
             </span>
@@ -110,13 +111,13 @@ export function QSafeLabsHub() {
                     decoding="async"
                     className="aspect-video w-full object-cover transition duration-500 hover:scale-[1.03]"
                   />
-                  <span className="absolute top-3 left-3 rounded-full border border-[rgba(244,247,250,0.2)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[#00d9ff]">
+                  <span className="absolute top-3 left-3 rounded-full border border-[rgba(244,247,250,0.2)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#00d9ff]">
                     {card.code}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-7">
-                  <span className="self-start rounded-full border border-[rgba(244,247,250,0.16)] bg-[rgba(244,247,250,0.05)] px-3 py-1 text-[10px] font-bold tracking-wider text-[#e5c453] uppercase">
+                  <span className="self-start rounded-full border border-[rgba(244,247,250,0.16)] bg-[rgba(244,247,250,0.05)] px-3 py-1 text-xs font-bold tracking-wider text-[#e5c453] uppercase">
                     {card.steps} · Proposed
                   </span>
                   <h3 className="font-display mt-3.5 text-lg font-bold text-white">
@@ -145,6 +146,15 @@ export function QSafeLabsHub() {
       <div id="qsafe-lab-workspace" className="scroll-mt-24 min-w-0 max-w-full">
         <CommonLabLayout activeLab={activeLab} onSelectLab={setActiveLab} />
       </div>
+
+      <SectionReference
+        what="Browser-based interactive educational laboratories covering Quantum Physics, Post-Quantum Cryptography (NIST FIPS 203/204), and Defensive AI Robustness."
+        who="Learners, developers and security teams testing concepts interactively without local installations."
+        example="Switch to Post-Quantum Lab and toggle 'Simulate Bit Flip' to see how ML-KEM implicit rejection protects shared keys."
+        nextLabel="Join the Q-Safe January 2027 Waitlist ↑"
+        href="#waitlist"
+        accentColor="#00d9ff"
+      />
     </section>
   );
 }
