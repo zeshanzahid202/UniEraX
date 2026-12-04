@@ -10,8 +10,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
-import { SERVICE_IMAGES, ResponsiveImg } from "./shared";
-import { Tilt } from "./tilt";
+import { SERVICE_IMAGES, UniCard } from "./shared";
 
 export type Service = ApiResponse<typeof api, "listServices">["services"][number];
 
@@ -53,77 +52,75 @@ function ServiceCard({
   service,
   onContact,
   light = false,
+  index = 0,
 }: {
   service: FallbackService;
   onContact: () => void;
   light?: boolean;
+  index?: number;
 }) {
   const [open, setOpen] = useState(false);
   const img = SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES[service.image_key];
+  const surface = light ? "arctic" : "dark";
+
   return (
-    <Tilt max={6} className="h-full rounded-3xl">
-      <article
-        className={`group flex h-full flex-col overflow-hidden rounded-3xl ${
-          light ? "arctic-panel" : "glass"
-        }`}
-      >
-        {img ? (
-          <div className="relative h-40 shrink-0 overflow-hidden sm:h-44">
-            <ResponsiveImg
-              src={img}
-              alt={`${service.title} — ${service.tagline}`}
-              width={680}
-              height={380}
-              sizes="(max-width: 768px) 680px, 420px"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.75)] to-transparent" />
-            <span className="absolute bottom-2.5 left-4 rounded-full border border-white/20 bg-[rgba(14,19,27,0.92)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
-              {service.category}
-            </span>
-          </div>
-        ) : null}
-        <div className="flex flex-1 flex-col p-6">
-          <h3 className={`font-display text-lg leading-snug font-bold ${light ? "text-[#10151D]" : "text-white"}`}>
-            {service.title}
-          </h3>
-          <p className={`mt-1.5 text-sm font-semibold ${light ? "text-[#8A6500]" : "text-[#e5c453]"}`}>
-            {service.tagline}
-          </p>
-          <p className={`mt-3 text-base leading-[1.65] ${light ? "text-[#2A3340]" : "text-[#C9D2DD]"} ${open ? "" : "line-clamp-3"}`}>
-            {service.description}
-          </p>
-          {open && service.includes.length > 0 ? (
-            <ul className="mt-4 space-y-2">
-              {service.includes.map((inc) => (
-                <li key={inc} className={`flex items-start gap-2.5 text-[15px] font-medium ${light ? "text-[#10151D]" : "text-[#E2E8F0]"}`}>
-                  <span aria-hidden className={`mt-1 text-xs ${light ? "text-[#0e7490]" : "text-[#00d9ff]"}`}>◆</span>
-                  {inc}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <div className="mt-auto flex items-center gap-2.5 pt-5">
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              className="btn-ghost rounded-xl px-4 py-2.5 text-sm font-semibold"
-            >
-              {open ? "Show less" : "What's included →"}
-            </button>
-            <a
-              href="#contact"
-              onClick={onContact}
-              className="btn-sig rounded-xl px-4 py-2.5 text-sm inline-flex items-center"
-              aria-label={`Start a conversation about ${service.title} — opens the one UniEraX contact form`}
-            >
-              Start →
-            </a>
-          </div>
-        </div>
-      </article>
-    </Tilt>
+    <UniCard
+      surface={surface}
+      image={img}
+      imageAlt={`${service.title} — ${service.tagline}`}
+      revealDelay={(index % 3) * 80}
+      badge={
+        <span className="rounded-full border border-white/20 bg-[rgba(14,19,27,0.92)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
+          {service.category}
+        </span>
+      }
+      eyebrow={service.category}
+      title={service.title}
+      tagline={service.tagline}
+      description={service.description}
+      extra={
+        open && service.includes.length > 0 ? (
+          <ul className="space-y-2 border-t border-[rgba(212,175,55,0.2)] pt-3">
+            {service.includes.map((inc) => (
+              <li
+                key={inc}
+                className={`flex items-start gap-2.5 text-[15px] font-medium ${
+                  light ? "text-[#10151D]" : "text-[#E2E8F0]"
+                }`}
+              >
+                <span aria-hidden className={`mt-1 text-xs ${light ? "text-[#0e7490]" : "text-[#00d9ff]"}`}>
+                  ◆
+                </span>
+                {inc}
+              </li>
+            ))}
+          </ul>
+        ) : undefined
+      }
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className="btn-ghost rounded-xl px-4 py-2.5 text-sm font-semibold"
+          >
+            {open ? "Hide deliverables" : "What's included →"}
+          </button>
+          <a
+            href="#contact"
+            onClick={(ev) => {
+              ev.preventDefault();
+              onContact();
+            }}
+            className="btn-sig inline-flex items-center rounded-xl px-4 py-2.5 text-sm"
+            aria-label={`Start a conversation about ${service.title} — opens the one UniEraX contact form`}
+          >
+            Start →
+          </a>
+        </>
+      }
+    />
   );
 }
 
@@ -175,13 +172,14 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
           </button>
         ))}
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((s, idx) => (
           <ServiceCard
             key={s.slug}
             service={s}
             onContact={onContact}
-            light={Math.floor(idx / 3) % 2 === 0}
+            light={idx % 2 === 1}
+            index={idx}
           />
         ))}
       </div>

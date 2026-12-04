@@ -1,9 +1,29 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ApiResponse } from "./api";
 import { api } from "./api";
 import heroImg from "./assets/hero.webp";
 import heroSmImg from "./assets/hero-sm.webp";
 import founderImg from "./assets/founder.jpg";
+import industryPharmacyImg from "./assets/industry-pharmacy.webp";
+import industryPharmacySmImg from "./assets/industry-pharmacy-sm.webp";
+import industryRetailImg from "./assets/industry-retail.webp";
+import industryRetailSmImg from "./assets/industry-retail-sm.webp";
+import industryRestaurantImg from "./assets/industry-restaurant.webp";
+import industryRestaurantSmImg from "./assets/industry-restaurant-sm.webp";
+import industryWholesaleImg from "./assets/industry-wholesale.webp";
+import industryWholesaleSmImg from "./assets/industry-wholesale-sm.webp";
+import industryAgencyImg from "./assets/industry-agency.webp";
+import industryAgencySmImg from "./assets/industry-agency-sm.webp";
+import industryEcommerceImg from "./assets/industry-ecommerce.webp";
+import industryEcommerceSmImg from "./assets/industry-ecommerce-sm.webp";
+import industryManufacturingImg from "./assets/industry-manufacturing.webp";
+import industryManufacturingSmImg from "./assets/industry-manufacturing-sm.webp";
+import industryEducationImg from "./assets/industry-education.webp";
+import industryEducationSmImg from "./assets/industry-education-sm.webp";
+import industryRealestateImg from "./assets/industry-realestate.webp";
+import industryRealestateSmImg from "./assets/industry-realestate-sm.webp";
+import industryHealthcareImg from "./assets/industry-healthcare.webp";
+import industryHealthcareSmImg from "./assets/industry-healthcare-sm.webp";
 import businessOsImg from "./assets/business-os.webp";
 import businessOsSmImg from "./assets/business-os-sm.webp";
 import creatorEngineImg from "./assets/creator-engine.webp";
@@ -152,6 +172,29 @@ export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [serviceDataAnalyticsImg]: serviceDataAnalyticsSmImg,
   [serviceMaintenanceImg]: serviceMaintenanceSmImg,
   [serviceConsultingImg]: serviceConsultingSmImg,
+  [industryPharmacyImg]: industryPharmacySmImg,
+  [industryRetailImg]: industryRetailSmImg,
+  [industryRestaurantImg]: industryRestaurantSmImg,
+  [industryWholesaleImg]: industryWholesaleSmImg,
+  [industryAgencyImg]: industryAgencySmImg,
+  [industryEcommerceImg]: industryEcommerceSmImg,
+  [industryManufacturingImg]: industryManufacturingSmImg,
+  [industryEducationImg]: industryEducationSmImg,
+  [industryRealestateImg]: industryRealestateSmImg,
+  [industryHealthcareImg]: industryHealthcareSmImg,
+};
+
+export const INDUSTRY_IMAGES: Record<string, string> = {
+  Pharmacy: industryPharmacyImg,
+  Retail: industryRetailImg,
+  Restaurant: industryRestaurantImg,
+  Wholesale: industryWholesaleImg,
+  "Agency / services": industryAgencyImg,
+  "E-commerce": industryEcommerceImg,
+  Manufacturing: industryManufacturingImg,
+  Education: industryEducationImg,
+  "Real estate": industryRealestateImg,
+  "Healthcare clinics": industryHealthcareImg,
 };
 
 export function ResponsiveImg({
@@ -313,18 +356,190 @@ export function formatDateTime(iso: string): string {
    Engine pink, Q-SAFE Quantum Violet, Marketplace Emerald Teal
    (Marketplace only). AIX-650's accent is the signature Electric Cyan
    itself; Genesis and Labs accents live in theme.css tokens. */
+/* Refined brand product accents — clean, muted tones aligned with Obsidian/Cyan/Gold */
 export const PRODUCT_ACCENTS: Record<
   string,
   { color: string; label: string }
 > = {
   "business-os": { color: "#1261D6", label: "Royal Blue" },
-  "creator-engine": { color: "#7545C5", label: "Royal Violet" },
-  onecity: { color: "#087F72", label: "Emerald Teal" },
-  "aura-safe": { color: "#8957B5", label: "Orchid Mist" },
-  "trade-os": { color: "#0F766E", label: "Trade Mint" },
-  "trust-shield": { color: "#3267E3", label: "Royal Blue" },
-  "q-safe-research": { color: "#7c3aed", label: "Quantum Violet" },
+  "creator-engine": { color: "#6D4AA6", label: "Royal Indigo" },
+  onecity: { color: "#0D7A7A", label: "Deep Teal" },
+  "aura-safe": { color: "#7E549E", label: "Muted Iris" },
+  "trade-os": { color: "#D4AF37", label: "Trade Gold" },
+  "trust-shield": { color: "#3267E3", label: "Trust Blue" },
+  "q-safe-research": { color: "#6D4EC9", label: "Deep Violet" },
 };
+
+/**
+ * ONE unified card system used site-wide across Home, Products, Services,
+ * Solutions, Pricing, Hub, Resources, and Downloads. Title and copy always sit
+ * cleanly below the visual frame (never overlapped or truncated with "...").
+ */
+export function UniCard({
+  surface = "dark",
+  image,
+  imageAlt = "",
+  eager = false,
+  accentColor,
+  badge,
+  eyebrow,
+  title,
+  titleAs = "h3",
+  tagline,
+  description,
+  pills,
+  extra,
+  footerLeft,
+  actions,
+  featuredGold = false,
+  className = "",
+  revealDelay = 0,
+}: {
+  surface?: "dark" | "warm" | "arctic";
+  image?: string;
+  imageAlt?: string;
+  eager?: boolean;
+  accentColor?: string;
+  badge?: ReactNode;
+  eyebrow?: ReactNode;
+  title: string;
+  titleAs?: "h2" | "h3";
+  tagline?: string;
+  description: string;
+  pills?: string[];
+  extra?: ReactNode;
+  footerLeft?: ReactNode;
+  actions?: ReactNode;
+  featuredGold?: boolean;
+  className?: string;
+  revealDelay?: number;
+}) {
+  const isLight = surface !== "dark";
+  const surfaceCls =
+    surface === "warm"
+      ? "warm-panel"
+      : surface === "arctic"
+        ? "arctic-panel"
+        : featuredGold
+          ? "glass-gold"
+          : "glass";
+  const TitleTag = titleAs;
+
+  return (
+    <article
+      data-card-surface={surface}
+      style={{ ["--reveal-delay" as string]: `${revealDelay}ms` }}
+      className={`uni-card reveal-item card-lift group flex h-full flex-col overflow-hidden rounded-[24px] ${surfaceCls} ${
+        featuredGold && isLight ? "border-2 border-[#D4AF37]" : ""
+      } ${className}`}
+    >
+      {accentColor ? (
+        <div
+          aria-hidden
+          className="h-[3px] w-full shrink-0"
+          style={{
+            background: `linear-gradient(90deg, ${accentColor}, transparent 78%)`,
+          }}
+        />
+      ) : null}
+
+      {image ? (
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0b0f16] border-b border-white/10">
+          <ResponsiveImg
+            src={image}
+            alt={imageAlt}
+            width={680}
+            height={425}
+            eager={eager}
+            sizes="(max-width: 768px) 680px, 460px"
+            className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+          {badge ? (
+            <div className="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
+              {badge}
+            </div>
+          ) : null}
+        </div>
+      ) : badge ? (
+        <div className="px-6 pt-5 flex flex-wrap gap-1.5">{badge}</div>
+      ) : null}
+
+      <div className="flex flex-1 flex-col p-6">
+        {eyebrow ? (
+          <div
+            className={`flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase ${
+              isLight ? "text-[#475569]" : "text-[#a6b4c6]"
+            }`}
+          >
+            {eyebrow}
+          </div>
+        ) : null}
+
+        <TitleTag
+          className={`u-card-title mt-2 ${isLight ? "text-[#10151D]" : "text-white"}`}
+        >
+          {title}
+        </TitleTag>
+
+        {tagline ? (
+          <p
+            className={`mt-1.5 text-[15px] leading-[1.45] font-semibold ${
+              isLight ? "text-[#8A6500]" : "text-[#e5c453]"
+            }`}
+          >
+            {tagline}
+          </p>
+        ) : null}
+
+        <p
+          className={`mt-3 text-base leading-[1.65] ${
+            isLight ? "text-[#2A3340]" : "text-[#C9D2DD]"
+          }`}
+        >
+          {description}
+        </p>
+
+        {pills && pills.length > 0 ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {pills.map((p) => (
+              <span
+                key={p}
+                className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                  isLight
+                    ? "border-[rgba(16,21,29,0.14)] bg-white text-[#10151D]"
+                    : "border-white/15 bg-[#0d121a] text-[#c9d2dd]"
+                }`}
+              >
+                {p}
+              </span>
+            ))}
+          </div>
+        ) : null}
+
+        {extra ? <div className="mt-4">{extra}</div> : null}
+
+        {footerLeft || actions ? (
+          <div
+            className={`mt-auto flex flex-wrap items-center justify-between gap-3 border-t pt-4 ${
+              isLight ? "border-[rgba(16,21,29,0.12)]" : "border-white/10"
+            }`}
+          >
+            {footerLeft ? (
+              <div
+                className={`text-[13px] font-semibold ${
+                  isLight ? "text-[#475569]" : "text-[#a6b4c6]"
+                }`}
+              >
+                {footerLeft}
+              </div>
+            ) : <span />}
+            {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+}
 
 /* The UniEraX logo — the "Nexus X" mark, an original design drawn in
    code (redesigned 1 Dec 2026): two interlocking angular blades form an

@@ -386,8 +386,73 @@ export function App() {
     [page, selectedSlug, view, notFound],
   );
 
-  /* Plain hash anchors inside page content (hero CTAs, service cards,
-     team panel) route through the same paged-section navigation. */
+  /* Scroll-triggered reveal observer across sections and card groups.
+     Respects prefers-reduced-motion; animates transform/opacity only (0 CLS). */
+  useEffect(() => {
+    const selector = ".reveal-section, .reveal-item";
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof IntersectionObserver === "undefined") {
+      document.querySelectorAll<HTMLElement>(selector).forEach((el) => el.classList.add("revealed"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.01, rootMargin: "120px 0px 80px 0px" },
+    );
+
+    const sweep = () => {
+      const vh = window.innerHeight || 900;
+      document
+        .querySelectorAll<HTMLElement>(".reveal-section:not(.revealed), .reveal-item:not(.revealed)")
+        .forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 1.05) {
+            el.classList.add("revealed");
+            observer.unobserve(el);
+          } else {
+            observer.observe(el);
+          }
+        });
+    };
+
+    sweep();
+
+    let rafId = 0;
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        sweep();
+      });
+    };
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    // Watch dynamically hydrated Suspense chunks (Services, Strategy, Labs) & category filters
+    const mut = new MutationObserver(() => sweep());
+    mut.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      observer.disconnect();
+      mut.disconnect();
+    };
+  }, [view, page, selectedSlug, notFound]);
+
+  /* In-page hash links (such as #qsafe-labs on /qsafe) scroll directly on the
+     active page if the target exists in the DOM; otherwise jump to home + scroll. */
   useEffect(() => {
     const handler = (ev: MouseEvent) => {
       const target = ev.target as HTMLElement | null;
@@ -396,11 +461,18 @@ export function App() {
       const id = anchor.getAttribute("href")?.slice(1) ?? "";
       if (!id) return;
       ev.preventDefault();
+      const localTarget = document.getElementById(id);
+      if (localTarget) {
+        const headerH = document.querySelector("header")?.getBoundingClientRect().height ?? 72;
+        const y = localTarget.getBoundingClientRect().top + window.scrollY - headerH - 18;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        return;
+      }
       openSection(id);
     };
     document.addEventListener("click", handler);
     return () => document.removeEventListener("click", handler);
-  }, [openSection ]);
+  }, [openSection]);
 
   /* One footer for the whole website: the same SiteFooter closes every
      view — home, standalone pages, product pages, the admin panel, the

@@ -78,43 +78,43 @@ const PRODUCT_GATE_PROGRESS: Array<{
   stage: string;
   completedGates: number;
   isPhase2?: boolean;
-  note: string;
+  footnote: string;
   accent: string;
 }> = [
   {
     name: "Business OS",
-    stage: "Phase 1 · Gates A–B",
+    stage: "Phase 1 · Gate B active",
     completedGates: 2,
-    note: "51/51 backend checks reported in local build",
+    footnote: "51/51 backend checks reported in local build logs",
     accent: "#1261D6",
   },
   {
     name: "Creator Engine",
-    stage: "Phase 1 · Gates A–B",
+    stage: "Phase 1 · Gate B active",
     completedGates: 2,
-    note: "93/93 checks & FastAPI health reported locally",
-    accent: "#7545C5",
+    footnote: "93/93 checks & FastAPI health reported locally",
+    accent: "#6D4AA6",
   },
   {
     name: "OneCity",
-    stage: "Phase 1 · Gates A–B",
+    stage: "Phase 1 · Gate B active",
     completedGates: 2,
-    note: "4-app booking & commission ledger in build",
-    accent: "#087F72",
+    footnote: "4-app booking & commission ledger in build",
+    accent: "#0D7A7A",
   },
   {
     name: "AURA SAFE",
     stage: "Phase 1 · Finalization",
     completedGates: 2,
-    note: "Proposed workflow · safety gates pending",
-    accent: "#8957B5",
+    footnote: "Safety workflow · release gates pending",
+    accent: "#7E549E",
   },
   {
     name: "Trade OS",
     stage: "Selected idea · Development pending",
     completedGates: 0,
     isPhase2: true,
-    note: "Scheduled after Phase 1 flagship gates clear",
+    footnote: "Scheduled after Phase 1 flagship gates clear",
     accent: "#D4AF37",
   },
   {
@@ -122,7 +122,7 @@ const PRODUCT_GATE_PROGRESS: Array<{
     stage: "Selected idea · Development pending",
     completedGates: 0,
     isPhase2: true,
-    note: "Scheduled after Phase 1 flagship gates clear",
+    footnote: "Scheduled after Phase 1 flagship gates clear",
     accent: "#3267E3",
   },
 ];
@@ -149,38 +149,48 @@ export function StatusStrip() {
   return (
     <section
       aria-label="Milestone log and platform status"
-      className="mx-auto max-w-6xl px-4 py-12"
+      className="reveal-section mx-auto max-w-6xl px-4 py-14"
     >
-      <div className="grid gap-6 lg:grid-cols-[0.95fr_1.15fr] lg:gap-8">
-        {/* LEFT PANEL — LIGHT (#F5F1E8 warm off-white, dark ink, gold timeline) */}
+      <div className="grid items-stretch gap-6 lg:grid-cols-[0.95fr_1.15fr] lg:gap-8">
+        {/* LEFT PANEL — LIGHT (#F5F1E8 → #EFE9DC dot-paper, dedicated 18px spine rail so dot never overlaps date) */}
         <div className="warm-panel flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
           <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+            <p className="u-kicker text-[#8A6500]">
               Milestone Log
             </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            <h2 className="u-h2 mt-2 text-[#10151D]">
               Recorded progress, honestly dated
             </h2>
-            <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
+            <p className="mt-2.5 text-base leading-[1.65] text-[#2A3340]">
               Build figures come from local logs and are not independently audited.
             </p>
 
-            <ol className="mt-7 space-y-6 border-l-2 border-[#D4AF37] pl-6">
-              {MILESTONE_TIMELINE.map((m) => (
-                <li key={m.date} className="relative">
-                  <span
-                    aria-hidden
-                    className="absolute top-1.5 -left-[31px] h-3 w-3 rounded-full border-2 border-[#F5F1E8] bg-[#D4AF37]"
-                  />
-                  <span className="font-mono text-xs font-bold tracking-wide text-[#8A6500]">
-                    {m.date}
-                  </span>
-                  <h3 className="font-display mt-1 text-lg font-bold text-[#10151D]">
-                    {m.title}
-                  </h3>
-                  <p className="mt-1.5 text-base leading-[1.65] text-[#2A3340]">
-                    {m.detail}
-                  </p>
+            <ol className="mt-7 space-y-6">
+              {MILESTONE_TIMELINE.map((m, idx) => (
+                <li key={m.date} className="grid grid-cols-[18px_1fr] gap-4">
+                  <div className="relative flex flex-col items-center pt-1.5">
+                    <span
+                      aria-hidden
+                      className="z-10 h-3 w-3 shrink-0 rounded-full border-2 border-[#F5F1E8] bg-[#D4AF37]"
+                    />
+                    {idx < MILESTONE_TIMELINE.length - 1 ? (
+                      <span
+                        aria-hidden
+                        className="mt-1.5 w-[2px] flex-1 bg-[rgba(212,175,55,0.55)]"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs font-bold tracking-wide text-[#8A6500]">
+                      {m.date}
+                    </span>
+                    <h3 className="u-card-title mt-1 text-[#10151D]">
+                      {m.title}
+                    </h3>
+                    <p className="mt-1.5 text-base leading-[1.65] text-[#2A3340]">
+                      {m.detail}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -191,66 +201,89 @@ export function StatusStrip() {
           </p>
         </div>
 
-        {/* RIGHT PANEL — DARK (#0E131B container, raised #141A22 cards, segmented A–G gates) */}
-        <div className="rounded-[28px] border border-[rgba(212,175,55,0.28)] bg-[#0E131B] p-7 sm:p-9">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#D4AF37] uppercase">
-              Gate A → G Progress
-            </p>
-            <span className="text-sm font-semibold text-[#C9D2DD]">6 Platforms</span>
-          </div>
-          <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
-            Where each platform stands today
-          </h2>
+        {/* RIGHT PANEL — DARK Editorial Gate Stepper Table (#0E131B container, refined nodes, small footnote) */}
+        <div className="glass-gold flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="u-kicker text-[#D4AF37]">
+                Gate A → G Status
+              </p>
+              <span className="text-sm font-semibold text-[#C9D2DD]">6 Commercial Platforms</span>
+            </div>
+            <h2 className="u-h2 mt-2 text-white">
+              Where each platform stands today
+            </h2>
 
-          <div className="mt-6 space-y-3.5">
-            {PRODUCT_GATE_PROGRESS.map((item) => (
-              <div
-                key={item.name}
-                className="rounded-2xl border border-[rgba(212,175,55,0.24)] bg-[#141A22] px-5 py-4"
-                style={{ borderLeft: `3px solid ${item.accent}` }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-display text-base font-bold text-white">
-                    {item.name}
-                  </span>
-                  <span className="text-sm font-semibold text-[#D4AF37]">
-                    {item.stage}
-                  </span>
-                </div>
-
-                {!item.isPhase2 ? (
-                  <div
-                    className="mt-3 flex items-center gap-1.5"
-                    aria-label={`${item.name}: ${item.completedGates} of 7 gates active`}
-                  >
-                    {GATE_LETTERS.map((letter, idx) => {
-                      const active = idx < item.completedGates;
-                      return (
-                        <div key={letter} className="flex flex-1 flex-col items-center gap-1">
-                          <span
-                            className={`h-2 w-full rounded-full ${
-                              active ? "bg-[#00D9FF]" : "bg-[#26303D]"
-                            }`}
-                          />
-                          <span
-                            className={`text-[11px] font-bold ${
-                              active ? "text-[#00D9FF]" : "text-[#64748B]"
-                            }`}
-                          >
-                            {letter}
-                          </span>
-                        </div>
-                      );
-                    })}
+            <div className="mt-6 divide-y divide-[rgba(212,175,55,0.16)] rounded-2xl border border-[rgba(212,175,55,0.2)] bg-[#0B0F16]">
+              {PRODUCT_GATE_PROGRESS.map((item) => (
+                <div
+                  key={item.name}
+                  className="px-5 py-4"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: item.accent }}
+                      />
+                      <span className="font-display text-[17px] font-bold text-white">
+                        {item.name}
+                      </span>
+                    </div>
+                    <span className="text-[13px] font-semibold text-[#e5c453]">
+                      {item.stage}
+                    </span>
                   </div>
-                ) : null}
 
-                <p className="mt-2.5 text-base leading-[1.55] text-[#C9D2DD]">
-                  {item.note}
-                </p>
-              </div>
-            ))}
+                  {!item.isPhase2 ? (
+                    <div
+                      className="mt-3 flex items-center gap-1"
+                      aria-label={`${item.name}: gates A through ${GATE_LETTERS[item.completedGates - 1] ?? "A"} active out of 7`}
+                    >
+                      {GATE_LETTERS.map((letter, idx) => {
+                        const active = idx < item.completedGates;
+                        const current = idx === item.completedGates - 1;
+                        return (
+                          <div key={letter} className="flex flex-1 items-center gap-1">
+                            <div className="flex flex-col items-center gap-1">
+                              <span
+                                className={`h-2.5 w-2.5 rounded-full transition ${
+                                  current
+                                    ? "bg-[#00D9FF] ring-2 ring-[rgba(0,217,255,0.35)]"
+                                    : active
+                                      ? "bg-[#00D9FF]"
+                                      : "bg-[#243040]"
+                                }`}
+                              />
+                              <span
+                                className={`text-[10.5px] font-bold ${
+                                  active ? "text-[#8eeeff]" : "text-[#64748B]"
+                                }`}
+                              >
+                                {letter}
+                              </span>
+                            </div>
+                            {idx < GATE_LETTERS.length - 1 ? (
+                              <span
+                                aria-hidden
+                                className={`mb-4 h-[1.5px] flex-1 ${
+                                  idx < item.completedGates - 1 ? "bg-[#00D9FF]" : "bg-[#1f2a38]"
+                                }`}
+                              />
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+
+                  <p className="mt-2 text-[13.5px] leading-[1.5] text-[#94A3B8]">
+                    {item.footnote}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -270,14 +303,14 @@ const GATES = [
 
 export function GatesRoadmap() {
   return (
-    <section id="roadmap" className="warm-section scroll-mt-24 pt-28 pb-24">
+    <section id="roadmap" className="warm-section reveal-section scroll-mt-24 pt-28 pb-24">
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+            <p className="u-kicker text-[#8A6500]">
               Quality Gates A–G
             </p>
-            <h2 className="font-display mt-1.5 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            <h2 className="u-h2 mt-1.5 text-[#10151D]">
               Seven gates between here and launch
             </h2>
             <p className="warm-copy mt-2.5">
@@ -341,14 +374,14 @@ const FUTURE_CONCEPTS = [
 
 export function FutureSection() {
   return (
-    <section id="future" className="band-deep scroll-mt-28 py-12">
+    <section id="future" className="band-deep reveal-section scroll-mt-24 py-12">
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
+            <p className="u-kicker text-[#e5c453]">
               Parked Concepts · On Hold
             </p>
-            <h2 className="font-display mt-1.5 text-xl font-bold text-white sm:text-2xl">
+            <h2 className="u-h2 mt-1.5 text-white">
               Four future concepts waiting on flagship gates
             </h2>
           </div>

@@ -8,7 +8,18 @@
 // results. Future concepts live only in the Future / On hold section.
 
 import { Suspense, lazy, type ReactNode } from "react";
-import { Evidence, FOUNDER, ResponsiveImg, SECTION_IMAGES, SERVICE_IMAGES, UniEraXLogo, type Product } from "./shared";
+import {
+  Evidence,
+  FOUNDER,
+  INDUSTRY_IMAGES,
+  PRODUCT_IMAGES,
+  ResponsiveImg,
+  SECTION_IMAGES,
+  SERVICE_IMAGES,
+  UniCard,
+  UniEraXLogo,
+  type Product,
+} from "./shared";
 import { PAGE_TITLES, PageSkeleton, type PageKey } from "./home-blocks";
 export { PAGE_TITLES, type PageKey };
 import { SIX_PRODUCTS_SPEC, PRODUCT_SLUG_ORDER } from "./products-data";
@@ -385,19 +396,19 @@ export function BusinessOsDetail() {
             <span>not demonstrated live integrations yet.</span>
           </p>
         </div>
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {INDUSTRIES.map((ind) => (
-            <article key={ind.name} className="glass group overflow-hidden rounded-2xl">
-              <div className="relative h-28 overflow-hidden">
-                <ResponsiveImg src={SERVICE_IMAGES[ind.image_key] ?? SERVICE_IMAGES.hero!} alt={`${ind.name} industry — visual`} width={680} height={380} sizes="(max-width: 768px) 680px, 400px" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] to-transparent" />
-                <h3 className="font-display absolute bottom-2.5 left-4 text-sm font-bold">{ind.name}</h3>
-              </div>
-              <div className="p-4">
-                <p className="text-sm leading-relaxed font-medium">{ind.focus}</p>
-                <p className="mt-2 text-[13px] leading-relaxed text-[var(--dim)]">{ind.detail}</p>
-              </div>
-            </article>
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {INDUSTRIES.map((ind, idx) => (
+            <UniCard
+              key={ind.name}
+              surface={idx % 2 === 0 ? "dark" : "warm"}
+              image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
+              imageAlt={`${ind.name} industry — Business OS workflow preview`}
+              revealDelay={(idx % 3) * 80}
+              eyebrow="Industry Preset · Planned"
+              title={ind.name}
+              tagline={ind.focus}
+              description={ind.detail}
+            />
           ))}
         </div>
       </section>
@@ -536,7 +547,7 @@ export function CreatorDetail() {
           {CREATOR_PIPELINE.map((s, i) => (
             <article key={s.step} className="glass relative rounded-2xl p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(244,63,140,0.45)] bg-[rgba(244,63,140,0.09)] text-[#ff8fbe]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.09)] text-[#e5c453]">
                   <FIcon name={s.icon} />
                 </span>
                 <p className="mono-label text-xs font-bold text-[#ffc300]">
@@ -586,7 +597,7 @@ export function CreatorDetail() {
           {CREATOR_FEATURE_GROUPS.map((g) => (
             <div key={g.group}>
               <h3 className="font-display flex items-center gap-2.5 text-base font-bold">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(244,63,140,0.45)] bg-[rgba(244,63,140,0.09)] text-[#ff8fbe]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.09)] text-[#e5c453]">
                   <FIcon name={g.icon} className="h-[18px] w-[18px]" />
                 </span>
                 {g.group}
@@ -598,7 +609,7 @@ export function CreatorDetail() {
                 {g.features.map((f) => (
                   <article key={f.name} className="glass rounded-2xl p-4.5">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.05)] text-[#ff8fbe]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[rgba(0,217,255,0.28)] bg-[rgba(0,217,255,0.06)] text-[#00d9ff]">
                         <FIcon name={f.icon} />
                       </span>
                       <FeatureStatus status="planned" />
@@ -631,26 +642,30 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
           only when its own evidence exists. Nothing here is launched yet.
         </p>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {INDUSTRIES.map((ind) => (
-          <article key={ind.name} className="arctic-panel card-lift group overflow-hidden rounded-3xl">
-            <div className="relative h-36 overflow-hidden bg-[#0b0f16]">
-              <ResponsiveImg
-                src={SERVICE_IMAGES[ind.image_key] ?? SERVICE_IMAGES["business-systems"]!}
-                alt={`${ind.name} industry — visual`}
-                width={680}
-                height={380}
-                sizes="(max-width: 768px) 680px, 400px"
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.85)] to-transparent" />
-              <h2 className="font-display absolute bottom-3 left-4 text-base font-bold text-white">{ind.name}</h2>
-            </div>
-            <div className="p-5">
-              <p className="text-[15px] leading-relaxed font-bold text-[#10151D]">{ind.focus}</p>
-              <p className="mt-2 text-base leading-[1.6] text-[#2A3340]">{ind.detail}</p>
-            </div>
-          </article>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {INDUSTRIES.map((ind, idx) => (
+          <UniCard
+            key={ind.name}
+            surface={idx % 2 === 0 ? "dark" : "warm"}
+            image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
+            imageAlt={`${ind.name} industry — Business OS workflow preview`}
+            revealDelay={(idx % 3) * 80}
+            eyebrow="Industry Preset · Planned"
+            title={ind.name}
+            titleAs="h2"
+            tagline={ind.focus}
+            description={ind.detail}
+            footerLeft="Business OS Preset"
+            actions={
+              <button
+                type="button"
+                onClick={onOpenBusinessOs}
+                className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+              >
+                Inspect OS →
+              </button>
+            }
+          />
         ))}
       </div>
       <div className="warm-panel rounded-3xl p-6 sm:p-8">
@@ -797,55 +812,73 @@ function ResourcesPage({
 }) {
   const items: Array<{
     title: string;
+    eyebrow: string;
     body: string;
+    image: string;
     action: () => void;
     cta: string;
   }> = [
     {
       title: "Strategy & Engineering Blueprint",
+      eyebrow: "Architecture",
       body: "The complete ecosystem strategy: Intelligence Core, shared services, the agent architecture (now the AIX-650 650-bot registry), open-source stack, skills roadmap and the 7-phase delivery plan.",
+      image: SECTION_IMAGES.strategyBlueprint,
       action: () => onPage("strategy"),
       cta: "Read the strategy →",
     },
     {
       title: "Q-Safe — Launching January 2027",
+      eyebrow: "Independent Research",
       body: "What Q-Safe is and when it launches: UniEraX's quantum-safe security initiative, in development today. Its research is private and is not published here.",
+      image: PRODUCT_IMAGES["q-safe"],
       action: () => onPage("qsafe"),
       cta: "See the launch page →",
     },
     {
       title: "Team Panel",
+      eyebrow: "Leadership & Orbits",
       body: "The founder and the solar-system team — one sun, every orbit earned, no placeholder people.",
+      image: SECTION_IMAGES.careersWorkspace,
       action: () => onPage("team"),
       cta: "Meet the team →",
     },
     {
       title: "Contact Form",
+      eyebrow: "Founder Channel",
       body: "The one UniEraX contact form. Every message lands directly with the founder — there is no other form on this site.",
+      image: SECTION_IMAGES.contactDesk,
       action: () => onPage("contact"),
       cta: "Open the contact form →",
     },
     {
       title: "Research — Private",
+      eyebrow: "Passcode Gated",
       body: "The Research Panel is founder-only: it sits behind the founder passcode, inside the admin area. No research content appears on the public website.",
+      image: SERVICE_IMAGES.cybersecurity,
       action: () => onPage("research"),
       cta: "Open vault notice →",
     },
     {
       title: "Developers",
+      eyebrow: "API Proposal",
       body: "The proposed API families — labelled as a design proposal, with no fake live endpoints.",
+      image: SERVICE_IMAGES["api-cloud"],
       action: () => onPage("developers"),
       cta: "See the proposal →",
     },
     {
       title: "Downloads",
-      body: "Installers and files will live here when products launch. Today: honestly empty.",
+      eyebrow: "Markdown Specs",
+      body: "Installers and files will live here when products launch. Today: downloadable product specifications.",
+      image: SECTION_IMAGES.downloadsSpecs,
       action: () => onPage("downloads"),
       cta: "Check downloads →",
     },
     {
       title: "Founder's Portfolio",
+      eyebrow: "External Link",
       body: "Zeshan's own portfolio site — his work, in his own words.",
+      image: SECTION_IMAGES.hubBoard,
       action: () => window.open(FOUNDER.portfolio, "_blank", "noreferrer"),
       cta: "Open portfolio →",
     },
@@ -854,10 +887,10 @@ function ResourcesPage({
     <div className="space-y-8">
       <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
         <div className="p-6 sm:p-8">
-          <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
+          <p className="u-kicker text-[#e5c453]">
             Public Directory
           </p>
-          <h2 className="font-display mt-2 text-xl font-bold text-white sm:text-2xl">
+          <h2 className="u-h2 mt-2 text-white">
             Every blueprint, guide, and lab in one place
           </h2>
           <p className="body-copy mt-2.5">
@@ -873,22 +906,28 @@ function ResourcesPage({
           />
         </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((it, idx) => (
-          <article
+          <UniCard
             key={it.title}
-            className={`${idx % 2 === 0 ? "arctic-panel" : "warm-panel"} card-lift flex h-full flex-col rounded-3xl p-6`}
-          >
-            <h2 className="font-display text-base font-bold text-[#10151D]">{it.title}</h2>
-            <p className="mt-2 flex-1 text-base leading-[1.65] text-[#2A3340]">{it.body}</p>
-            <button
-              type="button"
-              onClick={it.action}
-              className="mt-4 self-start text-sm font-bold text-[#8A6500] underline decoration-[rgba(138,101,0,0.4)] underline-offset-4"
-            >
-              {it.cta}
-            </button>
-          </article>
+            surface={idx % 2 === 0 ? "dark" : "warm"}
+            image={it.image}
+            imageAlt={`${it.title} preview`}
+            revealDelay={(idx % 3) * 80}
+            eyebrow={it.eyebrow}
+            title={it.title}
+            titleAs="h2"
+            description={it.body}
+            actions={
+              <button
+                type="button"
+                onClick={it.action}
+                className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+              >
+                {it.cta}
+              </button>
+            }
+          />
         ))}
       </div>
     </div>
@@ -913,12 +952,14 @@ function DownloadsPage() {
     title: string;
     body: string;
     meta: string;
+    image: string;
     build: () => string;
   }> = [
     {
       title: "UniEraX Six-Product Overview",
       body: "Complete overview of the six UniEraX commercial products, honest phase statuses, and Q-Safe independent research.",
       meta: "Markdown · generated from the current 6-product specification",
+      image: SECTION_IMAGES.downloadsSpecs,
       build: () =>
         [
           "# UniEraX — Six-Product Ecosystem Overview",
@@ -945,6 +986,7 @@ function DownloadsPage() {
         title: `${sp.name} — Specification`,
         body: `${sp.tagline} Complete modules/engines list, 5 standout innovations, commercial facts and honest status.`,
         meta: `Markdown · ${sp.phaseBadge}`,
+        image: PRODUCT_IMAGES[slug] ?? SECTION_IMAGES.downloadsSpecs,
         build: () =>
           [
             `# ${sp.name}`,
@@ -971,10 +1013,10 @@ function DownloadsPage() {
     <div className="space-y-8">
       <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
         <div className="p-6 sm:p-8">
-          <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#00d9ff] uppercase">
+          <p className="u-kicker text-[#00d9ff]">
             Verified Specification Files
           </p>
-          <h2 className="font-display mt-2 text-xl font-bold text-white sm:text-2xl">
+          <h2 className="u-h2 mt-2 text-white">
             Download Markdown product specifications today
           </h2>
           <p className="body-copy mt-2.5">
@@ -991,31 +1033,35 @@ function DownloadsPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {docs.map((d) => (
-          <article key={d.title} className="arctic-panel card-lift flex flex-col rounded-3xl p-6">
-            <div className="flex items-start justify-between gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(16,21,29,0.16)] bg-white text-[#8A6500]">
-                <FIcon name="filetext" />
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#009ec2] bg-[rgba(0,217,255,0.12)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#0c4a6e] uppercase">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#0e7490]" />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {docs.map((d, idx) => (
+          <UniCard
+            key={d.title}
+            surface={idx % 2 === 0 ? "arctic" : "dark"}
+            image={d.image}
+            imageAlt={`${d.title} preview`}
+            revealDelay={(idx % 3) * 80}
+            badge={
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#009ec2] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#7eeeff] uppercase">
                 Ready · Download
               </span>
-            </div>
-            <h2 className="font-display mt-4 text-base font-bold text-[#10151D]">{d.title}</h2>
-            <p className="mt-2 flex-1 text-base leading-[1.65] text-[#2A3340]">{d.body}</p>
-            <p className="mt-3 font-mono text-[13px] text-[#334155]">{d.meta}</p>
-            <button
-              type="button"
-              onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.build())}
-              className="btn-gold mt-4 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm"
-              aria-label={`Download ${d.title} as Markdown`}
-            >
-              <FIcon name="download" className="h-4 w-4" />
-              Download .md
-            </button>
-          </article>
+            }
+            eyebrow={d.meta}
+            title={d.title}
+            titleAs="h2"
+            description={d.body}
+            actions={
+              <button
+                type="button"
+                onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.build())}
+                className="btn-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm"
+                aria-label={`Download ${d.title} as Markdown`}
+              >
+                <FIcon name="download" className="h-4 w-4" />
+                Download .md
+              </button>
+            }
+          />
         ))}
       </div>
 
@@ -1073,36 +1119,43 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
         <p className="mt-2 max-w-3xl body-copy">
           Every platform's real development stage from the catalog — never inflated, and never showing raw single-digit waitlist counts.
         </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleProducts.map((p) => {
+        <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleProducts.map((p, idx) => {
             const isPhase1 = p.status === "in_development";
             return (
-              <article key={p.id} className="arctic-panel card-lift flex h-full flex-col rounded-2xl p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-base font-bold text-[#10151D]">{p.name}</h3>
+              <UniCard
+                key={p.id}
+                surface={idx % 2 === 0 ? "arctic" : "dark"}
+                image={PRODUCT_IMAGES[p.image_key]}
+                imageAlt={`${p.name} — platform status preview`}
+                revealDelay={(idx % 3) * 80}
+                badge={
                   <span
                     className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${
                       isPhase1
-                        ? "border-[#009ec2] bg-[rgba(0,217,255,0.12)] text-[#0c4a6e]"
-                        : "border-[#b48305] bg-[rgba(212,175,55,0.16)] text-[#785500]"
+                        ? "border-[#009ec2] bg-[rgba(14,19,27,0.92)] text-[#7eeeff]"
+                        : "border-[#D4AF37] bg-[rgba(14,19,27,0.92)] text-[#e5c453]"
                     }`}
                   >
                     {STATUS_LABEL[p.status]}
                   </span>
-                </div>
-                <p className="mt-2 flex-1 text-base leading-[1.6] text-[#2A3340]">{p.tagline}</p>
-                <p className="mt-3 text-sm font-semibold text-[#334155]">
-                  Waitlist open · {STATUS_LABEL[p.status]}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onOpenProduct(p)}
-                  className="btn-ghost mt-3 rounded-xl px-4 py-2 text-sm font-bold"
-                  aria-label={`Open ${p.name}`}
-                >
-                  Open {p.name} →
-                </button>
-              </article>
+                }
+                eyebrow={p.category}
+                title={p.name}
+                tagline={p.tagline}
+                description={p.description}
+                footerLeft={`Waitlist open · ${STATUS_LABEL[p.status]}`}
+                actions={
+                  <button
+                    type="button"
+                    onClick={() => onOpenProduct(p)}
+                    className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+                    aria-label={`Open ${p.name}`}
+                  >
+                    Open {p.name.replace("UniEraX ", "").replace(" by UniEraX", "")} →
+                  </button>
+                }
+              />
             );
           })}
         </div>

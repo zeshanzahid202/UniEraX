@@ -5,6 +5,7 @@ import {
   PRODUCT_IMAGES,
   ResponsiveImg,
   SECTION_IMAGES,
+  UniCard,
   UniEraXLogo,
   founderImg,
   useInView,
@@ -403,39 +404,40 @@ export function DirectPageView({
               </div>
             </div>
 
-            {/* 6 Product Illustrative Targets — LIGHT Arctic White cards (#F4F7FA) with gold accents */}
-            <section aria-label="Illustrative product license targets">
-              <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
+            {/* 6 Product Illustrative Targets — Unified Card System with unique product visuals + alternating contrast */}
+            <section aria-label="Illustrative product license targets" className="reveal-section">
+              <h2 className="u-h2 text-white">
                 Six software platforms — illustrative targets (not live prices)
               </h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {flagships.map((p, idx) => (
-                  <article
+                  <UniCard
                     key={p.id}
-                    className={`arctic-panel card-lift flex h-full flex-col rounded-3xl p-6 sm:p-7 ${
-                      idx === 0 ? "border-2 border-[#D4AF37]" : ""
-                    }`}
-                  >
-                    <h3 className="font-display text-lg font-bold text-[#10151D]">{p.name}</h3>
-                    <p className="mt-1.5 text-[15px] font-semibold text-[#334155]">{p.tagline}</p>
-                    <p className="mt-5 font-mono text-xs font-bold tracking-[0.12em] text-[#0e7490] uppercase">
-                      Illustrative target (not a live price)
-                    </p>
-                    <p className="font-display mt-1.5 text-lg font-bold text-[#8A6500]">
-                      {p.price_label || "Announced after Gate F pilot"}
-                    </p>
-                    <ul className="mt-3 flex-1 space-y-1.5 text-[15px] text-[#2A3340]">
-                      <li>◆ Pre-launch — zero sales or deposits</li>
-                      <li>◆ Real pricing publishes after Gate F pilot</li>
-                    </ul>
-                    <button
-                      type="button"
-                      onClick={() => onOpenProduct(p)}
-                      className={`${idx === 0 ? "btn-gold" : "btn-ghost"} mt-5 rounded-xl px-4 py-2.5 text-sm font-bold`}
-                    >
-                      View {p.name} →
-                    </button>
-                  </article>
+                    surface={idx % 2 === 0 ? "arctic" : "dark"}
+                    featuredGold={idx === 0}
+                    image={PRODUCT_IMAGES[p.image_key]}
+                    imageAlt={`${p.name} — platform license target visual`}
+                    revealDelay={(idx % 3) * 80}
+                    badge={
+                      <span className="rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-3 py-1 text-xs font-bold tracking-wide text-[#e5c453] uppercase">
+                        Gate F Target
+                      </span>
+                    }
+                    eyebrow="Illustrative target · Not a live price"
+                    title={p.name}
+                    tagline={p.price_label || "Announced after Gate F pilot"}
+                    description={p.tagline}
+                    pills={["Pre-launch — zero sales or deposits", "Pricing publishes after Gate F pilot"]}
+                    actions={
+                      <button
+                        type="button"
+                        onClick={() => onOpenProduct(p)}
+                        className={`${idx === 0 ? "btn-gold" : "btn-ghost"} rounded-xl px-4 py-2.5 text-sm font-bold`}
+                      >
+                        View {p.name.replace("UniEraX ", "").replace(" by UniEraX", "")} →
+                      </button>
+                    }
+                  />
                 ))}
               </div>
             </section>
@@ -616,7 +618,7 @@ export function DirectPageView({
               example="Open the Post-Quantum Lab below and toggle 'Simulate Bit Flip' to inspect ML-KEM implicit rejection."
               nextLabel="Jump to Interactive Labs ↓"
               href="#qsafe-labs"
-              accentColor="#7c3aed"
+              accentColor="#00d9ff"
             />
           }
           onHome={onHome}

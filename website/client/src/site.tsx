@@ -10,6 +10,7 @@ import {
   ResponsiveImg,
   SERVICE_IMAGES,
   StatusBadge,
+  UniCard,
   UniEraXLogo,
   founderImg,
   heroImg,
@@ -461,10 +462,12 @@ function ProductCard({
   product,
   onOpen,
   featured = false,
+  index = 0,
 }: {
   product: Product;
   onOpen: (p: Product) => void;
   featured?: boolean;
+  index?: number;
 }) {
   const img = PRODUCT_IMAGES[product.image_key];
   const accent = PRODUCT_ACCENTS[product.slug];
@@ -472,21 +475,20 @@ function ProductCard({
 
   if (featured) {
     return (
-      <article className="glass card-lift group overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.1fr_1.15fr]">
+      <article className="uni-card glass card-lift group overflow-hidden rounded-[24px] lg:grid lg:grid-cols-[1.08fr_1.15fr]" data-card-surface="dark">
         {img ? (
-          <div className="relative h-56 overflow-hidden sm:h-64 lg:h-full">
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
             <ResponsiveImg
               src={img}
               alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
               width={1120}
               height={630}
               sizes="(max-width: 1024px) 100vw, 560px"
-              className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
               <StatusBadge status={product.status} />
-              <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.88)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
+              <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
                 Phase 1 Flagship
               </span>
             </div>
@@ -494,7 +496,7 @@ function ProductCard({
         ) : null}
         <div className="flex flex-col justify-between p-6 sm:p-8">
           <div>
-            <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#a6b4c6] uppercase">
+            <p className="u-kicker flex items-center gap-2 text-[#a6b4c6]">
               {accent ? (
                 <span
                   aria-hidden
@@ -504,8 +506,8 @@ function ProductCard({
               ) : null}
               {product.category}
             </p>
-            <h3 className="font-display mt-2 text-2xl font-bold text-white">{product.name}</h3>
-            <p className="mt-1.5 text-base font-semibold text-[#e2e8f0]">{product.tagline}</p>
+            <h3 className="u-h2 mt-2 text-white">{product.name}</h3>
+            <p className="mt-1.5 text-base font-semibold text-[#e5c453]">{product.tagline}</p>
             <p className="body-copy mt-3">{product.description}</p>
             {product.features.length > 0 ? (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -539,40 +541,23 @@ function ProductCard({
   }
 
   return (
-    <article className="glass card-lift group flex h-full flex-col overflow-hidden rounded-3xl">
-      {accent ? (
-        <div
-          aria-hidden
-          className="h-[3px] w-full shrink-0"
-          style={{
-            background: `linear-gradient(90deg, ${accent.color}, transparent 75%)`,
-          }}
-        />
-      ) : null}
-      {img ? (
-        <div className="relative h-44 overflow-hidden sm:h-48">
-          <ResponsiveImg
-            src={img}
-            alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
-            width={680}
-            height={380}
-            sizes="(max-width: 768px) 680px, 420px"
-            className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] via-transparent to-transparent" />
-          <div className="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
-            {spec?.isPhase2Idea ? (
-              <span className="inline-flex items-center rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold text-[#e5c453]">
-                Selected idea · Pending
-              </span>
-            ) : (
-              <StatusBadge status={product.status} />
-            )}
-          </div>
-        </div>
-      ) : null}
-      <div className="flex flex-1 flex-col p-5">
-        <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#a6b4c6] uppercase">
+    <UniCard
+      surface="dark"
+      image={img}
+      imageAlt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
+      accentColor={accent?.color}
+      revealDelay={(index % 3) * 80}
+      badge={
+        spec?.isPhase2Idea ? (
+          <span className="inline-flex items-center rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold text-[#e5c453]">
+            Selected idea · Pending
+          </span>
+        ) : (
+          <StatusBadge status={product.status} />
+        )
+      }
+      eyebrow={
+        <>
           {accent ? (
             <span
               aria-hidden
@@ -581,27 +566,23 @@ function ProductCard({
             />
           ) : null}
           {product.category}
-        </p>
-        <h3 className="font-display mt-2 text-xl font-bold text-white">{product.name}</h3>
-        <p className="mt-1.5 text-[15px] font-semibold text-[#e2e8f0]">{product.tagline}</p>
-        <p className="body-copy mt-2.5 line-clamp-2 text-[15px] leading-[1.6]">
-          {product.description}
-        </p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <span className="text-[13px] font-semibold text-[#a6b4c6]">
-            Waitlist open
-          </span>
-          <button
-            type="button"
-            onClick={() => onOpen(product)}
-            className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
-            aria-label={`Explore ${product.name}`}
-          >
-            Open {product.name.replace("UniEraX ", "").replace(" by UniEraX", "")} →
-          </button>
-        </div>
-      </div>
-    </article>
+        </>
+      }
+      title={product.name}
+      tagline={product.tagline}
+      description={product.description}
+      footerLeft="Waitlist open"
+      actions={
+        <button
+          type="button"
+          onClick={() => onOpen(product)}
+          className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+          aria-label={`Explore ${product.name}`}
+        >
+          Open {product.name.replace("UniEraX ", "").replace(" by UniEraX", "")} →
+        </button>
+      }
+    />
   );
 }
 
@@ -867,15 +848,11 @@ export function SiteView({
               <div className="relative overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.32)] bg-[#0b0f16] shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
                 <ResponsiveImg
                   src={heroImg}
-                  alt="Abstract frosted-glass towers with golden light — the UniEraX ecosystem visual"
+                  alt="UniEraX ecosystem diagram showing all six commercial platforms (Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, Trust Shield) and separate Q-Safe Research"
                   width={1120}
                   height={630}
                   eager
                   className="product-visual-img aspect-[16/10] w-full object-cover"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(8,10,15,0.35)] via-transparent to-[rgba(212,175,55,0.08)]"
                 />
               </div>
             </div>
@@ -910,15 +887,15 @@ export function SiteView({
           ) : null}
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {remainingProducts.map((p) => (
-              <ProductCard key={p.id} product={p} onOpen={onOpenProduct} />
+            {remainingProducts.map((p, idx) => (
+              <ProductCard key={p.id} product={p} onOpen={onOpenProduct} index={idx} />
             ))}
           </div>
         </div>
       </section>
 
       {/* 3. Core Services Highlights (DARK band) */}
-      <section id="services" className="band-alt scroll-mt-28 py-14">
+      <section id="services" className="band-alt reveal-section scroll-mt-24 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
@@ -935,32 +912,27 @@ export function SiteView({
             </button>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {CORE_SERVICE_HIGHLIGHTS.map((srv) => (
-              <article
+            {CORE_SERVICE_HIGHLIGHTS.map((srv, idx) => (
+              <UniCard
                 key={srv.title}
-                className="glass card-lift group grid overflow-hidden rounded-3xl sm:grid-cols-[0.8fr_1.2fr]"
-              >
-                {srv.img ? (
-                  <div className="relative h-44 overflow-hidden sm:h-full">
-                    <ResponsiveImg
-                      src={srv.img}
-                      alt={`${srv.title} visual`}
-                      width={680}
-                      height={380}
-                      sizes="(max-width: 768px) 680px, 320px"
-                      className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[rgba(8,10,15,0.9)] px-2.5 py-0.5 text-xs font-bold text-[#00d9ff]">
-                      {srv.tag}
-                    </span>
-                  </div>
-                ) : null}
-                <div className="flex flex-col justify-center p-5 sm:p-6">
-                  <h3 className="font-display text-lg font-bold text-white">{srv.title}</h3>
-                  <p className="body-copy mt-2 text-base leading-[1.65]">{srv.body}</p>
-                </div>
-              </article>
+                surface="dark"
+                image={srv.img}
+                imageAlt={`${srv.title} visual`}
+                revealDelay={(idx % 2) * 80}
+                eyebrow={srv.tag}
+                title={srv.title}
+                description={srv.body}
+                footerLeft="Available today · Scoped per project"
+                actions={
+                  <button
+                    type="button"
+                    onClick={() => onPage("services")}
+                    className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+                  >
+                    Explore service →
+                  </button>
+                }
+              />
             ))}
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(212,175,55,0.24)] bg-[#131820] px-5 py-4">

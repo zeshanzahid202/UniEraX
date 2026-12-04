@@ -275,7 +275,7 @@ export function QSafePublicSections({
               />
             </div>
             <div className="space-y-5">
-              <span className="inline-block rounded-full border border-[rgba(124,58,237,0.42)] bg-[rgba(124,58,237,0.1)] px-3.5 py-1.5 font-mono text-xs font-bold tracking-wider text-[#ddd6fe] uppercase">
+              <span className="inline-block rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3.5 py-1.5 font-mono text-xs font-bold tracking-wider text-[#bdf4ff] uppercase">
                 {activeJourney.tag}
               </span>
               <h3 className="font-display text-2xl font-bold tracking-tight text-white">
@@ -424,7 +424,7 @@ export function QSafePublicSections({
 
 export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
   return (
-    <section id="qsafe" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
+    <section id="qsafe" className="reveal-section mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
       <div className="vault-panel p-7 sm:p-11">
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="min-w-0 space-y-4">
@@ -454,10 +454,11 @@ export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
               </button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.25)] bg-[#0b0f16]">
+          <div className="overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.28)] bg-[#0b0f16]">
             <ResponsiveImg
               src={QSAFE_IMAGES.matters}
               alt="Q-Safe quantum-safe security armor visual"
+              eager
               className="product-visual-img aspect-video w-full object-cover"
             />
           </div>

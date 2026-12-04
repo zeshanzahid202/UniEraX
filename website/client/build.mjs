@@ -2,6 +2,7 @@
 // Produces client/dist/ with hashed JS chunks, compiled CSS, self-hosted
 // fonts, and bundled image assets. Zero external/Google font requests.
 
+import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -15,16 +16,21 @@ const ASSETS_DIR = path.join(DIST_DIR, "assets");
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(path.join(ASSETS_DIR, "fonts"), { recursive: true });
 
-// 1. Compile Tailwind v4 stylesheet (theme.css)
+// 1. Compile Tailwind v4 stylesheet and content-hash its filename so
+// immutable CDN / browser caching on /assets/(.*) never serves stale CSS.
 const twCli = path.join(ROOT_DIR, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
-const cssOut = path.join(ASSETS_DIR, "theme.css");
+const cssTmpOut = path.join(ASSETS_DIR, "theme.raw.css");
 const twProc = Bun.spawnSync(
-  [process.execPath, twCli, "-i", path.join(SRC_DIR, "theme.css"), "-o", cssOut, "--minify"],
+  [process.execPath, twCli, "-i", path.join(SRC_DIR, "theme.css"), "-o", cssTmpOut, "--minify"],
   { cwd: ROOT_DIR, stdout: "inherit", stderr: "inherit" },
 );
 if (twProc.exitCode !== 0) {
   throw new Error(`Tailwind build failed with code ${twProc.exitCode}`);
 }
+const cssBytes = fs.readFileSync(cssTmpOut);
+const cssHash = crypto.createHash("sha256").update(cssBytes).digest("hex").slice(0, 8);
+const cssFileName = `theme-${cssHash}.css`;
+fs.renameSync(cssTmpOut, path.join(ASSETS_DIR, cssFileName));
 
 // 2. Copy self-hosted woff2 fonts alongside theme.css (./assets/fonts/* -> dist/assets/assets/fonts/*)
 const fontsSrc = path.join(SRC_DIR, "assets", "fonts");
@@ -197,7 +203,7 @@ const htmlRaw = fs.readFileSync(path.join(CLIENT_DIR, "index.html"), "utf8");
 const htmlBuilt = htmlRaw
   .replace(
     `<script src="./src/main.tsx" type="module"></script>`,
-    `${preloadFonts}\n    <link rel="stylesheet" href="/assets/theme.css" />\n    <script src="${entryRel}" type="module"></script>`,
+    `${preloadFonts}\n    <link rel="stylesheet" href="/assets/${cssFileName}" />\n    <script src="${entryRel}" type="module"></script>`,
   );
 
 fs.writeFileSync(path.join(DIST_DIR, "index.html"), htmlBuilt, "utf8");
