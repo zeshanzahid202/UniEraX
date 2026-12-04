@@ -9,6 +9,7 @@ export type PageKey =
   | "strategy"
   | "brain"
   | "qsafe"
+  | "services"
   | "contact"
   | "team"
   | "solutions"
@@ -29,6 +30,7 @@ export const PAGE_TITLES: Record<PageKey, string> = {
   strategy: "Strategy & Engineering Blueprint",
   brain: "Brain Blueprint",
   qsafe: "Q-Safe — Launching January 2027",
+  services: "All 20 UniEraX Services",
   contact: "Contact UniEraX",
   team: "Team Panel",
   solutions: "Solutions & Industries",
@@ -151,39 +153,50 @@ export function FutureSection({ marketplace }: { marketplace: Product | undefine
             <span>rather than active launches.</span>
           </p>
         </div>
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1.4fr]">
           {marketplace ? (
-            <article className="glass-gold flex h-full flex-col rounded-3xl p-6">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-white">{marketplace.name}</h3>
-                <Evidence kind="target" />
+            <article className="glass-gold flex min-w-0 h-full flex-col justify-between rounded-3xl p-6">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-bold text-white">{marketplace.name}</h3>
+                  <Evidence kind="target" />
+                </div>
+                <p className="mt-2.5 body-copy">
+                  The future store for UI kits, templates, and business software — listings appear only as real products ship.
+                </p>
               </div>
-              <p className="mt-2 body-copy">
-                The future store for UI kits, templates, and business software — listings appear only as real products ship.
-              </p>
-              <p className="mt-3 text-xs font-semibold text-[var(--dim)]">
+              <p className="mt-4 text-xs font-semibold text-[var(--dim)]">
                 {marketplace.waitlist_count > 0
                   ? `${marketplace.waitlist_count} on its waitlist`
                   : "Waitlist open below"}
               </p>
             </article>
           ) : null}
-          {FUTURE_CONCEPTS.map((c) => (
-            <article key={c.name} className="glass flex h-full flex-col rounded-3xl p-6">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-white">{c.name}</h3>
-                <Evidence kind="target" />
-              </div>
-              <p className="mt-2 body-copy">{c.body}</p>
-            </article>
-          ))}
-          <article className="glass flex h-full flex-col justify-center rounded-3xl p-6">
-            <p className="body-copy">
-              Each parked concept activates only after flagship quality gates pass.
-            </p>
-            <a href="#waitlist" className="btn-gold mt-4 self-start rounded-xl px-5 py-2.5 text-sm">
-              Join the Waitlist
-            </a>
+          <article className="glass flex min-w-0 flex-col justify-between rounded-3xl p-6">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {FUTURE_CONCEPTS.map((c) => (
+                <div
+                  key={c.name}
+                  className="rounded-2xl border border-[rgba(244,247,250,0.1)] bg-[rgba(14,19,27,0.6)] p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-sm font-bold text-white">{c.name}</h3>
+                    <span className="font-mono text-[10px] font-bold text-[#e5c453] uppercase">
+                      On Hold
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#cbd5e1]">{c.body}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <p className="text-xs text-[var(--dim)]">
+                Parked concepts activate only after flagship quality gates pass.
+              </p>
+              <a href="#waitlist" className="btn-gold rounded-xl px-4 py-2 text-xs font-bold">
+                Join the Waitlist
+              </a>
+            </div>
           </article>
         </div>
       </div>

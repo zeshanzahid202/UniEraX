@@ -3,7 +3,7 @@ import { PqcWorkflowDiagram } from "../visualizations/PqcWorkflowDiagram";
 import { PqcComparisonTable } from "../visualizations/PqcComparisonTable";
 import { PqcDocModal } from "../documentation/PqcDocModal";
 import { GuidedStepChrome, GuidedStepFooter } from "./GuidedStepChrome";
-import { BookOpen, Download, ShieldCheck } from "../icons";
+import { BookOpen, Download } from "../icons";
 import pqcLabImg from "../../../website/client/src/assets/qsafe-pqc-lab.webp";
 
 const PQC_STEPS = [
@@ -60,44 +60,31 @@ export function PqcLabWorkspace({ onNextLab }) {
 
   const activeMeta = PQC_STEPS[step - 1] ?? PQC_STEPS[0];
 
+  const utilityActions = (
+    <>
+      <button
+        type="button"
+        onClick={() => setIsDocOpen(true)}
+        className="flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/35 bg-[#D4AF37]/12 px-3 py-2 text-xs font-bold text-[#f5d77a] transition hover:bg-[#D4AF37]/22"
+      >
+        <BookOpen className="h-3.5 w-3.5" />
+        NIST Reference Guide
+      </button>
+
+      <button
+        type="button"
+        onClick={handleExportJson}
+        className="flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0d121b] px-3 py-2 text-xs font-bold text-white transition hover:border-white/25 hover:bg-white/10"
+      >
+        <Download className="h-3.5 w-3.5" />
+        Export Run
+      </button>
+    </>
+  );
+
   return (
-    <div className="space-y-6 min-w-0 max-w-full overflow-x-hidden">
-      {/* Top Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-[#131820] border border-white/12 min-w-0">
-        <div className="flex items-center gap-3 min-w-0">
-          <ShieldCheck className="w-5 h-5 shrink-0 text-[#e5c453]" />
-          <div className="min-w-0">
-            <h3 className="font-display font-bold text-base text-white">
-              Post-Quantum Cryptography Lab
-            </h3>
-            <span className="text-xs font-mono text-[#e5c453]">
-              NIST Lattice &amp; Hash Standards (FIPS 203, 204, 205) · Proposed
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => setIsDocOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#D4AF37]/12 hover:bg-[#D4AF37]/22 text-xs font-mono border border-[#D4AF37]/35 text-[#e5c453] transition-colors"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            NIST Reference Guide
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0b0f16] hover:bg-white/10 text-xs font-mono border border-white/12 text-white transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Export Run
-          </button>
-        </div>
-      </div>
-
-      {/* Step Indicator */}
+    <div className="space-y-7 min-w-0 max-w-full overflow-x-hidden">
+      {/* Step Indicator + Utility Actions */}
       <GuidedStepChrome
         step={step}
         totalSteps={3}
@@ -111,6 +98,7 @@ export function PqcLabWorkspace({ onNextLab }) {
         }}
         fullMode={fullMode}
         onToggleFullMode={() => setFullMode((m) => !m)}
+        actions={utilityActions}
       />
 
       {(fullMode || step === 1) && <PqcWorkflowDiagram />}

@@ -10,6 +10,7 @@ import {
   PRODUCT_IMAGES,
   ResponsiveImg,
   SECTION_IMAGES,
+  SERVICE_IMAGES,
   StatusBadge,
   UniEraXLogo,
   formatDate,
@@ -19,7 +20,6 @@ import {
 } from "./shared";
 import { Tilt } from "./tilt";
 import { ContactForm } from "./contact";
-import { ServicesSection } from "./services";
 import { QSafePublicLaunch, QSafePublicSections, QSafeTeaser } from "./qsafe-public";
 import { TeamSection } from "./team";
 import {
@@ -250,7 +250,7 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
     title: "Company",
     links: [
       { kind: "page", page: "about", label: "About UniEraX", hint: "Mission, vision, founder, philosophy" },
-      { kind: "section", id: "services", label: "Services", hint: "All 20 services — AI, SEO, design, marketing, development" },
+      { kind: "page", page: "services", label: "All 20 Services", hint: "Full catalog — AI, SEO, design, marketing, development" },
       { kind: "section", id: "about", label: "The Founder", hint: "Zeshan Zahid — founder & developer" },
       { kind: "section", id: "contact", label: "Contact", hint: "Talk to UniEraX directly" },
     ],
@@ -806,6 +806,33 @@ const JOURNEY = [
   },
 ];
 
+const CORE_SERVICE_HIGHLIGHTS = [
+  {
+    title: "AI Automation & Agents",
+    tag: "AI & Automation",
+    body: "Custom workflows, support assistants trained on your docs (RAG), and inbox/data automation built with human oversight.",
+    img: SERVICE_IMAGES["service-ai"],
+  },
+  {
+    title: "Web, SaaS & Mobile Apps",
+    tag: "Web & Software",
+    body: "Fast React / Next.js websites, custom admin dashboards, e-commerce stores, REST APIs, and cross-platform apps.",
+    img: SERVICE_IMAGES["service-web"],
+  },
+  {
+    title: "ERP & Business Systems",
+    tag: "Business Systems",
+    body: "Tailored CRM, inventory, accounting, POS, pharmacy ERP, and defensive website security audits.",
+    img: SERVICE_IMAGES["business-os"],
+  },
+  {
+    title: "SEO, Growth & Brand Design",
+    tag: "Growth & Design",
+    body: "Technical 20-point SEO, content systems, UI/UX interfaces, brand identity, and short-form video repurposing.",
+    img: SERVICE_IMAGES["service-design"],
+  },
+];
+
 /* Quick-jump section bar for the single unified Home page (replaces the
    hidden 6-view pager so every section stays visible and scannable). */
 const HOME_SECTIONS = [
@@ -860,6 +887,7 @@ export function SiteView({
   onPage: (p: PageKey) => void;
 }) {
   const [activeJump, setActiveJump] = useState<string>("top");
+  const [fullJourney, setFullJourney] = useState(false);
 
   useEffect(() => {
     if (!sectionRequest) return;
@@ -1116,16 +1144,70 @@ export function SiteView({
         </Tilt>
       </section>
 
-      <NextDirectionBar label="Client Engineering & AI Services" targetId="services" actionLabel="Browse All 20 Services" />
+      <NextDirectionBar label="Client Engineering & AI Services" targetId="services" actionLabel="See Core Service Highlights" />
 
-      {/* Services */}
+      {/* Featured Services Highlights (full 20-service catalog lives on /services view) */}
       <section id="services" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
-        <SectionHeading
-          kicker="Work With Us"
-          title="All 20 UniEraX services"
-          sub="AI automation, SEO, graphic design, marketing, and custom development — tap any card to see what is included."
-        />
-        <ServicesSection onContact={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            kicker="Work With Us"
+            title="Core services — built to fund the mission"
+            sub="Highlights of our 20 engineering, AI, ERP, SEO, and design capabilities — explore the full interactive catalog anytime."
+          />
+          <button
+            type="button"
+            onClick={() => onPage("services")}
+            className="btn-gold shrink-0 rounded-xl px-5 py-3 text-sm"
+          >
+            View All 20 Services →
+          </button>
+        </div>
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {CORE_SERVICE_HIGHLIGHTS.map((srv) => (
+            <article key={srv.title} className="glass group flex flex-col overflow-hidden rounded-3xl">
+              {srv.img ? (
+                <div className="relative h-36 shrink-0 overflow-hidden">
+                  <ResponsiveImg
+                    src={srv.img}
+                    alt={`${srv.title} visual`}
+                    width={680}
+                    height={380}
+                    sizes="(max-width: 768px) 680px, 320px"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] to-transparent" />
+                  <span className="absolute bottom-2.5 left-3.5 rounded-full border border-white/20 bg-[rgba(14,19,27,0.88)] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#00d9ff] uppercase">
+                    {srv.tag}
+                  </span>
+                </div>
+              ) : null}
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-base font-bold text-white">{srv.title}</h3>
+                <p className="body-copy mt-2 text-sm leading-[1.65]">{srv.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[rgba(20,27,38,0.8)] px-5 py-4">
+          <p className="text-sm text-[#cbd5e1]">
+            Want deliverables, pricing guidance, and all <strong className="text-white">20 services</strong> by category?
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => onPage("services")}
+              className="btn-sig rounded-xl px-4 py-2 text-xs font-bold"
+            >
+              Browse Full 20-Service Catalog →
+            </button>
+            <a
+              href="#contact"
+              className="btn-ghost rounded-xl px-4 py-2 text-xs font-bold"
+            >
+              Start a Project
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Announcements */}
@@ -1212,39 +1294,29 @@ export function SiteView({
 
       {/* Journey */}
       <section id="journey" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
-        <SectionHeading
-          kicker="The Journey"
-          title="Key milestones — recorded, not decorated"
-          sub="Real engineering steps first, target launch milestones labelled clearly as targets."
-        />
-        <figure className="group relative mt-7 overflow-hidden rounded-3xl border border-[rgba(255,195,0,0.2)]">
-          <ResponsiveImg
-            src={SECTION_IMAGES.journeyRoad}
-            alt="A winding mountain road at golden hour — the long road of the UniEraX journey"
-            width={1120}
-            height={520}
-            className="h-52 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-64"
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            kicker="The Journey"
+            title="Key milestones — recorded, not decorated"
+            sub="Real engineering steps first, target launch milestones labelled clearly as targets."
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.88)] via-[rgba(8,10,15,0.15)] to-transparent" />
-          <figcaption className="absolute bottom-4 left-5 font-mono text-[10.5px] font-bold tracking-[0.18em] text-[#f0ead8] uppercase sm:text-[11px]">
-            Bahawalpur → UniEraX Ecosystem
-          </figcaption>
-        </figure>
-        <div className="relative mt-8 ml-2 border-l-2 border-[rgba(244,247,250,0.16)] pl-6 sm:ml-6 sm:pl-10">
-          {JOURNEY.map((j, i) => (
-            <div key={j.title} className="relative pb-7 last:pb-0">
-              <span
-                aria-hidden
-                className={`absolute top-1 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-[#d4af37] sm:-left-[47px] ${
-                  i < 3 ? "bg-[#d4af37]" : "bg-[#10151e]"
-                }`}
-              />
+          <button
+            type="button"
+            onClick={() => setFullJourney((v) => !v)}
+            className="btn-ghost shrink-0 rounded-xl px-4 py-2 text-xs font-bold"
+          >
+            {fullJourney ? "Compact View" : `Show All ${JOURNEY.length} Milestones`}
+          </button>
+        </div>
+        <div className="mt-7 grid gap-4 md:grid-cols-2">
+          {(fullJourney ? JOURNEY : JOURNEY.filter((_, idx) => idx === 0 || idx === 2 || idx === 3 || idx === 7)).map((j, i) => (
+            <article key={j.title} className="glass rounded-2xl p-5 sm:p-6">
               <p className="text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
-                {j.when}
+                {i + 1}. {j.when}
               </p>
-              <h3 className="font-display mt-1 text-base font-bold text-white">{j.title}</h3>
-              <p className="body-copy mt-1.5 max-w-2xl">{j.body}</p>
-            </div>
+              <h3 className="font-display mt-1.5 text-base font-bold text-white">{j.title}</h3>
+              <p className="body-copy mt-2 text-sm leading-[1.65]">{j.body}</p>
+            </article>
           ))}
         </div>
       </section>
@@ -1507,8 +1579,8 @@ export function SiteFooter({
               <button type="button" className={linkCls} onClick={() => onSection("team")}>
                 The Team
               </button>
-              <button type="button" className={linkCls} onClick={() => onSection("services")}>
-                Services
+              <button type="button" className={linkCls} onClick={() => onPage("services")}>
+                All 20 Services
               </button>
               <button type="button" className={linkCls} onClick={() => onSection("contact")}>
                 Contact

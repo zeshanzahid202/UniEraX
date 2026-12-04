@@ -5,6 +5,123 @@ import { SiteFooter, SiteHeader, SiteView } from "./site";
 import type { PageKey } from "./pages";
 import type { Product } from "./shared";
 
+/* Non-blocking seed data for instant (<1s) first render while live API
+   counts & admin announcements hydrate silently in the background. */
+const BOOTSTRAP_PRODUCTS: Product[] = [
+  {
+    id: 1,
+    slug: "business-os",
+    name: "UniEraX Business OS",
+    tagline: "One system to run the whole business",
+    description:
+      "An all-in-one business management platform: dashboard, CRM, inventory, sales and purchase, accounting, expenses, HR, projects and tasks, documents, reporting, suppliers, invoices and POS — with an AI assistant, automation, notifications, multi-branch support and role-based access, in a premium modular interface.",
+    category: "Business Software",
+    status: "in_development",
+    audience: "Businesses, retailers and growing teams",
+    features: [
+      "Dashboard & business intelligence",
+      "CRM, customers & suppliers",
+      "Inventory, sales & purchase",
+      "Accounting, expenses & invoices",
+      "POS & multi-branch support",
+      "HR, projects & tasks",
+      "AI assistant & automation",
+      "Role-based access control",
+    ],
+    price_label: "",
+    image_key: "business-os",
+    sort_order: 1,
+    is_published: true,
+    waitlist_count: 0,
+    created_at: "2026-11-30T00:00:00.000Z",
+  },
+  {
+    id: 2,
+    slug: "creator-engine",
+    name: "Creator Engine",
+    tagline: "Turn long videos into content that travels",
+    description:
+      "An AI video and content platform for YouTubers, creators and agencies: smart clipping, highlight detection, long-to-short conversion, captions and subtitles, editing and repurposing, aspect-ratio conversion, silence and scene detection, thumbnail ideas, content suggestions and analytics. Local-first, built MVP-first.",
+    category: "Creator Tools",
+    status: "in_development",
+    audience: "YouTubers, creators & content agencies",
+    features: [
+      "AI clipping & highlights",
+      "Long-to-short conversion",
+      "Captions & subtitles",
+      "Silence & scene detection",
+      "Aspect-ratio conversion",
+      "Thumbnail suggestions",
+      "Content ideas & analytics",
+      "Local-first processing",
+    ],
+    price_label: "",
+    image_key: "creator-engine",
+    sort_order: 2,
+    is_published: true,
+    waitlist_count: 0,
+    created_at: "2026-11-30T00:00:00.000Z",
+  },
+  {
+    id: 3,
+    slug: "q-safe-research",
+    name: "Q-Safe Research",
+    tagline: "Quantum-safe security, researched today",
+    description:
+      "A defensive research initiative on quantum computing, post-quantum cryptography and quantum-safe security, combined with AI and cybersecurity simulations and research documentation. Research and prototypes — presented honestly as research, not as validated products.",
+    category: "Research",
+    status: "research",
+    audience: "Security researchers & technology teams",
+    features: [
+      "Post-quantum cryptography",
+      "Quantum-safe security research",
+      "AI & cybersecurity simulations",
+      "Research documentation",
+      "Interactive visualizations",
+      "Defensive security focus",
+    ],
+    price_label: "",
+    image_key: "q-safe",
+    sort_order: 3,
+    is_published: true,
+    waitlist_count: 0,
+    created_at: "2026-11-30T00:00:00.000Z",
+  },
+  {
+    id: 4,
+    slug: "digital-marketplace",
+    name: "Digital Marketplace",
+    tagline: "Premium templates, kits & software — one store",
+    description:
+      "The UniEraX store for digital products: website and dashboard templates, UI kits, landing pages, business software, desktop apps and productivity and AI templates — with previews, secure downloads, licensing, accounts, updates, documentation and support.",
+    category: "Marketplace",
+    status: "coming_soon",
+    audience: "Developers, businesses & creators",
+    features: [
+      "Website & dashboard templates",
+      "UI kits & landing pages",
+      "Business software & desktop apps",
+      "Productivity & AI templates",
+      "Secure downloads & licensing",
+      "Updates, docs & support",
+    ],
+    price_label: "",
+    image_key: "marketplace",
+    sort_order: 4,
+    is_published: true,
+    waitlist_count: 0,
+    created_at: "2026-11-30T00:00:00.000Z",
+  },
+];
+
+const BOOTSTRAP_SITE_INFO = {
+  announcement_bar: "",
+  hero_heading: "",
+  hero_sub: "",
+  site_tagline: "",
+  announcements: [],
+};
+
 /* Code-split heavy views and standalone pages so public visitors only
    download the code they actively open — Admin, Bots, Strategy/Brain,
    and Three.js never bloat the initial public bundle. */
@@ -38,13 +155,15 @@ export function App() {
   const productsQuery = useQuery({
     queryKey: ["products"],
     queryFn: () => api.listProducts({}),
+    placeholderData: { products: BOOTSTRAP_PRODUCTS },
   });
   const siteInfoQuery = useQuery({
     queryKey: ["site-info"],
     queryFn: () => api.getSiteInfo({}),
+    placeholderData: BOOTSTRAP_SITE_INFO,
   });
 
-  const products = productsQuery.data?.products ?? [];
+  const products = productsQuery.data?.products ?? BOOTSTRAP_PRODUCTS;
   const selected =
     selectedSlug != null
       ? (products.find((p) => p.slug === selectedSlug) ?? null)
@@ -252,14 +371,14 @@ export function App() {
         onSection={openSection}
         onHome={openHome}
       />
-      {productsQuery.isPending ? (
-        <main className="mx-auto max-w-6xl px-4 py-20 text-center">
+      {products.length === 0 && productsQuery.isPending ? (
+        <main className="mx-auto max-w-6xl px-4 py-16 text-center">
           <p className="font-display text-lg font-bold">
             Uni<span className="text-[#ffc300]">EraX</span>
           </p>
           <p className="mt-3 text-sm text-[var(--dim)]">Loading the ecosystem…</p>
         </main>
-      ) : productsQuery.error ? (
+      ) : products.length === 0 && productsQuery.error ? (
         <main className="mx-auto max-w-6xl px-4 py-20 text-center">
           <p className="font-display text-lg font-bold">The ecosystem hit a snag</p>
           <p className="mx-auto mt-3 max-w-md text-sm text-[var(--dim)]">

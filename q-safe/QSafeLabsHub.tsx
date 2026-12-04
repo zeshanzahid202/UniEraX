@@ -67,10 +67,10 @@ export function QSafeLabsHub() {
   }
 
   return (
-    <section className="mt-12 space-y-10 min-w-0 max-w-full">
+    <section id="qsafe-labs" className="mt-14 space-y-12 min-w-0 max-w-full scroll-mt-24">
       {/* Entry Directory: 3 Visual Lab Cards */}
-      <div className="vault-panel p-7 sm:p-10">
-        <div className="max-w-3xl space-y-3">
+      <div className="vault-panel p-7 sm:p-11">
+        <div className="max-w-3xl space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="vault-chip">Q-Safe · Interactive Educational Wing</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
@@ -110,25 +110,25 @@ export function QSafeLabsHub() {
                     decoding="async"
                     className="aspect-video w-full object-cover transition duration-500 hover:scale-[1.03]"
                   />
-                  <span className="absolute top-3 left-3 rounded-full border border-[rgba(244,247,250,0.2)] bg-[rgba(8,10,15,0.82)] px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[#00d9ff] backdrop-blur-sm">
+                  <span className="absolute top-3 left-3 rounded-full border border-[rgba(244,247,250,0.2)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[#00d9ff]">
                     {card.code}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="self-start rounded-full border border-[rgba(244,247,250,0.16)] bg-[rgba(244,247,250,0.05)] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#e5c453] uppercase">
+                <div className="flex flex-1 flex-col p-7">
+                  <span className="self-start rounded-full border border-[rgba(244,247,250,0.16)] bg-[rgba(244,247,250,0.05)] px-3 py-1 text-[10px] font-bold tracking-wider text-[#e5c453] uppercase">
                     {card.steps} · Proposed
                   </span>
-                  <h3 className="font-display mt-3 text-lg font-bold text-white">
+                  <h3 className="font-display mt-3.5 text-lg font-bold text-white">
                     {card.title}
                   </h3>
-                  <p className="body-copy mt-2.5 flex-1 leading-[1.7]">
+                  <p className="body-copy mt-3 flex-1 leading-[1.8]">
                     {card.learn}
                   </p>
                   <button
                     type="button"
                     onClick={() => openLab(card.id)}
-                    className={`mt-5 w-full rounded-xl px-4 py-3 text-sm font-bold transition ${
+                    className={`mt-6 w-full rounded-xl px-4 py-3 text-sm font-bold transition ${
                       isSelected ? "btn-gold" : "btn-sig"
                     }`}
                   >

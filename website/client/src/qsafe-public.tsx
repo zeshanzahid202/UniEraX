@@ -190,35 +190,35 @@ export function QSafePublicSections({
   const activeJourney = GUIDED_JOURNEY[journeyStep] ?? GUIDED_JOURNEY[0]!;
 
   return (
-    <div className="mt-12 space-y-14 sm:space-y-16">
+    <div className="mt-14 space-y-16 sm:space-y-20">
       {/* Why quantum-safe security matters (Visual Split Arctic Panel) */}
       <section aria-label="Why quantum-safe security matters">
-        <div className="arctic-panel rounded-[28px] p-7 sm:p-11">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="space-y-5">
-              <p className="text-xs font-bold tracking-[0.2em] text-[#334155] uppercase">
+        <div className="arctic-panel rounded-[28px] p-8 sm:p-12">
+          <div className="grid items-center gap-9 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="space-y-6">
+              <p className="text-xs font-bold tracking-[0.22em] text-[#334155] uppercase">
                 Plain-Language Overview · Proposed Research
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-[#080a0f] sm:text-3xl">
                 Why quantum-safe security matters
               </h2>
-              <p className="text-[16px] leading-[1.75] text-[#131820]">
+              <p className="text-[16px] leading-[1.85] tracking-[0.005em] text-[#131820]">
                 Today's websites, logins, and private messages rely on classical math (RSA &amp; elliptic curves). Fault-tolerant quantum computers will eventually crack those locks dramatically faster.
               </p>
-              <div className="grid gap-3.5 pt-1 sm:grid-cols-2">
-                <div className="arctic-subcard rounded-2xl p-4 sm:p-5">
+              <div className="grid gap-4 pt-2 sm:grid-cols-2">
+                <div className="arctic-subcard rounded-2xl p-5 sm:p-6">
                   <p className="font-display text-sm font-bold text-[#080a0f]">
                     Harvest-Now, Decrypt-Later
                   </p>
-                  <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#1e293b]">
+                  <p className="mt-2 text-[14.5px] leading-[1.75] text-[#1e293b]">
                     Attackers can record encrypted data now and unlock it years later when quantum hardware arrives.
                   </p>
                 </div>
-                <div className="arctic-subcard rounded-2xl p-4 sm:p-5">
+                <div className="arctic-subcard rounded-2xl p-5 sm:p-6">
                   <p className="font-display text-sm font-bold text-[#080a0f]">
                     Calm Early Transition
                   </p>
-                  <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#1e293b]">
+                  <p className="mt-2 text-[14.5px] leading-[1.75] text-[#1e293b]">
                     Q-Safe prepares clean, NIST-aligned upgrade steps long before emergency migrations hit.
                   </p>
                 </div>
@@ -261,8 +261,8 @@ export function QSafePublicSections({
           </div>
         </div>
 
-        <div className="glass mt-6 overflow-hidden rounded-[28px] p-6 sm:p-10">
-          <div className="grid items-center gap-8 lg:grid-cols-2">
+        <div className="glass mt-7 overflow-hidden rounded-[28px] p-7 sm:p-11">
+          <div className="grid items-center gap-9 lg:grid-cols-2">
             <div className="overflow-hidden rounded-2xl border border-[rgba(244,247,250,0.12)] bg-[#0b0f16]">
               <ResponsiveImg
                 src={activeJourney.image}
@@ -270,16 +270,16 @@ export function QSafePublicSections({
                 className="aspect-video w-full object-cover"
               />
             </div>
-            <div className="space-y-4">
-              <span className="inline-block rounded-full border border-[rgba(124,58,237,0.42)] bg-[rgba(124,58,237,0.1)] px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-[#ddd6fe] uppercase">
+            <div className="space-y-5">
+              <span className="inline-block rounded-full border border-[rgba(124,58,237,0.42)] bg-[rgba(124,58,237,0.1)] px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#ddd6fe] uppercase">
                 {activeJourney.tag}
               </span>
               <h3 className="font-display text-2xl font-bold tracking-tight text-white">
                 {activeJourney.title}
               </h3>
-              <p className="body-copy leading-[1.75]">{activeJourney.summary}</p>
-              <div className="rounded-2xl border border-[rgba(0,217,255,0.22)] bg-[rgba(0,217,255,0.05)] p-4">
-                <p className="text-[14.5px] leading-relaxed text-[#e2f8ff]">
+              <p className="body-copy leading-[1.85] tracking-[0.005em]">{activeJourney.summary}</p>
+              <div className="rounded-2xl border border-[rgba(0,217,255,0.22)] bg-[rgba(0,217,255,0.06)] p-5">
+                <p className="text-[15px] leading-[1.75] text-[#e2f8ff]">
                   {activeJourney.keyPoint}
                 </p>
               </div>

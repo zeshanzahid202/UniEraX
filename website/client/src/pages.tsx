@@ -25,6 +25,11 @@ const BrainPage = lazy(async () => {
   return { default: m.BrainPage };
 });
 
+const ServicesSection = lazy(async () => {
+  const m = await import("./services");
+  return { default: m.ServicesSection };
+});
+
 const QSafeLabsHub = lazy(async () => {
   const m = await import("../../../q-safe/QSafeLabsHub");
   return { default: m.QSafeLabsHub };
@@ -1577,6 +1582,14 @@ export function PageView({
             <QSafeLabsHub />
           </Suspense>
         </div>,
+      );
+    case "services":
+      return shell(
+        "All 20 Services",
+        "AI automation, custom software, business ERPs, SEO, marketing, and graphic design — filter by category or open any card to see what's included.",
+        <Suspense fallback={<div className="glass rounded-2xl p-8 text-center body-copy">Loading full services catalog…</div>}>
+          <ServicesSection onContact={() => onPage("contact")} />
+        </Suspense>,
       );
     case "contact":
       return shell(

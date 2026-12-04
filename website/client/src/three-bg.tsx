@@ -66,19 +66,22 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
       navigator.hardwareConcurrency <= 2;
     const isCalm = variant === "calm";
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCalm ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCalm ? 1.25 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = isCalm ? 0.85 : 1.12;
+    renderer.toneMappingExposure = isCalm ? 0.88 : 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(isCalm ? 0x10151e : 0x0a0a0a, isCalm ? 0.032 : 0.026);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    let pmrem: THREE.PMREMGenerator | null = null;
+    if (!isCalm) {
+      pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    }
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -117,14 +120,12 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
       opacity: isCalm ? 0.14 : 1,
       depthWrite: !isCalm,
     });
-    const glassMat = new THREE.MeshPhysicalMaterial({
+    const glassMat = new THREE.MeshStandardMaterial({
       color: isCalm ? 0x00d9ff : 0xffe9a8,
-      metalness: 0,
-      roughness: 0.12,
-      transmission: isCalm ? 0.65 : 0.92,
-      thickness: 1.0,
+      metalness: isCalm ? 0.35 : 0.55,
+      roughness: 0.16,
       transparent: true,
-      opacity: isCalm ? 0.14 : 0.95,
+      opacity: isCalm ? 0.16 : 0.72,
       depthWrite: false,
     });
     const wireMat = new THREE.MeshBasicMaterial({
@@ -168,14 +169,14 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
     heroGroup.add(coreGroup);
 
     const ring1 = new THREE.Mesh(
-      new THREE.TorusGeometry(2.7, isCalm ? 0.025 : 0.045, 16, 140),
+      new THREE.TorusGeometry(2.7, isCalm ? 0.025 : 0.045, isCalm ? 10 : 16, isCalm ? 64 : 140),
       goldSolid,
     );
     ring1.rotation.x = Math.PI / 2.35;
     ring1.rotation.y = 0.35;
     heroGroup.add(ring1);
     const ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(3.25, isCalm ? 0.018 : 0.028, 16, 140),
+      new THREE.TorusGeometry(3.25, isCalm ? 0.018 : 0.028, isCalm ? 10 : 16, isCalm ? 64 : 140),
       goldDark,
     );
     ring2.rotation.x = Math.PI / 1.8;
@@ -253,7 +254,7 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
 
     // ---- soft glowing particle field ----
     const particleCount = isCalm
-      ? (narrow || lowPower ? 120 : 280)
+      ? (narrow || lowPower ? 80 : 160)
       : (narrow ? 500 : 1100);
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -292,12 +293,18 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
     }
 
     // ---- interaction state ----
+    const stillOnly = reduced || (isCalm && (narrow || lowPower));
     let targetX = 0;
     let targetY = 0;
     let mouseX = 0;
     let mouseY = 0;
     let scrollP = 0;
+    let heroVisible = true;
+    let raf = 0;
+    let running = true;
+    const timer = new THREE.Timer();
     const onPointer = (e: PointerEvent) => {
+      if (isCalm && !heroVisible) return;
       targetX = (e.clientX / window.innerWidth - 0.5) * 2;
       targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     };
@@ -305,6 +312,16 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
       const max =
         document.documentElement.scrollHeight - window.innerHeight;
       scrollP = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (isCalm) {
+        const nextVisible = window.scrollY <= window.innerHeight * 0.9;
+        if (nextVisible !== heroVisible) {
+          heroVisible = nextVisible;
+          if (heroVisible && !stillOnly && !document.hidden && running) {
+            cancelAnimationFrame(raf);
+            loop();
+          }
+        }
+      }
     };
     const onResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -315,10 +332,6 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     onScroll();
-
-    const timer = new THREE.Timer();
-    let raf = 0;
-    let running = true;
 
     const renderFrame = () => {
       timer.update();
@@ -368,12 +381,11 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
     };
 
     const loop = () => {
-      if (!running || document.hidden) return;
+      if (!running || document.hidden || (isCalm && !heroVisible)) return;
       raf = requestAnimationFrame(loop);
       renderFrame();
     };
 
-    const stillOnly = reduced || (isCalm && (narrow || lowPower));
     const onVis = () => {
       if (stillOnly) return;
       if (document.hidden) {
@@ -409,7 +421,7 @@ export function ThreeBackground({ variant = "classic" }: { variant?: "classic" |
         if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
         else mat?.dispose();
       });
-      pmrem.dispose();
+      pmrem?.dispose();
       renderer.dispose();
       mount.removeChild(renderer.domElement);
     };

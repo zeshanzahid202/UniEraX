@@ -9,7 +9,7 @@ import { CircuitControls } from "../circuits/CircuitControls";
 import { ProbabilityHistogram } from "../visualizations/ProbabilityHistogram";
 import { QuantumDocModal } from "../documentation/QuantumDocModal";
 import { GuidedStepChrome, GuidedStepFooter } from "./GuidedStepChrome";
-import { Atom, BookOpen, Download, Eye } from "../icons";
+import { BookOpen, Download, Eye } from "../icons";
 
 const QUANTUM_STEPS = [
   {
@@ -169,53 +169,40 @@ export function QuantumLabWorkspace({ onNextLab }) {
 
   const activeMeta = QUANTUM_STEPS[step - 1] ?? QUANTUM_STEPS[0];
 
+  const utilityActions = (
+    <>
+      <button
+        type="button"
+        onClick={() => setUse3D(!use3D)}
+        className="flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0d121b] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-white/25 hover:text-white"
+      >
+        <Eye className="h-3.5 w-3.5" />
+        {use3D ? "2D Bloch View" : "3D Bloch Sphere"}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setIsDocOpen(true)}
+        className="flex items-center gap-1.5 rounded-xl border border-[#00D9FF]/35 bg-[#00D9FF]/10 px-3 py-2 text-xs font-bold text-[#8eeeff] transition hover:bg-[#00D9FF]/20"
+      >
+        <BookOpen className="h-3.5 w-3.5" />
+        Reference Guide
+      </button>
+
+      <button
+        type="button"
+        onClick={handleExportJson}
+        className="flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0d121b] px-3 py-2 text-xs font-bold text-white transition hover:border-white/25 hover:bg-white/10"
+      >
+        <Download className="h-3.5 w-3.5" />
+        Export Run
+      </button>
+    </>
+  );
+
   return (
-    <div className="space-y-6 min-w-0 max-w-full overflow-x-hidden">
-      {/* Header Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-[#131820] border border-white/12 min-w-0">
-        <div className="flex items-center gap-3 min-w-0">
-          <Atom className="w-5 h-5 shrink-0 text-[#00D9FF]" />
-          <div className="min-w-0">
-            <h3 className="font-display font-bold text-base text-white">
-              Quantum State &amp; Circuit Simulation Lab
-            </h3>
-            <span className="text-xs font-mono text-[#00D9FF] break-words">
-              Client-Side Educational Statevector Sandbox · Proposed
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => setUse3D(!use3D)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0b0f16] hover:bg-white/10 text-xs font-mono border border-white/12 text-[#cbd5e1] hover:text-white transition-colors"
-          >
-            <Eye className="w-3.5 h-3.5" />
-            {use3D ? "2D Bloch View" : "3D Bloch Sphere"}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsDocOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#00D9FF]/10 hover:bg-[#00D9FF]/20 text-xs font-mono border border-[#00D9FF]/35 text-[#7ce9ff] transition-colors"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            Reference Guide
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0b0f16] hover:bg-white/10 text-xs font-mono border border-white/12 text-white transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Export Run
-          </button>
-        </div>
-      </div>
-
-      {/* Step Indicator */}
+    <div className="space-y-7 min-w-0 max-w-full overflow-x-hidden">
+      {/* Step Indicator + Utility Actions */}
       <GuidedStepChrome
         step={step}
         totalSteps={3}
@@ -229,6 +216,7 @@ export function QuantumLabWorkspace({ onNextLab }) {
         }}
         fullMode={fullMode}
         onToggleFullMode={() => setFullMode((m) => !m)}
+        actions={utilityActions}
       />
 
       {/* Step 1: Bloch Sphere Visual + Step 3 Histogram */}
