@@ -10,12 +10,14 @@ const ROOT_DIR = path.resolve(CLIENT_DIR, "..");
 const DIST_DIR = path.join(CLIENT_DIR, "dist");
 const SRC_DIR = path.join(CLIENT_DIR, "src");
 
+const ASSETS_DIR = path.join(DIST_DIR, "assets");
+
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
-fs.mkdirSync(path.join(DIST_DIR, "assets", "fonts"), { recursive: true });
+fs.mkdirSync(path.join(ASSETS_DIR, "fonts"), { recursive: true });
 
 // 1. Compile Tailwind v4 stylesheet (theme.css)
 const twCli = path.join(ROOT_DIR, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
-const cssOut = path.join(DIST_DIR, "assets", "theme.css");
+const cssOut = path.join(ASSETS_DIR, "theme.css");
 const twProc = Bun.spawnSync(
   [process.execPath, twCli, "-i", path.join(SRC_DIR, "theme.css"), "-o", cssOut, "--minify"],
   { cwd: ROOT_DIR, stdout: "inherit", stderr: "inherit" },
@@ -26,25 +28,26 @@ if (twProc.exitCode !== 0) {
 
 // 2. Copy self-hosted woff2 fonts alongside theme.css (./assets/fonts/* -> dist/assets/assets/fonts/*)
 const fontsSrc = path.join(SRC_DIR, "assets", "fonts");
-const fontsDest = path.join(DIST_DIR, "assets", "assets", "fonts");
+const fontsDest = path.join(ASSETS_DIR, "assets", "fonts");
 fs.mkdirSync(fontsDest, { recursive: true });
 for (const file of fs.readdirSync(fontsSrc)) {
   fs.copyFileSync(path.join(fontsSrc, file), path.join(fontsDest, file));
 }
 
-// 3. Bundle React + TypeScript client (skipping CSS in JS since Tailwind CLI emits theme.css)
+// 3. Bundle React + TypeScript client directly into dist/assets with publicPath "/assets/"
+// so Bun 1.3.x and 1.4.x always emit "/assets/<chunk>.js" and "/assets/<asset>" identically.
 const result = await Bun.build({
   entrypoints: [path.join(SRC_DIR, "main.tsx")],
-  outdir: DIST_DIR,
+  outdir: ASSETS_DIR,
   target: "browser",
   splitting: true,
   minify: true,
   sourcemap: "none",
-  publicPath: "/",
+  publicPath: "/assets/",
   naming: {
-    entry: "assets/[name]-[hash].[ext]",
-    chunk: "assets/[name]-[hash].[ext]",
-    asset: "assets/[name]-[hash].[ext]",
+    entry: "[name]-[hash].[ext]",
+    chunk: "[name]-[hash].[ext]",
+    asset: "[name]-[hash].[ext]",
   },
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
@@ -86,6 +89,20 @@ if (!entryOut) {
   throw new Error("No entry-point output produced");
 }
 const entryRel = "/" + path.relative(DIST_DIR, entryOut.path).replace(/\\/g, "/");
+
+// Defensive post-build pass: ensure no split chunk/dynamic import in Bun 1.3.x lost its "/assets/" prefix.
+const emittedFiles = new Set(fs.readdirSync(ASSETS_DIR));
+for (const out of result.outputs) {
+  if (!out.path.endsWith(".js")) continue;
+  const code = fs.readFileSync(out.path, "utf8");
+  const fixed = code.replace(
+    /((?:from|import\s*\(|import)\s*["'])\/(?!assets\/)([^/"']+\.(?:js|webp|jpg|png|svg))(["'])/g,
+    (m, pre, file, post) => (emittedFiles.has(file) ? `${pre}/assets/${file}${post}` : m),
+  );
+  if (fixed !== code) {
+    fs.writeFileSync(out.path, fixed, "utf8");
+  }
+}
 
 const preloadFonts = [
   `/assets/assets/fonts/latin-Yq6W-LOTXCb04q32xlpwu8Zf.woff2`,
