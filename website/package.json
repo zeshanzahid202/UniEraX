@@ -6,7 +6,7 @@
   "scripts": {
     "typecheck": "bun x tsc --noEmit -p client/tsconfig.typecheck.json && bun x tsc --noEmit -p server/tsconfig.json",
     "build": "bun run build:server && bun run build:client",
-    "build:server": "cd server && bun build ./src/server.ts --target=bun --outfile=./dist/server.js",
+    "build:server": "cd server && bun build ./src/server.ts --target=bun --outfile=./dist/server.js && bun build ./src/vercel-handler.ts --target=bun --format=esm --outfile=../../api/_handler.mjs",
     "build:client": "bun ./client/build.mjs",
     "dev": "bun --watch ./server/src/server.ts",
     "start": "bun ./server/src/server.ts"

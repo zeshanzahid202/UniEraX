@@ -1,5 +1,4 @@
-import { handleVercelAction } from "../website/server/src/vercel-handler";
-
-export function POST(request: Request) {
+export async function POST(request: Request) {
+  const { handleVercelAction } = await import("./_handler.mjs");
   return handleVercelAction(request);
 }

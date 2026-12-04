@@ -10,6 +10,7 @@ import * as schema from "./schema";
 const TMP_DB = path.join(os.tmpdir(), "unierax-app.db");
 const BUNDLED_DB_PATHS = [
   path.resolve(import.meta.dir, "..", "..", "app.db"),
+  path.resolve(import.meta.dir, "..", "website", "app.db"),
   path.resolve(process.cwd(), "website", "app.db"),
   path.resolve(process.cwd(), "app.db"),
 ];
