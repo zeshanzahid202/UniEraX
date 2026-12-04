@@ -60,6 +60,12 @@ export function WaitlistForm({
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
+  useEffect(() => {
+    setInterest(defaultInterest);
+    setDone(false);
+    setError("");
+  }, [defaultInterest]);
+
   const join = useMutation({
     mutationFn: async () =>
       await api.joinWaitlist({
@@ -202,8 +208,8 @@ export function WaitlistForm({
 
 const PRIMARY_NAV: Array<{ id?: string; page?: PageKey; label: string }> = [
   { id: "products", label: "Products" },
-  { id: "qsafe", label: "Q-Safe" },
-  { id: "services", label: "Services" },
+  { page: "qsafe", label: "Q-Safe" },
+  { page: "services", label: "Services" },
   { page: "careers", label: "Careers" },
   { page: "contact", label: "Contact Us" },
 ];
@@ -280,16 +286,16 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[rgba(212,175,55,0.22)] bg-[rgba(8,10,15,0.97)] pt-safe">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+      <header className="sticky top-0 z-50 border-b border-[rgba(212,175,55,0.28)] bg-[#080A0F] shadow-[0_8px_24px_rgba(0,0,0,0.82)] pt-safe">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-4">
           <button
             type="button"
             onClick={onHome}
-            className="flex shrink-0 items-center gap-2.5"
+            className="flex shrink-0 items-center gap-2 sm:gap-2.5"
             aria-label="UniEraX home"
           >
             <UniEraXLogo size={34} />
-            <span className="font-display text-base font-bold tracking-wide text-white">
+            <span className="font-display text-sm font-bold tracking-wide text-white sm:text-base">
               Uni<span className="text-[#d4af37]">EraX</span>
             </span>
           </button>
@@ -310,11 +316,11 @@ export function SiteHeader({
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => onSection("waitlist")}
-              className="btn-gold hidden shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm sm:inline-flex sm:items-center"
+              className="btn-gold inline-flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
             >
               Join Waitlist
             </button>
@@ -323,7 +329,7 @@ export function SiteHeader({
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-label="Open all sections menu"
-              className="btn-ghost flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-bold"
+              className="btn-ghost flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-bold sm:px-3.5 sm:py-2"
             >
               <span aria-hidden className="text-base leading-none text-[#00d9ff]">☰</span>
               <span className="sr-only sm:not-sr-only">Menu</span>
@@ -707,6 +713,7 @@ function ProductPage({
             No sales or pre-orders yet. Join the waitlist below to hear directly when {product.name} enters pilot release.
           </p>
           <WaitlistForm
+            key={product.slug}
             products={products}
             defaultInterest={product.slug}
             heading={`Join the ${product.name} Waitlist`}
@@ -775,30 +782,6 @@ const CORE_SERVICE_HIGHLIGHTS = [
   },
 ];
 
-function NextDirectionBar({
-  label,
-  targetId,
-  actionLabel,
-}: {
-  label: string;
-  targetId: string;
-  actionLabel: string;
-}) {
-  return (
-    <div className="mx-auto max-w-6xl px-4 pb-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(244,247,250,0.12)] bg-[#141A22] px-5 py-3.5">
-        <span className="font-mono text-xs text-[#C9D2DD]">Next: {label}</span>
-        <a
-          href={`#${targetId}`}
-          className="text-sm font-bold text-[#00d9ff] transition hover:text-[#bdf4ff]"
-        >
-          {actionLabel} ↓
-        </a>
-      </div>
-    </div>
-  );
-}
-
 export function SiteView({
   products,
   siteInfo,
@@ -847,52 +830,61 @@ export function SiteView({
 
   return (
     <main id="top">
-      {/* 1. Hero — flows directly into the 6 product cards (zero status/orientation strips here) */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:pt-8">
+      {/* 1. Hero — dedicated typography column + framed architectural visual (never overlaps at any width) */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:pt-8">
         <div className="rise hero-glow relative">
-          <div className="hero-panel relative overflow-hidden rounded-[28px]">
-            <ResponsiveImg
-              src={heroImg}
-              alt="Abstract frosted-glass towers with golden light — the UniEraX ecosystem visual"
-              eager
-              className="product-visual-img absolute inset-0 h-full w-full object-cover opacity-55"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,10,15,0.94)_0%,rgba(14,19,27,0.8)_50%,rgba(14,19,27,0.44)_84%,rgba(14,19,27,0.3)_100%)]" />
-            <div className="hero-3d-stage relative px-6 pt-10 pb-10 sm:px-10 sm:pt-14 sm:pb-12 lg:px-14 lg:pt-16 lg:pb-14">
-              <p className="text-xs font-bold tracking-[0.24em] text-[#e5c453] uppercase sm:text-[13px]">
-                {siteInfo?.site_tagline || "UniEraX Technology Ecosystem · Honest Pre-Launch"}
-              </p>
-              <h1 className="font-display hero-3d-text text-3d mt-4 max-w-3xl text-[32px] leading-[1.15] font-bold text-white sm:text-5xl lg:text-[54px]">
-                {siteInfo?.hero_heading || (
-                  <>
-                    A New Era.
-                    <br />
-                    <span className="text-3d-gold">Unlimited Possibilities.</span>
-                  </>
-                )}
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-[1.7] text-[#f1f5f9] sm:text-[17px]">
-                {siteInfo?.hero_sub ||
-                  "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#products" className="btn-gold inline-flex items-center rounded-xl px-7 py-3.5 text-base">
-                  Explore the 6 Products
-                </a>
-                <a href="#waitlist" className="btn-ghost inline-flex items-center rounded-xl px-7 py-3.5 text-base font-bold">
-                  Join the Waitlist
-                </a>
+          <div className="hero-panel relative overflow-hidden rounded-[28px] p-6 sm:p-10 lg:p-12">
+            <div className="hero-3d-stage relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+              <div>
+                <p className="text-xs font-bold tracking-[0.24em] text-[#e5c453] uppercase sm:text-[13px]">
+                  {siteInfo?.site_tagline || "UniEraX Technology Ecosystem · Honest Pre-Launch"}
+                </p>
+                <h1 className="font-display hero-3d-text text-3d mt-4 text-[30px] leading-[1.14] font-bold text-white sm:text-5xl lg:text-[52px]">
+                  {siteInfo?.hero_heading || (
+                    <>
+                      A New Era.
+                      <br />
+                      <span className="text-3d-gold">Unlimited Possibilities.</span>
+                    </>
+                  )}
+                </h1>
+                <p className="mt-5 max-w-xl text-base leading-[1.7] text-[#f1f5f9] sm:text-[17px]">
+                  {siteInfo?.hero_sub ||
+                    "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href="#products" className="btn-gold inline-flex items-center rounded-xl px-7 py-3.5 text-base">
+                    Explore the 6 Products
+                  </a>
+                  <a href="#waitlist" className="btn-ghost inline-flex items-center rounded-xl px-7 py-3.5 text-base font-bold">
+                    Join the Waitlist
+                  </a>
+                </div>
+                <p className="mt-5 text-sm font-semibold text-[#c9d2dd]">
+                  Founded by {FOUNDER.name} · {FOUNDER.location}
+                </p>
               </div>
-              <p className="mt-5 text-sm font-semibold text-[#c9d2dd]">
-                Founded by {FOUNDER.name} · {FOUNDER.location}
-              </p>
+              <div className="relative overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.32)] bg-[#0b0f16] shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
+                <ResponsiveImg
+                  src={heroImg}
+                  alt="Abstract frosted-glass towers with golden light — the UniEraX ecosystem visual"
+                  width={1120}
+                  height={630}
+                  eager
+                  className="product-visual-img aspect-[16/10] w-full object-cover"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(8,10,15,0.35)] via-transparent to-[rgba(212,175,55,0.08)]"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Six Commercial Products (§8) — Warm Off-White #F5F1E8 LIGHT band directly under Hero */}
-      <section id="products" className="warm-section scroll-mt-28 py-14">
+      {/* 2. Six Commercial Products (§8) — Seamless #F5F1E8→#EFE9DC band flowing from Hero */}
+      <section id="products" className="warm-section scroll-mt-24 pt-28 pb-24">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -1116,65 +1108,47 @@ export function SiteView({
 
       <TeamSection showSunPhoto={false} />
 
-      {/* 8. Waitlist & Contact */}
-      <NextDirectionBar label="Ready to Connect" targetId="waitlist" actionLabel="Join Waitlist or Contact Zeshan" />
+      {/* 8. Waitlist & Contact — Consolidated inside one seamlessly blended light band */}
+      <section className="warm-section pt-28 pb-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid items-start gap-8 lg:grid-cols-2">
+            <div id="waitlist" className="scroll-mt-24 space-y-5">
+              <div>
+                <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+                  Waitlist
+                </p>
+                <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+                  Be first when it launches
+                </h2>
+                <p className="warm-copy mt-2">
+                  Pick any of our 6 products or Q-Safe Research — one clear update when early access opens.
+                </p>
+              </div>
+              <WaitlistForm products={commercialProducts} defaultInterest="general" />
+            </div>
 
-      <section id="waitlist" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
-        <div className="grid items-start gap-6 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              kicker="Waitlist"
-              title="Be first when it launches"
-              sub="Pick any of our 6 products or Q-Safe Research — one clear update when early access opens."
-            />
-            <ul className="mt-5 space-y-3">
-              <li className="body-copy flex gap-2.5">
-                <span aria-hidden className="text-[#00d9ff]">◆</span>
-                Early pilot notifications per product
-              </li>
-              <li className="body-copy flex gap-2.5">
-                <span aria-hidden className="text-[#00d9ff]">◆</span>
-                Real progress across quality gates A–G
-              </li>
-            </ul>
-          </div>
-          <WaitlistForm products={commercialProducts} defaultInterest="general" />
-        </div>
-      </section>
-
-      <section id="contact" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16">
-        <div className="grid items-start gap-6 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              kicker="Contact"
-              title="Talk to UniEraX"
-              sub="One contact form site-wide: saved in Admin and sent straight to founder Zeshan Zahid."
-            />
-            <div className="mt-5 space-y-3">
-              <p className="body-copy">
-                Email:{" "}
-                <a
-                  href={`mailto:${FOUNDER.email}`}
-                  className="font-bold text-[#00d9ff] underline decoration-[rgba(0,217,255,0.4)] underline-offset-4"
-                >
-                  {FOUNDER.email}
-                </a>
-              </p>
-              <p className="body-copy">
-                LinkedIn:{" "}
-                <a
-                  href={FOUNDER.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-bold text-[#00d9ff] underline decoration-[rgba(0,217,255,0.4)] underline-offset-4"
-                >
-                  {FOUNDER.name}
-                </a>
-              </p>
-              <p className="text-[13px] font-medium text-[#cbd5e1]">{FOUNDER.location}</p>
+            <div id="contact" className="scroll-mt-24 space-y-5">
+              <div>
+                <p className="text-xs font-bold tracking-[0.2em] text-[#0e7490] uppercase">
+                  Contact
+                </p>
+                <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+                  Talk to UniEraX
+                </h2>
+                <p className="warm-copy mt-2">
+                  One contact form site-wide: saved in Admin and sent straight to founder{" "}
+                  <a
+                    href={`mailto:${FOUNDER.email}`}
+                    className="font-bold text-[#0e7490] underline underline-offset-4"
+                  >
+                    {FOUNDER.email}
+                  </a>
+                  .
+                </p>
+              </div>
+              <ContactForm />
             </div>
           </div>
-          <ContactForm />
         </div>
       </section>
     </main>
@@ -1185,12 +1159,14 @@ export function SiteFooter({
   onPage,
   onSection,
   onHome,
+  onOpenProductSlug,
   publicTheme = false,
 }: {
   onAdmin?: () => void;
   onPage: (p: PageKey) => void;
   onSection: (id: string) => void;
   onHome: () => void;
+  onOpenProductSlug?: (slug: string) => void;
   publicTheme?: boolean;
 }) {
   const colTitle = publicTheme
@@ -1200,11 +1176,16 @@ export function SiteFooter({
     ? "flex w-full items-center py-1.5 text-left text-sm text-[#cbd5e1] transition hover:text-[#00d9ff]"
     : "block py-1 text-left text-sm text-[#cbd5e1] transition hover:text-[#ffc300]";
 
+  const openProd = (slug: string) => {
+    if (onOpenProductSlug) onOpenProductSlug(slug);
+    else onSection("products");
+  };
+
   return (
     <footer
       className={
         publicTheme
-          ? "relative border-t border-[rgba(212,175,55,0.2)] bg-[#080a0f]"
+          ? "relative bg-[#080a0f]"
           : "relative border-t border-[rgba(255,195,0,0.22)] bg-[linear-gradient(180deg,#12161f_0%,#0a0c11_45%)]"
       }
     >
@@ -1294,22 +1275,22 @@ export function SiteFooter({
           <nav aria-label="Products in footer">
             <p className={colTitle}>Six Products</p>
             <div className="mt-3">
-              <button type="button" className={linkCls} onClick={() => onSection("products")}>
+              <button type="button" className={linkCls} onClick={() => openProd("business-os")}>
                 Business OS
               </button>
-              <button type="button" className={linkCls} onClick={() => onSection("products")}>
+              <button type="button" className={linkCls} onClick={() => openProd("creator-engine")}>
                 Creator Engine
               </button>
-              <button type="button" className={linkCls} onClick={() => onSection("products")}>
+              <button type="button" className={linkCls} onClick={() => openProd("onecity")}>
                 OneCity
               </button>
-              <button type="button" className={linkCls} onClick={() => onSection("products")}>
+              <button type="button" className={linkCls} onClick={() => openProd("aura-safe")}>
                 AURA SAFE
               </button>
-              <button type="button" className={linkCls} onClick={() => onSection("products")}>
+              <button type="button" className={linkCls} onClick={() => openProd("trade-os")}>
                 Trade OS
               </button>
-              <button type="button" className={linkCls} onClick={() => onSection("products")}>
+              <button type="button" className={linkCls} onClick={() => openProd("trust-shield")}>
                 Trust Shield
               </button>
             </div>

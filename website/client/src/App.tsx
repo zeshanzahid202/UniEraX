@@ -330,7 +330,13 @@ export function App() {
     setPage(null);
     setSelectedSlug(p.slug);
     setNotFound(false);
+    setCurrentPath(`/products/${p.slug}`);
     window.scrollTo({ top: 0 });
+  }
+
+  function openProductSlug(slug: string) {
+    const match = products.find((p) => p.slug === slug);
+    if (match) openProduct(match);
   }
 
   function openPage(p: PageKey) {
@@ -338,6 +344,7 @@ export function App() {
     setPage(p);
     setSelectedSlug(null);
     setNotFound(false);
+    setCurrentPath(p === "research" ? "/research-private" : `/${p}`);
     window.scrollTo({ top: 0 });
   }
 
@@ -346,13 +353,14 @@ export function App() {
     setPage(null);
     setSelectedSlug(null);
     setNotFound(false);
+    setCurrentPath("/");
     setSectionRequest({ id: "top", n: Date.now() });
     window.scrollTo({ top: 0 });
   }
 
   /* Section navigation works from anywhere: if a standalone page or a
      product is open, go home first, then scroll once the home sections
-     have mounted — one calm jump, no staggered cascade. */
+     have mounted — subtracting the sticky header height so no heading is covered. */
   const openSection = useCallback(
     (id: string) => {
       const needsHome = page !== null || selectedSlug !== null || view !== "site" || notFound;
@@ -360,16 +368,17 @@ export function App() {
       setPage(null);
       setSelectedSlug(null);
       setNotFound(false);
-      // The home page is paged into views: SiteView switches to the view
-      // that owns this section, then scrolls to it.
+      setCurrentPath("/");
       setSectionRequest({ id, n: Date.now() });
       const scroll = () => {
-        document
-          .getElementById(id)
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const el = document.getElementById(id);
+        if (!el) return;
+        const headerH = document.querySelector("header")?.getBoundingClientRect().height ?? 72;
+        const y = el.getBoundingClientRect().top + window.scrollY - headerH - 18;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       };
       if (needsHome) {
-        window.setTimeout(scroll, 90);
+        window.setTimeout(scroll, 95);
       } else {
         scroll();
       }
@@ -404,6 +413,7 @@ export function App() {
       onPage={openPage}
       onSection={openSection}
       onHome={openHome}
+      onOpenProductSlug={openProductSlug}
       publicTheme={view === "site"}
     />
   );

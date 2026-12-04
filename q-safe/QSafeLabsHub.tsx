@@ -98,7 +98,7 @@ export function QSafeLabsHub() {
                     : ""
                 }`}
               >
-                <div className="relative overflow-hidden bg-[#0b0f16]">
+                <div className="relative overflow-hidden border-b border-white/10 bg-[#0d131d]">
                   <img
                     src={card.image}
                     srcSet={`${card.imageSm} 680w, ${card.image} 1120w`}
@@ -106,9 +106,9 @@ export function QSafeLabsHub() {
                     alt={card.alt}
                     width={1120}
                     height={630}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
-                    className="aspect-video w-full object-cover transition duration-500 hover:scale-[1.03]"
+                    className="aspect-video w-full object-cover brightness-110 transition duration-500 hover:scale-[1.03]"
                   />
                   <span className="absolute top-3 left-3 rounded-full border border-[rgba(244,247,250,0.2)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#00d9ff]">
                     {card.code}

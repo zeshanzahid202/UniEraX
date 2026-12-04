@@ -270,17 +270,17 @@ const GATES = [
 
 export function GatesRoadmap() {
   return (
-    <section id="roadmap" className="warm-section scroll-mt-28 py-14">
+    <section id="roadmap" className="warm-section scroll-mt-24 pt-28 pb-24">
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
               Quality Gates A–G
             </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            <h2 className="font-display mt-1.5 text-2xl font-bold text-[#10151D] sm:text-3xl">
               Seven gates between here and launch
             </h2>
-            <p className="warm-copy mt-3">
+            <p className="warm-copy mt-2.5">
               Every UniEraX product ships in sequence — from local verification (Gate A) through commercial pilot validation (Gate F: live customer pilot with real users &amp; confirmed pricing) before scale.
             </p>
           </div>
@@ -315,7 +315,7 @@ export function GatesRoadmap() {
               </li>
             );
           })}
-          <li className="flex flex-col justify-center rounded-2xl border border-[rgba(212,175,55,0.45)] bg-[#0E131B] p-5 text-white">
+          <li className="keep-dark glass-gold flex flex-col justify-center rounded-2xl p-5 text-white">
             <p className="text-xs font-bold tracking-wider text-[#D4AF37] uppercase">
               Release Rule
             </p>

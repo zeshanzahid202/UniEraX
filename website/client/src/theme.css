@@ -899,25 +899,29 @@ select.field option {
   background: currentColor;
   flex-shrink: 0;
 }
+html {
+  scroll-padding-top: 84px;
+}
+
 .evidence-reported {
-  border-color: rgba(255, 195, 0, 0.55);
+  border-color: rgba(212, 175, 55, 0.55);
   color: #ffc300;
-  background: rgba(255, 195, 0, 0.08);
+  background: rgba(20, 26, 34, 0.92);
 }
 .evidence-implemented {
   border-color: rgba(255, 255, 255, 0.4);
   color: #f5f0e6;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(20, 26, 34, 0.92);
 }
 .evidence-target {
-  border-color: rgba(168, 159, 141, 0.55);
-  color: #c9c0ab;
-  background: rgba(168, 159, 141, 0.08);
+  border-color: rgba(212, 175, 55, 0.5);
+  color: #f1f5f9;
+  background: #141a22;
 }
 .evidence-blocked {
   border-color: rgba(255, 138, 112, 0.6);
   color: #ffab97;
-  background: rgba(255, 110, 80, 0.08);
+  background: rgba(20, 26, 34, 0.92);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1204,6 +1208,20 @@ select.field option {
   line-height: 1.65;
   color: var(--body-ink);
   background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 247, 250, 0.024) 0px,
+      rgba(244, 247, 250, 0.024) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 247, 250, 0.024) 0px,
+      rgba(244, 247, 250, 0.024) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
     radial-gradient(1100px 520px at 50% -6%, rgba(212, 175, 55, 0.08), transparent 62%),
     radial-gradient(880px 460px at 86% 6%, rgba(0, 217, 255, 0.055), transparent 60%),
     radial-gradient(780px 460px at 10% 38%, rgba(212, 175, 55, 0.04), transparent 58%),
@@ -1304,14 +1322,30 @@ select.field option {
 }
 
 .public-site .band-alt {
-  background: linear-gradient(180deg, rgba(16, 22, 31, 0.94) 0%, rgba(14, 20, 29, 0.96) 100%);
-  border-top: 1px solid rgba(244, 247, 250, 0.07);
-  border-bottom: 1px solid rgba(244, 247, 250, 0.07);
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 247, 250, 0.022) 0px,
+      rgba(244, 247, 250, 0.022) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 247, 250, 0.022) 0px,
+      rgba(244, 247, 250, 0.022) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    radial-gradient(70% 60% at 50% 0%, rgba(0, 217, 255, 0.05), transparent 72%),
+    linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, rgba(16, 22, 31, 0.92) 90px, rgba(14, 20, 29, 0.94) calc(100% - 90px), rgba(8, 10, 15, 0) 100%);
 }
 .public-site .band-deep {
-  background: #0a0e14;
-  border-top: 1px solid rgba(244, 247, 250, 0.06);
-  border-bottom: 1px solid rgba(244, 247, 250, 0.06);
+  position: relative;
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(212, 175, 55, 0.05), transparent 70%),
+    linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, #0a0e14 80px, #0a0e14 calc(100% - 80px), rgba(8, 10, 15, 0) 100%);
 }
 
 .public-site .product-visual-img {
@@ -1324,12 +1358,50 @@ select.field option {
   box-shadow: 0 14px 36px rgba(4, 6, 10, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Warm off-white #F5F1E8 & Arctic #F4F7FA contrast panels (>= 7:1 contrast) */
+/* Warm off-white #F5F1E8 → #EFE9DC seamless contrast sections with living paper dot-grid */
 .public-site .warm-section {
-  background: var(--warm);
+  position: relative;
+  isolation: isolate;
   color: #10151d;
-  border-top: 1px solid rgba(212, 175, 55, 0.35);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+.public-site .warm-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #f2ece0;
+  background-image:
+    radial-gradient(rgba(16, 21, 29, 0.068) 1px, transparent 1px),
+    radial-gradient(75% 45% at 50% 20%, rgba(212, 175, 55, 0.09), transparent 72%),
+    linear-gradient(180deg, #f5f1e8 0%, #efe9dc 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0, 0, 0, 0.16) 24px,
+    rgba(0, 0, 0, 0.52) 58px,
+    rgba(0, 0, 0, 0.88) 90px,
+    #000 118px,
+    #000 calc(100% - 118px),
+    rgba(0, 0, 0, 0.88) calc(100% - 90px),
+    rgba(0, 0, 0, 0.52) calc(100% - 58px),
+    rgba(0, 0, 0, 0.16) calc(100% - 24px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0, 0, 0, 0.16) 24px,
+    rgba(0, 0, 0, 0.52) 58px,
+    rgba(0, 0, 0, 0.88) 90px,
+    #000 118px,
+    #000 calc(100% - 118px),
+    rgba(0, 0, 0, 0.88) calc(100% - 90px),
+    rgba(0, 0, 0, 0.52) calc(100% - 58px),
+    rgba(0, 0, 0, 0.16) calc(100% - 24px),
+    transparent 100%
+  );
 }
 .public-site .warm-section h1,
 .public-site .warm-section h2,
@@ -1344,7 +1416,12 @@ select.field option {
   line-height: 1.65;
 }
 .public-site .warm-panel {
-  background: var(--warm);
+  background-color: #f3ede1;
+  background-image:
+    radial-gradient(rgba(16, 21, 29, 0.055) 1px, transparent 1px),
+    radial-gradient(70% 50% at 85% 15%, rgba(212, 175, 55, 0.08), transparent 72%),
+    linear-gradient(180deg, #f5f1e8 0%, #efe9dc 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
   color: #10151d;
   border: 1px solid rgba(212, 175, 55, 0.38);
   box-shadow: 0 18px 46px rgba(4, 6, 10, 0.28);
@@ -1399,17 +1476,28 @@ select.field option {
   border-color: rgba(154, 114, 8, 0.7);
   background: rgba(212, 175, 55, 0.16);
 }
-/* Restore dark text inside dark cards sitting on a warm-section */
+/* Restore white/gold text inside dark cards sitting on a warm-section or warm-panel */
 .public-site .warm-section .glass,
-.public-site .warm-section .glass-gold {
+.public-site .warm-section .glass-gold,
+.public-site .warm-section .keep-dark,
+.public-site .warm-panel .keep-dark {
   color: var(--body-ink);
 }
 .public-site .warm-section .glass h3,
 .public-site .warm-section .glass h4,
-.public-site .warm-section .glass-gold h3 {
+.public-site .warm-section .glass-gold h3,
+.public-site .warm-section .glass-gold strong,
+.public-site .warm-section .keep-dark h3,
+.public-site .warm-section .keep-dark h4,
+.public-site .warm-section .keep-dark strong,
+.public-site .warm-panel .keep-dark h3 {
   color: #ffffff;
 }
-.public-site .warm-section .glass .btn-ghost {
+.public-site .warm-section :where(.keep-dark, .glass-gold) p {
+  color: #c9d2dd;
+}
+.public-site .warm-section .glass .btn-ghost,
+.public-site .warm-section .keep-dark .btn-ghost {
   background: rgba(244, 247, 250, 0.07);
   color: #ffffff;
   border: 1px solid rgba(244, 247, 250, 0.2);
@@ -1419,11 +1507,16 @@ select.field option {
   background: rgba(0, 217, 255, 0.1);
 }
 
-/* Arctic White #F4F7FA surfaces for long reading pages & forms (>= 7:1 contrast) */
+/* Arctic White #F4F7FA surfaces with subtle grid texture & layered vertical sheen (>= 7:1 contrast) */
 .public-site .arctic-panel {
-  background: var(--arctic);
+  background-color: #f4f7fa;
+  background-image:
+    radial-gradient(rgba(19, 24, 32, 0.045) 1px, transparent 1px),
+    radial-gradient(60% 45% at 12% 10%, rgba(0, 217, 255, 0.06), transparent 70%),
+    linear-gradient(180deg, #f6f9fc 0%, #edf2f7 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
   color: var(--arctic-ink);
-  border: 1px solid rgba(19, 24, 32, 0.12);
+  border: 1px solid rgba(19, 24, 32, 0.14);
   box-shadow: 0 18px 44px rgba(8, 10, 15, 0.28);
 }
 .public-site .arctic-panel h1,
