@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+/* UniEraX signature theme — ONE light theme across the whole app:
+   Arctic White #F4F7FA base, Pure White panels, Electric Cyan #00D9FF signature
+   (darker cyan variant #0090B8 on light surfaces for contrast; full #00D9FF
+   only on the Obsidian sidebar), Imperial Gold #D4AF37 premium accent
+   (darker gold #8A6D1F when used as text), Obsidian Black #080A0F sidebar. */
+:root {
+  color-scheme: light;
+  --bg: #f4f7fa;
+  --surface: #ffffff;
+  --surface-alt: #edf2f8;
+  --field: #ffffff;
+  --text: #0c1424;
+  --dim: #5a6b84;
+  --border: #d9e2ee;
+  --accent: #0090b8;
+  --accent-bright: #00d9ff;
+  --accent-ink: #ffffff;
+  --gold: #d4af37;
+  --gold-text: #8a6d1f;
+  --sidebar: #080a0f;
+  --sidebar-text: #b9c6da;
+  --danger: #dc2626;
+  --warn: #b45309;
+  --ok: #059669;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-enter {
+  animation: view-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input, select, textarea {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 144, 184, 0.16);
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: rgba(0, 217, 255, 0.4);
+    color: #03222e;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c3cfdf transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #c3cfdf;
+    border-radius: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

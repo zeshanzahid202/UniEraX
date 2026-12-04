@@ -1,0 +1,18 @@
+UniEraX · P0 MVP — not production-ready
+# Business OS
+Lead-to-cash for one company: leads, pipeline, projects, invoices, payments and an approval-gated Autopilot. Pick your workspace and member to sign in — organizations are fully isolated from each other.
+## Sign in to a workspace
+Demo Workspace — DEMO DATA DEMO DATA
+[button: Demo Owner · Owner / CEO] [button: Demo Sales Rep · Sales Rep] [button: Demo Project Manager · Project Manager] [button: Demo Finance · Finance]
+[button: Open demo workspace (labeled DEMO data)]
+## Create your company
+Company name *
+[input text: e.g. Your company]
+Your name (owner) *
+[input text: ownerName]
+Your email
+[input text: ownerEmail]
+Currency (ISO)
+[input text: currency = PKR]
+[button: Create company & sign in as owner]
+Starts empty — no sample records are added to a real company workspace.

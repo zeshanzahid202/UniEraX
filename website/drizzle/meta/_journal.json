@@ -1,0 +1,118 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796011928995,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796011928995,
+      "tag": "0002_unierax_core_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796015055392,
+      "tag": "0003_team_research_and_pricing",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796040703286,
+      "tag": "0004_agent_team_and_command_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796040930422,
+      "tag": "0005_founder_passcode_gate",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796059211707,
+      "tag": "0006_agent_hierarchy_training_and_auto_run",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796104921957,
+      "tag": "0007_aix500_bots_registry_and_bot_task_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796105513463,
+      "tag": "0008_remove_external_api_adapters",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796111970251,
+      "tag": "0009_services_catalog_and_site_text_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796140048293,
+      "tag": "0010_founder_passcode_reset_route",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796148395111,
+      "tag": "0011_research_submissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796151135948,
+      "tag": "0012_inquiry_email_delivery_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796153997463,
+      "tag": "0013_aix650_voice_flags_and_voice_command_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796154066174,
+      "tag": "0014_voice_pilot_defaults_on",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796161610578,
+      "tag": "0015_qsafe_public_copy_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796164295368,
+      "tag": "0016_honest_api_connection_statuses",
+      "breakpoints": true
+    }
+  ]
+}

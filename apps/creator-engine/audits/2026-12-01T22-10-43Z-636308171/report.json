@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-064c66a5-c934-442c-93f8-8c588c321ea8/",
+  "duration_ms": 24412.499773,
+  "output_dir": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-01T22-10-43Z-636308171",
+  "nav_status": 200,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-01T22-10-43Z-636308171/screenshot.png",
+      "fullpage_screenshot_path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-01T22-10-43Z-636308171/screenshot-full.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-01T22-10-43Z-636308171/screenshot-mobile.png"
+    }
+  },
+  "targets": null,
+  "mobile_layout": {
+    "viewport_width": 390,
+    "scroll_width": 390,
+    "overflow_px": 0,
+    "widest_selector": null,
+    "verdict": "pass"
+  },
+  "horizontal_scrollers": [
+    {
+      "selector": "div.min-h-screen.bg-[var(--bg)] > header.sticky.top-0 > nav.mx-auto.flex",
+      "scroll_width": 760,
+      "client_width": 390
+    }
+  ],
+  "unreachable_controls": {
+    "desktop": [],
+    "mobile": []
+  },
+  "clipped": {
+    "desktop": [],
+    "mobile": [
+      {
+        "tag": "button",
+        "text": "Approvals",
+        "kind": "past_viewport",
+        "overflow_px": 89,
+        "bbox": [
+          388,
+          118,
+          90,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Exports",
+        "kind": "past_viewport",
+        "overflow_px": 167,
+        "bbox": [
+          483,
+          118,
+          75,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Roadmap",
+        "kind": "past_viewport",
+        "overflow_px": 259,
+        "bbox": [
+          561,
+          118,
+          88,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "P0 Ledger",
+        "kind": "past_viewport",
+        "overflow_px": 354,
+        "bbox": [
+          653,
+          118,
+          91,
+          36
+        ]
+      }
+    ]
+  },
+  "images": {
+    "total": 0,
+    "broken": [],
+    "duplicate": [],
+    "unstable": [],
+    "failed_requests": [],
+    "external_blocked": {
+      "count": 0,
+      "sample": []
+    },
+    "sample_urls": [],
+    "verdict": "pass"
+  },
+  "text_issues": [],
+  "console_errors": [],
+  "console_warnings": [],
+  "external_fetch_failures": 2,
+  "external_fetch_failure_samples": [
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap)",
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap)"
+  ],
+  "blocked_requests": [],
+  "external_requests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap",
+      "method": "GET",
+      "resource_type": "stylesheet"
+    }
+  ],
+  "external_requests_dropped": 0,
+  "external_requests_dropped_data_bearing": 0,
+  "transport_ledger_active": true,
+  "egress_lockdown": true,
+  "transport_connections": [
+    {
+      "host": "artifact-capture.invalid",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 3996,
+      "bytes_down": 2480
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 0,
+      "bytes_down": 0,
+      "policy_denied": true
+    }
+  ],
+  "transport_udp_attempts": 0,
+  "transport_overflow": 0,
+  "unexplained_transport_hosts": [],
+  "broken_assets": [],
+  "blocked_affordances": [],
+  "interactive_nodes": 21,
+  "aria_snapshot": "- banner:\n  - text: Creator Workspace P0 MVP — pilot build, not production Acting as\n  - combobox \"Acting member and role\":\n    - option \"Workspace Owner — Workspace owner\" [selected]\n    - option \"QA Reviewer — Reviewer / client\"\n  - navigation \"Studio sections\":\n    - button \"Dashboard\"\n    - button \"Brand Kits\"\n    - button \"Campaigns\"\n    - button \"Assets\"\n    - button \"Approvals\"\n    - button \"Exports\"\n    - button \"Roadmap\"\n    - button \"P0 Ledger\"\n- main:\n  - button \"1 Brand kits\"\n  - button \"1 Campaigns\"\n  - button \"0 Assets\"\n  - button \"0 In review\"\n  - button \"1 Approved versions\"\n  - button \"0 PNG renders done\"\n  - heading \"Recent campaigns\" [level=3]\n  - button \"All campaigns →\"\n  - list:\n    - listitem:\n      - button \"QA Winter Launch\"\n      - text: in review 1/7 deliverables approved\n  - heading \"Approvals due\" [level=3]\n  - button \"Open approvals →\"\n  - paragraph: Nothing waiting for review.\n  - heading \"Team & roles\" [level=3]\n  - paragraph: Every mutation checks the acting member's role on the server. Switch members in the header to work as a different role.\n  - list:\n    - listitem: Workspace Owner — Workspace owner\n    - listitem: QA Reviewer — Reviewer / client\n  - text: New member name\n  - textbox \"New member name\"\n  - text: Role\n  - combobox \"New member role\":\n    - option \"Workspace owner\"\n    - option \"Creative director\"\n    - option \"Designer / editor\" [selected]\n    - option \"Copywriter\"\n    - option \"Reviewer / client\"\n  - button \"Add member\"",
+  "document_text": {
+    "path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-01T22-10-43Z-636308171/document-text.txt",
+    "chars": 1049,
+    "truncated": false
+  },
+  "audit_session_id": "66a27998-96dc-4ab4-89eb-91bfcda01c35",
+  "readiness": {
+    "desktop": {
+      "settled": true,
+      "settle_ms": 5206,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": true
+    },
+    "mobile": {
+      "settled": true,
+      "settle_ms": 4977,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": true
+    }
+  },
+  "color_scheme": {
+    "declared": "dark",
+    "media_dependent": null,
+    "dark_frame": false
+  },
+  "mobile_ms": 11935.08788,
+  "cold_launch_ms": 6199.980845,
+  "desktop_ms": 14133.463062,
+  "browser_launches": 1,
+  "audit_path": "shared-concurrent",
+  "diagnostics": {
+    "audit_path": "shared-concurrent",
+    "concurrent_ran": true,
+    "concurrent_desktop_retry": false,
+    "concurrent_mobile_retry": false,
+    "shared_launch_failed": false,
+    "nav_retries": 0,
+    "settle_retries": 2
+  }
+}

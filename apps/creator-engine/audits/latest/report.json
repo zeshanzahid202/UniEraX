@@ -1,0 +1,202 @@
+{
+  "ok": true,
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-67bcca20-5ad6-439d-967c-fc92f16183a9/",
+  "duration_ms": 34302.335094,
+  "output_dir": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-02T09-30-46Z-085969301",
+  "nav_status": 200,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-02T09-30-46Z-085969301/screenshot.png",
+      "fullpage_screenshot_path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-02T09-30-46Z-085969301/screenshot-full.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-02T09-30-46Z-085969301/screenshot-mobile.png"
+    }
+  },
+  "targets": null,
+  "mobile_layout": {
+    "viewport_width": 390,
+    "scroll_width": 390,
+    "overflow_px": 0,
+    "widest_selector": null,
+    "verdict": "pass"
+  },
+  "horizontal_scrollers": [
+    {
+      "selector": "div.min-h-screen.bg-[var(--bg)] > header.sticky.top-0 > nav.mx-auto.flex",
+      "scroll_width": 794,
+      "client_width": 390
+    }
+  ],
+  "unreachable_controls": {
+    "desktop": [],
+    "mobile": []
+  },
+  "clipped": {
+    "desktop": [],
+    "mobile": [
+      {
+        "tag": "button",
+        "text": "Assets",
+        "kind": "past_viewport",
+        "overflow_px": 11,
+        "bbox": [
+          330,
+          129,
+          71,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Approvals",
+        "kind": "past_viewport",
+        "overflow_px": 110,
+        "bbox": [
+          405,
+          129,
+          94,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Exports",
+        "kind": "past_viewport",
+        "overflow_px": 192,
+        "bbox": [
+          504,
+          129,
+          79,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Roadmap",
+        "kind": "past_viewport",
+        "overflow_px": 289,
+        "bbox": [
+          586,
+          129,
+          92,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "P0 Ledger",
+        "kind": "past_viewport",
+        "overflow_px": 388,
+        "bbox": [
+          683,
+          129,
+          95,
+          36
+        ]
+      }
+    ]
+  },
+  "images": {
+    "total": 0,
+    "broken": [],
+    "duplicate": [],
+    "unstable": [],
+    "failed_requests": [],
+    "external_blocked": {
+      "count": 0,
+      "sample": []
+    },
+    "sample_urls": [],
+    "verdict": "pass"
+  },
+  "text_issues": [],
+  "console_errors": [],
+  "console_warnings": [],
+  "external_fetch_failures": 2,
+  "external_fetch_failure_samples": [
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap)",
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap)"
+  ],
+  "blocked_requests": [],
+  "external_requests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap",
+      "method": "GET",
+      "resource_type": "stylesheet"
+    }
+  ],
+  "external_requests_dropped": 0,
+  "external_requests_dropped_data_bearing": 0,
+  "transport_ledger_active": true,
+  "egress_lockdown": true,
+  "transport_connections": [
+    {
+      "host": "artifact-capture.invalid",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 4028,
+      "bytes_down": 2485
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 0,
+      "bytes_down": 0,
+      "policy_denied": true
+    }
+  ],
+  "transport_udp_attempts": 0,
+  "transport_overflow": 0,
+  "unexplained_transport_hosts": [],
+  "broken_assets": [],
+  "blocked_affordances": [],
+  "interactive_nodes": 22,
+  "aria_snapshot": "- banner:\n  - text: Creator Workspace P0 MVP — pilot build, not production Acting as\n  - combobox \"Acting member and role\":\n    - option \"Workspace Owner — Workspace owner\" [selected]\n  - navigation \"Studio sections\":\n    - button \"Dashboard\"\n    - button \"Brand Kits\"\n    - button \"Campaigns\"\n    - button \"Assets\"\n    - button \"Approvals\"\n    - button \"Exports\"\n    - button \"Roadmap\"\n    - button \"P0 Ledger\"\n- main:\n  - button \"0 Brand kits\"\n  - button \"0 Campaigns\"\n  - button \"0 Assets\"\n  - button \"0 In review\"\n  - button \"0 Approved versions\"\n  - button \"0 PNG renders done\"\n  - paragraph: Start your first campaign pack\n  - paragraph: \"The pipeline is: brand kit → campaign brief → structured plan → write & design → review & approve → render PNGs → export ZIP. Create a brand kit first — everything else binds to it.\"\n  - button \"Create a brand kit\"\n  - button \"Upload brand assets\"\n  - heading \"Recent campaigns\" [level=3]\n  - button \"All campaigns →\"\n  - paragraph: No campaigns yet.\n  - heading \"Approvals due\" [level=3]\n  - button \"Open approvals →\"\n  - paragraph: Nothing waiting for review.\n  - heading \"Team & roles\" [level=3]\n  - paragraph: Every mutation checks the acting member's role on the server. Switch members in the header to work as a different role.\n  - list:\n    - listitem: Workspace Owner — Workspace owner\n  - text: New member name\n  - textbox \"New member name\"\n  - text: Role\n  - combobox \"New member role\":\n    - option \"Workspace owner\"\n    - option \"Creative director\"\n    - option \"Designer / editor\" [selected]\n    - option \"Copywriter\"\n    - option \"Reviewer / client\"\n  - button \"Add member\"",
+  "document_text": {
+    "path": "/home/hatch/workspace/ts-spaces/creator-engine/audits/2026-12-02T09-30-46Z-085969301/document-text.txt",
+    "chars": 1206,
+    "truncated": false
+  },
+  "audit_session_id": "ed4e5fdc-eee7-4f53-8657-ad5ba56a3409",
+  "readiness": {
+    "desktop": {
+      "settled": true,
+      "settle_ms": 4652,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": true
+    },
+    "mobile": {
+      "settled": true,
+      "settle_ms": 4674,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": true
+    }
+  },
+  "color_scheme": {
+    "declared": "light",
+    "media_dependent": null,
+    "dark_frame": false
+  },
+  "mobile_ms": 12703.541148999997,
+  "cold_launch_ms": 15967.552877000002,
+  "desktop_ms": 13220.124981999998,
+  "browser_launches": 1,
+  "audit_path": "shared-concurrent",
+  "diagnostics": {
+    "audit_path": "shared-concurrent",
+    "concurrent_ran": true,
+    "concurrent_desktop_retry": false,
+    "concurrent_mobile_retry": false,
+    "shared_launch_failed": false,
+    "nav_retries": 0,
+    "settle_retries": 2
+  }
+}

@@ -1,0 +1,36 @@
+Creator Workspace
+P0 MVP — pilot build, not production
+Acting as
+[select: Acting member and role = Workspace Owner — Workspace owner*]
+[button: Dashboard] [button: Brand Kits] [button: Campaigns] [button: Assets] [button: Approvals] [button: Exports] [button: Roadmap] [button: P0 Ledger]
+[button:
+0
+Brand kits] [button:
+0
+Campaigns] [button:
+0
+Assets] [button:
+0
+In review] [button:
+0
+Approved versions] [button:
+0
+PNG renders done]
+Start your first campaign pack
+The pipeline is: brand kit → campaign brief → structured plan → write & design → review & approve → render PNGs → export ZIP. Create a brand kit first — everything else binds to it.
+[button: Create a brand kit]
+[button: Upload brand assets]
+### Recent campaigns
+[button: All campaigns →]
+No campaigns yet.
+### Approvals due
+[button: Open approvals →]
+Nothing waiting for review.
+### Team & roles
+Every mutation checks the acting member's role on the server. Switch members in the header to work as a different role.
+- Workspace Owner — Workspace owner
+New member name
+[input text: New member name]
+Role
+[select: New member role = Workspace owner | Creative director | Designer / editor* | Copywriter | Reviewer / client]
+[button: Add member]

@@ -1,0 +1,55 @@
+# OneCity
+Book verified local electricians, plumbers and AC technicians — request, track, confirm and review, all in one app.
+Pilot build (MVP). Payments are cash on completion — no online payment. Not yet production-ready.
+## Customer accounts
+[button:
+A
+Ayesha Khan
+DEMO
+0300-1111111
+]
+## Provider accounts
+[button:
+B
+Bilal Electric Works
+DEMO
+Verified
+Bilal Ahmed · 0300-2222222
+] [button:
+U
+Tariq Plumbing
+DEMO
+Verified
+Usman Tariq · 0300-3333333
+] [button:
+I
+CoolAir Services
+DEMO
+Verified
+Imran Sheikh · 0300-4444444
+] [button:
+H
+Raza AC & Electric
+DEMO
+Rejected
+Hassan Raza · 0300-5555555
+] [button:
+P
+Probe Plumbing Co
+Verified
+Probe Provider · 0300-9999999
+]
+## Admin
+[button:
+O
+OneCity Ops
+DEMO
+0300-0000001
+]
+[button:
+New customer
+Create an account and book a service.
+] [button:
+Work with OneCity
+Apply as a provider. Jobs unlock after verification approval.
+]
