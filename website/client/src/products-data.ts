@@ -120,7 +120,7 @@ export const SIX_PRODUCTS_SPEC: Record<string, ProductSpec> = {
       example: "A converted CRM deal automatically provisions project milestones and draft invoice line items after manager sign-off.",
     },
     seo: {
-      title: "UniEraX Business OS — Intelligent Enterprise Operating System",
+      title: "UniEraX Business OS — Intelligent Enterprise System",
       description:
         "UniEraX Business OS unifies CRM, POS, inventory, accounting, HR, projects and Business Autopilot into one system. Phase 1 active development.",
     },

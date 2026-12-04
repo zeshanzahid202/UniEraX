@@ -8,14 +8,12 @@
 // results. Future concepts live only in the Future / On hold section.
 
 import { Suspense, lazy, type ReactNode } from "react";
-import { Evidence, FOUNDER, PRODUCT_IMAGES, ResponsiveImg, SERVICE_IMAGES, StatusBadge, founderImg, type Product } from "./shared";
-import { PAGE_TITLES, type PageKey } from "./home-blocks";
+import { Evidence, FOUNDER, ResponsiveImg, SECTION_IMAGES, SERVICE_IMAGES, UniEraXLogo, type Product } from "./shared";
+import { PAGE_TITLES, PageSkeleton, type PageKey } from "./home-blocks";
 export { PAGE_TITLES, type PageKey };
-import { QSafePublicLaunch, QSafePublicSections } from "./qsafe-public";
-import { ContactForm } from "./contact";
-import { TeamSection } from "./team";
-import { SectionReference } from "./reference";
 import { SIX_PRODUCTS_SPEC, PRODUCT_SLUG_ORDER } from "./products-data";
+import { DirectPageView, DIRECT_PAGE_KEYS, PageShell, PendingBadge } from "./direct-pages";
+import { SectionReference } from "./reference";
 
 const StrategyPage = lazy(async () => {
   const m = await import("./strategy");
@@ -31,22 +29,6 @@ const ServicesSection = lazy(async () => {
   const m = await import("./services");
   return { default: m.ServicesSection };
 });
-
-const QSafeLabsHub = lazy(async () => {
-  const m = await import("../../../q-safe/QSafeLabsHub");
-  return { default: m.QSafeLabsHub };
-});
-
-/* Honest pending label — anything on this site that is not built yet
-   carries this chip, so nothing is ever mistaken for launched or ready. */
-export function PendingBadge({ label = "In Development · Pending" }: { label?: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.55)] bg-[rgba(0,217,255,0.08)] px-3 py-1 text-xs font-bold tracking-[0.1em] text-[#7ce9ff] uppercase">
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-      {label}
-    </span>
-  );
-}
 
 /* ---------------- feature icons ----------------
    One consistent line-icon set for product features: every feature on
@@ -259,16 +241,16 @@ export const BOS_FEATURE_GROUPS: Array<{
 ];
 
 export const INDUSTRIES: Array<{ name: string; focus: string; detail: string; image_key: string }> = [
-  { name: "Pharmacy", focus: "Batch/expiry tracking, prescription privacy, supplier purchase ledger, returns, medicine-level stock.", detail: "The industry UniEraX knows from the ground: a pharmacy cannot afford an expired batch on the shelf or a lost khata entry. Batch and expiry tracking, supplier ledgers and privacy-first records turn the daily rush into a system that watches the details for you.", image_key: "business-os" },
-  { name: "Retail", focus: "POS, SKUs, discounts, customers, cash shifts, campaigns and replenishment.", detail: "Fast billing at the counter, stock that refills itself on time, and campaigns you can actually measure. Retail mode keeps the till quick and the shelves honest — from a single shop to a growing chain.", image_key: "marketplace" },
-  { name: "Restaurant", focus: "Menus, tables, kitchen tickets, ingredients, wastage, stock and order status.", detail: "From the first order to the last table of the night: kitchen tickets that never get lost, ingredient stock that warns before it runs out, and wastage tracked instead of guessed.", image_key: "hero" },
-  { name: "Wholesale", focus: "Bulk pricing, purchase cycles, credit limits, distribution and receivables.", detail: "Wholesale runs on rates, credit and timing. Bulk price lists, customer credit limits and receivable tracking keep big orders moving without the ledger confusion that eats margins. (Receivables are watched, not chased by magic — you approve every follow-up.)", image_key: "service-web" },
-  { name: "Agency / services", focus: "CRM, proposals, billable work, projects, time tracking, retainers and client reporting.", detail: "An agency sells hours and outcomes. Pipelines, proposals, billable projects and retainers in one view — so you always know which client is profitable and which project needs you today.", image_key: "service-seo" },
-  { name: "E-commerce", focus: "Product catalog, sales channels, orders, refunds, stock sync and fulfilment.", detail: "Your store, your stock and your orders finally agreeing with each other: one catalog, synced inventory and a fulfilment flow that tells the customer the truth at every step.", image_key: "service-ai" },
-  { name: "Manufacturing", focus: "Bill of materials, production orders, procurement, work centers and quality checks.", detail: "Raw material in, finished goods out — with every step costed. Bills of materials, production orders and quality checks make the factory floor as visible as the office desk.", image_key: "service-design" },
-  { name: "Education", focus: "Student operations, offered as an approved industry preset.", detail: "Admissions, classes, fees and communication in one calm system — built for institutes that currently run on registers and spreadsheets.", image_key: "service-web" },
-  { name: "Real estate", focus: "Listings, leads, site visits, property pipeline and brokerage invoicing.", detail: "Every listing, lead and site visit in one pipeline — follow-ups never slip, and brokerage invoicing matches the deal that actually closed.", image_key: "hero" },
-  { name: "Healthcare clinics", focus: "Appointments, billing and operational reporting with additional privacy safeguards.", detail: "Appointments and billing with patient privacy treated as a design rule, not an afterthought — role-based access and careful records from day one.", image_key: "q-safe" },
+  { name: "Pharmacy", focus: "Batch/expiry tracking, prescription privacy, supplier purchase ledger, returns, medicine-level stock.", detail: "The industry UniEraX knows from the ground: a pharmacy cannot afford an expired batch on the shelf or a lost khata entry. Batch and expiry tracking, supplier ledgers and privacy-first records turn the daily rush into a system that watches the details for you.", image_key: "business-systems" },
+  { name: "Retail", focus: "POS, SKUs, discounts, customers, cash shifts, campaigns and replenishment.", detail: "Fast billing at the counter, stock that refills itself on time, and campaigns you can actually measure. Retail mode keeps the till quick and the shelves honest — from a single shop to a growing chain.", image_key: "ecommerce" },
+  { name: "Restaurant", focus: "Menus, tables, kitchen tickets, ingredients, wastage, stock and order status.", detail: "From the first order to the last table of the night: kitchen tickets that never get lost, ingredient stock that warns before it runs out, and wastage tracked instead of guessed.", image_key: "custom-software" },
+  { name: "Wholesale", focus: "Bulk pricing, purchase cycles, credit limits, distribution and receivables.", detail: "Wholesale runs on rates, credit and timing. Bulk price lists, customer credit limits and receivable tracking keep big orders moving without the ledger confusion that eats margins. (Receivables are watched, not chased by magic — you approve every follow-up.)", image_key: "api-cloud" },
+  { name: "Agency / services", focus: "CRM, proposals, billable work, projects, time tracking, retainers and client reporting.", detail: "An agency sells hours and outcomes. Pipelines, proposals, billable projects and retainers in one view — so you always know which client is profitable and which project needs you today.", image_key: "seo" },
+  { name: "E-commerce", focus: "Product catalog, sales channels, orders, refunds, stock sync and fulfilment.", detail: "Your store, your stock and your orders finally agreeing with each other: one catalog, synced inventory and a fulfilment flow that tells the customer the truth at every step.", image_key: "ai-automation" },
+  { name: "Manufacturing", focus: "Bill of materials, production orders, procurement, work centers and quality checks.", detail: "Raw material in, finished goods out — with every step costed. Bills of materials, production orders and quality checks make the factory floor as visible as the office desk.", image_key: "data-analytics" },
+  { name: "Education", focus: "Student operations, offered as an approved industry preset.", detail: "Admissions, classes, fees and communication in one calm system — built for institutes that currently run on registers and spreadsheets.", image_key: "web-development" },
+  { name: "Real estate", focus: "Listings, leads, site visits, property pipeline and brokerage invoicing.", detail: "Every listing, lead and site visit in one pipeline — follow-ups never slip, and brokerage invoicing matches the deal that actually closed.", image_key: "consulting" },
+  { name: "Healthcare clinics", focus: "Appointments, billing and operational reporting with additional privacy safeguards.", detail: "Appointments and billing with patient privacy treated as a design rule, not an afterthought — role-based access and careful records from day one.", image_key: "cybersecurity" },
 ];
 
 export function BusinessOsDetail() {
@@ -639,139 +621,44 @@ export function CreatorDetail() {
 
 /* ---------------- standalone pages ---------------- */
 
-function PageShell({
-  kicker,
-  title,
-  sub,
-  refGuide,
-  onHome,
-  onPage,
-  onSection,
-  children,
-}: {
-  kicker: string;
-  title: string;
-  sub?: string;
-  refGuide?: { what: string; who: string; example: string; nextLabel: string; nextPage?: PageKey; nextSection?: string };
-  onHome: () => void;
-  onPage?: (p: PageKey) => void;
-  onSection?: (id: string) => void;
-  children: ReactNode;
-}) {
-  return (
-    <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">
-      <button
-        type="button"
-        onClick={onHome}
-        className="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold"
-      >
-        ← UniEraX home
-      </button>
-      <div className="mt-6 max-w-2xl">
-        <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">{kicker}</p>
-        <h1 className="t-page-title mt-2 text-white">{title}</h1>
-        {sub ? (
-          <p className="body-copy mt-3">{sub}</p>
-        ) : null}
-      </div>
-      {refGuide ? (
-        <SectionReference
-          what={refGuide.what}
-          who={refGuide.who}
-          example={refGuide.example}
-          nextLabel={refGuide.nextLabel}
-          onAction={
-            refGuide.nextPage && onPage
-              ? () => onPage(refGuide.nextPage!)
-              : refGuide.nextSection && onSection
-                ? () => onSection(refGuide.nextSection!)
-                : onHome
-          }
-        />
-      ) : null}
-      <div className="mt-9">{children}</div>
-
-      {/* CTA band — every standalone page ends with the same next steps:
-          the one contact form, the waitlist, and the way back to every
-          other page (home directory + the shared footer below). */}
-      {onPage && onSection ? (
-        <div className="glass-gold mt-12 flex flex-col gap-4 rounded-3xl p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <p className="font-display text-lg font-bold sm:text-xl">
-              Ready when you are
-            </p>
-            <p className="mt-1 body-copy">
-              One contact form for everything — a project, a service, a
-              partnership or a question. It reaches the founder directly.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => onPage("contact")}
-              className="btn-gold rounded-xl px-5 py-3 text-sm"
-            >
-              Get Started
-            </button>
-            <button
-              type="button"
-              onClick={() => onSection("waitlist")}
-              className="btn-sig rounded-xl px-5 py-3 text-sm"
-            >
-              Join the Waitlist
-            </button>
-            <button
-              type="button"
-              onClick={() => onPage("contact")}
-              className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold"
-            >
-              Contact Us
-            </button>
-            <button
-              type="button"
-              onClick={onHome}
-              className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold"
-            >
-              All Pages ↑
-            </button>
-          </div>
-        </div>
-      ) : null}
-    </main>
-  );
-}
-
 function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-center gap-2">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center gap-2">
         <PendingBadge />
-        <p className="text-sm text-[var(--dim)]">
+        <p className="text-base text-[#C9D2DD]">
           These industry presets are designed and specified — each one ships
           only when its own evidence exists. Nothing here is launched yet.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {INDUSTRIES.map((ind) => (
-          <article key={ind.name} className="glass group overflow-hidden rounded-3xl">
-            <div className="relative h-36 overflow-hidden">
-              <ResponsiveImg src={SERVICE_IMAGES[ind.image_key] ?? SERVICE_IMAGES.hero!} alt={`${ind.name} industry — visual`} width={680} height={380} sizes="(max-width: 768px) 680px, 400px" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <article key={ind.name} className="arctic-panel card-lift group overflow-hidden rounded-3xl">
+            <div className="relative h-36 overflow-hidden bg-[#0b0f16]">
+              <ResponsiveImg
+                src={SERVICE_IMAGES[ind.image_key] ?? SERVICE_IMAGES["business-systems"]!}
+                alt={`${ind.name} industry — visual`}
+                width={680}
+                height={380}
+                sizes="(max-width: 768px) 680px, 400px"
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.85)] to-transparent" />
-              <h2 className="font-display absolute bottom-3 left-4 text-base font-bold">{ind.name}</h2>
+              <h2 className="font-display absolute bottom-3 left-4 text-base font-bold text-white">{ind.name}</h2>
             </div>
             <div className="p-5">
-              <p className="text-sm leading-relaxed font-medium">{ind.focus}</p>
-              <p className="mt-2 body-copy">{ind.detail}</p>
+              <p className="text-[15px] leading-relaxed font-bold text-[#10151D]">{ind.focus}</p>
+              <p className="mt-2 text-base leading-[1.6] text-[#2A3340]">{ind.detail}</p>
             </div>
           </article>
         ))}
       </div>
-      <div className="glass mt-8 rounded-2xl p-5">
+      <div className="warm-panel rounded-3xl p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
           <Evidence kind="target" />
-          <p className="text-sm font-bold">Presets are product requirements</p>
+          <p className="text-base font-bold text-[#10151D]">Presets are product requirements</p>
         </div>
-        <p className="mt-2 max-w-3xl body-copy">
+        <p className="mt-2 max-w-3xl text-base leading-[1.65] text-[#2A3340]">
           The master report is explicit: many industry presets and advanced
           AI modules are requirements, not demonstrated live integrations.
           The reported working areas are CRM, POS/commerce, finance, RBAC,
@@ -783,53 +670,8 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
           onClick={onOpenBusinessOs}
           className="btn-gold mt-4 rounded-xl px-5 py-2.5 text-sm"
         >
-          See Business OS & its 14 modules →
+          See Business OS &amp; its 14 modules →
         </button>
-      </div>
-    </>
-  );
-}
-
-/* PRIVACY (2 Dec 2026): UniEraX research is fully private. The public
-   Research page carries NO research content at all — no methodology, no
-   publications list, no fields, no counts. It is a vault door: founder
-   sign-in routes through the passcode gate (onOpenResearcher is gated in
-   App), everyone else sees only this notice. */
-function ResearchPage({ onOpenResearcher }: { onOpenResearcher: () => void }) {
-  return (
-    <div className="vault-panel p-7 sm:p-10">
-      <div className="flex flex-col items-start gap-7 sm:flex-row sm:items-center">
-        <div className="orbit-badge" aria-hidden>
-          <span className="orbit-core">Q</span>
-        </div>
-        <div className="min-w-0">
-          <p className="vault-chip">Founder Only · Private Research</p>
-          <h2 className="font-display mt-4 text-2xl font-bold">
-            This research is not public
-          </h2>
-          <p className="mt-3 max-w-2xl body-copy">
-            Q-Safe's research — its fields, studies, researchers,
-            submissions and findings — is the founder's private work. None
-            of it is published on this website: no field lists, no
-            rosters, no papers, no numbers. The complete Research Panel
-            exists only behind the founder passcode, inside the admin
-            area.
-          </p>
-          <p className="mt-3 max-w-2xl body-copy">
-            What is public is simple: Q-Safe is UniEraX's quantum-safe
-            security initiative, it is in development, and it launches in{" "}
-            <strong className="text-[var(--text)]">January 2027</strong>.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={onOpenResearcher}
-              className="btn-sig rounded-xl px-6 py-3 text-sm"
-            >
-              Founder sign-in →
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
@@ -846,149 +688,99 @@ const API_FAMILIES = [
 
 function DevelopersPage() {
   return (
-    <div>
-      <div className="mb-5"><PendingBadge /></div>
-      <div className="glass-gold flex flex-wrap items-center gap-2 rounded-2xl p-5">
-        <Evidence kind="target" />
-        <p className="text-sm text-[var(--dim)]">
-          This is a <strong className="text-[var(--text)]">design proposal</strong> from
-          the master report. No live endpoints, keys or SDKs exist yet —
-          nothing on this page is a working API today.
+    <div className="space-y-10">
+      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <PendingBadge />
+            <Evidence kind="target" />
+          </div>
+          <h2 className="font-display mt-4 text-xl font-bold text-white sm:text-2xl">
+            Proposed internal API architecture
+          </h2>
+          <p className="body-copy mt-3">
+            This is a <strong className="text-white">design proposal</strong> from
+            the master report. No live endpoints, keys or SDKs exist yet —
+            nothing on this page is a working public API today.
+          </p>
+        </div>
+        <div className="relative min-h-[190px] bg-[#0b0f16]">
+          <ResponsiveImg
+            src={SECTION_IMAGES.strategyBlueprint}
+            alt="UniEraX proposed developer API architecture blueprint visual"
+            eager
+            className="product-visual-img h-full w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {API_FAMILIES.map((f, idx) => (
+          <article key={f.name} className="arctic-panel card-lift rounded-2xl p-6">
+            <p className="font-mono text-xs font-bold text-[#0e7490]">FAMILY 0{idx + 1}</p>
+            <h2 className="font-display mt-1.5 text-base font-bold text-[#10151D]">{f.name}</h2>
+            <p className="mt-2 text-base leading-[1.65] text-[#2A3340]">{f.body}</p>
+          </article>
+        ))}
+      </div>
+
+      {/* Proposed API shape — code stays dark-on-dark by convention */}
+      <div className="rounded-3xl border border-[rgba(212,175,55,0.28)] bg-[#0B0F16] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
+            Proposed Contract Shape · Not a Live Endpoint
+          </p>
+          <Evidence kind="target" />
+        </div>
+        <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-[#080A0F] p-5 font-mono text-[13.5px] leading-relaxed text-[#7eeeff]">
+{`// Proposed UniEraX API envelope (design specification only)
+{
+  "version": "2026-draft",
+  "family": "business-core",
+  "tenantId": "tenant_example",
+  "requiresApproval": true,
+  "auditEvent": "recorded"
+}`}
+        </pre>
+      </div>
+
+      <section className="warm-panel rounded-[28px] p-7 sm:p-10">
+        <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+          Engineering Principles
         </p>
-      </div>
-      <div className="mt-7 grid gap-3 sm:grid-cols-2">
-        {API_FAMILIES.map((f) => (
-          <article key={f.name} className="glass rounded-2xl p-5">
-            <h2 className="font-display text-sm font-bold">{f.name}</h2>
-            <p className="mt-1.5 body-copy">{f.body}</p>
-          </article>
-        ))}
-      </div>
-
-      <h2 className="font-display mt-10 text-xl font-bold">How the platform is designed to work</h2>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        {[
-          {
-            name: "Authentication & keys",
-            body: "Every call sits behind the Identity & Auth family: account sessions for people, scoped API keys for software. Keys are per-tenant, revocable, and never shared across products — a key for Business OS opens nothing in Q-Safe.",
-          },
-          {
-            name: "Versioning without surprises",
-            body: "APIs are versioned in the path from day one. A version is supported until a published sunset date, and breaking changes ship as a new version — never as a silent change under existing integrations.",
-          },
-          {
-            name: "Errors you can act on",
-            body: "One error shape everywhere: a machine-readable code, a human-readable message, and the field that failed. No stack traces, no mystery 500s — the same discipline this website's own backend follows.",
-          },
-          {
-            name: "Audit by default",
-            body: "Writes are recorded in the Audit & Events family — who did what, in which tenant, and when. Integrations can read their own audit trail; nobody can edit it.",
-          },
-          {
-            name: "Own stack, no rented core",
-            body: "The platform runs on UniEraX's own APIs and local engines — the same independence rule as the agent system. Developer access will not depend on a third-party API gateway or a rented AI endpoint.",
-          },
-          {
-            name: "Documentation with the product",
-            body: "Docs, authentication guides and a changelog publish with each product — not before it, and never describing an endpoint that does not exist. This page updates the day the first family goes live.",
-          },
-        ].map((f) => (
-          <article key={f.name} className="glass rounded-2xl p-5">
-            <h3 className="font-display text-sm font-bold">{f.name}</h3>
-            <p className="mt-1.5 body-copy">{f.body}</p>
-          </article>
-        ))}
-      </div>
-      <p className="mt-7 max-w-3xl body-copy">
-        When the APIs are real, this page will carry versioned documentation,
-        authentication guides and a changelog — published with the products,
-        not before them. Developers can join the waitlist below to be
-        notified.
-      </p>
-    </div>
-  );
-}
-
-function PricingPage({
-  products,
-  onOpenProduct,
-}: {
-  products: Product[];
-  onOpenProduct: (p: Product) => void;
-}) {
-  const flagships = products.filter((p) => p.slug !== "digital-marketplace");
-  return (
-    <div>
-      <div className="mb-6 flex flex-wrap items-center gap-2">
-        <PendingBadge label="Products in development · Pricing pending" />
-        <p className="text-sm text-[var(--dim)]">No product below is launched or on sale — prices appear only at launch.</p>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {flagships.map((p) => (
-          <article key={p.id} className="glass flex h-full flex-col rounded-3xl p-6 sm:p-7">
-            <h2 className="font-display text-lg font-bold text-white">{p.name}</h2>
-            <p className="mt-1.5 text-sm font-semibold text-[#cbd5e1]">{p.tagline}</p>
-            <p className="mt-5 text-xs font-bold tracking-[0.16em] text-[var(--dim)] uppercase">
-              Pricing
-            </p>
-            <p className="font-display mt-1 text-lg font-bold text-[#e5c453]">
-              {p.price_label || "Announced at launch"}
-            </p>
-            <p className="body-copy mt-3 flex-1">
-              In development. No sales, no pre-orders, no deposits — pricing
-              is validated at Gate F (commercial pilot) and published here
-              when it is real.
-            </p>
-            <button
-              type="button"
-              onClick={() => onOpenProduct(p)}
-              className="btn-ghost mt-5 rounded-xl px-4 py-2.5 text-sm font-bold"
-            >
-              View {p.name} →
-            </button>
-          </article>
-        ))}
-      </div>
-      <p className="mt-7 flex flex-wrap items-center gap-2 text-sm text-[var(--dim)]">
-        <Evidence kind="target" />
-        <span>
-          Every price on this page is a target until launch day. If a price
-          ever appears here without a launched product behind it, that is a
-          bug — tell us via the contact form.
-        </span>
-      </p>
-
-      {/* Services are available today — priced per project, honestly */}
-      <section aria-label="Services pricing" className="mt-12">
-        <h2 className="font-display text-xl font-bold">Services — available now, quoted per project</h2>
-        <p className="mt-2 max-w-3xl body-copy">
-          Products are priced at launch; services are different — client work
-          is open today, and it is quoted per project because no two projects
-          are the same size. There is no rate card here on purpose: a price
-          invented for a website would be a price invented for you.
-        </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <h2 className="font-display mt-2 text-2xl font-bold">
+          How the platform is designed to work
+        </h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             {
-              step: "01",
-              title: "Tell us the work",
-              body: "Use the contact form with what you need — a website, an automation, an ERP, an audit. The clearer the brief, the sharper the quote.",
+              name: "Authentication & keys",
+              body: "Every call sits behind the Identity & Auth family: account sessions for people, scoped API keys for software. Keys are per-tenant, revocable, and never shared across products — a key for Business OS opens nothing in Q-Safe.",
             },
             {
-              step: "02",
-              title: "Get one honest quote",
-              body: "You receive a single scoped quote: what is included, what it costs, how long it takes. No hourly meter running in the background, no surprise add-ons.",
+              name: "Versioning without surprises",
+              body: "APIs are versioned in the path from day one. A version is supported until a published sunset date, and breaking changes ship as a new version — never as a silent change under existing integrations.",
             },
             {
-              step: "03",
-              title: "Pay for delivery, not promises",
-              body: "Work is delivered in visible stages, so you always know what exists before the next step. If the scope changes, the quote is re-agreed first — in writing.",
+              name: "Errors you can act on",
+              body: "One error shape everywhere: a machine-readable code, a human-readable message, and the field that failed. No stack traces, no mystery 500s — the same discipline this website's own backend follows.",
             },
-          ].map((s) => (
-            <article key={s.step} className="glass rounded-2xl p-5">
-              <p className="font-display text-xs font-bold text-[#00d9ff]">{s.step}</p>
-              <h3 className="font-display mt-1.5 text-sm font-bold">{s.title}</h3>
-              <p className="mt-1.5 body-copy">{s.body}</p>
+            {
+              name: "Audit by default",
+              body: "Writes are recorded in the Audit & Events family — who did what, in which tenant, and when. Integrations can read their own audit trail; nobody can edit it.",
+            },
+            {
+              name: "Own stack, no rented core",
+              body: "The platform runs on UniEraX's own APIs and local engines — the same independence rule as the agent system. Developer access will not depend on a third-party API gateway or a rented AI endpoint.",
+            },
+            {
+              name: "Documentation with the product",
+              body: "Docs, authentication guides and a changelog publish with each product — not before it, and never describing an endpoint that does not exist. This page updates the day the first family goes live.",
+            },
+          ].map((f) => (
+            <article key={f.name} className="warm-subcard rounded-2xl p-5">
+              <h3 className="font-display text-base font-bold">{f.name}</h3>
+              <p className="mt-1.5 text-[15px] leading-[1.65]">{f.body}</p>
             </article>
           ))}
         </div>
@@ -997,104 +789,11 @@ function PricingPage({
   );
 }
 
-function AboutPage({ onSection }: { onSection: (id: string) => void }) {
-  return (
-    <div className="space-y-10">
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="arctic-panel rounded-3xl p-7">
-          <h2 className="font-display text-lg font-bold">Mission</h2>
-          <p className="mt-2.5">
-            To solve real-world problems with artificial intelligence,
-            software engineering, automation and emerging technologies — and
-            to make intelligent digital systems accessible to the people
-            actually building things.
-          </p>
-          <h2 className="font-display mt-6 text-lg font-bold">Vision</h2>
-          <p className="mt-2.5">
-            An internationally recognized technology ecosystem working across
-            software products, enterprise systems, AI technologies and
-            independent scientific research.
-          </p>
-        </div>
-        <div className="glass rounded-3xl p-7">
-          <h2 className="font-display text-lg font-bold text-white">Philosophy</h2>
-          <p className="body-copy mt-2.5">
-            Premium, but affordable. Founder-led, heavily automated, honest
-            in status — always. UniEraX would rather show a labelled proposal
-            than a decorated claim: what exists is labelled implemented, what
-            is reported is labelled reported, and what is planned is labelled
-            a target.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {["Innovation", "Security", "Privacy", "Quality", "Independence", "Continuous Learning", "Long-term Value"].map((v) => (
-              <span key={v} className="rounded-full border border-[rgba(244,247,250,0.18)] bg-[rgba(244,247,250,0.05)] px-3.5 py-1.5 text-xs font-bold text-[#e2e8f0]">
-                {v}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="arctic-panel rounded-3xl p-7 sm:p-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <img
-            src={founderImg}
-            alt={`${FOUNDER.name} — founder of UniEraX`}
-            width={200}
-            height={200}
-            loading="lazy"
-            decoding="async"
-            className="h-24 w-24 shrink-0 rounded-full border-2 border-[#d4af37] object-cover shadow-[0_10px_28px_rgba(8,10,15,0.16)]"
-          />
-          <div>
-            <p className="mono-label text-xs font-bold text-[#334155] uppercase">The Founder</p>
-            <h2 className="font-display mt-1 text-xl font-bold">{FOUNDER.name}</h2>
-            <p className="font-semibold text-[#9a7208]">{FOUNDER.role}</p>
-            <p className="mt-2 max-w-2xl">
-              A full-stack developer (React, Next.js, Node.js) with hands-on
-              experience in SEO growth, AI automation and business software,
-              building UniEraX from Bahawalpur, Pakistan — one honest gate at
-              a time.
-            </p>
-          </div>
-        </div>
-        <div className="mt-6 border-t border-[rgba(19,24,32,0.12)] pt-5">
-          <p>
-            <strong>Two separate identities, stated plainly:</strong>{" "}
-            UniEraX is {FOUNDER.name}'s own future company — his venture, his
-            products, his research. Neffto IT Solutions is the company where
-            he works as an employee. UniEraX is not a Neffto product, and
-            Neffto work is not UniEraX work.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => onSection("journey")}
-              className="btn-ghost rounded-xl px-5 py-2.5 text-sm font-bold"
-            >
-              The recorded journey →
-            </button>
-            <a
-              href={FOUNDER.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-gold rounded-xl px-5 py-2.5 text-sm inline-flex items-center"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function ResourcesPage({
   onPage,
-  onOpenResearcher,
 }: {
   onPage: (p: PageKey) => void;
-  onOpenResearcher: () => void;
+  onOpenResearcher?: () => void;
 }) {
   const items: Array<{
     title: string;
@@ -1129,8 +828,8 @@ function ResourcesPage({
     {
       title: "Research — Private",
       body: "The Research Panel is founder-only: it sits behind the founder passcode, inside the admin area. No research content appears on the public website.",
-      action: onOpenResearcher,
-      cta: "Founder sign-in →",
+      action: () => onPage("research"),
+      cta: "Open vault notice →",
     },
     {
       title: "Developers",
@@ -1152,20 +851,46 @@ function ResourcesPage({
     },
   ];
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((it) => (
-        <article key={it.title} className="glass flex h-full flex-col rounded-3xl p-6">
-          <h2 className="font-display text-base font-bold">{it.title}</h2>
-          <p className="mt-2 flex-1 body-copy">{it.body}</p>
-          <button
-            type="button"
-            onClick={it.action}
-            className="mt-4 self-start text-sm font-bold text-[#ffc300]"
+    <div className="space-y-8">
+      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="p-6 sm:p-8">
+          <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
+            Public Directory
+          </p>
+          <h2 className="font-display mt-2 text-xl font-bold text-white sm:text-2xl">
+            Every blueprint, guide, and lab in one place
+          </h2>
+          <p className="body-copy mt-2.5">
+            Navigate straight to UniEraX specifications, Q-Safe guided educational labs, developer proposals, or the founder contact route.
+          </p>
+        </div>
+        <div className="relative min-h-[180px] bg-[#0b0f16]">
+          <ResponsiveImg
+            src={SECTION_IMAGES.resourcesLibrary}
+            alt="UniEraX public blueprints, guided labs and specification index visual"
+            eager
+            className="product-visual-img h-full w-full object-cover"
+          />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((it, idx) => (
+          <article
+            key={it.title}
+            className={`${idx % 2 === 0 ? "arctic-panel" : "warm-panel"} card-lift flex h-full flex-col rounded-3xl p-6`}
           >
-            {it.cta}
-          </button>
-        </article>
-      ))}
+            <h2 className="font-display text-base font-bold text-[#10151D]">{it.title}</h2>
+            <p className="mt-2 flex-1 text-base leading-[1.65] text-[#2A3340]">{it.body}</p>
+            <button
+              type="button"
+              onClick={it.action}
+              className="mt-4 self-start text-sm font-bold text-[#8A6500] underline decoration-[rgba(138,101,0,0.4)] underline-offset-4"
+            >
+              {it.cta}
+            </button>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
@@ -1243,22 +968,44 @@ function DownloadsPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
+      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="p-6 sm:p-8">
+          <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#00d9ff] uppercase">
+            Verified Specification Files
+          </p>
+          <h2 className="font-display mt-2 text-xl font-bold text-white sm:text-2xl">
+            Download Markdown product specifications today
+          </h2>
+          <p className="body-copy mt-2.5">
+            Review the complete modules, innovations, and honest pre-launch status of all six UniEraX platforms offline as clean Markdown files.
+          </p>
+        </div>
+        <div className="relative min-h-[180px] bg-[#0b0f16]">
+          <ResponsiveImg
+            src={SECTION_IMAGES.downloadsSpecs}
+            alt="UniEraX downloadable Markdown product specifications visual"
+            eager
+            className="product-visual-img h-full w-full object-cover"
+          />
+        </div>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         {docs.map((d) => (
-          <article key={d.title} className="glass flex flex-col rounded-3xl p-6">
+          <article key={d.title} className="arctic-panel card-lift flex flex-col rounded-3xl p-6">
             <div className="flex items-start justify-between gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(255,195,0,0.4)] bg-[rgba(255,195,0,0.08)] text-[#ffc300]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(16,21,29,0.16)] bg-white text-[#8A6500]">
                 <FIcon name="filetext" />
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.45)] bg-[rgba(0,217,255,0.08)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#009ec2] bg-[rgba(0,217,255,0.12)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#0c4a6e] uppercase">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#0e7490]" />
                 Ready · Download
               </span>
             </div>
-            <h2 className="font-display mt-4 text-base font-bold">{d.title}</h2>
-            <p className="mt-2 flex-1 body-copy">{d.body}</p>
-            <p className="mt-3 font-mono text-xs text-[var(--dim)]">{d.meta}</p>
+            <h2 className="font-display mt-4 text-base font-bold text-[#10151D]">{d.title}</h2>
+            <p className="mt-2 flex-1 text-base leading-[1.65] text-[#2A3340]">{d.body}</p>
+            <p className="mt-3 font-mono text-[13px] text-[#334155]">{d.meta}</p>
             <button
               type="button"
               onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.build())}
@@ -1272,21 +1019,16 @@ function DownloadsPage() {
         ))}
       </div>
 
-      <div className="glass rounded-3xl p-8 text-center">
-        <div className="flex justify-center">
-          <Evidence kind="target" />
-        </div>
-        <p className="font-display mt-4 text-xl font-bold">Product installers — not yet</p>
-        <p className="mx-auto mt-3 max-w-lg body-copy">
-          No UniEraX product has launched, so there are no installers or apps
-          to download — and this page will not pretend otherwise. When the
-          first product ships, its downloads appear here with version numbers
-          and checksums. The documents above are real and available today;
-          join the waitlist on the home page to hear about launches first.
+      <div className="warm-panel rounded-3xl p-8 text-center">
+        <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+          Installers · Pending Launch
         </p>
-        <div className="mt-4 flex justify-center">
-          <PendingBadge label="Installers · Pending launch" />
-        </div>
+        <p className="font-display mt-3 text-xl font-bold">Product installers — not yet</p>
+        <p className="mx-auto mt-3 max-w-lg">
+          No UniEraX product has launched, so there are no desktop or mobile
+          installers to download yet. When the first product passes Gate F and
+          ships, installers will appear here with version numbers and checksums.
+        </p>
       </div>
     </div>
   );
@@ -1299,95 +1041,101 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
     research: "Research",
     live: "Live",
   };
+  const visibleProducts = products.filter(
+    (p) => p.slug !== "digital-marketplace" && p.slug !== "q-safe-research",
+  );
   return (
-    <div className="space-y-8">
-      <div className="glass-gold rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <Evidence kind="target" />
-          <PendingBadge />
-          <p className="font-display text-sm font-bold">Web prototype concept</p>
+    <div className="space-y-10">
+      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <Evidence kind="target" />
+            <PendingBadge />
+            <p className="font-display text-sm font-bold text-white">Web prototype concept</p>
+          </div>
+          <p className="mt-3 body-copy">
+            The UniEraX Hub is the ecosystem's unified launcher concept where all six platforms live side by side with clear development status. Today it exists as a web status overview; a native desktop app is a future Gate G milestone.
+          </p>
         </div>
-        <p className="mt-3 max-w-3xl body-copy">
-          The UniEraX Hub is the ecosystem's front door: one launcher where
-          Business OS, Creator Engine and Q-Safe live side by side, with the
-          ecosystem's status visible at a glance. Today it exists as a web
-          prototype concept inside the founder's local workspace.
-        </p>
-        <p className="mt-3 max-w-3xl body-copy">
-          A real installable Windows desktop app is a{" "}
-          <strong className="text-[var(--text)]">separate future milestone</strong>{" "}
-          (Gate G — native desktop), not something this website can give you
-          today. When it ships, it will appear on the Downloads page with a
-          version and a checksum.
-        </p>
+        <div className="relative min-h-[190px] bg-[#0b0f16]">
+          <ResponsiveImg
+            src={SECTION_IMAGES.hubBoard}
+            alt="UniEraX Hub live 6-platform status board visual"
+            eager
+            className="product-visual-img h-full w-full object-cover"
+          />
+        </div>
       </div>
 
-      {/* The ecosystem today — live from the catalog, statuses and all */}
+      {/* The ecosystem today — LIGHT Arctic panels with dark text + coloured status pills */}
       <section aria-label="Ecosystem status today">
-        <h2 className="font-display text-xl font-bold">The ecosystem today — live status</h2>
+        <h2 className="font-display text-xl font-bold text-white">The ecosystem today — live status</h2>
         <p className="mt-2 max-w-3xl body-copy">
-          This is exactly what the Hub's status board will show: every
-          product, its real status and its waitlist — read live from the
-          same catalog the rest of this site uses.
+          Every platform's real development stage from the catalog — never inflated, and never showing raw single-digit waitlist counts.
         </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          {products.map((p) => (
-            <article key={p.id} className="glass flex h-full flex-col rounded-2xl p-5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-sm font-bold">{p.name}</h3>
-                <StatusBadge status={p.status} />
-              </div>
-              <p className="mt-1.5 flex-1 body-copy">{p.tagline}</p>
-              <p className="mt-3 text-xs font-semibold text-[var(--dim)]">
-                {p.waitlist_count > 0 ? `${p.waitlist_count} on the waitlist` : "Waitlist open"}
-                {" · "}{STATUS_LABEL[p.status]}
-              </p>
-              <button
-                type="button"
-                onClick={() => onOpenProduct(p)}
-                className="btn-ghost mt-3 rounded-xl px-4 py-2 text-sm font-bold text-[#ffc300]"
-                aria-label={`Open ${p.name}`}
-              >
-                Open {p.name} →
-              </button>
-            </article>
-          ))}
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleProducts.map((p) => {
+            const isPhase1 = p.status === "in_development";
+            return (
+              <article key={p.id} className="arctic-panel card-lift flex h-full flex-col rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-[#10151D]">{p.name}</h3>
+                  <span
+                    className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${
+                      isPhase1
+                        ? "border-[#009ec2] bg-[rgba(0,217,255,0.12)] text-[#0c4a6e]"
+                        : "border-[#b48305] bg-[rgba(212,175,55,0.16)] text-[#785500]"
+                    }`}
+                  >
+                    {STATUS_LABEL[p.status]}
+                  </span>
+                </div>
+                <p className="mt-2 flex-1 text-base leading-[1.6] text-[#2A3340]">{p.tagline}</p>
+                <p className="mt-3 text-sm font-semibold text-[#334155]">
+                  Waitlist open · {STATUS_LABEL[p.status]}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onOpenProduct(p)}
+                  className="btn-ghost mt-3 rounded-xl px-4 py-2 text-sm font-bold"
+                  aria-label={`Open ${p.name}`}
+                >
+                  Open {p.name} →
+                </button>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* What the Hub will do — the complete design, labelled as design */}
-      <section aria-label="What the Hub will do">
-        <h2 className="font-display text-xl font-bold">What the Hub will do</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      {/* What the Hub will do — Warm contrast panel */}
+      <section aria-label="What the Hub will do" className="warm-panel rounded-[28px] p-7 sm:p-10">
+        <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+          Hub Architecture
+        </p>
+        <h2 className="font-display mt-2 text-2xl font-bold">What the Hub will do</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             {
               name: "One launcher",
-              body: "Every UniEraX product in one place — open Business OS, Creator Engine or Q-Safe from a single home screen instead of hunting separate apps and logins.",
+              body: "Every UniEraX product in one place — open Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, or Trust Shield from a single home screen.",
             },
             {
               name: "One account",
-              body: "A single UniEraX identity across the ecosystem: one sign-in, one profile, and permissions that follow you from product to product.",
+              body: "A single UniEraX identity across the ecosystem: one sign-in, one profile, and role permissions that follow you from product to product.",
             },
             {
               name: "Status at a glance",
-              body: "The board above, built in: what is live, what is in development, what is waiting — with the same honest labels this site uses, never a fake 'all systems go'.",
+              body: "The board above, built in: what is live, what is in development, and what is waiting — with the same honest labels used site-wide.",
             },
             {
               name: "Updates & downloads",
-              body: "New versions, changelogs and installers arrive through the Hub — the same downloads this site's Downloads page will carry, with versions and checksums.",
-            },
-            {
-              name: "Notifications that matter",
-              body: "Launch news for the products you actually joined — Business OS, Creator Engine, Q-Safe — and nothing else. No ads, no noise.",
-            },
-            {
-              name: "Web first, desktop at Gate G",
-              body: "The Hub starts as a web prototype — this page is its public face. The installable Windows app is Gate G, a separate milestone that ships only when it is genuinely ready.",
+              body: "New versions, changelogs and installers arrive through the Hub — matching the Downloads page with verified versions and checksums.",
             },
           ].map((a) => (
-            <article key={a.name} className="glass rounded-2xl p-5">
-              <h3 className="font-display text-sm font-bold">{a.name}</h3>
-              <p className="mt-1.5 body-copy">{a.body}</p>
+            <article key={a.name} className="warm-subcard rounded-2xl p-5">
+              <h3 className="font-display text-base font-bold">{a.name}</h3>
+              <p className="mt-1.5 text-[15px] leading-[1.65]">{a.body}</p>
             </article>
           ))}
         </div>
@@ -1403,9 +1151,9 @@ const POLICIES: Partial<Record<PageKey, { kicker: string; sections: Array<{ h: s
     kicker: "Governance · Q-SAFE & UniEraX",
     sections: [
       { h: "What this website stores", body: "Only what you give it: waitlist signups (name, email, the product you picked, an optional note) and contact-form messages (name, email, subject, message). Contact-form messages are stored in this website's own database, visible in the founder's admin panel, and each one is also emailed directly to the founder's own inbox (zeshanzahid202@gmail.com) — they go nowhere else." },
-      { h: "What it is used for", body: "One thing: replying to you and telling you when the product you joined for launches. No ads run on this site, no trackers are sold, and your details are never sold or shared with third parties." },
-      { h: "Products are not launched", body: "Business OS, Creator Engine and Q-Safe are in development. Each product will publish its own privacy policy before it launches; nothing on this page is a product privacy policy." },
-      { h: "Your control", body: "Ask for your waitlist entry or message to be deleted at any time — use the contact form on the home page or email the founder directly. It will be removed from the admin panel." },
+      { h: "First-party only — zero third-party trackers", body: "Any basic operational or status counters on this site are strictly first-party server records. We run zero third-party analytics scripts, zero ad trackers, zero external font requests, and never sell or share your details with third parties." },
+      { h: "Products are not launched", body: "Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, Trust Shield and Q-Safe are in development. Each product will publish its own privacy policy before launch." },
+      { h: "Your control", body: "Ask for your waitlist entry or message to be deleted at any time — use the contact form or email the founder directly. It will be removed from the admin panel." },
     ],
   },
   terms: {
@@ -1446,86 +1194,80 @@ const POLICIES: Partial<Record<PageKey, { kicker: string; sections: Array<{ h: s
   },
 };
 
-function PolicyPage({ page }: { page: PageKey }) {
+function PolicyPage({ page, onPage }: { page: PageKey; onPage: (p: PageKey) => void }) {
   const policy = POLICIES[page];
   if (!policy) return null;
   return (
-    <div className="arctic-panel max-w-3xl space-y-4 rounded-[28px] p-6 sm:p-9">
-      {policy.sections.map((s) => (
-        <article key={s.h} className="arctic-subcard rounded-2xl p-6">
-          <h2 className="font-display text-base font-bold">{s.h}</h2>
-          <p className="mt-2">{s.body}</p>
-        </article>
-      ))}
-      <p className="pt-2">
-        Questions about this policy: use the contact form on the home page,
-        or email{" "}
-        <a href={`mailto:${FOUNDER.email}`} className="font-bold text-[#0e7490] underline">
-          {FOUNDER.email}
-        </a>
-        .
-      </p>
+    <div className="grid items-start gap-8 lg:grid-cols-[1.45fr_0.75fr]">
+      <div className="warm-panel space-y-4 rounded-[28px] p-6 sm:p-9">
+        <div className="flex items-center gap-3 pb-2">
+          <UniEraXLogo size={36} />
+          <div>
+            <p className="font-mono text-xs font-bold tracking-wider text-[#8A6500] uppercase">
+              {policy.kicker}
+            </p>
+            <p className="text-sm font-semibold text-[#334155]">
+              High-contrast governance record · Updated 2026
+            </p>
+          </div>
+        </div>
+        {policy.sections.map((s) => (
+          <article key={s.h} className="warm-subcard rounded-2xl p-6">
+            <h2 className="font-display text-base font-bold text-[#10151D]">{s.h}</h2>
+            <p className="mt-2 text-base leading-[1.65] text-[#2A3340]">{s.body}</p>
+          </article>
+        ))}
+        <p className="pt-2 text-base text-[#2A3340]">
+          Questions about this policy: use the single Contact Form,
+          or email{" "}
+          <a href={`mailto:${FOUNDER.email}`} className="font-bold text-[#0e7490] underline">
+            {FOUNDER.email}
+          </a>
+          .
+        </p>
+      </div>
+
+      {/* Light Quick Guide / Governance Sidebar (P0-6 light frame) */}
+      <aside aria-label="Governance quick guide" className="arctic-panel space-y-4 rounded-[28px] p-6 sm:p-7">
+        <p className="text-xs font-bold tracking-[0.18em] text-[#0e7490] uppercase">
+          Governance Quick Guide
+        </p>
+        <h2 className="font-display text-lg font-bold text-[#10151D]">
+          All five UniEraX policies
+        </h2>
+        <p className="text-base leading-[1.6] text-[#2A3340]">
+          Every policy applies consistently across our 6 pre-launch products and independent Q-Safe research.
+        </p>
+        <nav aria-label="Policy directory" className="space-y-2 pt-1">
+          {(["privacy", "terms", "disclosure", "accessibility", "contribution"] as PageKey[]).map((pk) => (
+            <button
+              key={pk}
+              type="button"
+              onClick={() => onPage(pk)}
+              className={`flex w-full items-center justify-between rounded-xl border px-4 py-2.5 text-left text-sm font-bold transition ${
+                pk === page
+                  ? "border-[#009ec2] bg-[rgba(0,217,255,0.12)] text-[#0c4a6e]"
+                  : "border-[rgba(16,21,29,0.12)] bg-white text-[#10151D] hover:border-[#D4AF37]"
+              }`}
+            >
+              <span>{PAGE_TITLES[pk]}</span>
+              <span aria-hidden>→</span>
+            </button>
+          ))}
+        </nav>
+        <button
+          type="button"
+          onClick={() => onPage("contact")}
+          className="btn-gold mt-2 w-full rounded-xl px-4 py-3 text-sm"
+        >
+          Ask Founder via Contact Form
+        </button>
+      </aside>
     </div>
   );
 }
 
 /* ---------------- page switch ---------------- */
-
-function CareersPage({
-  onContact,
-  onWaitlist,
-}: {
-  onContact: () => void;
-  onWaitlist: () => void;
-}) {
-  return (
-    <div className="space-y-8">
-      <div className="glass-gold rounded-3xl p-7 sm:p-10">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <PendingBadge label="Hiring Opening Soon · Pre-Launch" />
-          <Evidence kind="target" />
-        </div>
-        <h2 className="font-display mt-4 text-2xl font-bold text-white sm:text-3xl">
-          Careers &amp; future team expansion at UniEraX
-        </h2>
-        <p className="body-copy mt-3 max-w-3xl">
-          Hiring at UniEraX is opening soon once our Phase 1 commercial pilots clear initial quality gates. In line with our honesty policy, zero fabricated job postings, headcounts or unconfirmed salaries appear here — real openings will publish only when approved and budgeted.
-        </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <article className="glass rounded-2xl p-5">
-            <p className="font-mono text-xs font-bold text-[#00d9ff]">01 · HONEST LISTINGS ONLY</p>
-            <h3 className="font-display mt-2 text-base font-bold text-white">No fake openings</h3>
-            <p className="mt-1.5 text-sm leading-[1.65] text-[#cbd5e1]">
-              Every real role is added only after Gate F validation by founder Zeshan Zahid.
-            </p>
-          </article>
-          <article className="glass rounded-2xl p-5">
-            <p className="font-mono text-xs font-bold text-[#00d9ff]">02 · DIRECT INTRO</p>
-            <h3 className="font-display mt-2 text-base font-bold text-white">Share your craft</h3>
-            <p className="mt-1.5 text-sm leading-[1.65] text-[#cbd5e1]">
-              Developers, designers, AI builders and researchers can introduce themselves via our single Contact Form.
-            </p>
-          </article>
-          <article className="glass rounded-2xl p-5">
-            <p className="font-mono text-xs font-bold text-[#e5c453]">03 · FIRST TO KNOW</p>
-            <h3 className="font-display mt-2 text-base font-bold text-white">Hiring waitlist</h3>
-            <p className="mt-1.5 text-sm leading-[1.65] text-[#cbd5e1]">
-              Select "Careers &amp; Future Hiring Updates" in the waitlist to get notified the day roles open.
-            </p>
-          </article>
-        </div>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <button type="button" onClick={onContact} className="btn-gold rounded-xl px-6 py-3 text-sm">
-            Introduce Yourself (Contact Form) →
-          </button>
-          <button type="button" onClick={onWaitlist} className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold">
-            Join Hiring Update List
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function PageView({
   page,
@@ -1544,130 +1286,46 @@ export function PageView({
   onOpenProduct: (p: Product) => void;
   onOpenResearcher: () => void;
 }) {
+  if (DIRECT_PAGE_KEYS.has(page)) {
+    return (
+      <DirectPageView
+        page={page}
+        products={products}
+        onHome={onHome}
+        onPage={onPage}
+        onSection={onSection}
+        onOpenProduct={onOpenProduct}
+        onOpenResearcher={onOpenResearcher}
+      />
+    );
+  }
+
   const businessOs = products.find((p) => p.slug === "business-os");
   const policy = POLICIES[page];
 
-  const refByPage: Record<
-    PageKey,
-    { what: string; who: string; example: string; nextLabel: string; nextPage?: PageKey; nextSection?: string }
-  > = {
-    strategy: {
-      what: "Complete UniEraX ecosystem strategy, local-first AI core and 7-gate roadmap.",
-      who: "Architects, technical partners and engineers evaluating platform planning.",
-      example: "10 shared modules (Identity, Sync, Observability) powering all six products.",
-      nextLabel: "View Brain Blueprint →",
-      nextPage: "brain",
-    },
-    brain: {
-      what: "Proposed AIX-650 local-first AI orchestrator built on open models.",
-      who: "Systems builders reviewing zero-external-API architecture principles.",
-      example: "Ollama local execution backed by deterministic Postgres task queues.",
-      nextLabel: "Check Developer APIs →",
-      nextPage: "developers",
-    },
-    qsafe: {
-      what: "UniEraX's independent defensive quantum-safe security research (Jan 2027).",
-      who: "Teams learning post-quantum migration and defensive AI security basics.",
-      example: "Try the 3-step Quantum Bloch Sphere or NIST ML-KEM tamper sandbox below.",
-      nextLabel: "Join Q-Safe Waitlist on Home →",
-      nextSection: "waitlist",
-    },
-    services: {
-      what: "Complete 20-service engineering, AI automation, ERP, SEO and design catalog.",
-      who: "Businesses needing verified development or technical SEO delivery today.",
-      example: "Scoped pharmacy ERP setup or 20-point SEO audit priced per project.",
-      nextLabel: "Request a quote via Contact Form →",
-      nextPage: "contact",
-    },
-    careers: {
-      what: "Honest pre-launch Careers & Hiring opening soon direction (zero invented roles).",
-      who: "Builders, designers and researchers planning to join UniEraX as it grows.",
-      example: "Send your GitHub or portfolio directly via the single UniEraX Contact Form.",
-      nextLabel: "Open Contact Form →",
-      nextPage: "contact",
-    },
-    solutions: {
-      what: "Industry presets adapting Business OS workflows across ten real sectors.",
-      who: "Operations heads in retail, pharmacies, agencies, logistics and factories.",
-      example: "Pharmacy ERP preset with batch expiry alerts and supplier ledger controls.",
-      nextLabel: "Explore Business OS Product →",
-      nextSection: "products",
-    },
-    research: {
-      what: "Vault notice protecting founder-only Q-Safe research fields and collaborators.",
-      who: "Visitors checking why internal research data is never published without passcode.",
-      example: "Signed-out visitors see zero internal study rows or rosters by design.",
-      nextLabel: "Explore Public Q-Safe Labs →",
-      nextPage: "qsafe",
-    },
-    developers: {
-      what: "Proposed internal API families governing Identity, Tenants, Finance and Audit.",
-      who: "Developers preparing for future Business OS, OneCity and Trust Shield SDKs.",
-      example: "Scoped per-tenant API keys enforcing strict audit logging across writes.",
-      nextLabel: "See Downloads & Specs →",
-      nextPage: "downloads",
-    },
-    pricing: {
-      what: "Honest pre-launch pricing page: product licenses at launch vs scoped services now.",
-      who: "Decision-makers comparing software timelines alongside active service quotes.",
-      example: "Target illustrative range for Business OS after validation: $5,000–$25,000.",
-      nextLabel: "Request service quote →",
-      nextPage: "contact",
-    },
-    about: {
-      what: "Founder identity, mission, philosophy and strict Neffto employment separation.",
-      who: "Clients, candidates and partners verifying UniEraX's authentic leadership.",
-      example: "Founded by Zeshan Zahid in Bahawalpur with verified LinkedIn & portfolio links.",
-      nextLabel: "View Careers Direction →",
-      nextPage: "careers",
-    },
-    resources: {
-      what: "Central directory of public UniEraX blueprints, portals and downloads.",
-      who: "Visitors jumping straight to specifications, Q-Safe labs or founder contact.",
-      example: "Launch interactive PQC cryptography sandboxes or download Markdown specs.",
-      nextLabel: "Open Downloads →",
-      nextPage: "downloads",
-    },
-    downloads: {
-      what: "Instant Markdown specifications for the 6-product portfolio (no installers yet).",
-      who: "Teams reviewing product scopes offline while Gate F–G builds mature.",
-      example: "Download Business OS, OneCity, Trade OS or Trust Shield specs as .md files.",
-      nextLabel: "Explore Six Products →",
-      nextSection: "products",
-    },
-    hub: {
-      what: "Unified status concept tracking waitlists across all six UniEraX platforms.",
-      who: "Users wanting a clean snapshot of all 6 platforms and waitlist totals.",
-      example: "Open any of Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS or Trust Shield.",
-      nextLabel: "Join Ecosystem Waitlist →",
-      nextSection: "waitlist",
-    },
-    contact: {
-      what: "The single UniEraX Contact Form reaching Zeshan Zahid directly.",
-      who: "Anyone with a project brief, hiring inquiry, partnership or product question.",
-      example: "Every message stores in Admin -> Messages and sends directly to zeshanzahid202@gmail.com.",
-      nextLabel: "Return to Home Overview →",
-    },
-    team: {
-      what: "Verified UniEraX founder & orbit team structure (no invented team members).",
-      who: "Visitors inspecting real leadership and upcoming divisions.",
-      example: "Zeshan Zahid leads Engineering while additional orbits populate upon real hiring.",
-      nextLabel: "View Careers Direction →",
-      nextPage: "careers",
-    },
-    privacy: { what: "How UniEraX stores waitlists and inquiries safely without ad trackers.", who: "All site visitors.", example: "Zero third-party cookies or analytics trackers.", nextLabel: "Back to Home →" },
-    terms: { what: "Pre-launch terms clarifying honest development statuses and waitlists.", who: "All site visitors.", example: "No pre-orders or binding contracts exist before launch.", nextLabel: "Back to Home →" },
-    disclosure: { what: "Defensive-only vulnerability reporting policy for UniEraX & Q-Safe.", who: "Security researchers.", example: "Report findings privately via zeshanzahid202@gmail.com.", nextLabel: "Open Contact Form →", nextPage: "contact" },
-    accessibility: { what: "WCAG contrast, keyboard focus, reduced motion and mobile responsiveness rules.", who: "All site visitors.", example: "Every interactive control meets >= 44px touch targets.", nextLabel: "Back to Home →" },
-    contribution: { what: "Defensive scientific review standards for Q-Safe proposals and code.", who: "Prospective research contributors.", example: "Empirical code results include reproducible seeds and scope.", nextLabel: "Open Contact Form →", nextPage: "contact" },
+  const audienceByPage: Partial<Record<PageKey, string>> = {
+    strategy: "Architects, technical partners and engineers evaluating platform planning.",
+    brain: "Systems builders reviewing zero-external-API local AI principles.",
+    services: "Businesses needing verified full-stack, AI, ERP or technical SEO delivery today.",
+    solutions: "Operations heads in retail, pharmacies, agencies, logistics and manufacturing.",
+    developers: "Developers preparing for future Business OS, OneCity and Trust Shield SDKs.",
+    resources: "Visitors jumping straight to specifications, Q-Safe labs or founder contact.",
+    downloads: "Teams reviewing product scopes offline as clean Markdown specifications.",
+    hub: "Users wanting one unified pre-launch status board across all six platforms.",
   };
 
-  const shell = (kicker: string, sub: string | undefined, children: ReactNode) => (
+  const shell = (
+    kicker: string,
+    sub: string | undefined,
+    children: ReactNode,
+    guide?: ReactNode,
+  ) => (
     <PageShell
       kicker={kicker}
       title={PAGE_TITLES[page]}
       sub={sub}
-      refGuide={refByPage[page]}
+      audienceHint={audienceByPage[page]}
+      guide={guide}
       onHome={onHome}
       onPage={onPage}
       onSection={onSection}
@@ -1681,15 +1339,23 @@ export function PageView({
       return shell(
         "Strategy & Engineering Blueprint",
         "High-level blueprint overview and downloads — planning scope, honestly labelled.",
-        <Suspense fallback={<div className="glass rounded-2xl p-8 text-center body-copy">Loading Strategy Blueprint…</div>}>
+        <Suspense fallback={<PageSkeleton label="Strategy Blueprint" />}>
           <StrategyPage onPage={onPage} />
         </Suspense>,
+        <SectionReference
+          label="Strategy Orientation"
+          what="Complete ecosystem strategy, local-first AI core and 7-gate roadmap."
+          who="Architects and partners reviewing platform planning."
+          example="10 shared modules (Identity, Sync, Observability) powering all six products."
+          nextLabel="View Brain Blueprint →"
+          onAction={() => onPage("brain")}
+        />,
       );
     case "brain":
       return shell(
         "Brain Blueprint",
         "AIX-650 local AI brain research specifications — proposed architecture, honestly labelled.",
-        <Suspense fallback={<div className="glass rounded-2xl p-8 text-center body-copy">Loading Brain Blueprint…</div>}>
+        <Suspense fallback={<PageSkeleton label="Brain Blueprint" />}>
           <BrainPage />
         </Suspense>,
       );
@@ -1703,29 +1369,11 @@ export function PageView({
           }}
         />,
       );
-    case "research":
-      return shell(
-        "Research — Private",
-        "UniEraX research is the founder's private work. Nothing about it is published on the public website.",
-        <ResearchPage onOpenResearcher={onOpenResearcher} />,
-      );
     case "developers":
       return shell(
         "Developers",
         "The API families the ecosystem is being designed around.",
         <DevelopersPage />,
-      );
-    case "pricing":
-      return shell(
-        "Pricing",
-        "Every UniEraX product is in development. Pricing is announced at launch — this page will carry real prices only when real products stand behind them.",
-        <PricingPage products={products} onOpenProduct={onOpenProduct} />,
-      );
-    case "about":
-      return shell(
-        "About",
-        "UniEraX is one founder's future company: a premium, affordable technology ecosystem — presented with its statuses labelled and its plans named as plans.",
-        <AboutPage onSection={onSection} />,
       );
     case "resources":
       return shell(
@@ -1733,90 +1381,21 @@ export function PageView({
         "Everything public that UniEraX has published — blueprints, panels and proposals, each labelled for what it is.",
         <ResourcesPage onPage={onPage} onOpenResearcher={onOpenResearcher} />,
       );
-    case "qsafe":
-      return shell(
-        "Q-Safe · In Development",
-        "UniEraX's quantum-safe security initiative — launching January 2027. Public educational overview and interactive sandboxes are below; private research fields, collaborators, and blueprints remain behind the founder passcode.",
-        <div className="space-y-10">
-          {PRODUCT_IMAGES["q-safe"] ? (
-            <div className="glass overflow-hidden rounded-3xl">
-              <ResponsiveImg
-                src={PRODUCT_IMAGES["q-safe"]}
-                alt="Q-Safe — quantum shield visual: a glass shield of lattice light over a dark core"
-                className="h-56 w-full object-cover sm:h-72"
-              />
-            </div>
-          ) : null}
-          <QSafePublicLaunch onContact={() => onPage("contact")} />
-          <QSafePublicSections onContact={() => onPage("contact")} />
-          <Suspense
-            fallback={
-              <div className="glass mt-8 rounded-2xl p-8 text-center body-copy">
-                Loading Q-Safe educational laboratories…
-              </div>
-            }
-          >
-            <QSafeLabsHub />
-          </Suspense>
-        </div>,
-      );
     case "services":
       return shell(
         "All 20 Services",
         "AI automation, custom software, business ERPs, SEO, marketing, and graphic design — filter by category or open any card to see what's included.",
-        <Suspense fallback={<div className="glass rounded-2xl p-8 text-center body-copy">Loading full services catalog…</div>}>
+        <Suspense fallback={<PageSkeleton label="Services Catalog" />}>
           <ServicesSection onContact={() => onPage("contact")} />
         </Suspense>,
-      );
-    case "careers":
-      return shell(
-        "Careers · UniEraX",
-        "Hiring at UniEraX is opening soon — honest status only, with zero invented roles or fake listings.",
-        <CareersPage
-          onContact={() => onPage("contact")}
-          onWaitlist={() => onSection("waitlist")}
+        <SectionReference
+          label="Services Guide"
+          what="20 client delivery services active today with single-quote scoping."
+          who="Businesses needing web, AI, ERP or 20-point SEO delivery."
+          example="Scoped pharmacy ERP & POS setup or technical SEO audit directly with Zeshan Zahid."
+          nextLabel="Request a quote via Contact Form →"
+          onAction={() => onPage("contact")}
         />,
-      );
-    case "contact":
-      return shell(
-        "Contact",
-        "One form for everything — a project, a service, a partnership, a research question or a hiring inquiry. This is the only contact form on the UniEraX website; every other Contact link on the site brings you here, and every message is emailed directly to the founder at zeshanzahid202@gmail.com and saved in his admin panel.",
-        <div className="grid items-start gap-6 lg:grid-cols-2">
-          <div className="space-y-3 body-copy">
-            <p>
-              Email:{" "}
-              <a href={`mailto:${FOUNDER.email}`} className="font-bold text-[#ffc300] underline decoration-[rgba(255,195,0,0.4)] underline-offset-4">
-                {FOUNDER.email}
-              </a>
-            </p>
-            <p>
-              LinkedIn:{" "}
-              <a href={FOUNDER.linkedin} target="_blank" rel="noreferrer" className="font-bold text-[#ffc300] underline decoration-[rgba(255,195,0,0.4)] underline-offset-4">
-                {FOUNDER.name} on LinkedIn
-              </a>{" "}
-              — the founder's verified profile.
-            </p>
-            <p>
-              Portfolio:{" "}
-              <a href={FOUNDER.portfolio} target="_blank" rel="noreferrer" className="font-bold text-[#ffc300] underline decoration-[rgba(255,195,0,0.4)] underline-offset-4">
-                Zeshan's portfolio
-              </a>
-            </p>
-            <p>{FOUNDER.location}</p>
-            <p className="text-sm">
-              Only verified links are shown here — the founder's own
-              LinkedIn, portfolio and email. No other social account is
-              linked until the founder verifies it himself.
-            </p>
-          </div>
-          <ContactForm />
-        </div>,
-      );
-    case "team":
-      return shell(
-        "Team Panel",
-        "UniEraX is founder-led today: one sun at the centre, divisions on their orbits, and real members added from the admin panel as they join — never invented.",
-        <TeamSection />,
       );
     case "downloads":
       return shell("Downloads", undefined, <DownloadsPage />);
@@ -1830,7 +1409,7 @@ export function PageView({
       return shell(
         policy?.kicker ?? "Governance",
         undefined,
-        <PolicyPage page={page} />,
+        <PolicyPage page={page} onPage={onPage} />,
       );
   }
 }

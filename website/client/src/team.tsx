@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
-import { FOUNDER, founderImg, type TeamMember } from "./shared";
+import { FOUNDER, UniEraXLogo, founderImg, useInView, type TeamMember } from "./shared";
 import { Tilt } from "./tilt";
 
 const DIVISIONS = [
@@ -57,7 +57,8 @@ function ringPositions(count: number, radiusPct: number, offsetDeg: number) {
   });
 }
 
-export function TeamSection() {
+export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean }) {
+  const { ref: orbitRef, inView: orbitInView } = useInView<HTMLDivElement>();
   const teamQuery = useQuery({
     queryKey: ["team"],
     queryFn: () => api.listTeam({}),
@@ -121,15 +122,18 @@ export function TeamSection() {
           One sun. Every orbit earned.
         </h2>
         <p className="body-copy mt-3">
-          UniEraX is founder-led: Zeshan is the sun at the centre, and every
-          division orbits him. Tap any circle — a member opens with full
-          detail; a dashed orbit is a division waiting for its first member.
+          UniEraX is founder-led: Zeshan Zahid anchors every division today
+          while automated workflows support delivery. Select any orbit to
+          inspect a division or verified team member.
         </p>
       </div>
 
       <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
-        {/* Solar stage */}
-        <div className="relative mx-auto aspect-square w-full max-w-[560px]">
+        {/* Solar stage (orbit animations pause when off-screen) */}
+        <div
+          ref={orbitRef}
+          className={`relative mx-auto aspect-square w-full max-w-[560px] ${orbitInView ? "in-view" : ""}`}
+        >
           {/* rays */}
           <svg
             viewBox="0 0 100 100"
@@ -165,17 +169,21 @@ export function TeamSection() {
             onClick={() => setSelection({ kind: "member", member: founder })}
             aria-label={`View ${founder.name}, ${founder.role}`}
             aria-pressed={isSelected({ kind: "member", member: founder })}
-            className="sun-core absolute top-1/2 left-1/2 z-10 w-[27%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-4 border-[#ffc300] transition hover:scale-[1.04]"
+            className="sun-core absolute top-1/2 left-1/2 z-10 flex aspect-square w-[27%] -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-[#d4af37] bg-[#0b0e14] transition hover:scale-[1.04]"
           >
-            <img
-              src={founderImg}
-              alt={`${FOUNDER.name} — founder of UniEraX`}
-              width={200}
-              height={200}
-              loading="lazy"
-              decoding="async"
-              className="aspect-square w-full object-cover"
-            />
+            {showSunPhoto ? (
+              <img
+                src={founderImg}
+                alt={`${FOUNDER.name} — founder of UniEraX`}
+                width={200}
+                height={200}
+                loading="lazy"
+                decoding="async"
+                className="aspect-square w-full object-cover"
+              />
+            ) : (
+              <UniEraXLogo size={64} />
+            )}
           </button>
           <p className="font-display pointer-events-none absolute top-[66%] left-1/2 z-10 -translate-x-1/2 text-center text-xs font-bold whitespace-nowrap text-[#ffc300]">
             {founder.name}
@@ -193,14 +201,14 @@ export function TeamSection() {
                 aria-label={
                   member
                     ? `View ${member.name}, ${member.role}`
-                    : `Open orbit — ${n.label}, no member yet`
+                    : `Founder-led division — ${n.label}`
                 }
                 aria-pressed={active}
                 className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition hover:scale-110 ${
                   member
                     ? "font-display border-2 bg-[#171512] text-sm font-bold text-[#ffc300]"
-                    : "border-2 border-dashed bg-[rgba(10,10,10,0.75)] text-lg text-[var(--dim)]"
-                } ${active ? "scale-110 border-[#ffc300] shadow-[0_0_34px_rgba(255,195,0,0.45)]" : "border-[rgba(255,195,0,0.4)]"}`}
+                    : "border-2 border-dashed bg-[#131820] text-lg text-[#FFFFFF]"
+                } ${active ? "scale-110 border-[#ffc300] shadow-[0_0_34px_rgba(255,195,0,0.45)]" : "border-[rgba(212,175,55,0.55)]"}`}
                 style={{
                   left: `${n.pos.x}%`,
                   top: `${n.pos.y}%`,
@@ -209,64 +217,42 @@ export function TeamSection() {
                 }}
               >
                 {member ? (
-                  member.is_founder ? (
-                    <img
-                      src={founderImg}
-                      alt=""
-                      width={200}
-                      height={200}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full rounded-full object-cover"
-                    />
-                  ) : (
-                    initials(member.name)
-                  )
+                  initials(member.name)
                 ) : (
-                  <span aria-hidden>+</span>
+                  <span aria-hidden className="font-mono text-xs font-bold text-[#e5c453]">
+                    {n.label.replace("UniEraX ", "").slice(0, 3).toUpperCase()}
+                  </span>
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* Detail panel */}
+        {/* Detail panel (Warm off-white light panel for contrast) */}
         <Tilt max={4} className="rounded-[28px]">
-          <div className="glass-gold pop-in rounded-[28px] p-6 sm:p-8" key={selectedMember ? selectedMember.id : selection.kind === "orbit" ? selection.division : "none"}>
+          <div className="warm-panel pop-in rounded-[28px] p-6 sm:p-8" key={selectedMember ? selectedMember.id : selection.kind === "orbit" ? selection.division : "none"}>
             {selectedMember ? (
               <div>
                 <div className="flex items-center gap-4">
-                  {selectedMember.is_founder ? (
-                    <img
-                      src={founderImg}
-                      alt={`${selectedMember.name}`}
-                      width={200}
-                      height={200}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-20 w-20 rounded-full border-2 border-[#ffc300] object-cover shadow-[0_0_36px_rgba(255,195,0,0.35)]"
-                    />
-                  ) : (
-                    <span className="font-display flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#ffc300] bg-[#171512] text-xl font-bold text-[#ffc300]">
-                      {initials(selectedMember.name)}
-                    </span>
-                  )}
+                  <span className="font-display flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#d4af37] bg-[#0d121b] text-xl font-bold text-[#e5c453] shadow-[0_0_24px_rgba(212,175,55,0.22)]">
+                    {selectedMember.is_founder ? <UniEraXLogo size={42} /> : initials(selectedMember.name)}
+                  </span>
                   <div>
-                    <h3 className="font-display text-xl font-bold">
+                    <h3 className="font-display text-xl font-bold text-[#10151D]">
                       {selectedMember.name}
                     </h3>
-                    <p className="mt-0.5 font-semibold text-[#ffc300]">
+                    <p className="mt-0.5 font-semibold text-[#8A6500]">
                       {selectedMember.role}
                     </p>
                   </div>
                 </div>
                 {selectedMember.division ? (
-                  <span className="mt-4 inline-block rounded-full border border-[rgba(255,195,0,0.35)] bg-[rgba(255,195,0,0.07)] px-3.5 py-1.5 text-xs font-bold">
+                  <span className="mt-4 inline-block rounded-full border border-[rgba(16,21,29,0.2)] bg-white px-3.5 py-1.5 text-xs font-bold text-[#10151D]">
                     {selectedMember.division}
                   </span>
                 ) : null}
                 {selectedMember.bio ? (
-                  <p className="body-copy mt-4">
+                  <p className="mt-4 text-base leading-[1.65] text-[#2A3340]">
                     {selectedMember.bio}
                   </p>
                 ) : null}
@@ -293,18 +279,17 @@ export function TeamSection() {
               </div>
             ) : selection.kind === "orbit" ? (
               <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-[#e5c453] uppercase">
-                  Open Orbit
+                <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+                  Founder-Led Division
                 </p>
-                <h3 className="font-display mt-2 text-xl font-bold">
+                <h3 className="font-display mt-2 text-xl font-bold text-[#10151D]">
                   {selection.division}
                 </h3>
-                <p className="body-copy mt-3">
-                  This division has no separate team member yet — the founder
-                  leads it personally today, with automation doing the heavy
-                  lifting. When a real member joins, they are added from the
-                  admin panel and appear on this orbit with their photo and
-                  full detail. No placeholder people, ever.
+                <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
+                  Led directly by founder {FOUNDER.name} during Phase 1 build
+                  gates, supported by structured internal workflows. Division
+                  specialists are added only after Gate F validation and real
+                  hiring — zero placeholder profiles.
                 </p>
                 <a href="#contact" className="btn-gold mt-5 inline-flex items-center rounded-xl px-5 py-2.5 text-sm">
                   Work with UniEraX
@@ -314,6 +299,33 @@ export function TeamSection() {
           </div>
         </Tilt>
       </div>
+
+      {/* Light panel #2: Verified division ownership summary */}
+      {showSunPhoto ? (
+        <div className="arctic-panel mt-10 rounded-[28px] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold tracking-[0.18em] text-[#334155] uppercase">
+                Verified Structure · Zero Placeholder Profiles
+              </p>
+              <h3 className="font-display mt-1.5 text-xl font-bold text-[#10151D]">
+                Eight UniEraX Divisions — Anchored by the Founder
+              </h3>
+            </div>
+            <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white px-4 py-1.5 text-xs font-bold text-[#10151D]">
+              1 Verified Founder · {others.length} Additional Members
+            </span>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {DIVISIONS.map((divName) => (
+              <div key={divName} className="arctic-subcard rounded-2xl p-4">
+                <p className="font-display text-sm font-bold text-[#10151D]">{divName}</p>
+                <p className="mt-1 text-sm text-[#334155]">Led by {FOUNDER.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

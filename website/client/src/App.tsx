@@ -2,7 +2,8 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { SiteFooter, SiteHeader, SiteView } from "./site";
-import type { PageKey } from "./home-blocks";
+import { PageSkeleton, type PageKey } from "./home-blocks";
+import { DIRECT_PAGE_KEYS, DirectPageView, NotFoundPage } from "./direct-pages";
 import { PRODUCT_IMAGES, heroImg, type Product } from "./shared";
 import { applyDocumentSeo, parseRoutePath, resolveSeoConfig } from "./seo";
 
@@ -210,29 +211,58 @@ export function App() {
   );
   const [page, setPage] = useState<PageKey | null>(initialRoute.page);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialRoute.productSlug);
+  const [notFound, setNotFound] = useState<boolean>(initialRoute.notFound);
+  const [currentPath, setCurrentPath] = useState<string>(
+    typeof window !== "undefined" ? window.location.pathname : "/",
+  );
   const [sectionRequest, setSectionRequest] = useState<{ id: string; n: number } | null>(null);
   const [mountBg, setMountBg] = useState(false);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setMountBg(true), 1500);
-    return () => window.clearTimeout(t);
+    let done = false;
+    const activate = () => {
+      if (done) return;
+      done = true;
+      setMountBg(true);
+      cleanup();
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", activate);
+      window.removeEventListener("scroll", activate);
+      window.removeEventListener("keydown", activate);
+      window.clearTimeout(t);
+    };
+    window.addEventListener("pointerdown", activate, { passive: true, once: true });
+    window.addEventListener("scroll", activate, { passive: true, once: true });
+    window.addEventListener("keydown", activate, { passive: true, once: true });
+    const t = window.setTimeout(activate, 3500);
+    return cleanup;
   }, []);
 
   useEffect(() => {
-    const cfg = resolveSeoConfig({ view, page, productSlug: selectedSlug });
+    const cfg = resolveSeoConfig({
+      view,
+      page,
+      productSlug: selectedSlug,
+      notFound,
+      pathname: currentPath,
+    });
     const imgAsset =
       selectedSlug && PRODUCT_IMAGES[selectedSlug]
         ? PRODUCT_IMAGES[selectedSlug]
         : heroImg;
     applyDocumentSeo(cfg, imgAsset);
-  }, [view, page, selectedSlug]);
+  }, [view, page, selectedSlug, notFound, currentPath]);
 
   useEffect(() => {
     const onPop = () => {
-      const parsed = parseRoutePath(window.location.pathname);
+      const pathname = window.location.pathname;
+      const parsed = parseRoutePath(pathname);
       setView("site");
       setPage(parsed.page);
       setSelectedSlug(parsed.productSlug);
+      setNotFound(parsed.notFound);
+      setCurrentPath(pathname);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -260,6 +290,7 @@ export function App() {
     setView("admin");
     setPage(null);
     setSelectedSlug(null);
+    setNotFound(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -267,6 +298,7 @@ export function App() {
     setView("bots");
     setPage(null);
     setSelectedSlug(null);
+    setNotFound(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -289,6 +321,7 @@ export function App() {
     setView("researcher");
     setPage(null);
     setSelectedSlug(null);
+    setNotFound(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -296,6 +329,7 @@ export function App() {
     setView("site");
     setPage(null);
     setSelectedSlug(p.slug);
+    setNotFound(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -303,6 +337,7 @@ export function App() {
     setView("site");
     setPage(p);
     setSelectedSlug(null);
+    setNotFound(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -310,6 +345,7 @@ export function App() {
     setView("site");
     setPage(null);
     setSelectedSlug(null);
+    setNotFound(false);
     setSectionRequest({ id: "top", n: Date.now() });
     window.scrollTo({ top: 0 });
   }
@@ -319,10 +355,11 @@ export function App() {
      have mounted — one calm jump, no staggered cascade. */
   const openSection = useCallback(
     (id: string) => {
-      const needsHome = page !== null || selectedSlug !== null || view !== "site";
+      const needsHome = page !== null || selectedSlug !== null || view !== "site" || notFound;
       setView("site");
       setPage(null);
       setSelectedSlug(null);
+      setNotFound(false);
       // The home page is paged into views: SiteView switches to the view
       // that owns this section, then scrolls to it.
       setSectionRequest({ id, n: Date.now() });
@@ -337,7 +374,7 @@ export function App() {
         scroll();
       }
     },
-    [page, selectedSlug, view],
+    [page, selectedSlug, view, notFound],
   );
 
   /* Plain hash anchors inside page content (hero CTAs, service cards,
@@ -377,13 +414,7 @@ export function App() {
         <Suspense fallback={null}>
           <ThreeBackground />
         </Suspense>
-        <Suspense
-          fallback={
-            <main className="mx-auto max-w-6xl px-4 py-20 text-center">
-              <p className="text-sm text-[var(--dim)]">Opening Admin Panel…</p>
-            </main>
-          }
-        >
+        <Suspense fallback={<PageSkeleton label="Admin Panel" />}>
           <AdminView
             onExit={() => setView("site")}
             onOpenBots={openBots}
@@ -402,13 +433,7 @@ export function App() {
         <Suspense fallback={null}>
           <ThreeBackground />
         </Suspense>
-        <Suspense
-          fallback={
-            <main className="mx-auto max-w-6xl px-4 py-20 text-center">
-              <p className="text-sm text-[var(--dim)]">Opening Bots Workspace…</p>
-            </main>
-          }
-        >
+        <Suspense fallback={<PageSkeleton label="Bots Workspace" />}>
           <BotsWorkspace onExit={() => setView("site")} onAdmin={openAdmin} />
         </Suspense>
         {sharedFooter}
@@ -422,13 +447,7 @@ export function App() {
         <Suspense fallback={null}>
           <ThreeBackground />
         </Suspense>
-        <Suspense
-          fallback={
-            <main className="mx-auto max-w-6xl px-4 py-20 text-center">
-              <p className="text-sm text-[var(--dim)]">Opening the private panel…</p>
-            </main>
-          }
-        >
+        <Suspense fallback={<PageSkeleton label="Researcher Panel" />}>
           <ResearcherPanel
             products={products}
             onExit={() => setView("site")}
@@ -457,13 +476,14 @@ export function App() {
         onSection={openSection}
         onHome={openHome}
       />
-      {products.length === 0 && productsQuery.isPending ? (
-        <main className="mx-auto max-w-6xl px-4 py-16 text-center">
-          <p className="font-display text-lg font-bold">
-            Uni<span className="text-[#ffc300]">EraX</span>
-          </p>
-          <p className="mt-3 text-sm text-[var(--dim)]">Loading the ecosystem…</p>
-        </main>
+      {notFound ? (
+        <NotFoundPage
+          pathname={currentPath}
+          onHome={openHome}
+          onPage={openPage}
+        />
+      ) : products.length === 0 && productsQuery.isPending ? (
+        <PageSkeleton label="UniEraX" />
       ) : products.length === 0 && productsQuery.error ? (
         <main className="mx-auto max-w-6xl px-4 py-20 text-center">
           <p className="font-display text-lg font-bold">The ecosystem hit a snag</p>
@@ -478,14 +498,18 @@ export function App() {
             Try again
           </button>
         </main>
+      ) : page && DIRECT_PAGE_KEYS.has(page) ? (
+        <DirectPageView
+          page={page}
+          products={products}
+          onHome={openHome}
+          onPage={openPage}
+          onSection={openSection}
+          onOpenProduct={openProduct}
+          onOpenResearcher={openResearcher}
+        />
       ) : page ? (
-        <Suspense
-          fallback={
-            <main className="mx-auto max-w-6xl px-4 py-20 text-center">
-              <p className="text-sm text-[var(--dim)]">Loading page…</p>
-            </main>
-          }
-        >
+        <Suspense fallback={<PageSkeleton label={page} />}>
           <PageView
             page={page}
             products={products}

@@ -19,7 +19,7 @@ export type SeoConfig = {
 const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
   qsafe: {
     path: "/qsafe",
-    title: "Q-Safe Research — Post-Quantum Security Initiative (Jan 2027)",
+    title: "Q-Safe Research — Post-Quantum Initiative (Jan 2027)",
     description:
       "Explore Q-Safe Research, UniEraX's independent defensive post-quantum cryptography initiative targeting January 2027, with interactive educational labs.",
     isFaq: true,
@@ -103,7 +103,7 @@ const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
       "Reach UniEraX founder Zeshan Zahid through the site's single verified contact form for custom development, partnerships, product waitlists or hiring.",
   },
   research: {
-    path: "/research",
+    path: "/research-private",
     title: "UniEraX Private Research — Founder Passcode Protected Portal",
     description:
       "UniEraX Q-Safe internal studies, collaborator rosters and findings stay strictly private behind the founder passcode and never appear publicly.",
@@ -152,12 +152,23 @@ export function resolveSeoConfig(opts: {
   view: "site" | "admin" | "researcher" | "bots";
   page: PageKey | null;
   productSlug: string | null;
+  notFound?: boolean;
+  pathname?: string;
 }): SeoConfig {
   if (opts.view !== "site") {
     return {
       path: `/${opts.view}`,
       title: `UniEraX ${opts.view.charAt(0).toUpperCase() + opts.view.slice(1)} Workspace — Founder Only`,
       description: "Private passcode-protected UniEraX founder management console.",
+      noindex: true,
+    };
+  }
+  if (opts.notFound) {
+    return {
+      path: opts.pathname || "/404",
+      title: "Page Not Found — UniEraX Technology Ecosystem",
+      description:
+        "The requested page could not be found on UniEraX. Explore the six software platforms, Q-Safe research, services or contact the founder.",
       noindex: true,
     };
   }
@@ -179,21 +190,32 @@ export function resolveSeoConfig(opts: {
 export function parseRoutePath(pathname: string): {
   page: PageKey | null;
   productSlug: string | null;
+  notFound: boolean;
 } {
   const clean = pathname.replace(/\/+$/, "") || "/";
+  if (clean === "/") {
+    return { page: null, productSlug: null, notFound: false };
+  }
+  if (clean === "/research" || clean === "/research-private") {
+    return { page: "research", productSlug: null, notFound: false };
+  }
+  if (clean === "/responsible-disclosure") {
+    return { page: "disclosure", productSlug: null, notFound: false };
+  }
   if (clean.startsWith("/products/")) {
     const slug = clean.slice("/products/".length);
     if (SIX_PRODUCTS_SPEC[slug]) {
-      return { page: null, productSlug: slug };
+      return { page: null, productSlug: slug, notFound: false };
     }
+    return { page: null, productSlug: null, notFound: true };
   }
   const entries = Object.entries(PAGE_SEO) as Array<[PageKey, { path: string }]>;
   for (const [k, v] of entries) {
     if (v.path === clean) {
-      return { page: k, productSlug: null };
+      return { page: k, productSlug: null, notFound: false };
     }
   }
-  return { page: null, productSlug: null };
+  return { page: null, productSlug: null, notFound: true };
 }
 
 function upsertMeta(attr: "name" | "property", key: string, value: string) {
@@ -242,7 +264,7 @@ export function applyDocumentSeo(cfg: SeoConfig, ogImageAbsPath?: string) {
     ? ogImageAbsPath.startsWith("http")
       ? ogImageAbsPath
       : `${SITE_BASE_URL}${ogImageAbsPath}`
-    : `${SITE_BASE_URL}/favicon.svg`;
+    : `${SITE_BASE_URL}/assets/og-unierax.webp`;
 
   upsertMeta("name", "description", cfg.description);
   upsertMeta("name", "robots", cfg.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
@@ -259,9 +281,10 @@ export function applyDocumentSeo(cfg: SeoConfig, ogImageAbsPath?: string) {
   upsertMeta("name", "twitter:description", cfg.description);
   upsertMeta("name", "twitter:image", ogImg);
 
-  // Sync browser URL without reload for clean crawlable paths
+  // Sync browser URL without reload for clean crawlable paths (including /research-private)
   try {
-    if (window.location.pathname !== cfg.path && !cfg.noindex) {
+    const isPrivateResearch = cfg.path === "/research-private";
+    if (window.location.pathname !== cfg.path && (!cfg.noindex || isPrivateResearch)) {
       window.history.replaceState(null, "", cfg.path);
     }
   } catch {

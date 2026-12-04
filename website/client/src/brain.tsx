@@ -363,48 +363,54 @@ export function BrainPage() {
         </nav>
       </div>
 
-      {/* 1 · Locked decisions */}
-      <section id="bb-decisions" className="scroll-mt-28" aria-label="Locked decisions">
-        <Head kicker="01 · Locked decisions" title="The stack the research settled on">
-          <p>
+      {/* 1 · Locked decisions (Arctic White LIGHT panel #1 + white table rows) */}
+      <section id="bb-decisions" className="arctic-panel scroll-mt-28 rounded-[28px] p-7 sm:p-10" aria-label="Locked decisions">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold tracking-[0.18em] text-[#0e7490] uppercase">
+            01 · Locked decisions · Research Proposed
+          </p>
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            The stack the research settled on
+          </h2>
+          <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
             Six decisions came out of the research locked. Each one keeps the
-            brain local, licence-clean and inside UniEraX's own code — the
+            brain local, licence-clean and inside UniEraX&apos;s own code — the
             model, the memory, the queue, the routing, the voice and the
             Q-Safe starting point.
           </p>
-        </Head>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        </div>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {DECISIONS.map((d) => (
-            <article key={d.title} className="glass rounded-2xl p-5">
-              <h3 className="font-display text-sm font-bold text-[var(--signature)]">{d.title}</h3>
-              <p className="mt-2 body-copy">{d.body}</p>
+            <article key={d.title} className="arctic-subcard rounded-2xl p-5">
+              <h3 className="font-display text-base font-bold text-[#0e7490]">{d.title}</h3>
+              <p className="mt-2 text-base leading-[1.6] text-[#2A3340]">{d.body}</p>
             </article>
           ))}
         </div>
 
-        <h3 className="font-display mt-10 text-lg font-bold">Model options (from G1)</h3>
-        <p className="mt-2 max-w-3xl body-copy">
+        <h3 className="font-display mt-10 text-lg font-bold text-[#10151D]">Model options (from G1)</h3>
+        <p className="mt-2 max-w-3xl text-base text-[#2A3340]">
           The candidate local models the research compared. These are
           publisher figures — on-device benchmarks have not been run yet, and
           which of these is realistic depends on the hardware question below.
         </p>
-        <div className="glass mt-5 overflow-x-auto rounded-2xl">
-          <table className="w-full min-w-[560px] text-left text-sm">
+        <div className="arctic-subcard mt-5 overflow-x-auto rounded-2xl">
+          <table className="w-full min-w-[560px] text-left text-base">
             <thead>
-              <tr className="border-b border-[rgba(255,255,255,0.09)] text-[var(--dim)]">
-                <th scope="col" className="px-5 py-3 font-bold">Model family</th>
-                <th scope="col" className="px-5 py-3 font-bold">Sizes</th>
-                <th scope="col" className="px-5 py-3 font-bold">Licence</th>
-                <th scope="col" className="px-5 py-3 font-bold">Download</th>
+              <tr className="border-b border-[rgba(16,21,29,0.12)] bg-[#F8FAFC] text-[#334155]">
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Model family</th>
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Sizes</th>
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Licence</th>
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Download</th>
               </tr>
             </thead>
             <tbody>
               {MODEL_OPTIONS.map((m) => (
-                <tr key={m.family} className="border-b border-[rgba(255,255,255,0.05)] last:border-0">
-                  <td className="px-5 py-3 font-bold text-[var(--text)]">{m.family}</td>
-                  <td className="px-5 py-3 text-[var(--dim)]">{m.sizes}</td>
-                  <td className="px-5 py-3 text-[var(--dim)]">{m.license}</td>
-                  <td className="px-5 py-3 text-[var(--dim)]">{m.download}</td>
+                <tr key={m.family} className="border-b border-[rgba(16,21,29,0.08)] last:border-0">
+                  <td className="px-5 py-3.5 font-bold text-[#10151D]">{m.family}</td>
+                  <td className="px-5 py-3.5 text-[#2A3340]">{m.sizes}</td>
+                  <td className="px-5 py-3.5 text-[#2A3340]">{m.license}</td>
+                  <td className="px-5 py-3.5 text-[#2A3340]">{m.download}</td>
                 </tr>
               ))}
             </tbody>
@@ -552,59 +558,65 @@ export function BrainPage() {
         </div>
       </section>
 
-      {/* 5 · Full shortlist */}
-      <section id="bb-shortlist" className="scroll-mt-28" aria-label="Full fifteen-repository shortlist">
-        <Head kicker="04 · Study list — full" title="All 15 repositories, 7 categories">
-          <p>
+      {/* 5 · Full shortlist (Warm off-white LIGHT panel #2 + white table rows) */}
+      <section id="bb-shortlist" className="warm-panel scroll-mt-28 rounded-[28px] p-7 sm:p-10" aria-label="Full fifteen-repository shortlist">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold tracking-[0.18em] text-[#8A6500] uppercase">
+            04 · Study list — full · Research Proposed
+          </p>
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            All 15 repositories, 7 categories
+          </h2>
+          <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
             The complete shortlist across orchestration, local LLM serving,
             memory/knowledge, tool use, voice, task queues and evaluation —
             each scored on architectural relevance, local-first fit, licensing
             and documentation, not popularity.
           </p>
-        </Head>
-        <div className="glass mt-7 overflow-x-auto rounded-2xl">
-          <table className="w-full min-w-[620px] text-left text-sm">
+        </div>
+        <div className="warm-subcard mt-7 overflow-x-auto rounded-2xl">
+          <table className="w-full min-w-[620px] text-left text-base">
             <thead>
-              <tr className="border-b border-[rgba(255,255,255,0.09)] text-[var(--dim)]">
-                <th scope="col" className="px-5 py-3 font-bold">Repository</th>
-                <th scope="col" className="px-5 py-3 font-bold">Category</th>
-                <th scope="col" className="px-5 py-3 font-bold">Licence</th>
-                <th scope="col" className="px-5 py-3 font-bold">Score</th>
+              <tr className="border-b border-[rgba(16,21,29,0.12)] bg-[#F8FAFC] text-[#334155]">
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Repository</th>
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Category</th>
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Licence</th>
+                <th scope="col" className="px-5 py-3.5 text-sm font-bold">Score</th>
               </tr>
             </thead>
             <tbody>
               {SHORTLIST.map((r) => (
-                <tr key={r.name} className="border-b border-[rgba(255,255,255,0.05)] last:border-0">
-                  <td className="px-5 py-3 font-bold text-[var(--text)]">
+                <tr key={r.name} className="border-b border-[rgba(16,21,29,0.08)] last:border-0">
+                  <td className="px-5 py-3.5 font-bold text-[#10151D]">
                     {r.name}
                     {r.note ? (
-                      <span className="ml-2 rounded-full border border-[rgba(255,138,112,0.55)] bg-[rgba(255,110,80,0.08)] px-2 py-0.5 text-xs font-bold tracking-wide text-[#ffab97] uppercase">
+                      <span className="ml-2 rounded-full border border-[#b91c1c] bg-[rgba(220,38,38,0.08)] px-2 py-0.5 text-xs font-bold tracking-wide text-[#991b1b] uppercase">
                         {r.note}
                       </span>
                     ) : null}
                   </td>
-                  <td className="px-5 py-3 text-[var(--dim)]">{r.category}</td>
-                  <td className="px-5 py-3 text-[var(--dim)]">{r.license}</td>
-                  <td className="px-5 py-3 font-bold text-[#e5c453]">{r.score}</td>
+                  <td className="px-5 py-3.5 text-[#2A3340]">{r.category}</td>
+                  <td className="px-5 py-3.5 text-[#2A3340]">{r.license}</td>
+                  <td className="px-5 py-3.5 font-bold text-[#8A6500]">{r.score}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <h3 className="font-display mt-10 text-lg font-bold">What no repository gives us</h3>
-        <p className="mt-2 max-w-3xl body-copy">
+        <h3 className="font-display mt-10 text-lg font-bold text-[#10151D]">What no repository gives us</h3>
+        <p className="mt-2 max-w-3xl text-base text-[#2A3340]">
           No single repository covers the whole UniEraX vision. These ten
           systems UniEraX must build itself — they are the actual intellectual
           property of the AIX-650 ecosystem:
         </p>
-        <ol className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {OWN_BUILD.map((o, i) => (
-            <li key={o} className="glass flex items-center gap-3 rounded-xl px-4 py-3">
-              <span className="mono-label text-xs font-bold text-[var(--signature)]">
+            <li key={o} className="warm-subcard flex items-center gap-3 rounded-xl px-4 py-3">
+              <span className="font-mono text-xs font-bold text-[#0e7490]">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="text-sm font-bold">{o}</span>
+              <span className="text-[15px] font-bold text-[#10151D]">{o}</span>
             </li>
           ))}
         </ol>
@@ -702,23 +714,29 @@ export function BrainPage() {
         </div>
       </section>
 
-      {/* 9 · Security */}
-      <section id="bb-security" className="scroll-mt-28" aria-label="Security note">
-        <Head kicker="08 · Security (C3)" title="Authority lives in code, not in prompts">
-          <p>
-            The C3 track's rule, briefly: a prompt is not a security boundary.
-            The pilot's authority model is enforced by the system itself.
+      {/* 9 · Security (Arctic White LIGHT panel #3) */}
+      <section id="bb-security" className="arctic-panel scroll-mt-28 rounded-[28px] p-7 sm:p-10" aria-label="Security note">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold tracking-[0.18em] text-[#0e7490] uppercase">
+            08 · Security (C3) · Research Proposed
           </p>
-        </Head>
-        <ul className="mt-7 grid gap-2.5 md:grid-cols-2">
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            Authority lives in code, not in prompts
+          </h2>
+          <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
+            The C3 track&apos;s rule, briefly: a prompt is not a security boundary.
+            The pilot&apos;s authority model is enforced by the system itself.
+          </p>
+        </div>
+        <ul className="mt-7 grid gap-3 md:grid-cols-2">
           {SECURITY.map((s) => (
-            <li key={s} className="glass flex gap-3 rounded-xl px-4 py-3.5">
-              <span aria-hidden className="mt-0.5 text-[var(--signature)]">◆</span>
-              <span className="body-copy">{s}</span>
+            <li key={s} className="arctic-subcard flex gap-3 rounded-xl px-4 py-3.5">
+              <span aria-hidden className="mt-0.5 text-[#0e7490]">◆</span>
+              <span className="text-base text-[#2A3340]">{s}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-center text-sm text-[var(--dim)]">
+        <p className="mt-8 text-center text-sm text-[#334155]">
           Research received 1 December 2026 · Proposed, not built · The brain
           gets built only when the hardware question above is answered and the
           20 registry fixes are applied.

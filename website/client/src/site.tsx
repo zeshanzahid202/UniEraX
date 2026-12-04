@@ -18,11 +18,11 @@ import {
 import { ContactForm } from "./contact";
 import { QSafePublicLaunch, QSafePublicSections, QSafeTeaser } from "./qsafe-public";
 import { TeamSection } from "./team";
-import { SectionReference } from "./reference";
 import { SIX_PRODUCTS_SPEC } from "./products-data";
 import {
   FutureSection,
   GatesRoadmap,
+  PageSkeleton,
   StatusStrip,
   type PageKey,
 } from "./home-blocks";
@@ -205,6 +205,7 @@ const PRIMARY_NAV: Array<{ id?: string; page?: PageKey; label: string }> = [
   { id: "qsafe", label: "Q-Safe" },
   { id: "services", label: "Services" },
   { page: "careers", label: "Careers" },
+  { page: "contact", label: "Contact Us" },
 ];
 
 type DrawerLink =
@@ -279,8 +280,8 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[rgba(244,247,250,0.12)] bg-[rgba(14,19,27,0.88)] pt-safe backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:gap-3">
+      <header className="sticky top-0 z-40 border-b border-[rgba(212,175,55,0.22)] bg-[rgba(8,10,15,0.97)] pt-safe">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <button
             type="button"
             onClick={onHome}
@@ -288,37 +289,32 @@ export function SiteHeader({
             aria-label="UniEraX home"
           >
             <UniEraXLogo size={34} />
-            <span className="font-display hidden text-base font-bold tracking-wide text-white min-[420px]:block">
+            <span className="font-display text-base font-bold tracking-wide text-white">
               Uni<span className="text-[#d4af37]">EraX</span>
             </span>
           </button>
+
           <nav
             aria-label="Primary sections"
-            className="ml-2 hidden items-center gap-0.5 md:flex lg:gap-1"
+            className="hidden items-center gap-1 lg:flex lg:gap-2"
           >
             {PRIMARY_NAV.map((n) => (
               <button
                 key={n.label}
                 type="button"
                 onClick={() => (n.page ? onPage(n.page) : n.id ? onSection(n.id) : undefined)}
-                className="rounded-lg px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-[#cbd5e1] transition hover:text-[#00d9ff] lg:px-3"
+                className="rounded-lg px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-[#e2e8f0] transition hover:text-[#00d9ff] lg:px-3"
               >
                 {n.label}
               </button>
             ))}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onPage("contact")}
-              className="btn-ghost hidden shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-bold md:block lg:px-4"
-            >
-              Contact Us
-            </button>
+
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => onSection("waitlist")}
-              className="btn-gold hidden shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm lg:block"
+              className="btn-gold hidden shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm sm:inline-flex sm:items-center"
             >
               Join Waitlist
             </button>
@@ -327,11 +323,10 @@ export function SiteHeader({
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-label="Open all sections menu"
-              className="btn-ghost flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-bold lg:px-4"
+              className="btn-ghost flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-bold"
             >
               <span aria-hidden className="text-base leading-none text-[#00d9ff]">☰</span>
-              <span className="hidden sm:inline">All Sections</span>
-              <span className="sm:hidden">Menu</span>
+              <span className="sr-only sm:not-sr-only">Menu</span>
             </button>
           </div>
         </div>
@@ -343,7 +338,7 @@ export function SiteHeader({
             type="button"
             aria-label="Close sections menu"
             onClick={() => setOpen(false)}
-            className="drawer-scrim absolute inset-0 h-full w-full bg-[rgba(5,5,5,0.72)] backdrop-blur-sm"
+            className="drawer-scrim absolute inset-0 h-full w-full bg-[rgba(5,5,5,0.82)]"
           />
           <aside className="drawer-panel glass absolute top-0 right-0 flex h-full w-[min(88vw,380px)] flex-col overflow-y-auto border-l border-[rgba(255,195,0,0.25)] bg-[rgba(14,13,11,0.96)] p-5 pb-safe">
             <div className="flex items-center justify-between gap-3">
@@ -407,10 +402,10 @@ export function SiteHeader({
               >
                 Join the Waitlist
               </button>
-              <p className="px-1 pt-1 text-center text-xs leading-relaxed text-[var(--dim)]">
-                Founder admin access — and the private Research Panel —
-                live in the footer, behind the founder passcode. Research
-                is never public on this site.
+              <p className="px-1 pt-1 text-center text-[13px] leading-relaxed text-[#a6b4c6]">
+                Private research fields, collaborator rosters, and founder
+                planning notes remain passcode-gated and never appear on public
+                pages.
               </p>
             </div>
             <p className="mt-auto pt-8 text-xs leading-relaxed text-[var(--dim)]">
@@ -447,20 +442,98 @@ function SectionHeading({
   );
 }
 
-/* ---------------- product views ---------------- */
+const PRODUCT_VISUAL_ALTS: Record<string, string> = {
+  "business-os": "UniEraX Business OS — multi-panel enterprise dashboard showing revenue, CRM pipeline, inventory and invoice approval",
+  "creator-engine": "UniEraX Creator Engine — video production studio with cinema camera, editing timeline, captions and content calendar",
+  onecity: "OneCity by UniEraX — connected city skyline with local shops, delivery routes and map location pins",
+  "aura-safe": "AURA SAFE by UniEraX — personal safety platform showing live location pin, protective aura and trusted guardian beacons",
+  "trade-os": "UniEraX Trade OS — maritime container port, global trade route map and compliance approval dossier",
+  "trust-shield": "UniEraX Trust Shield — safe checkout terminal, fraud-blocked alert and bilingual agreement inspection lens",
+};
 
 function ProductCard({
   product,
   onOpen,
+  featured = false,
 }: {
   product: Product;
   onOpen: (p: Product) => void;
+  featured?: boolean;
 }) {
   const img = PRODUCT_IMAGES[product.image_key];
   const accent = PRODUCT_ACCENTS[product.slug];
   const spec = SIX_PRODUCTS_SPEC[product.slug];
+
+  if (featured) {
+    return (
+      <article className="glass card-lift group overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.1fr_1.15fr]">
+        {img ? (
+          <div className="relative h-56 overflow-hidden sm:h-64 lg:h-full">
+            <ResponsiveImg
+              src={img}
+              alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
+              width={1120}
+              height={630}
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
+              <StatusBadge status={product.status} />
+              <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.88)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
+                Phase 1 Flagship
+              </span>
+            </div>
+          </div>
+        ) : null}
+        <div className="flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#a6b4c6] uppercase">
+              {accent ? (
+                <span
+                  aria-hidden
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ background: accent.color }}
+                />
+              ) : null}
+              {product.category}
+            </p>
+            <h3 className="font-display mt-2 text-2xl font-bold text-white">{product.name}</h3>
+            <p className="mt-1.5 text-base font-semibold text-[#e2e8f0]">{product.tagline}</p>
+            <p className="body-copy mt-3">{product.description}</p>
+            {product.features.length > 0 ? (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {product.features.slice(0, 4).map((f) => (
+                  <span
+                    key={f}
+                    className="rounded-full border border-white/15 bg-[#0d121a] px-3 py-1 text-xs font-semibold text-[#c9d2dd]"
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <span className="text-[13px] font-semibold text-[#a6b4c6]">
+              Waitlist open · Pre-launch
+            </span>
+            <button
+              type="button"
+              onClick={() => onOpen(product)}
+              className="btn-gold rounded-xl px-5 py-2.5 text-sm"
+              aria-label={`Explore ${product.name}`}
+            >
+              Open Business OS →
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <article className="glass group flex h-full flex-col overflow-hidden rounded-3xl">
+    <article className="glass card-lift group flex h-full flex-col overflow-hidden rounded-3xl">
       {accent ? (
         <div
           aria-hidden
@@ -474,13 +547,13 @@ function ProductCard({
         <div className="relative h-44 overflow-hidden sm:h-48">
           <ResponsiveImg
             src={img}
-            alt={`${product.name} — bespoke product visual`}
+            alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
             width={680}
             height={380}
             sizes="(max-width: 768px) 680px, 420px"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(10,10,10,0.78)] to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] via-transparent to-transparent" />
           <div className="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
             {spec?.isPhase2Idea ? (
               <span className="inline-flex items-center rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold text-[#e5c453]">
@@ -493,7 +566,7 @@ function ProductCard({
         </div>
       ) : null}
       <div className="flex flex-1 flex-col p-5">
-        <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#cbd5e1] uppercase">
+        <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#a6b4c6] uppercase">
           {accent ? (
             <span
               aria-hidden
@@ -504,15 +577,13 @@ function ProductCard({
           {product.category}
         </p>
         <h3 className="font-display mt-2 text-xl font-bold text-white">{product.name}</h3>
-        <p className="mt-1.5 text-sm font-semibold text-[#e2e8f0]">{product.tagline}</p>
-        <p className="body-copy mt-2.5 line-clamp-2 text-sm leading-[1.6]">
+        <p className="mt-1.5 text-[15px] font-semibold text-[#e2e8f0]">{product.tagline}</p>
+        <p className="body-copy mt-2.5 line-clamp-2 text-[15px] leading-[1.6]">
           {product.description}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <span className="text-xs font-semibold text-[#cbd5e1]">
-            {product.waitlist_count > 0
-              ? `${product.waitlist_count} waiting`
-              : "Waitlist open"}
+          <span className="text-[13px] font-semibold text-[#a6b4c6]">
+            Waitlist open
           </span>
           <button
             type="button"
@@ -558,7 +629,7 @@ function ProductPage({
             <div className="glass overflow-hidden rounded-3xl">
               <ResponsiveImg
                 src={img}
-                alt={`${product.name} — bespoke product visual`}
+                alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
                 eager
                 className="h-64 w-full object-cover sm:h-80"
               />
@@ -591,11 +662,9 @@ function ProductPage({
                 {PRODUCT_ACCENTS[product.slug]?.label}
               </span>
             ) : null}
-            {product.waitlist_count > 0 ? (
-              <span className="text-xs font-semibold text-[#cbd5e1]">
-                {product.waitlist_count} already waiting
-              </span>
-            ) : null}
+            <span className="text-[13px] font-semibold text-[#a6b4c6]">
+              Waitlist open
+            </span>
           </div>
           <h1 className="font-display mt-3 text-3xl font-bold text-white sm:text-4xl">
             {product.name}
@@ -653,7 +722,7 @@ function ProductPage({
       </div>
 
       {spec ? (
-        <Suspense fallback={<div className="glass mt-10 rounded-2xl p-8 text-center body-copy">Loading {product.name} specification…</div>}>
+        <Suspense fallback={<PageSkeleton label={product.name} />}>
           <ProductDetailSections
             slug={product.slug}
             allProducts={products}
@@ -668,13 +737,7 @@ function ProductPage({
         <div className="mt-12 space-y-10">
           <QSafePublicLaunch onContact={() => onPage("contact")} />
           <QSafePublicSections onContact={() => onPage("contact")} />
-          <Suspense
-            fallback={
-              <div className="glass rounded-2xl p-8 text-center body-copy">
-                Loading Q-Safe educational laboratories…
-              </div>
-            }
-          >
+          <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
             <QSafeLabsHub />
           </Suspense>
         </div>
@@ -690,39 +753,27 @@ const CORE_SERVICE_HIGHLIGHTS = [
     title: "AI Automation & Agents",
     tag: "AI & Automation",
     body: "Custom workflows, support assistants trained on your docs (RAG), and inbox/data automation built with human oversight.",
-    img: SERVICE_IMAGES["service-ai"],
+    img: SERVICE_IMAGES["ai-automation"],
   },
   {
     title: "Web, SaaS & Mobile Apps",
     tag: "Web & Software",
     body: "Fast React / Next.js websites, custom admin dashboards, e-commerce stores, REST APIs, and cross-platform apps.",
-    img: SERVICE_IMAGES["service-web"],
+    img: SERVICE_IMAGES["web-development"],
   },
   {
     title: "ERP & Business Systems",
     tag: "Business Systems",
     body: "Tailored CRM, inventory, accounting, POS, pharmacy ERP, and defensive website security audits.",
-    img: SERVICE_IMAGES["business-os"],
+    img: SERVICE_IMAGES["business-systems"],
   },
   {
     title: "SEO, Growth & Brand Design",
     tag: "Growth & Design",
     body: "Technical 20-point SEO, content systems, UI/UX interfaces, brand identity, and short-form video repurposing.",
-    img: SERVICE_IMAGES["service-design"],
+    img: SERVICE_IMAGES["seo"],
   },
 ];
-
-/* Quick-jump section bar for the single unified Home page (replaces the
-   hidden 6-view pager so every section stays visible and scannable). */
-const HOME_SECTIONS = [
-  { id: "top", label: "Overview" },
-  { id: "products", label: "Products" },
-  { id: "qsafe", label: "Q-Safe" },
-  { id: "services", label: "Services" },
-  { id: "roadmap", label: "Roadmap" },
-  { id: "about", label: "Founder & Team" },
-  { id: "waitlist", label: "Join & Contact" },
-] as const;
 
 function NextDirectionBar({
   label,
@@ -735,8 +786,8 @@ function NextDirectionBar({
 }) {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(244,247,250,0.1)] bg-[rgba(22,29,40,0.55)] px-5 py-3.5">
-        <span className="font-mono text-xs text-[#94a3b8]">Next: {label}</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(244,247,250,0.12)] bg-[#141A22] px-5 py-3.5">
+        <span className="font-mono text-xs text-[#C9D2DD]">Next: {label}</span>
         <a
           href={`#${targetId}`}
           className="text-sm font-bold text-[#00d9ff] transition hover:text-[#bdf4ff]"
@@ -765,11 +816,8 @@ export function SiteView({
   onCloseProduct: () => void;
   onPage: (p: PageKey) => void;
 }) {
-  const [activeJump, setActiveJump] = useState<string>("top");
-
   useEffect(() => {
     if (!sectionRequest) return;
-    setActiveJump(sectionRequest.id);
     const t = window.setTimeout(() => {
       document
         .getElementById(sectionRequest.id)
@@ -794,53 +842,27 @@ export function SiteView({
   const commercialProducts = products.filter(
     (p) => p.slug !== "digital-marketplace" && p.slug !== "q-safe-research",
   );
-
-  function jumpTo(id: string) {
-    setActiveJump(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  const flagshipProduct = commercialProducts[0] ?? null;
+  const remainingProducts = commercialProducts.slice(1);
 
   return (
     <main id="top">
-      {/* Compact quick-jump strip */}
-      <div className="mx-auto max-w-6xl px-4 pt-5">
-        <nav
-          aria-label="Page sections"
-          className="glass flex flex-wrap gap-1.5 rounded-2xl p-1.5"
-        >
-          {HOME_SECTIONS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => jumpTo(s.id)}
-              className={`rounded-xl px-4 py-2 text-sm font-bold whitespace-nowrap transition ${
-                activeJump === s.id
-                  ? "btn-sig"
-                  : "text-[#cbd5e1] hover:text-[#e5c453]"
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </nav>
-      </div>
-
-      {/* 1. Hero — ONE clear sentence, 1 Primary CTA + 1 Secondary */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-6 sm:pt-8">
-        <div className="rise relative">
+      {/* 1. Hero — flows directly into the 6 product cards (zero status/orientation strips here) */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:pt-8">
+        <div className="rise hero-glow relative">
           <div className="hero-panel relative overflow-hidden rounded-[28px]">
             <ResponsiveImg
               src={heroImg}
               alt="Abstract frosted-glass towers with golden light — the UniEraX ecosystem visual"
               eager
-              className="absolute inset-0 h-full w-full object-cover opacity-55"
+              className="product-visual-img absolute inset-0 h-full w-full object-cover opacity-55"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(14,19,27,0.92)_0%,rgba(16,22,32,0.78)_48%,rgba(16,22,32,0.42)_82%,rgba(16,22,32,0.28)_100%)]" />
-            <div className="hero-3d-stage relative px-6 pt-11 pb-10 sm:px-10 sm:pt-14 sm:pb-12 lg:px-14 lg:pt-16 lg:pb-14">
+            <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,10,15,0.94)_0%,rgba(14,19,27,0.8)_50%,rgba(14,19,27,0.44)_84%,rgba(14,19,27,0.3)_100%)]" />
+            <div className="hero-3d-stage relative px-6 pt-10 pb-10 sm:px-10 sm:pt-14 sm:pb-12 lg:px-14 lg:pt-16 lg:pb-14">
               <p className="text-xs font-bold tracking-[0.24em] text-[#e5c453] uppercase sm:text-[13px]">
                 {siteInfo?.site_tagline || "UniEraX Technology Ecosystem · Honest Pre-Launch"}
               </p>
-              <h1 className="font-display hero-3d-text text-3d mt-4 max-w-3xl text-[34px] leading-[1.14] font-bold text-white sm:text-5xl lg:text-[54px]">
+              <h1 className="font-display hero-3d-text text-3d mt-4 max-w-3xl text-[32px] leading-[1.15] font-bold text-white sm:text-5xl lg:text-[54px]">
                 {siteInfo?.hero_heading || (
                   <>
                     A New Era.
@@ -849,7 +871,7 @@ export function SiteView({
                   </>
                 )}
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-[1.72] text-[#f1f5f9] sm:text-[17px]">
+              <p className="mt-5 max-w-2xl text-base leading-[1.7] text-[#f1f5f9] sm:text-[17px]">
                 {siteInfo?.hero_sub ||
                   "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
               </p>
@@ -861,141 +883,178 @@ export function SiteView({
                   Join the Waitlist
                 </a>
               </div>
-              <p className="mt-5 text-[13.5px] font-semibold text-[#cbd5e1]">
+              <p className="mt-5 text-sm font-semibold text-[#c9d2dd]">
                 Founded by {FOUNDER.name} · {FOUNDER.location}
               </p>
             </div>
           </div>
         </div>
-        <SectionReference
-          what="The front door to UniEraX: six software platforms in development plus independent Q-Safe security research."
-          who="Businesses, creative agencies, marketplace operators, universities, exporters and everyday consumers."
-          example="Business OS streamlines finance and operations today in active Phase 1 development while client engineering services fund the roadmap."
-          nextLabel="Browse all 6 commercial products below ↓"
-          href="#products"
-        />
       </section>
 
-      <StatusStrip />
-
-      {/* 2. Six Commercial Products (§8) */}
-      <section id="products" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-8">
-        <SectionHeading
-          kicker="The Six Products"
-          title="Six platforms built step by step"
-          sub="Four Phase 1 builds in active development, plus two Phase 2 selected ideas — honestly labelled before launch."
-        />
-        <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {commercialProducts.map((p) => (
-            <ProductCard key={p.id} product={p} onOpen={onOpenProduct} />
-          ))}
-        </div>
-        <SectionReference
-          what="UniEraX's complete six-product software portfolio: Phase 1 builds first, Phase 2 selected ideas clearly separated."
-          who="Leaders selecting Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS or Trust Shield."
-          example="Click OneCity to inspect its 4 dedicated apps (Customer, Provider, Delivery, Admin) and deterministic commission ledger."
-          nextLabel="See Q-Safe Independent Research next ↓"
-          href="#qsafe"
-          accentColor="#d4af37"
-        />
-      </section>
-
-      {/* 3. Q-Safe Independent Research (strictly separate from 6 commercial products) */}
-      <QSafeTeaser onOpen={() => onPage("qsafe")} />
-
-      {/* 4. Core Services Highlights */}
-      <section id="services" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            kicker="Client Engineering Services"
-            title="Core services — available today"
-            sub="Real web, AI, ERP and SEO engineering services delivered per project to fund product development."
-          />
-          <button
-            type="button"
-            onClick={() => onPage("services")}
-            className="btn-gold shrink-0 rounded-xl px-5 py-3 text-sm"
-          >
-            View All 20 Services →
-          </button>
-        </div>
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CORE_SERVICE_HIGHLIGHTS.map((srv) => (
-            <article key={srv.title} className="glass group flex flex-col overflow-hidden rounded-3xl">
-              {srv.img ? (
-                <div className="relative h-36 shrink-0 overflow-hidden">
-                  <ResponsiveImg
-                    src={srv.img}
-                    alt={`${srv.title} visual`}
-                    width={680}
-                    height={380}
-                    sizes="(max-width: 768px) 680px, 320px"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] to-transparent" />
-                  <span className="absolute bottom-2.5 left-3.5 rounded-full border border-white/20 bg-[rgba(14,19,27,0.92)] px-2.5 py-0.5 text-xs font-bold text-[#00d9ff]">
-                    {srv.tag}
-                  </span>
-                </div>
-              ) : null}
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-base font-bold text-white">{srv.title}</h3>
-                <p className="body-copy mt-2 text-sm leading-[1.65]">{srv.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <SectionReference
-          what="Client delivery services active now: AI automation, custom React/Next.js software, ERP setups and technical SEO."
-          who="Founders and businesses needing verified full-stack delivery today with scoped single quotes."
-          example="20-point technical SEO audit or pharmacy ERP & POS implementation scoped directly with Zeshan Zahid."
-          nextLabel="Open all 20 services with category filters →"
-          onAction={() => onPage("services")}
-        />
-      </section>
-
-      {/* 5. Roadmap & Strategy Summary */}
-      <GatesRoadmap />
-
-      <FutureSection />
-
-      {/* 6. Careers / Hiring Opening Soon (§12) */}
-      <section id="careers" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-8">
-        <div className="glass-gold rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* 2. Six Commercial Products (§8) — Warm Off-White #F5F1E8 LIGHT band directly under Hero */}
+      <section id="products" className="warm-section scroll-mt-28 py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">
-                Careers · Hiring Opening Soon
+              <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+                The Six Products
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-white">
-                Build with UniEraX as we scale
+              <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+                Six platforms built step by step
               </h2>
-              <p className="body-copy mt-2.5">
-                Hiring opens soon once initial launch gates clear. We never post fake openings or invented salaries — reach out directly via the waitlist or contact form to share your skills.
+              <p className="warm-copy mt-3">
+                Four Phase 1 builds in active development, plus two Phase 2 selected ideas — honestly labelled before launch.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onPage("careers")}
-              className="btn-gold shrink-0 rounded-xl px-5 py-3 text-sm"
-            >
-              View Careers Direction →
-            </button>
+            <p className="max-w-sm text-base leading-relaxed text-[#2A3340]">
+              <strong className="text-[#10151D]">Built for:</strong> enterprises, agencies, city operators, campuses, exporters &amp; consumers. Open any platform to inspect its modules and workflow.
+            </p>
           </div>
-          <SectionReference
-            what="Honest pre-launch hiring readiness notice — zero invented roles or unconfirmed salaries."
-            who="Engineers, designers and researchers interested in collaborating as UniEraX opens roles."
-            example="Send your portfolio or GitHub via our single Contact Form, or join the Careers waitlist update list."
-            nextLabel="Open Careers & Join Direction →"
-            onAction={() => onPage("careers")}
-            accentColor="#d4af37"
-          />
+
+          {flagshipProduct ? (
+            <div className="mt-8">
+              <ProductCard product={flagshipProduct} onOpen={onOpenProduct} featured />
+            </div>
+          ) : null}
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {remainingProducts.map((p) => (
+              <ProductCard key={p.id} product={p} onOpen={onOpenProduct} />
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 7. Founder & Team */}
-      <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-8">
-        <div className="arctic-panel rounded-[28px] p-6 sm:p-10">
+      {/* 3. Core Services Highlights (DARK band) */}
+      <section id="services" className="band-alt scroll-mt-28 py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              kicker="Client Engineering Services"
+              title="Core services — available today"
+              sub="Real web, AI, ERP and SEO engineering delivered per project to fund product development."
+            />
+            <button
+              type="button"
+              onClick={() => onPage("services")}
+              className="btn-gold shrink-0 rounded-xl px-5 py-3 text-sm"
+            >
+              View All 20 Services →
+            </button>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {CORE_SERVICE_HIGHLIGHTS.map((srv) => (
+              <article
+                key={srv.title}
+                className="glass card-lift group grid overflow-hidden rounded-3xl sm:grid-cols-[0.8fr_1.2fr]"
+              >
+                {srv.img ? (
+                  <div className="relative h-44 overflow-hidden sm:h-full">
+                    <ResponsiveImg
+                      src={srv.img}
+                      alt={`${srv.title} visual`}
+                      width={680}
+                      height={380}
+                      sizes="(max-width: 768px) 680px, 320px"
+                      className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.82)] via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[rgba(8,10,15,0.9)] px-2.5 py-0.5 text-xs font-bold text-[#00d9ff]">
+                      {srv.tag}
+                    </span>
+                  </div>
+                ) : null}
+                <div className="flex flex-col justify-center p-5 sm:p-6">
+                  <h3 className="font-display text-lg font-bold text-white">{srv.title}</h3>
+                  <p className="body-copy mt-2 text-base leading-[1.65]">{srv.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(212,175,55,0.24)] bg-[#131820] px-5 py-4">
+            <p className="text-base text-[#c9d2dd]">
+              <strong className="text-white">Example scope:</strong> 20-point technical SEO audit or custom pharmacy ERP &amp; POS quoted per project directly with {FOUNDER.name}.
+            </p>
+            <button
+              type="button"
+              onClick={() => onPage("services")}
+              className="text-sm font-bold text-[#00d9ff] underline decoration-[rgba(0,217,255,0.45)] underline-offset-4 transition hover:text-[#7eeeff]"
+            >
+              Browse all 20 services →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Milestone Log (LIGHT) + Platform Status (DARK) */}
+      <StatusStrip />
+
+      {/* 5. Q-Safe Independent Research (DARK vault) */}
+      <QSafeTeaser onOpen={() => onPage("qsafe")} />
+
+      {/* 6. Roadmap & Strategy Summary (LIGHT #F5F1E8 band) */}
+      <GatesRoadmap />
+
+      {/* 7. Future Concepts (DARK band) */}
+      <FutureSection />
+
+      {/* 6. Careers / Hiring Opening Soon (§12) — Warm Off-White #F5F1E8 contrast band */}
+      <section id="careers" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
+        <div className="warm-panel rounded-[28px] p-6 sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.9fr]">
+            <div>
+              <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+                Careers · Hiring Opening Soon
+              </p>
+              <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">
+                Build with UniEraX as quality gates clear
+              </h2>
+              <p className="mt-3">
+                Hiring opens soon once initial Phase 1 commercial pilots clear Gate F. We never post fake openings or invented salaries — engineers, designers and researchers can introduce themselves anytime through our single Contact Form.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => onPage("careers")}
+                  className="btn-gold rounded-xl px-5 py-3 text-sm"
+                >
+                  View Hiring Process &amp; Direction →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onPage("contact")}
+                  className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold"
+                >
+                  Send Portfolio via Contact Form
+                </button>
+              </div>
+            </div>
+            <div className="warm-subcard space-y-3 rounded-2xl p-5">
+              <p className="font-mono text-xs font-bold tracking-wider text-[#9a7208] uppercase">
+                What to send early
+              </p>
+              <ul className="space-y-2 text-[15px]">
+                <li className="flex gap-2">
+                  <span aria-hidden className="text-[#9a7208]">◆</span>
+                  <span>Your GitHub, portfolio, or shipped work samples</span>
+                </li>
+                <li className="flex gap-2">
+                  <span aria-hidden className="text-[#9a7208]">◆</span>
+                  <span>Your primary craft (Full-Stack, AI, UI/UX, or Security)</span>
+                </li>
+                <li className="flex gap-2">
+                  <span aria-hidden className="text-[#9a7208]">◆</span>
+                  <span>Preferred collaboration style (Bahawalpur / remote)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Founder & Team (founderImg rendered ONCE on the entire homepage) */}
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
+        <div className="glass-gold rounded-[28px] p-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <img
@@ -1005,16 +1064,16 @@ export function SiteView({
                 height={200}
                 loading="lazy"
                 decoding="async"
-                className="mb-5 h-28 w-28 rounded-full border-2 border-[#d4af37] object-cover shadow-[0_10px_28px_rgba(8,10,15,0.18)]"
+                className="mb-5 h-28 w-28 rounded-full border-2 border-[#d4af37] object-cover shadow-[0_10px_28px_rgba(8,10,15,0.45)]"
               />
-              <p className="text-xs font-bold tracking-[0.2em] text-[#334155] uppercase">
+              <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#00d9ff] uppercase">
                 The Founder
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-[#080a0f] sm:text-3xl">
+              <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
                 {FOUNDER.name}
               </h2>
-              <p className="mt-1 text-base font-bold text-[#9a7208]">{FOUNDER.role}</p>
-              <p className="arctic-muted mt-1">{FOUNDER.location}</p>
+              <p className="mt-1 text-base font-bold text-[#e5c453]">{FOUNDER.role}</p>
+              <p className="mt-1 text-sm text-[#a6b4c6]">{FOUNDER.location}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={FOUNDER.linkedin}
@@ -1034,11 +1093,11 @@ export function SiteView({
                 </a>
               </div>
             </div>
-            <div className="space-y-3.5">
-              <p>
+            <div className="space-y-4">
+              <p className="body-copy">
                 UniEraX is Zeshan Zahid's founder-led technology vision: practical, honest software built cleanly without invented claims or borrowed dashboards.
               </p>
-              <p>
+              <p className="body-copy">
                 Built from Bahawalpur with hands-on full-stack experience in React, Next.js, Node.js, SEO growth, AI automation and pharmacy ERP — strictly separate from his employment at Neffto IT Solutions.
               </p>
               <div className="pt-2">
@@ -1055,7 +1114,7 @@ export function SiteView({
         </div>
       </section>
 
-      <TeamSection />
+      <TeamSection showSunPhoto={false} />
 
       {/* 8. Waitlist & Contact */}
       <NextDirectionBar label="Ready to Connect" targetId="waitlist" actionLabel="Join Waitlist or Contact Zeshan" />
@@ -1123,13 +1182,12 @@ export function SiteView({
 }
 
 export function SiteFooter({
-  onAdmin,
   onPage,
   onSection,
   onHome,
   publicTheme = false,
 }: {
-  onAdmin: () => void;
+  onAdmin?: () => void;
   onPage: (p: PageKey) => void;
   onSection: (id: string) => void;
   onHome: () => void;
@@ -1140,13 +1198,13 @@ export function SiteFooter({
     : "text-xs font-bold tracking-[0.22em] text-[#ffc300] uppercase";
   const linkCls = publicTheme
     ? "flex w-full items-center py-1.5 text-left text-sm text-[#cbd5e1] transition hover:text-[#00d9ff]"
-    : "block py-1 text-left text-sm text-[var(--dim)] transition hover:text-[#ffc300]";
+    : "block py-1 text-left text-sm text-[#cbd5e1] transition hover:text-[#ffc300]";
 
   return (
     <footer
       className={
         publicTheme
-          ? "relative border-t border-[rgba(244,247,250,0.12)] bg-[linear-gradient(180deg,#111722_0%,#0b0f16_55%)]"
+          ? "relative border-t border-[rgba(212,175,55,0.2)] bg-[#080a0f]"
           : "relative border-t border-[rgba(255,195,0,0.22)] bg-[linear-gradient(180deg,#12161f_0%,#0a0c11_45%)]"
       }
     >
@@ -1219,15 +1277,15 @@ export function SiteFooter({
                 Uni<span className="text-[#ffc300]">EraX</span>
               </span>
             </button>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--dim)]">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#c9d2dd]">
               A New Era. Unlimited Possibilities. Business software, creator
               AI and quantum-safe security — built by one founder, labelled
               honestly.
             </p>
-            <p className="mt-4 text-xs leading-relaxed text-[var(--dim)]">
+            <p className="mt-4 text-xs leading-relaxed text-[#c9d2dd]">
               Founded by {FOUNDER.name} · {FOUNDER.location}
               <br />
-              <a href={`mailto:${FOUNDER.email}`} className="font-semibold text-[#ffc300]">
+              <a href={`mailto:${FOUNDER.email}`} className="font-semibold text-[#e5c453]">
                 {FOUNDER.email}
               </a>
             </p>
@@ -1336,30 +1394,19 @@ export function SiteFooter({
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-[rgba(255,255,255,0.07)] pt-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-[rgba(255,255,255,0.08)] pt-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs leading-relaxed text-[var(--dim)]">
+            <p className="text-[13.5px] leading-relaxed text-[#a6b4c6]">
               Honest status: every UniEraX product is in development or
               research — nothing is launched or on sale. Figures shown as
               "Reported" come from the founder's local build reports and are
               not independently verified.
             </p>
-            <p className="mt-2 text-xs text-[var(--dim)]">
+            <p className="mt-2 text-[13px] text-[#a6b4c6]">
               © 2026 UniEraX · Founded and built by {FOUNDER.name}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
-            {/* The Researcher Panel has NO public entry: it opens only
-                from inside the passcode-gated Admin Panel (privacy
-                redesign, 2 Dec 2026). */}
-            <button
-              type="button"
-              onClick={onAdmin}
-              className="btn-sig rounded-xl px-4 py-2 text-sm"
-              aria-label="Open the founder admin panel"
-            >
-              Admin Panel — Founder Only
-            </button>
             <a
               href={FOUNDER.linkedin}
               target="_blank"
@@ -1367,6 +1414,14 @@ export function SiteFooter({
               className="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold"
             >
               LinkedIn
+            </a>
+            <a
+              href={FOUNDER.portfolio}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold"
+            >
+              Portfolio
             </a>
           </div>
         </div>

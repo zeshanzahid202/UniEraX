@@ -52,42 +52,52 @@ export const SERVICES_FALLBACK: FallbackService[] = [
 function ServiceCard({
   service,
   onContact,
+  light = false,
 }: {
   service: FallbackService;
   onContact: () => void;
+  light?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const img = SERVICE_IMAGES[service.image_key];
+  const img = SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES[service.image_key];
   return (
     <Tilt max={6} className="h-full rounded-3xl">
-      <article className="glass group flex h-full flex-col overflow-hidden rounded-3xl">
+      <article
+        className={`group flex h-full flex-col overflow-hidden rounded-3xl ${
+          light ? "arctic-panel" : "glass"
+        }`}
+      >
         {img ? (
-          <div className="relative h-36 shrink-0 overflow-hidden sm:h-40">
+          <div className="relative h-40 shrink-0 overflow-hidden sm:h-44">
             <ResponsiveImg
               src={img}
-              alt={`${service.title} — visual`}
+              alt={`${service.title} — ${service.tagline}`}
               width={680}
               height={380}
               sizes="(max-width: 768px) 680px, 420px"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,10,15,0.75)] to-transparent" />
-            <span className="absolute bottom-2.5 left-4 rounded-full border border-white/20 bg-[rgba(14,19,27,0.88)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
+            <span className="absolute bottom-2.5 left-4 rounded-full border border-white/20 bg-[rgba(14,19,27,0.92)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
               {service.category}
             </span>
           </div>
         ) : null}
         <div className="flex flex-1 flex-col p-6">
-          <h3 className="font-display text-lg leading-snug font-bold text-white">{service.title}</h3>
-          <p className="mt-1.5 text-sm font-semibold text-[#cbd5e1]">{service.tagline}</p>
-          <p className={`body-copy mt-3 ${open ? "" : "line-clamp-3"}`}>
+          <h3 className={`font-display text-lg leading-snug font-bold ${light ? "text-[#10151D]" : "text-white"}`}>
+            {service.title}
+          </h3>
+          <p className={`mt-1.5 text-sm font-semibold ${light ? "text-[#8A6500]" : "text-[#e5c453]"}`}>
+            {service.tagline}
+          </p>
+          <p className={`mt-3 text-base leading-[1.65] ${light ? "text-[#2A3340]" : "text-[#C9D2DD]"} ${open ? "" : "line-clamp-3"}`}>
             {service.description}
           </p>
           {open && service.includes.length > 0 ? (
             <ul className="mt-4 space-y-2">
               {service.includes.map((inc) => (
-                <li key={inc} className="body-copy flex items-start gap-2.5 font-medium">
-                  <span aria-hidden className="mt-1 text-xs text-[#00d9ff]">◆</span>
+                <li key={inc} className={`flex items-start gap-2.5 text-[15px] font-medium ${light ? "text-[#10151D]" : "text-[#E2E8F0]"}`}>
+                  <span aria-hidden className={`mt-1 text-xs ${light ? "text-[#0e7490]" : "text-[#00d9ff]"}`}>◆</span>
                   {inc}
                 </li>
               ))}
@@ -132,8 +142,24 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
       : services.filter((s) => s.category === cat);
 
   return (
-    <div>
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter services by category">
+    <div className="space-y-8">
+      <div className="warm-panel rounded-3xl p-6 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#8A6500] uppercase">
+              Active Client Delivery · Quoted Per Project
+            </p>
+            <p className="mt-1.5 text-base leading-[1.65] text-[#2A3340]">
+              Every engagement starts with a clear written scope — filter by craft below or open any service to inspect deliverables.
+            </p>
+          </div>
+          <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white px-4 py-1.5 text-xs font-bold text-[#10151D]">
+            {services.length} Services Active
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter services by category">
         {SERVICE_CATEGORIES.map((c) => (
           <button
             key={c}
@@ -141,7 +167,7 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
             onClick={() => setCat(c)}
             aria-pressed={cat === c}
             className={`rounded-full px-4 py-2 text-xs font-bold ${
-              cat === c ? "btn-sig" : "btn-ghost text-[var(--dim)]"
+              cat === c ? "btn-sig" : "btn-ghost text-[#C9D2DD]"
             }`}
           >
             {c}
@@ -149,17 +175,25 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
           </button>
         ))}
       </div>
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map((s) => (
-          <ServiceCard key={s.slug} service={s} onContact={onContact} />
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {shown.map((s, idx) => (
+          <ServiceCard
+            key={s.slug}
+            service={s}
+            onContact={onContact}
+            light={Math.floor(idx / 3) % 2 === 0}
+          />
         ))}
       </div>
-      <p className="mt-6 text-sm leading-relaxed text-[var(--dim)]">
-        Showing {shown.length} of {services.length} services. Every project
-        starts with the one UniEraX contact form — tell us what you need and
-        it lands directly with the founder. Pricing is quoted per project
-        after a short assessment — never guessed, never hidden fees.
-      </p>
+      <div className="warm-panel rounded-2xl p-5 sm:p-6">
+        <p className="text-base leading-relaxed text-[#2A3340]">
+          Showing <strong className="text-[#10151D]">{shown.length}</strong> of{" "}
+          <strong className="text-[#10151D]">{services.length}</strong> services. Every project
+          starts with the one UniEraX contact form — tell us what you need and
+          it lands directly with the founder. Pricing is quoted per project
+          after a short assessment — never guessed, never hidden fees.
+        </p>
+      </div>
     </div>
   );
 }

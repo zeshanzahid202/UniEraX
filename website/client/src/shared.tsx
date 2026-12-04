@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { ApiResponse } from "./api";
 import { api } from "./api";
 import heroImg from "./assets/hero.webp";
@@ -25,36 +26,84 @@ import qSafePqcLabImg from "./assets/qsafe-pqc-lab.webp";
 import qSafePqcLabSmImg from "./assets/qsafe-pqc-lab-sm.webp";
 import qSafeAiLabImg from "./assets/qsafe-ai-lab.webp";
 import qSafeAiLabSmImg from "./assets/qsafe-ai-lab-sm.webp";
-import marketplaceImg from "./assets/marketplace.webp";
-import marketplaceSmImg from "./assets/marketplace-sm.webp";
-import serviceAiImg from "./assets/service-ai.webp";
-import serviceAiSmImg from "./assets/service-ai-sm.webp";
-import serviceSeoImg from "./assets/service-seo.webp";
-import serviceSeoSmImg from "./assets/service-seo-sm.webp";
-import serviceDesignImg from "./assets/service-design.webp";
-import serviceDesignSmImg from "./assets/service-design-sm.webp";
-import serviceWebImg from "./assets/service-web.webp";
-import serviceWebSmImg from "./assets/service-web-sm.webp";
-import pillarBusinessImg from "./assets/pillar-business.webp";
-import pillarBusinessSmImg from "./assets/pillar-business-sm.webp";
-import pillarCreatorImg from "./assets/pillar-creator.webp";
-import pillarCreatorSmImg from "./assets/pillar-creator-sm.webp";
-import pillarSecurityImg from "./assets/pillar-security.webp";
-import pillarSecuritySmImg from "./assets/pillar-security-sm.webp";
-import pillarServicesImg from "./assets/pillar-services.webp";
-import pillarServicesSmImg from "./assets/pillar-services-sm.webp";
-import whyEcosystemImg from "./assets/why-ecosystem.webp";
-import whyEcosystemSmImg from "./assets/why-ecosystem-sm.webp";
-import whyPremiumImg from "./assets/why-premium.webp";
-import whyPremiumSmImg from "./assets/why-premium-sm.webp";
-import whyHonestImg from "./assets/why-honest.webp";
-import whyHonestSmImg from "./assets/why-honest-sm.webp";
-import whyAutomatedImg from "./assets/why-automated.webp";
-import whyAutomatedSmImg from "./assets/why-automated-sm.webp";
-import journeyRoadImg from "./assets/journey-road.webp";
-import journeyRoadSmImg from "./assets/journey-road-sm.webp";
+import pricingPlanImg from "./assets/pricing-plan.webp";
+import pricingPlanSmImg from "./assets/pricing-plan-sm.webp";
+import contactDeskImg from "./assets/contact-desk.webp";
+import contactDeskSmImg from "./assets/contact-desk-sm.webp";
+import careersWorkspaceImg from "./assets/careers-workspace.webp";
+import careersWorkspaceSmImg from "./assets/careers-workspace-sm.webp";
+import hubBoardImg from "./assets/hub-board.webp";
+import hubBoardSmImg from "./assets/hub-board-sm.webp";
+import resourcesLibraryImg from "./assets/resources-library.webp";
+import resourcesLibrarySmImg from "./assets/resources-library-sm.webp";
+import downloadsSpecsImg from "./assets/downloads-specs.webp";
+import downloadsSpecsSmImg from "./assets/downloads-specs-sm.webp";
 import strategyBlueprintImg from "./assets/strategy-blueprint.webp";
 import strategyBlueprintSmImg from "./assets/strategy-blueprint-sm.webp";
+import serviceAiAutomationImg from "./assets/service-ai-automation.webp";
+import serviceAiAutomationSmImg from "./assets/service-ai-automation-sm.webp";
+import serviceAiChatbotsImg from "./assets/service-ai-chatbots.webp";
+import serviceAiChatbotsSmImg from "./assets/service-ai-chatbots-sm.webp";
+import serviceWebDevelopmentImg from "./assets/service-web-development.webp";
+import serviceWebDevelopmentSmImg from "./assets/service-web-development-sm.webp";
+import serviceCustomSoftwareImg from "./assets/service-custom-software.webp";
+import serviceCustomSoftwareSmImg from "./assets/service-custom-software-sm.webp";
+import serviceMobileAppsImg from "./assets/service-mobile-apps.webp";
+import serviceMobileAppsSmImg from "./assets/service-mobile-apps-sm.webp";
+import serviceEcommerceImg from "./assets/service-ecommerce.webp";
+import serviceEcommerceSmImg from "./assets/service-ecommerce-sm.webp";
+import serviceWordpressImg from "./assets/service-wordpress.webp";
+import serviceWordpressSmImg from "./assets/service-wordpress-sm.webp";
+import serviceApiCloudImg from "./assets/service-api-cloud.webp";
+import serviceApiCloudSmImg from "./assets/service-api-cloud-sm.webp";
+import serviceBusinessSystemsImg from "./assets/service-business-systems.webp";
+import serviceBusinessSystemsSmImg from "./assets/service-business-systems-sm.webp";
+import serviceSeoImg from "./assets/service-seo.webp";
+import serviceSeoSmImg from "./assets/service-seo-sm.webp";
+import serviceDigitalMarketingImg from "./assets/service-digital-marketing.webp";
+import serviceDigitalMarketingSmImg from "./assets/service-digital-marketing-sm.webp";
+import serviceContentWritingImg from "./assets/service-content-writing.webp";
+import serviceContentWritingSmImg from "./assets/service-content-writing-sm.webp";
+import serviceGraphicDesignImg from "./assets/service-graphic-design.webp";
+import serviceGraphicDesignSmImg from "./assets/service-graphic-design-sm.webp";
+import serviceUiUxDesignImg from "./assets/service-ui-ux-design.webp";
+import serviceUiUxDesignSmImg from "./assets/service-ui-ux-design-sm.webp";
+import serviceBrandIdentityImg from "./assets/service-brand-identity.webp";
+import serviceBrandIdentitySmImg from "./assets/service-brand-identity-sm.webp";
+import serviceVideoContentImg from "./assets/service-video-content.webp";
+import serviceVideoContentSmImg from "./assets/service-video-content-sm.webp";
+import serviceCybersecurityImg from "./assets/service-cybersecurity.webp";
+import serviceCybersecuritySmImg from "./assets/service-cybersecurity-sm.webp";
+import serviceDataAnalyticsImg from "./assets/service-data-analytics.webp";
+import serviceDataAnalyticsSmImg from "./assets/service-data-analytics-sm.webp";
+import serviceMaintenanceImg from "./assets/service-maintenance.webp";
+import serviceMaintenanceSmImg from "./assets/service-maintenance-sm.webp";
+import serviceConsultingImg from "./assets/service-consulting.webp";
+import serviceConsultingSmImg from "./assets/service-consulting-sm.webp";
+
+export function useInView<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, inView };
+}
 
 export const QSAFE_IMAGES = {
   matters: qSafeMattersImg,
@@ -76,21 +125,33 @@ export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [qSafeQuantumLabImg]: qSafeQuantumLabSmImg,
   [qSafePqcLabImg]: qSafePqcLabSmImg,
   [qSafeAiLabImg]: qSafeAiLabSmImg,
-  [marketplaceImg]: marketplaceSmImg,
-  [serviceAiImg]: serviceAiSmImg,
-  [serviceSeoImg]: serviceSeoSmImg,
-  [serviceDesignImg]: serviceDesignSmImg,
-  [serviceWebImg]: serviceWebSmImg,
-  [pillarBusinessImg]: pillarBusinessSmImg,
-  [pillarCreatorImg]: pillarCreatorSmImg,
-  [pillarSecurityImg]: pillarSecuritySmImg,
-  [pillarServicesImg]: pillarServicesSmImg,
-  [whyEcosystemImg]: whyEcosystemSmImg,
-  [whyPremiumImg]: whyPremiumSmImg,
-  [whyHonestImg]: whyHonestSmImg,
-  [whyAutomatedImg]: whyAutomatedSmImg,
-  [journeyRoadImg]: journeyRoadSmImg,
+  [pricingPlanImg]: pricingPlanSmImg,
+  [contactDeskImg]: contactDeskSmImg,
+  [careersWorkspaceImg]: careersWorkspaceSmImg,
+  [hubBoardImg]: hubBoardSmImg,
+  [resourcesLibraryImg]: resourcesLibrarySmImg,
+  [downloadsSpecsImg]: downloadsSpecsSmImg,
   [strategyBlueprintImg]: strategyBlueprintSmImg,
+  [serviceAiAutomationImg]: serviceAiAutomationSmImg,
+  [serviceAiChatbotsImg]: serviceAiChatbotsSmImg,
+  [serviceWebDevelopmentImg]: serviceWebDevelopmentSmImg,
+  [serviceCustomSoftwareImg]: serviceCustomSoftwareSmImg,
+  [serviceMobileAppsImg]: serviceMobileAppsSmImg,
+  [serviceEcommerceImg]: serviceEcommerceSmImg,
+  [serviceWordpressImg]: serviceWordpressSmImg,
+  [serviceApiCloudImg]: serviceApiCloudSmImg,
+  [serviceBusinessSystemsImg]: serviceBusinessSystemsSmImg,
+  [serviceSeoImg]: serviceSeoSmImg,
+  [serviceDigitalMarketingImg]: serviceDigitalMarketingSmImg,
+  [serviceContentWritingImg]: serviceContentWritingSmImg,
+  [serviceGraphicDesignImg]: serviceGraphicDesignSmImg,
+  [serviceUiUxDesignImg]: serviceUiUxDesignSmImg,
+  [serviceBrandIdentityImg]: serviceBrandIdentitySmImg,
+  [serviceVideoContentImg]: serviceVideoContentSmImg,
+  [serviceCybersecurityImg]: serviceCybersecuritySmImg,
+  [serviceDataAnalyticsImg]: serviceDataAnalyticsSmImg,
+  [serviceMaintenanceImg]: serviceMaintenanceSmImg,
+  [serviceConsultingImg]: serviceConsultingSmImg,
 };
 
 export function ResponsiveImg({
@@ -126,19 +187,14 @@ export function ResponsiveImg({
   );
 }
 
-/* Section photography — real photos sourced from the web for each home
-   section (provenance recorded in DATA-PLAN.md), copied into the
-   artifact's own assets so they never depend on a remote host. */
+/* Purpose-matched bespoke page visuals (zero generic stock photos) */
 export const SECTION_IMAGES = {
-  pillarBusiness: pillarBusinessImg,
-  pillarCreator: pillarCreatorImg,
-  pillarSecurity: pillarSecurityImg,
-  pillarServices: pillarServicesImg,
-  whyEcosystem: whyEcosystemImg,
-  whyPremium: whyPremiumImg,
-  whyHonest: whyHonestImg,
-  whyAutomated: whyAutomatedImg,
-  journeyRoad: journeyRoadImg,
+  pricingPlan: pricingPlanImg,
+  contactDesk: contactDeskImg,
+  careersWorkspace: careersWorkspaceImg,
+  hubBoard: hubBoardImg,
+  resourcesLibrary: resourcesLibraryImg,
+  downloadsSpecs: downloadsSpecsImg,
   strategyBlueprint: strategyBlueprintImg,
 };
 
@@ -159,23 +215,40 @@ export const PRODUCT_IMAGES: Record<string, string> = {
   "trade-os": tradeOsImg,
   "trust-shield": trustShieldImg,
   "q-safe": qSafeImg,
-  marketplace: marketplaceImg,
 };
 
-/* Service visuals — every service card carries a picture. Four dedicated
-   service illustrations (AI automation, SEO/marketing, design, web/dev)
-   plus the product visuals, mapped by the image_key the admin panel sets
-   on each service. */
+/* Every one of the 20 services maps to its own unique purpose-matched visual
+   by slug, with image_key fallbacks for custom admin services. */
 export const SERVICE_IMAGES: Record<string, string> = {
-  "service-ai": serviceAiImg,
+  "ai-automation": serviceAiAutomationImg,
+  "ai-chatbots": serviceAiChatbotsImg,
+  "web-development": serviceWebDevelopmentImg,
+  "custom-software": serviceCustomSoftwareImg,
+  "mobile-apps": serviceMobileAppsImg,
+  ecommerce: serviceEcommerceImg,
+  wordpress: serviceWordpressImg,
+  "api-cloud": serviceApiCloudImg,
+  "business-systems": serviceBusinessSystemsImg,
+  seo: serviceSeoImg,
+  "digital-marketing": serviceDigitalMarketingImg,
+  "content-writing": serviceContentWritingImg,
+  "graphic-design": serviceGraphicDesignImg,
+  "ui-ux-design": serviceUiUxDesignImg,
+  "brand-identity": serviceBrandIdentityImg,
+  "video-content": serviceVideoContentImg,
+  cybersecurity: serviceCybersecurityImg,
+  "data-analytics": serviceDataAnalyticsImg,
+  maintenance: serviceMaintenanceImg,
+  consulting: serviceConsultingImg,
+  "service-ai": serviceAiAutomationImg,
   "service-seo": serviceSeoImg,
-  "service-design": serviceDesignImg,
-  "service-web": serviceWebImg,
-  "business-os": businessOsImg,
-  "creator-engine": creatorEngineImg,
-  "q-safe": qSafeImg,
-  marketplace: marketplaceImg,
-  hero: heroImg,
+  "service-design": serviceUiUxDesignImg,
+  "service-web": serviceWebDevelopmentImg,
+  "business-os": serviceBusinessSystemsImg,
+  "creator-engine": serviceVideoContentImg,
+  "q-safe": serviceCybersecurityImg,
+  marketplace: serviceEcommerceImg,
+  hero: serviceApiCloudImg,
 };
 
 export const STATUS_META: Record<

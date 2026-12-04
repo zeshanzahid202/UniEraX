@@ -8,18 +8,22 @@
 // to January 2027, FAQ, and client-side educational sandboxes.
 
 import { useState } from "react";
-import { PRODUCT_IMAGES, QSAFE_IMAGES, ResponsiveImg } from "./shared";
-import { SectionReference } from "./reference";
+import { PRODUCT_IMAGES, QSAFE_IMAGES, ResponsiveImg, useInView } from "./shared";
 
 export function QSafePublicLaunch({
   onContact,
 }: {
   onContact?: () => void;
 }) {
+  const { ref: badgeRef, inView: badgeInView } = useInView<HTMLDivElement>();
   return (
     <div className="vault-panel mt-8 p-7 sm:p-11">
       <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center">
-        <div className="orbit-badge" aria-hidden>
+        <div
+          ref={badgeRef}
+          className={`orbit-badge ${badgeInView ? "in-view" : ""}`}
+          aria-hidden
+        >
           <span className="orbit-core">
             JAN
             <br />
@@ -314,25 +318,30 @@ export function QSafePublicSections({
         </div>
       </section>
 
-      {/* Three principles */}
+      {/* Three principles (Warm off-white #F5F1E8 contrast band) */}
       <section aria-label="Q-Safe core principles">
-        <div className="max-w-2xl">
-          <p className="sig-chip">Principles</p>
-          <h2 className="t-section mt-3">Three non-negotiable rules</h2>
-          <span aria-hidden className="sig-underline mt-3" />
-        </div>
-        <div className="mt-7 grid gap-6 md:grid-cols-3">
-          {QSAFE_PRINCIPLES.map((pr) => (
-            <article key={pr.num} className="glass rounded-3xl p-7">
-              <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#00d9ff]">
-                {pr.num}
-              </p>
-              <h3 className="font-display mt-3 text-lg font-bold text-white">
-                {pr.title}
-              </h3>
-              <p className="body-copy mt-3 leading-[1.7]">{pr.body}</p>
-            </article>
-          ))}
+        <div className="warm-panel rounded-[28px] p-7 sm:p-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+              Principles
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+              Three non-negotiable rules
+            </h2>
+          </div>
+          <div className="mt-7 grid gap-6 md:grid-cols-3">
+            {QSAFE_PRINCIPLES.map((pr) => (
+              <article key={pr.num} className="warm-subcard rounded-2xl p-6">
+                <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#0e7490]">
+                  {pr.num}
+                </p>
+                <h3 className="font-display mt-3 text-lg font-bold text-[#10151D]">
+                  {pr.title}
+                </h3>
+                <p className="mt-3 text-base leading-[1.7] text-[#2A3340]">{pr.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -415,7 +424,7 @@ export function QSafePublicSections({
 
 export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
   return (
-    <section id="qsafe" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
+    <section id="qsafe" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
       <div className="vault-panel p-7 sm:p-11">
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="min-w-0 space-y-4">
@@ -423,14 +432,17 @@ export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
               <span className="vault-chip">Independent Research · Q-Safe</span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.08em] text-[#bdf4ff] uppercase">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-                Launching January 2027 · Proposed · In Development
+                Launching January 2027 · In Development
               </span>
             </div>
             <h2 className="font-display max-w-2xl text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Independent post-quantum security research
             </h2>
-            <p className="body-copy max-w-2xl leading-[1.75]">
-              Separate from our six commercial platforms: Q-Safe researches quantum-safe cryptography and defensive AI robustness, with 3 guided client-side sandboxes open publicly while internal studies stay passcode-locked.
+            <p className="body-copy max-w-2xl">
+              Separate from our six commercial platforms: Q-Safe researches quantum-safe cryptography and defensive AI robustness, with 3 guided client-side sandboxes (3D Bloch sphere, NIST ML-KEM check, AI robustness curve) open publicly while internal studies stay passcode-locked.
+            </p>
+            <p className="text-sm font-medium text-[#a6b4c6]">
+              <strong className="text-white">Built for:</strong> learners, developers and security teams preparing for NIST post-quantum encryption standards.
             </p>
             <div className="pt-2">
               <button
@@ -442,23 +454,15 @@ export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
               </button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-[rgba(244,247,250,0.14)] bg-[#0b0f16]">
+          <div className="overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.25)] bg-[#0b0f16]">
             <ResponsiveImg
               src={QSAFE_IMAGES.matters}
               alt="Q-Safe quantum-safe security armor visual"
-              className="aspect-video w-full object-cover"
+              className="product-visual-img aspect-video w-full object-cover"
             />
           </div>
         </div>
       </div>
-      <SectionReference
-        what="UniEraX's independent defensive quantum-safe security research initiative (not a commercial product for sale)."
-        who="Learners, developers and security teams preparing for NIST post-quantum encryption standards."
-        example="Try the interactive 3D Bloch sphere, NIST ML-KEM tamper check, or AI robustness curve inside the Guided Labs."
-        nextLabel="Open Q-Safe & 3 Interactive Labs →"
-        onAction={onOpen}
-        accentColor="#7c3aed"
-      />
     </section>
   );
 }

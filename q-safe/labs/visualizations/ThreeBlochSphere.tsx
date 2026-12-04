@@ -173,10 +173,16 @@ export function ThreeBlochSphere({
     tipRef.current = tip;
     sphereGroup.add(tip);
 
-    // Pointer drag + wheel zoom
+    // Pointer drag + button zoom (never trap the page scroll wheel)
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let isVisible = true;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const renderOnce = () => {
+      renderer.render(scene, camera);
+    };
 
     const onPointerDown = (ev: PointerEvent) => {
       dragging = true;
@@ -193,20 +199,15 @@ export function ThreeBlochSphere({
       sphericalTheta -= dx * 0.008;
       sphericalPhi = Math.max(0.18, Math.min(Math.PI - 0.18, sphericalPhi - dy * 0.008));
       updateCamera();
+      if (reducedMotion || !isVisible) renderOnce();
     };
     const onPointerUp = () => {
       dragging = false;
-    };
-    const onWheel = (ev: WheelEvent) => {
-      ev.preventDefault();
-      distance = Math.max(4.4, Math.min(11.0, distance + ev.deltaY * 0.005));
-      updateCamera();
     };
 
     host.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
-    host.addEventListener("wheel", onWheel, { passive: false });
 
     const onResize = () => {
       const rw = host.clientWidth || 480;
@@ -214,11 +215,13 @@ export function ThreeBlochSphere({
       camera.aspect = rw / rh;
       camera.updateProjectionMatrix();
       renderer.setSize(rw, rh);
+      renderOnce();
     };
     window.addEventListener("resize", onResize);
 
     let rafId = 0;
     const renderLoop = () => {
+      if (!isVisible || reducedMotion) return;
       rafId = requestAnimationFrame(renderLoop);
       if (!dragging) {
         sphericalTheta += 0.0018;
@@ -226,14 +229,33 @@ export function ThreeBlochSphere({
       }
       renderer.render(scene, camera);
     };
-    renderLoop();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isVisible = entry.isIntersecting;
+        cancelAnimationFrame(rafId);
+        if (isVisible && !reducedMotion) {
+          renderLoop();
+        } else {
+          renderOnce();
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(host);
+    renderOnce();
+    if (!reducedMotion) {
+      renderLoop();
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
       host.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
-      host.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
       renderer.dispose();
       if (renderer.domElement.parentNode === host) {
@@ -262,7 +284,7 @@ export function ThreeBlochSphere({
     <div className="relative h-80 w-full overflow-hidden rounded-xl border border-white/10 bg-[#080A0F]/95 sm:h-96">
       <div ref={hostRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
       <div className="pointer-events-none absolute bottom-2.5 left-3 rounded border border-white/10 bg-[#131820]/90 px-2.5 py-1 font-mono text-xs text-[#94A3B8]">
-        3D Bloch Sphere · Drag &amp; Scroll
+        3D Bloch Sphere · Drag to Rotate
       </div>
       <div className="pointer-events-none absolute top-2.5 right-3 flex flex-wrap gap-1.5 font-mono text-xs">
         <span className="rounded border border-[rgba(0,217,255,0.4)] bg-[#131820]/90 px-1.5 py-0.5 text-[#00D9FF]">

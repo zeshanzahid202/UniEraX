@@ -34,6 +34,12 @@ for (const file of fs.readdirSync(fontsSrc)) {
   fs.copyFileSync(path.join(fontsSrc, file), path.join(fontsDest, file));
 }
 
+// 2b. Copy existing bespoke hero visual as stable OG social image (/assets/og-unierax.webp)
+fs.copyFileSync(
+  path.join(SRC_DIR, "assets", "hero.webp"),
+  path.join(ASSETS_DIR, "og-unierax.webp"),
+);
+
 // 3. Bundle React + TypeScript client directly into dist/assets with publicPath "/assets/"
 // so Bun 1.3.x and 1.4.x always emit "/assets/<chunk>.js" and "/assets/<asset>" identically.
 const result = await Bun.build({

@@ -1,5 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
+/**
+ * Contextual, single-per-page collapsible orientation bar (replaces the old
+ * repeated 4-column Quick Guide template box). Used at most once per page.
+ */
 export function SectionReference({
   what,
   who,
@@ -8,6 +12,8 @@ export function SectionReference({
   href,
   onAction,
   accentColor = "#00d9ff",
+  defaultOpen = false,
+  label = "Orientation & Example",
 }: {
   what: string;
   who: string;
@@ -16,19 +22,23 @@ export function SectionReference({
   href?: string;
   onAction?: () => void;
   accentColor?: string;
+  defaultOpen?: boolean;
+  label?: string;
 }) {
+  const [expanded, setExpanded] = useState(defaultOpen);
+
   const actionEl: ReactNode = onAction ? (
     <button
       type="button"
       onClick={onAction}
-      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
+      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
     >
       {nextLabel}
     </button>
   ) : href ? (
     <a
       href={href}
-      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
+      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
     >
       {nextLabel}
     </a>
@@ -38,51 +48,46 @@ export function SectionReference({
 
   return (
     <aside
-      aria-label="Quick section guide"
-      className="mt-6 rounded-2xl border border-[rgba(244,247,250,0.14)] bg-[#111722] p-4 sm:p-5"
+      aria-label={label}
+      className="mt-5 rounded-2xl border border-[rgba(212,175,55,0.22)] bg-[#111722] px-5 py-3.5"
     >
-      <div className="mb-3 flex items-center gap-2">
-        <span
-          aria-hidden
-          className="h-2 w-2 rounded-full"
-          style={{ backgroundColor: accentColor }}
-        />
-        <span className="font-mono text-xs font-bold tracking-wider text-[#cbd5e1] uppercase">
-          Quick Guide
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="flex min-h-[44px] items-center gap-2.5 text-left text-sm font-bold text-white transition hover:text-[#00d9ff]"
+        >
+          <span
+            aria-hidden
+            className="h-2 w-2 shrink-0 rounded-full"
+            style={{ backgroundColor: accentColor }}
+          />
+          <span>{label}:</span>
+          <span className="font-normal text-[#c9d2dd]">{what}</span>
+          <span aria-hidden className="ml-1 font-mono text-xs text-[#00d9ff]">
+            {expanded ? "▲ Hide" : "▼ Details"}
+          </span>
+        </button>
+        {actionEl}
       </div>
-      <dl className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-white/8 bg-[#0b0f16] p-3.5">
-          <dt className="font-mono text-xs font-bold tracking-wide text-[#00d9ff] uppercase">
-            What this is
-          </dt>
-          <dd className="mt-1.5 text-[13.5px] leading-[1.6] text-[#e2e8f0]">
-            {what}
-          </dd>
+
+      {expanded ? (
+        <div className="mt-3 grid gap-4 border-t border-white/10 pt-3.5 sm:grid-cols-2">
+          <div>
+            <p className="font-mono text-xs font-bold tracking-wide text-[#00d9ff] uppercase">
+              Who it is for
+            </p>
+            <p className="mt-1 text-[15px] leading-[1.6] text-[#c9d2dd]">{who}</p>
+          </div>
+          <div>
+            <p className="font-mono text-xs font-bold tracking-wide text-[#e5c453] uppercase">
+              Practical example
+            </p>
+            <p className="mt-1 text-[15px] leading-[1.6] text-[#c9d2dd]">{example}</p>
+          </div>
         </div>
-        <div className="rounded-xl border border-white/8 bg-[#0b0f16] p-3.5">
-          <dt className="font-mono text-xs font-bold tracking-wide text-[#00d9ff] uppercase">
-            Who it is for
-          </dt>
-          <dd className="mt-1.5 text-[13.5px] leading-[1.6] text-[#e2e8f0]">
-            {who}
-          </dd>
-        </div>
-        <div className="rounded-xl border border-white/8 bg-[#0b0f16] p-3.5">
-          <dt className="font-mono text-xs font-bold tracking-wide text-[#00d9ff] uppercase">
-            Example
-          </dt>
-          <dd className="mt-1.5 text-[13.5px] leading-[1.6] text-[#e2e8f0]">
-            {example}
-          </dd>
-        </div>
-        <div className="rounded-xl border border-white/8 bg-[#0b0f16] p-3.5">
-          <dt className="font-mono text-xs font-bold tracking-wide text-[#e5c453] uppercase">
-            What to do next
-          </dt>
-          <dd className="mt-1.5">{actionEl}</dd>
-        </div>
-      </dl>
+      ) : null}
     </aside>
   );
 }

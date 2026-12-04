@@ -7,7 +7,6 @@
 
 import { useState } from "react";
 import { CommonLabLayout } from "./labs/components/CommonLabLayout";
-import { SectionReference } from "../website/client/src/reference";
 import quantumLabImg from "../website/client/src/assets/qsafe-quantum-lab.webp";
 import quantumLabSmImg from "../website/client/src/assets/qsafe-quantum-lab-sm.webp";
 import pqcLabImg from "../website/client/src/assets/qsafe-pqc-lab.webp";
@@ -147,14 +146,17 @@ export function QSafeLabsHub() {
         <CommonLabLayout activeLab={activeLab} onSelectLab={setActiveLab} />
       </div>
 
-      <SectionReference
-        what="Browser-based interactive educational laboratories covering Quantum Physics, Post-Quantum Cryptography (NIST FIPS 203/204), and Defensive AI Robustness."
-        who="Learners, developers and security teams testing concepts interactively without local installations."
-        example="Switch to Post-Quantum Lab and toggle 'Simulate Bit Flip' to see how ML-KEM implicit rejection protects shared keys."
-        nextLabel="Join the Q-Safe January 2027 Waitlist ↑"
-        href="#waitlist"
-        accentColor="#00d9ff"
-      />
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[rgba(0,217,255,0.25)] bg-[#111722] px-6 py-4">
+        <p className="text-[15px] text-[#c9d2dd]">
+          Want Q-Safe January 2027 release updates when documentation and tooling publish?
+        </p>
+        <a
+          href="#waitlist"
+          className="btn-gold inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
+        >
+          Join Q-Safe Waitlist ↑
+        </a>
+      </div>
     </section>
   );
 }

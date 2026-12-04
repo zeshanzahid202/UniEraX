@@ -506,31 +506,35 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         </PlannedNote>
       </div>
 
-      {/* 1 · Positioning (Always visible) */}
-      <section id="bp-positioning" className="scroll-mt-28" aria-label="Strategic positioning">
-        <Head kicker="01 · Executive summary" title="One Intelligence Core. Six commercial products.">
-          <p>
+      {/* 1 · Positioning (Warm off-white LIGHT panel #1) */}
+      <section id="bp-positioning" className="warm-panel scroll-mt-28 rounded-[28px] p-7 sm:p-10" aria-label="Strategic positioning">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">01 · Executive summary</p>
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            One Intelligence Core. Six commercial products.
+          </h2>
+          <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
             Instead of isolated one-off tools, UniEraX builds a shared engineering
             foundation supporting six commercial software platforms (Business OS,
             Creator Engine, OneCity, AURA SAFE, Trade OS, and Trust Shield), while
             keeping Q-Safe Research separate as an independent non-commercial
             research initiative.
           </p>
-        </Head>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        </div>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map((p) => (
-            <article key={p.name} className="glass rounded-2xl p-5">
-              <h3 className="font-display text-sm font-bold text-[#e5c453]">{p.name}</h3>
-              <p className="mt-1.5 body-copy">{p.meaning}</p>
-              <p className="mt-2 text-[13px] leading-relaxed">
-                <span className="font-bold text-[var(--text)]">Practical proof: </span>
-                <span className="text-[var(--dim)]">{p.proof}</span>
+            <article key={p.name} className="warm-subcard rounded-2xl p-5">
+              <h3 className="font-display text-base font-bold text-[#8A6500]">{p.name}</h3>
+              <p className="mt-1.5 text-base leading-[1.6] text-[#2A3340]">{p.meaning}</p>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-[#334155]">
+                <strong className="text-[#10151D]">Practical proof: </strong>
+                {p.proof}
               </p>
             </article>
           ))}
-          <article className="glass-gold rounded-2xl p-5">
-            <h3 className="font-display text-sm font-bold">Explicit non-goals</h3>
-            <ul className="mt-2 space-y-1.5 body-copy">
+          <article className="warm-subcard rounded-2xl border border-red-900/20 bg-white p-5">
+            <h3 className="font-display text-base font-bold text-[#991b1b]">Explicit non-goals</h3>
+            <ul className="mt-2 space-y-1.5 text-[15px] text-[#2A3340]">
               {NON_GOALS.map((g) => (
                 <li key={g}>✕ {g}</li>
               ))}
@@ -539,8 +543,8 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         </div>
       </section>
 
-      {/* 10 · 7-phase roadmap (Always visible right after Story) */}
-      <section id="bp-roadmap" className="scroll-mt-28" aria-label="Development roadmap">
+      {/* 10 · 7-phase roadmap (DARK band alternating between light panels) */}
+      <section id="bp-roadmap" className="scroll-mt-28 rounded-[28px] border border-[rgba(212,175,55,0.28)] bg-[#0E131B] p-7 sm:p-10" aria-label="Development roadmap">
         <Head kicker="02 · Delivery sequence" title="The 7-phase development roadmap">
           <p>
             This roadmap is a dependency-based sequence, not a calendar
@@ -549,19 +553,19 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             widening scope.
           </p>
         </Head>
-        <div className="mt-7 space-y-3">
+        <div className="mt-7 grid gap-4 md:grid-cols-2">
           {PHASES.map((p) => (
-            <article key={p.phase} className="glass rounded-2xl p-5">
+            <article key={p.phase} className="rounded-2xl border border-[rgba(212,175,55,0.22)] bg-[#141A22] p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-display text-sm font-bold text-[#e5c453]">{p.phase}</h3>
                 <Evidence kind="target" />
               </div>
-              <p className="mt-2 body-copy">
-                <span className="font-bold text-[var(--text)]">Scope: </span>
+              <p className="mt-2 text-base leading-[1.6] text-[#C9D2DD]">
+                <strong className="text-white">Scope: </strong>
                 {p.scope}
               </p>
-              <p className="mt-1.5 body-copy">
-                <span className="font-bold text-[var(--text)]">Exit criteria: </span>
+              <p className="mt-1.5 text-base leading-[1.6] text-[#C9D2DD]">
+                <strong className="text-white">Exit criteria: </strong>
                 {p.exit}
               </p>
             </article>
@@ -569,13 +573,13 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         </div>
       </section>
 
-      {/* Progressive disclosure CTA bar */}
-      <div className="glass-gold flex flex-col gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between">
+      {/* Progressive disclosure CTA bar (Arctic White LIGHT panel #2) */}
+      <div className="arctic-panel flex flex-col gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <p className="font-display text-base font-bold text-white">
+          <p className="font-display text-lg font-bold text-[#10151D]">
             Full Architecture &amp; Technical Specification
           </p>
-          <p className="mt-1 text-sm text-[var(--dim)]">
+          <p className="mt-1 text-base text-[#2A3340]">
             Expand the complete 12-part engineering specification below or open Downloads for full offline documentation.
           </p>
         </div>
@@ -583,7 +587,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
           <button
             type="button"
             onClick={() => setShowFullSpec((v) => !v)}
-            className="btn-sig rounded-xl px-5 py-2.5 text-sm font-bold"
+            className="btn-gold rounded-xl px-5 py-2.5 text-sm font-bold"
           >
             {showFullSpec ? "Hide full specification ↑" : "Read the full blueprint →"}
           </button>
@@ -725,7 +729,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
           managed in the founder's dedicated Bots Workspace. This section
           stays as the strategy document recorded it.
         </p>
-        <div className="mt-7 overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.09)]">
+        <div className="mt-7 overflow-x-auto rounded-2xl border border-[rgba(255,255,255,0.09)]">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="bg-[rgba(255,195,0,0.07)] text-[var(--text)]">
@@ -1176,23 +1180,25 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
       </div>
       ) : null}
 
-      {/* Brain Blueprint teaser — the AIX-500 local AI brain research */}
+      {/* Brain Blueprint teaser (Warm off-white LIGHT panel #3) */}
       <section aria-label="Brain Blueprint">
-        <div className="glass rounded-3xl p-6 sm:p-8">
+        <div className="warm-panel rounded-3xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="sig-chip">New · Research</span>
+            <span className="inline-flex items-center rounded-full border border-[#009ec2] bg-[rgba(0,217,255,0.12)] px-3 py-1 text-xs font-bold tracking-wider text-[#0c4a6e] uppercase">
+              New · Research
+            </span>
             <Evidence kind="target" />
           </div>
-          <h2 className="font-display mt-3 text-2xl font-bold">
-            The Brain Blueprint — the AIX-500's own local brain
+          <h2 className="font-display mt-3 text-2xl font-bold text-[#10151D]">
+            The Brain Blueprint — the AIX-650&apos;s own local brain
           </h2>
-          <p className="mt-3 max-w-3xl body-copy">
+          <p className="mt-3 max-w-3xl text-base leading-[1.65] text-[#2A3340]">
             From the parallel research received 1 December 2026: how the
-            agents' brain gets built by UniEraX itself — one local model, its
+            agents&apos; brain gets built by UniEraX itself — one local model, its
             own orchestration, memory and permission code, zero external or
             paid LLM APIs. The locked decisions, the unconfirmed hardware
             question, the three-agent pilot, the 15-repository study list,
-            the registry audit's 20 fixes and the 15 acceptance criteria —
+            the registry audit&apos;s 20 fixes and the 15 acceptance criteria —
             all research and proposed; nothing is built, installed or tested
             yet.
           </p>
