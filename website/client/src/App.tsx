@@ -216,28 +216,6 @@ export function App() {
     typeof window !== "undefined" ? window.location.pathname : "/",
   );
   const [sectionRequest, setSectionRequest] = useState<{ id: string; n: number } | null>(null);
-  const [mountBg, setMountBg] = useState(false);
-
-  useEffect(() => {
-    let done = false;
-    const activate = () => {
-      if (done) return;
-      done = true;
-      setMountBg(true);
-      cleanup();
-    };
-    const cleanup = () => {
-      window.removeEventListener("pointerdown", activate);
-      window.removeEventListener("scroll", activate);
-      window.removeEventListener("keydown", activate);
-      window.clearTimeout(t);
-    };
-    window.addEventListener("pointerdown", activate, { passive: true, once: true });
-    window.addEventListener("scroll", activate, { passive: true, once: true });
-    window.addEventListener("keydown", activate, { passive: true, once: true });
-    const t = window.setTimeout(activate, 3500);
-    return cleanup;
-  }, []);
 
   useEffect(() => {
     const cfg = resolveSeoConfig({
@@ -543,11 +521,6 @@ export function App() {
 
   return (
     <div className="public-site relative z-10 min-h-screen text-[var(--text)]">
-      {mountBg && !page && !selected ? (
-        <Suspense fallback={null}>
-          <ThreeBackground variant="calm" />
-        </Suspense>
-      ) : null}
       {announcementBar ? (
         <div className="bg-[linear-gradient(90deg,#ffb800,#ffc300)] px-4 py-2 text-center text-[13px] font-bold text-[#171106]">
           {announcementBar}

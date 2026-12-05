@@ -1210,22 +1210,20 @@ html {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(244, 247, 250, 0.024) 0px,
-      rgba(244, 247, 250, 0.024) 1px,
+      rgba(244, 247, 250, 0.022) 0px,
+      rgba(244, 247, 250, 0.022) 1px,
       transparent 1px,
       transparent 40px
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(244, 247, 250, 0.024) 0px,
-      rgba(244, 247, 250, 0.024) 1px,
+      rgba(244, 247, 250, 0.022) 0px,
+      rgba(244, 247, 250, 0.022) 1px,
       transparent 1px,
       transparent 40px
     ),
-    radial-gradient(1100px 520px at 50% -6%, rgba(212, 175, 55, 0.08), transparent 62%),
-    radial-gradient(880px 460px at 86% 6%, rgba(0, 217, 255, 0.055), transparent 60%),
-    radial-gradient(780px 460px at 10% 38%, rgba(212, 175, 55, 0.04), transparent 58%),
-    linear-gradient(180deg, #080a0f 0%, #0d121b 48%, #080a0f 100%);
+    radial-gradient(1000px 460px at 50% 42%, rgba(212, 175, 55, 0.04), transparent 65%),
+    linear-gradient(180deg, #080a0f 0%, #0b1018 52%, #080a0f 100%);
   overflow-x: clip;
 }
 
@@ -1234,11 +1232,19 @@ html {
   outline-offset: 3px;
 }
 
-/* Airy, unified typography scale site-wide (>= 16px body, line-height 1.65) */
+/* ONE unified typography system site-wide (>= 16px body, line-height >= 1.65) */
+.public-site .u-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 4.2vw, 3.55rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+}
 .public-site .t-page-title,
 .public-site .u-h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 3.05rem);
+  font-size: clamp(1.9rem, 3.5vw, 2.95rem);
   line-height: 1.14;
   font-weight: 700;
   color: var(--text);
@@ -1253,25 +1259,22 @@ html {
   color: var(--text);
   letter-spacing: -0.015em;
 }
-.public-site .u-card-title {
+.public-site .u-card-title,
+.public-site .t-card {
   font-family: var(--font-display);
   font-size: 1.1875rem;
   line-height: 1.32;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.public-site .u-kicker {
+.public-site .u-kicker,
+.public-site .t-label {
   font-family: var(--font-tech);
   font-size: 0.75rem;
   line-height: 1.4;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-.public-site .t-card {
-  color: var(--text);
-  font-size: 1.0625rem;
-  line-height: 1.45;
 }
 .public-site .t-lede {
   font-size: 17px;
@@ -1281,7 +1284,7 @@ html {
 .public-site .t-body,
 .public-site .body-copy {
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--body-ink);
 }
 .public-site .t-small {
@@ -1295,19 +1298,51 @@ html {
   color: var(--dim);
 }
 
+/* Approved minimal hero stage (monochrome + gold only, zero cyan) */
+.public-site .hero-minimal {
+  position: relative;
+  background: #080a0f;
+}
+.public-site .hero-halo {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.055) 38%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+.public-site .hero-floor-shadow {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.42) 52%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
 /* Elevated Obsidian-safe surfaces with 1px rgba(212,175,55,0.25) gold border */
 .public-site .glass {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(21, 28, 38, 0.96) 52%), #151c26;
+  background:
+    radial-gradient(rgba(244, 247, 250, 0.028) 1px, transparent 1px),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(21, 28, 38, 0.97) 54%),
+    #151c26;
+  background-size: 20px 20px, 100% 100%, 100% 100%;
   border: 1px solid rgba(212, 175, 55, 0.25);
   box-shadow: 0 14px 36px rgba(4, 6, 10, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
 }
 .public-site .glass:hover {
-  border-color: rgba(212, 175, 55, 0.52);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(27, 35, 46, 0.98) 52%), #1b232e;
+  border-color: rgba(212, 175, 55, 0.54);
+  background:
+    radial-gradient(rgba(244, 247, 250, 0.035) 1px, transparent 1px),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(27, 35, 46, 0.98) 54%),
+    #1b232e;
+  background-size: 20px 20px, 100% 100%, 100% 100%;
   box-shadow:
     0 20px 46px rgba(4, 6, 10, 0.52),
-    0 0 32px rgba(212, 175, 55, 0.09),
+    0 0 32px rgba(212, 175, 55, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
@@ -1319,73 +1354,60 @@ html {
 }
 
 .public-site .glass-gold {
-  background: linear-gradient(160deg, rgba(212, 175, 55, 0.09), rgba(22, 29, 39, 0.96) 52%), #161d27;
+  background:
+    radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(160deg, rgba(212, 175, 55, 0.09), rgba(22, 29, 39, 0.97) 52%),
+    #161d27;
+  background-size: 20px 20px, 100% 100%, 100% 100%;
   border: 1px solid rgba(212, 175, 55, 0.34);
   box-shadow: 0 16px 40px rgba(4, 6, 10, 0.44), inset 0 1px 0 rgba(255, 226, 122, 0.09);
 }
 
-.public-site .hero-panel {
-  background:
-    radial-gradient(640px 360px at 78% 42%, rgba(212, 175, 55, 0.14), transparent 68%),
-    radial-gradient(480px 320px at 18% 82%, rgba(0, 217, 255, 0.08), transparent 65%),
-    linear-gradient(155deg, rgba(244, 247, 250, 0.07), rgba(16, 22, 32, 0.9) 55%, rgba(12, 16, 24, 0.96));
-  border: 1px solid rgba(212, 175, 55, 0.28);
-  box-shadow: 0 22px 58px rgba(4, 6, 10, 0.5), 0 0 48px rgba(212, 175, 55, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.11);
-}
-
-.public-site .hero-glow {
-  position: relative;
-}
-.public-site .hero-glow::before {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  z-index: -1;
-  border-radius: 34px;
-  background: radial-gradient(65% 55% at 50% 45%, rgba(212, 175, 55, 0.14), rgba(0, 217, 255, 0.06) 55%, transparent 78%);
-  pointer-events: none;
-}
-
 .public-site .band-alt {
   position: relative;
+  z-index: 1;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(244, 247, 250, 0.022) 0px,
-      rgba(244, 247, 250, 0.022) 1px,
+      rgba(244, 247, 250, 0.024) 0px,
+      rgba(244, 247, 250, 0.024) 1px,
       transparent 1px,
       transparent 40px
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(244, 247, 250, 0.022) 0px,
-      rgba(244, 247, 250, 0.022) 1px,
+      rgba(244, 247, 250, 0.024) 0px,
+      rgba(244, 247, 250, 0.024) 1px,
       transparent 1px,
       transparent 40px
     ),
     radial-gradient(70% 60% at 50% 0%, rgba(0, 217, 255, 0.05), transparent 72%),
-    linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, rgba(16, 22, 31, 0.92) 90px, rgba(14, 20, 29, 0.94) calc(100% - 90px), rgba(8, 10, 15, 0) 100%);
+    linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, rgba(16, 22, 31, 0.94) 150px, rgba(14, 20, 29, 0.96) calc(100% - 150px), rgba(8, 10, 15, 0) 100%);
 }
 .public-site .band-deep {
   position: relative;
+  z-index: 1;
   background:
+    radial-gradient(rgba(212, 175, 55, 0.032) 1px, transparent 1px),
     radial-gradient(60% 50% at 85% 20%, rgba(212, 175, 55, 0.05), transparent 70%),
-    linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, #0a0e14 80px, #0a0e14 calc(100% - 80px), rgba(8, 10, 15, 0) 100%);
+    linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, #0a0e14 140px, #0a0e14 calc(100% - 140px), rgba(8, 10, 15, 0) 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
 }
 
 .public-site .product-visual-img {
-  filter: brightness(1.1) contrast(1.03);
+  filter: brightness(1.06) contrast(1.03);
 }
 
 .public-site .lit-panel {
-  background: linear-gradient(165deg, rgba(52, 64, 84, 0.42), rgba(24, 32, 44, 0.88) 60%), #1a2230;
+  background: linear-gradient(165deg, rgba(52, 64, 84, 0.42), rgba(24, 32, 44, 0.92) 60%), #1a2230;
   border: 1px solid rgba(212, 175, 55, 0.24);
   box-shadow: 0 14px 36px rgba(4, 6, 10, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Warm off-white #F5F1E8 → #EFE9DC seamless contrast sections with living paper dot-grid */
+/* Warm off-white #F5F1E8 → #EFE9DC seamless contrast sections with 172px cross-fade & dot texture */
 .public-site .warm-section {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   color: #10151d;
 }
@@ -1395,36 +1417,36 @@ html {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #f2ece0;
+  background-color: #f3ede1;
   background-image:
-    radial-gradient(rgba(16, 21, 29, 0.068) 1px, transparent 1px),
-    radial-gradient(75% 45% at 50% 20%, rgba(212, 175, 55, 0.09), transparent 72%),
-    linear-gradient(180deg, #f5f1e8 0%, #efe9dc 100%);
+    radial-gradient(rgba(16, 21, 29, 0.075) 1px, transparent 1px),
+    radial-gradient(75% 45% at 50% 20%, rgba(212, 175, 55, 0.11), transparent 72%),
+    linear-gradient(180deg, #f5f1e8 0%, #eee7d8 52%, #f5f1e8 100%);
   background-size: 22px 22px, 100% 100%, 100% 100%;
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0px,
-    rgba(0, 0, 0, 0.16) 24px,
-    rgba(0, 0, 0, 0.52) 58px,
-    rgba(0, 0, 0, 0.88) 90px,
-    #000 118px,
-    #000 calc(100% - 118px),
-    rgba(0, 0, 0, 0.88) calc(100% - 90px),
-    rgba(0, 0, 0, 0.52) calc(100% - 58px),
-    rgba(0, 0, 0, 0.16) calc(100% - 24px),
+    rgba(0, 0, 0, 0.1) 32px,
+    rgba(0, 0, 0, 0.38) 76px,
+    rgba(0, 0, 0, 0.78) 126px,
+    #000 172px,
+    #000 calc(100% - 172px),
+    rgba(0, 0, 0, 0.78) calc(100% - 126px),
+    rgba(0, 0, 0, 0.38) calc(100% - 76px),
+    rgba(0, 0, 0, 0.1) calc(100% - 32px),
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0px,
-    rgba(0, 0, 0, 0.16) 24px,
-    rgba(0, 0, 0, 0.52) 58px,
-    rgba(0, 0, 0, 0.88) 90px,
-    #000 118px,
-    #000 calc(100% - 118px),
-    rgba(0, 0, 0, 0.88) calc(100% - 90px),
-    rgba(0, 0, 0, 0.52) calc(100% - 58px),
-    rgba(0, 0, 0, 0.16) calc(100% - 24px),
+    rgba(0, 0, 0, 0.1) 32px,
+    rgba(0, 0, 0, 0.38) 76px,
+    rgba(0, 0, 0, 0.78) 126px,
+    #000 172px,
+    #000 calc(100% - 172px),
+    rgba(0, 0, 0, 0.78) calc(100% - 126px),
+    rgba(0, 0, 0, 0.38) calc(100% - 76px),
+    rgba(0, 0, 0, 0.1) calc(100% - 32px),
     transparent 100%
   );
 }
@@ -1435,17 +1457,19 @@ html {
 .public-site .warm-section strong {
   color: #10151d;
 }
-.public-site .warm-section .warm-copy {
+.public-site .warm-section .warm-copy,
+.public-site .warm-section .body-copy,
+.public-site .warm-panel .body-copy {
   color: #2a3340;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.68;
 }
 .public-site .warm-panel {
   background-color: #f3ede1;
   background-image:
-    radial-gradient(rgba(16, 21, 29, 0.055) 1px, transparent 1px),
-    radial-gradient(70% 50% at 85% 15%, rgba(212, 175, 55, 0.08), transparent 72%),
-    linear-gradient(180deg, #f5f1e8 0%, #efe9dc 100%);
+    radial-gradient(rgba(16, 21, 29, 0.06) 1px, transparent 1px),
+    radial-gradient(70% 50% at 85% 15%, rgba(212, 175, 55, 0.09), transparent 72%),
+    linear-gradient(180deg, #f5f1e8 0%, #eee7d8 100%);
   background-size: 22px 22px, 100% 100%, 100% 100%;
   color: #10151d;
   border: 1px solid rgba(212, 175, 55, 0.38);
@@ -1458,13 +1482,11 @@ html {
 .public-site .warm-panel strong {
   color: #10151d;
 }
-.public-site .warm-panel p,
-.public-site .warm-panel li,
-.public-site .warm-panel td,
-.public-site .warm-panel dd {
+/* Use :where() for default body color/size inside light panels so utility classes like text-xs/u-kicker are NEVER overridden */
+:where(.public-site .warm-panel) :where(p, li, td, dd) {
   color: #2a3340;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.68;
 }
 .public-site .warm-panel th,
 .public-site .warm-panel dt {
@@ -1476,18 +1498,21 @@ html {
   line-height: 1.55;
 }
 .public-site .warm-subcard {
-  background: #ffffff;
+  background-color: #faf7f0;
+  background-image:
+    radial-gradient(rgba(16, 21, 29, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #fcfaf5 0%, #f5efe3 100%);
+  background-size: 18px 18px, 100% 100%;
   color: #10151d;
   border: 1px solid rgba(16, 21, 29, 0.12);
-  box-shadow: 0 4px 14px rgba(8, 10, 15, 0.06);
+  box-shadow: 0 6px 18px rgba(8, 10, 15, 0.06);
 }
 .public-site .warm-subcard h3,
 .public-site .warm-subcard h4,
 .public-site .warm-subcard strong {
   color: #10151d;
 }
-.public-site .warm-subcard p,
-.public-site .warm-subcard li {
+:where(.public-site .warm-subcard) :where(p, li) {
   color: #2a3340;
 }
 .public-site .warm-panel .btn-ghost,
@@ -1518,7 +1543,9 @@ html {
 .public-site .warm-panel .keep-dark h3 {
   color: #ffffff;
 }
-.public-site .warm-section :where(.keep-dark, .glass-gold) p {
+.public-site .warm-section :where(.keep-dark, .glass-gold) p,
+.public-site .warm-section :where(.glass, .glass-gold, .keep-dark, [data-card-surface="dark"]) .body-copy,
+.public-site .warm-panel :where(.glass, .glass-gold, .keep-dark, [data-card-surface="dark"]) .body-copy {
   color: #c9d2dd;
 }
 .public-site .warm-section .glass .btn-ghost,
@@ -1536,9 +1563,9 @@ html {
 .public-site .arctic-panel {
   background-color: #f4f7fa;
   background-image:
-    radial-gradient(rgba(19, 24, 32, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(19, 24, 32, 0.05) 1px, transparent 1px),
     radial-gradient(60% 45% at 12% 10%, rgba(0, 217, 255, 0.06), transparent 70%),
-    linear-gradient(180deg, #f6f9fc 0%, #edf2f7 100%);
+    linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
   background-size: 22px 22px, 100% 100%, 100% 100%;
   color: var(--arctic-ink);
   border: 1px solid rgba(19, 24, 32, 0.14);
@@ -1551,11 +1578,15 @@ html {
 .public-site .arctic-panel strong {
   color: #080a0f;
 }
-.public-site .arctic-panel p,
-.public-site .arctic-panel li {
+:where(.public-site .arctic-panel) :where(p, li) {
   color: #131820;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.68;
+}
+.public-site .arctic-panel .body-copy {
+  color: #131820;
+  font-size: 16px;
+  line-height: 1.68;
 }
 .public-site .arctic-panel .arctic-muted {
   color: #334155;
@@ -1563,9 +1594,13 @@ html {
   line-height: 1.55;
 }
 .public-site .arctic-subcard {
-  background: #ffffff;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(19, 24, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0%, #f5f8fb 100%);
+  background-size: 18px 18px, 100% 100%;
   color: #131820;
-  border: 1px solid rgba(19, 24, 32, 0.11);
+  border: 1px solid rgba(19, 24, 32, 0.12);
   box-shadow: 0 4px 16px rgba(8, 10, 15, 0.05);
 }
 .public-site .arctic-panel .field {
@@ -1628,8 +1663,8 @@ html {
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 .public-site .btn-ghost:hover {
-  border-color: rgba(0, 217, 255, 0.48);
-  background: rgba(0, 217, 255, 0.09);
+  border-color: rgba(212, 175, 55, 0.55);
+  background: rgba(212, 175, 55, 0.08);
 }
 
 .public-site .text-3d {
@@ -1671,7 +1706,8 @@ html {
   box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.16);
 }
 
-/* Replace emerald In Development pill on public site only (Admin untouched) */
+/* Clean Cyan In Development pill on public site (zero green) */
+.public-site .status-in_development,
 .public-site [class*="16,185,129"] {
   border-color: rgba(0, 217, 255, 0.42) !important;
   color: #bdf4ff !important;
@@ -1708,20 +1744,23 @@ html {
   box-shadow: 0 18px 40px rgba(8, 10, 15, 0.42);
 }
 
-/* Unified UniCard surface specificity locks (prevent warm-section bleed into dark cards) */
+/* Unified UniCard surface specificity locks */
 .public-site .uni-card[data-card-surface="dark"] h2,
 .public-site .uni-card[data-card-surface="dark"] h3,
 .public-site .uni-card[data-card-surface="dark"] strong {
   color: #ffffff;
 }
-.public-site .uni-card[data-card-surface="dark"] p,
-.public-site .uni-card[data-card-surface="dark"] li {
+.public-site .uni-card[data-card-surface="dark"] :where(p, li) {
   color: #c9d2dd;
 }
 .public-site .uni-card[data-card-surface="dark"] .btn-ghost {
   background: rgba(244, 247, 250, 0.07);
   color: #ffffff;
   border: 1px solid rgba(244, 247, 250, 0.2);
+}
+.public-site .uni-card[data-card-surface="dark"] .btn-ghost:hover {
+  border-color: rgba(212, 175, 55, 0.58);
+  background: rgba(212, 175, 55, 0.1);
 }
 .public-site .uni-card[data-card-surface="warm"] h2,
 .public-site .uni-card[data-card-surface="warm"] h3,
@@ -1731,10 +1770,8 @@ html {
 .public-site .uni-card[data-card-surface="arctic"] strong {
   color: #10151d;
 }
-.public-site .uni-card[data-card-surface="warm"] p,
-.public-site .uni-card[data-card-surface="warm"] li,
-.public-site .uni-card[data-card-surface="arctic"] p,
-.public-site .uni-card[data-card-surface="arctic"] li {
+.public-site .uni-card[data-card-surface="warm"] :where(p, li),
+.public-site .uni-card[data-card-surface="arctic"] :where(p, li) {
   color: #2a3340;
 }
 

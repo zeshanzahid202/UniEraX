@@ -320,7 +320,7 @@ export function StatusBadge({ status }: { status: ProductStatus }) {
   const meta = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold tracking-wide uppercase ${meta.classes}`}
+      className={`status-${status} inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold tracking-wide uppercase ${meta.classes}`}
     >
       {meta.label}
     </span>
@@ -349,31 +349,26 @@ export function formatDateTime(iso: string): string {
   });
 }
 
-/* Sub-brand accents — the founder's final colour system (1 Dec 2026).
-   The parent identity is always Obsidian Black + Imperial Gold; each
-   project carries ONE accent of its own, shown as its accent line and
-   label on its cards and pages: Business OS Royal Sapphire, Creator
-   Engine pink, Q-SAFE Quantum Violet, Marketplace Emerald Teal
-   (Marketplace only). AIX-650's accent is the signature Electric Cyan
-   itself; Genesis and Labs accents live in theme.css tokens. */
-/* Refined brand product accents — clean, muted tones aligned with Obsidian/Cyan/Gold */
+/* Refined brand product accents — crisp, high-contrast tones anchored in
+   Obsidian, Sapphire, Cyan, Titanium, and Imperial Gold (zero muddy purple or green). */
 export const PRODUCT_ACCENTS: Record<
   string,
   { color: string; label: string }
 > = {
-  "business-os": { color: "#1261D6", label: "Royal Blue" },
-  "creator-engine": { color: "#6D4AA6", label: "Royal Indigo" },
-  onecity: { color: "#0D7A7A", label: "Deep Teal" },
-  "aura-safe": { color: "#7E549E", label: "Muted Iris" },
-  "trade-os": { color: "#D4AF37", label: "Trade Gold" },
-  "trust-shield": { color: "#3267E3", label: "Trust Blue" },
-  "q-safe-research": { color: "#6D4EC9", label: "Deep Violet" },
+  "business-os": { color: "#2563EB", label: "Sapphire Blue" },
+  "creator-engine": { color: "#D4AF37", label: "Imperial Gold" },
+  onecity: { color: "#00B4D8", label: "Harbor Cyan" },
+  "aura-safe": { color: "#94A3B8", label: "Titanium Silver" },
+  "trade-os": { color: "#E5C453", label: "Trade Gold" },
+  "trust-shield": { color: "#3B82F6", label: "Cobalt Blue" },
+  "q-safe-research": { color: "#00D9FF", label: "Electric Cyan" },
 };
 
 /**
  * ONE unified card system used site-wide across Home, Products, Services,
- * Solutions, Pricing, Hub, Resources, and Downloads. Title and copy always sit
- * cleanly below the visual frame (never overlapped or truncated with "...").
+ * Solutions, Pricing, Hub, Resources, and Downloads. Visuals sit cleanly
+ * unobstructed at the top; category, badge, title, gold purpose, and full
+ * description follow one consistent editorial rhythm below.
  */
 export function UniCard({
   surface = "dark",
@@ -444,7 +439,11 @@ export function UniCard({
       ) : null}
 
       {image ? (
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0b0f16] border-b border-white/10">
+        <div
+          className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0b0f16] border-b ${
+            isLight ? "border-[rgba(16,21,29,0.12)]" : "border-white/10"
+          }`}
+        >
           <ResponsiveImg
             src={image}
             alt={imageAlt}
@@ -454,36 +453,36 @@ export function UniCard({
             sizes="(max-width: 768px) 680px, 460px"
             className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
           />
-          {badge ? (
-            <div className="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
-              {badge}
-            </div>
-          ) : null}
         </div>
-      ) : badge ? (
-        <div className="px-6 pt-5 flex flex-wrap gap-1.5">{badge}</div>
       ) : null}
 
       <div className="flex flex-1 flex-col p-6">
-        {eyebrow ? (
-          <div
-            className={`flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase ${
-              isLight ? "text-[#475569]" : "text-[#a6b4c6]"
-            }`}
-          >
-            {eyebrow}
+        {eyebrow || badge ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {eyebrow ? (
+              <div
+                className={`u-kicker flex items-center gap-2 ${
+                  isLight ? "text-[#475569]" : "text-[#a6b4c6]"
+                }`}
+              >
+                {eyebrow}
+              </div>
+            ) : (
+              <span />
+            )}
+            {badge ? <div className="flex flex-wrap gap-1.5">{badge}</div> : null}
           </div>
         ) : null}
 
         <TitleTag
-          className={`u-card-title mt-2 ${isLight ? "text-[#10151D]" : "text-white"}`}
+          className={`u-card-title mt-3 ${isLight ? "text-[#10151D]" : "text-white"}`}
         >
           {title}
         </TitleTag>
 
         {tagline ? (
           <p
-            className={`mt-1.5 text-[15px] leading-[1.45] font-semibold ${
+            className={`mt-2 text-[15px] leading-[1.45] font-semibold ${
               isLight ? "text-[#8A6500]" : "text-[#e5c453]"
             }`}
           >
@@ -492,7 +491,7 @@ export function UniCard({
         ) : null}
 
         <p
-          className={`mt-3 text-base leading-[1.65] ${
+          className={`body-copy mt-3 ${
             isLight ? "text-[#2A3340]" : "text-[#C9D2DD]"
           }`}
         >
@@ -506,7 +505,7 @@ export function UniCard({
                 key={p}
                 className={`rounded-full border px-3 py-1 text-xs font-semibold ${
                   isLight
-                    ? "border-[rgba(16,21,29,0.14)] bg-white text-[#10151D]"
+                    ? "border-[rgba(16,21,29,0.14)] bg-white/80 text-[#10151D]"
                     : "border-white/15 bg-[#0d121a] text-[#c9d2dd]"
                 }`}
               >

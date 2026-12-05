@@ -113,12 +113,12 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
         : false;
 
   return (
-    <section id="team" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
+    <section id="team" className="reveal-section mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
       <div className="max-w-2xl">
-        <p className="text-xs font-bold tracking-[0.2em] text-[#e5c453] uppercase">
+        <p className="u-kicker text-[#e5c453]">
           The Team
         </p>
-        <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">
+        <h2 className="u-h2 mt-2 text-white">
           One sun. Every orbit earned.
         </h2>
         <p className="body-copy mt-3">

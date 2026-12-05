@@ -25,7 +25,7 @@ export function ProductDetailSections({
   return (
     <div className="mt-14 space-y-16">
       {/* 1. Honest status + inline Built-for / Example brief (Warm off-white LIGHT panel) */}
-      <section aria-label={`${spec.name} scope and pre-launch status`}>
+      <section aria-label={`${spec.name} scope and pre-launch status`} className="reveal-section">
         <div
           className="warm-panel rounded-3xl p-6 sm:p-9"
           style={{ borderLeft: `5px solid ${spec.primaryAccent}` }}
@@ -71,13 +71,13 @@ export function ProductDetailSections({
       <section
         id={`${spec.slug}-usp`}
         aria-label={spec.uspTitle}
-        className="band-alt -mx-4 scroll-mt-24 rounded-3xl px-4 py-10 sm:mx-0 sm:px-8"
+        className="band-alt reveal-section -mx-4 scroll-mt-24 rounded-3xl px-4 py-10 sm:mx-0 sm:px-8"
       >
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-bold tracking-[0.2em] uppercase" style={{ color: spec.secondaryAccent }}>
+          <p className="u-kicker" style={{ color: spec.secondaryAccent }}>
             Signature Flow
           </p>
-          <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="u-h2 mt-2 text-white">
             {spec.uspTitle}
           </h2>
           <p className="body-copy mt-3">{spec.uspSummary}</p>
@@ -102,13 +102,13 @@ export function ProductDetailSections({
       </section>
 
       {/* 3. Scannable Key Modules / Engines (Arctic White LIGHT panel) */}
-      <section aria-label={spec.modulesTitle} className="arctic-panel rounded-[28px] p-6 sm:p-10">
+      <section aria-label={spec.modulesTitle} className="arctic-panel reveal-section rounded-[28px] p-6 sm:p-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#0e7490] uppercase">
+            <p className="u-kicker text-[#0e7490]">
               Architecture Scope
             </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            <h2 className="u-h2 mt-2 text-[#10151D]">
               {spec.modulesTitle}
             </h2>
           </div>

@@ -299,8 +299,8 @@ export function DirectPageView({
             </div>
 
             {/* Hiring process steps (no invented roles) */}
-            <section aria-label="How UniEraX hiring will work">
-              <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
+            <section aria-label="How UniEraX hiring will work" className="reveal-section">
+              <h2 className="u-h2 text-white">
                 How our hiring process will work
               </h2>
               <div className="mt-5 grid gap-4 md:grid-cols-4">
@@ -325,33 +325,37 @@ export function DirectPageView({
                     title: "Scoped Trial",
                     body: "Shortlists start with a paid, clearly scoped trial task before any long-term commitment.",
                   },
-                ].map((item) => (
-                  <article key={item.step} className="glass rounded-2xl p-5">
-                    <p className="font-mono text-xs font-bold text-[#00d9ff]">STEP {item.step}</p>
-                    <h3 className="font-display mt-2 text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#c9d2dd]">{item.body}</p>
+                ].map((item, idx) => (
+                  <article
+                    key={item.step}
+                    style={{ ["--reveal-delay" as string]: `${idx * 70}ms` }}
+                    className="glass reveal-item card-lift rounded-2xl p-5"
+                  >
+                    <p className="u-kicker text-[#00d9ff]">STEP {item.step}</p>
+                    <h3 className="u-card-title mt-2 text-white">{item.title}</h3>
+                    <p className="body-copy mt-2 text-[#c9d2dd]">{item.body}</p>
                   </article>
                 ))}
               </div>
             </section>
 
             {/* Warm off-white contrast panel: What to send & culture */}
-            <section aria-label="How to introduce yourself early" className="warm-panel rounded-[28px] p-7 sm:p-10">
+            <section aria-label="How to introduce yourself early" className="warm-panel reveal-section rounded-[28px] p-7 sm:p-10">
               <div className="grid gap-8 lg:grid-cols-2">
                 <div>
-                  <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+                  <p className="u-kicker text-[#8A6500]">
                     Early Introductions
                   </p>
-                  <h2 className="font-display mt-2 text-2xl font-bold">
+                  <h2 className="u-h2 mt-2 text-[#10151D]">
                     What to send if you want to collaborate
                   </h2>
-                  <p className="mt-3">
+                  <p className="body-copy mt-3 text-[#2A3340]">
                     While formal positions wait on Gate F, founder {FOUNDER.name} reads every genuine introduction sent through the single Contact Form or Careers waitlist.
                   </p>
                 </div>
                 <div className="warm-subcard space-y-3 rounded-2xl p-6">
-                  <h3 className="font-display text-base font-bold">Include these four details:</h3>
-                  <ul className="space-y-2 text-[15px]">
+                  <h3 className="u-card-title text-[#10151D]">Include these four details:</h3>
+                  <ul className="space-y-2 text-[15px] leading-[1.6] text-[#2A3340]">
                     <li>◆ Links to real code (GitHub), designs, or published articles you built</li>
                     <li>◆ Your primary discipline (Full-Stack, AI Systems, UI/UX, or Security)</li>
                     <li>◆ Your city / timezone (Bahawalpur on-site or remote availability)</li>
@@ -381,7 +385,7 @@ export function DirectPageView({
             <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
               <div className="p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <PendingBadge label="Pre-launch · Illustrative targets only" />
+                  <PendingBadge label="Pre-launch · Targets only" />
                   <Evidence kind="target" />
                 </div>
                 <h2 className="font-display mt-4 text-xl font-bold text-white sm:text-2xl">
@@ -404,7 +408,7 @@ export function DirectPageView({
               </div>
             </div>
 
-            {/* 6 Product Illustrative Targets — Unified Card System with unique product visuals + alternating contrast */}
+            {/* 6 Product Illustrative Targets — Unified Card System with unique product visuals */}
             <section aria-label="Illustrative product license targets" className="reveal-section">
               <h2 className="u-h2 text-white">
                 Six software platforms — illustrative targets (not live prices)
@@ -413,7 +417,7 @@ export function DirectPageView({
                 {flagships.map((p, idx) => (
                   <UniCard
                     key={p.id}
-                    surface={idx % 2 === 0 ? "arctic" : "dark"}
+                    surface="dark"
                     featuredGold={idx === 0}
                     image={PRODUCT_IMAGES[p.image_key]}
                     imageAlt={`${p.name} — platform license target visual`}
@@ -423,7 +427,7 @@ export function DirectPageView({
                         Gate F Target
                       </span>
                     }
-                    eyebrow="Illustrative target · Not a live price"
+                    eyebrow="Illustrative Target"
                     title={p.name}
                     tagline={p.price_label || "Announced after Gate F pilot"}
                     description={p.tagline}
@@ -443,15 +447,15 @@ export function DirectPageView({
             </section>
 
             {/* Warm Off-White contrast panel: Active Services Pricing */}
-            <section aria-label="Services pricing" className="warm-panel rounded-[28px] p-7 sm:p-10">
+            <section aria-label="Services pricing" className="warm-panel reveal-section rounded-[28px] p-7 sm:p-10">
               <div className="max-w-3xl">
-                <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+                <p className="u-kicker text-[#8A6500]">
                   Available Today
                 </p>
-                <h2 className="font-display mt-2 text-2xl font-bold">
+                <h2 className="u-h2 mt-2 text-[#10151D]">
                   Client engineering services — quoted per project
                 </h2>
-                <p className="mt-3">
+                <p className="body-copy mt-3 text-[#2A3340]">
                   Unlike our pre-launch software platforms, custom web, AI, ERP and SEO engineering services are open today. Every engagement receives a single written scope and fixed project quote rather than an invented rate card.
                 </p>
               </div>
@@ -474,9 +478,9 @@ export function DirectPageView({
                   },
                 ].map((s) => (
                   <article key={s.step} className="warm-subcard rounded-2xl p-5">
-                    <p className="font-mono text-xs font-bold text-[#9a7208]">STEP {s.step}</p>
-                    <h3 className="font-display mt-1.5 text-base font-bold">{s.title}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.6]">{s.body}</p>
+                    <p className="u-kicker text-[#8A6500]">STEP {s.step}</p>
+                    <h3 className="u-card-title mt-2 text-[#10151D]">{s.title}</h3>
+                    <p className="body-copy mt-2 text-[#2A3340]">{s.body}</p>
                   </article>
                 ))}
               </div>
@@ -508,30 +512,30 @@ export function DirectPageView({
               </p>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-2 reveal-section">
               <div className="warm-panel rounded-3xl p-7 sm:p-8">
-                <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+                <p className="u-kicker text-[#8A6500]">
                   Direction
                 </p>
-                <h2 className="font-display mt-2 text-xl font-bold">Mission</h2>
-                <p className="mt-2.5">
+                <h2 className="u-h2 mt-2 text-[#10151D]">Mission</h2>
+                <p className="body-copy mt-2.5 text-[#2A3340]">
                   To solve real-world problems with artificial intelligence,
                   software engineering, automation and emerging technologies — and
                   to make intelligent digital systems accessible to the people
                   actually building things.
                 </p>
-                <h2 className="font-display mt-6 text-xl font-bold">Vision</h2>
-                <p className="mt-2.5">
+                <h2 className="u-h2 mt-6 text-[#10151D]">Vision</h2>
+                <p className="body-copy mt-2.5 text-[#2A3340]">
                   An internationally recognized technology ecosystem working across
                   software products, enterprise systems, AI technologies and
                   independent scientific research.
                 </p>
               </div>
               <div className="glass rounded-3xl p-7 sm:p-8">
-                <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#00d9ff] uppercase">
+                <p className="u-kicker text-[#00d9ff]">
                   Operating Standard
                 </p>
-                <h2 className="font-display mt-2 text-xl font-bold text-white">Philosophy</h2>
+                <h2 className="u-h2 mt-2 text-white">Philosophy</h2>
                 <p className="body-copy mt-2.5">
                   Premium, but affordable. Founder-led, heavily automated, honest
                   in status — always. UniEraX would rather show a labelled proposal
@@ -549,7 +553,7 @@ export function DirectPageView({
               </div>
             </div>
 
-            <div className="arctic-panel rounded-3xl p-7 sm:p-9">
+            <div className="arctic-panel reveal-section rounded-3xl p-7 sm:p-9">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 <img
                   src={founderImg}
@@ -638,9 +642,11 @@ export function DirectPageView({
             ) : null}
             <QSafePublicLaunch onContact={() => onPage("contact")} />
             <QSafePublicSections onContact={() => onPage("contact")} />
-            <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
-              <QSafeLabsHub />
-            </Suspense>
+            <div id="qsafe-labs" className="scroll-mt-24 pt-4">
+              <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
+                <QSafeLabsHub />
+              </Suspense>
+            </div>
           </div>
         </PageShell>
       );

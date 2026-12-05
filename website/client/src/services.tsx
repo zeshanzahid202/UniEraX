@@ -51,29 +51,21 @@ export const SERVICES_FALLBACK: FallbackService[] = [
 function ServiceCard({
   service,
   onContact,
-  light = false,
   index = 0,
 }: {
   service: FallbackService;
   onContact: () => void;
-  light?: boolean;
   index?: number;
 }) {
   const [open, setOpen] = useState(false);
   const img = SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES[service.image_key];
-  const surface = light ? "arctic" : "dark";
 
   return (
     <UniCard
-      surface={surface}
+      surface="dark"
       image={img}
       imageAlt={`${service.title} — ${service.tagline}`}
       revealDelay={(index % 3) * 80}
-      badge={
-        <span className="rounded-full border border-white/20 bg-[rgba(14,19,27,0.92)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[#e2e8f0] uppercase">
-          {service.category}
-        </span>
-      }
       eyebrow={service.category}
       title={service.title}
       tagline={service.tagline}
@@ -84,11 +76,9 @@ function ServiceCard({
             {service.includes.map((inc) => (
               <li
                 key={inc}
-                className={`flex items-start gap-2.5 text-[15px] font-medium ${
-                  light ? "text-[#10151D]" : "text-[#E2E8F0]"
-                }`}
+                className="flex items-start gap-2.5 text-[15px] font-medium text-[#E2E8F0]"
               >
-                <span aria-hidden className={`mt-1 text-xs ${light ? "text-[#0e7490]" : "text-[#00d9ff]"}`}>
+                <span aria-hidden className="mt-1 text-xs text-[#00d9ff]">
                   ◆
                 </span>
                 {inc}
@@ -140,17 +130,17 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
 
   return (
     <div className="space-y-8">
-      <div className="warm-panel rounded-3xl p-6 sm:p-7">
+      <div className="warm-panel reveal-section rounded-3xl p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.18em] text-[#8A6500] uppercase">
+            <p className="u-kicker text-[#8A6500]">
               Active Client Delivery · Quoted Per Project
             </p>
-            <p className="mt-1.5 text-base leading-[1.65] text-[#2A3340]">
+            <p className="body-copy mt-2 text-[#2A3340]">
               Every engagement starts with a clear written scope — filter by craft below or open any service to inspect deliverables.
             </p>
           </div>
-          <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white px-4 py-1.5 text-xs font-bold text-[#10151D]">
+          <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white/80 px-4 py-1.5 text-xs font-bold text-[#10151D]">
             {services.length} Services Active
           </span>
         </div>
@@ -178,13 +168,12 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
             key={s.slug}
             service={s}
             onContact={onContact}
-            light={idx % 2 === 1}
             index={idx}
           />
         ))}
       </div>
-      <div className="warm-panel rounded-2xl p-5 sm:p-6">
-        <p className="text-base leading-relaxed text-[#2A3340]">
+      <div className="warm-panel reveal-section rounded-2xl p-5 sm:p-6">
+        <p className="body-copy text-[#2A3340]">
           Showing <strong className="text-[#10151D]">{shown.length}</strong> of{" "}
           <strong className="text-[#10151D]">{services.length}</strong> services. Every project
           starts with the one UniEraX contact form — tell us what you need and

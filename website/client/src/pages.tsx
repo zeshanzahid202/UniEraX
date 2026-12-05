@@ -635,18 +635,27 @@ export function CreatorDetail() {
 function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center gap-2">
-        <PendingBadge />
-        <p className="text-base text-[#C9D2DD]">
-          These industry presets are designed and specified — each one ships
-          only when its own evidence exists. Nothing here is launched yet.
-        </p>
+      <div className="warm-panel reveal-section rounded-3xl p-6 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="u-kicker text-[#8A6500]">
+              Industry Presets · Planned Scope
+            </p>
+            <p className="body-copy mt-2 text-[#2A3340]">
+              These ten industry presets are designed and specified inside Business OS — each one ships only when its own evidence exists. Nothing here is launched yet.
+            </p>
+          </div>
+          <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white/80 px-4 py-1.5 text-xs font-bold text-[#10151D]">
+            {INDUSTRIES.length} Industry Presets
+          </span>
+        </div>
       </div>
+
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {INDUSTRIES.map((ind, idx) => (
           <UniCard
             key={ind.name}
-            surface={idx % 2 === 0 ? "dark" : "warm"}
+            surface="dark"
             image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
             imageAlt={`${ind.name} industry — Business OS workflow preview`}
             revealDelay={(idx % 3) * 80}
@@ -668,12 +677,12 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
           />
         ))}
       </div>
-      <div className="warm-panel rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="warm-panel reveal-section rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Evidence kind="target" />
-          <p className="text-base font-bold text-[#10151D]">Presets are product requirements</p>
+          <p className="u-card-title text-[#10151D]">Presets are product requirements</p>
         </div>
-        <p className="mt-2 max-w-3xl text-base leading-[1.65] text-[#2A3340]">
+        <p className="body-copy mt-3 max-w-3xl text-[#2A3340]">
           The master report is explicit: many industry presets and advanced
           AI modules are requirements, not demonstrated live integrations.
           The reported working areas are CRM, POS/commerce, finance, RBAC,
@@ -683,9 +692,9 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
         <button
           type="button"
           onClick={onOpenBusinessOs}
-          className="btn-gold mt-4 rounded-xl px-5 py-2.5 text-sm"
+          className="btn-gold mt-5 rounded-xl px-5 py-2.5 text-sm"
         >
-          See Business OS &amp; its 14 modules →
+          See Business OS &amp; its 18 modules →
         </button>
       </div>
     </div>
@@ -910,7 +919,7 @@ function ResourcesPage({
         {items.map((it, idx) => (
           <UniCard
             key={it.title}
-            surface={idx % 2 === 0 ? "dark" : "warm"}
+            surface="dark"
             image={it.image}
             imageAlt={`${it.title} preview`}
             revealDelay={(idx % 3) * 80}
@@ -1037,7 +1046,7 @@ function DownloadsPage() {
         {docs.map((d, idx) => (
           <UniCard
             key={d.title}
-            surface={idx % 2 === 0 ? "arctic" : "dark"}
+            surface="dark"
             image={d.image}
             imageAlt={`${d.title} preview`}
             revealDelay={(idx % 3) * 80}
@@ -1065,12 +1074,12 @@ function DownloadsPage() {
         ))}
       </div>
 
-      <div className="warm-panel rounded-3xl p-8 text-center">
-        <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+      <div className="warm-panel reveal-section rounded-3xl p-8 text-center">
+        <p className="u-kicker text-[#8A6500]">
           Installers · Pending Launch
         </p>
-        <p className="font-display mt-3 text-xl font-bold">Product installers — not yet</p>
-        <p className="mx-auto mt-3 max-w-lg">
+        <p className="u-h2 mt-3 text-[#10151D]">Product installers — not yet</p>
+        <p className="body-copy mx-auto mt-3 max-w-lg text-[#2A3340]">
           No UniEraX product has launched, so there are no desktop or mobile
           installers to download yet. When the first product passes Gate F and
           ships, installers will appear here with version numbers and checksums.
@@ -1113,19 +1122,19 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
         </div>
       </div>
 
-      {/* The ecosystem today — LIGHT Arctic panels with dark text + coloured status pills */}
-      <section aria-label="Ecosystem status today">
-        <h2 className="font-display text-xl font-bold text-white">The ecosystem today — live status</h2>
-        <p className="mt-2 max-w-3xl body-copy">
+      {/* The ecosystem today — unified UniCard grid */}
+      <section aria-label="Ecosystem status today" className="reveal-section">
+        <h2 className="u-h2 text-white">The ecosystem today — live status</h2>
+        <p className="body-copy mt-2 max-w-3xl">
           Every platform's real development stage from the catalog — never inflated, and never showing raw single-digit waitlist counts.
         </p>
-        <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleProducts.map((p, idx) => {
             const isPhase1 = p.status === "in_development";
             return (
               <UniCard
                 key={p.id}
-                surface={idx % 2 === 0 ? "arctic" : "dark"}
+                surface="dark"
                 image={PRODUCT_IMAGES[p.image_key]}
                 imageAlt={`${p.name} — platform status preview`}
                 revealDelay={(idx % 3) * 80}
@@ -1162,11 +1171,11 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
       </section>
 
       {/* What the Hub will do — Warm contrast panel */}
-      <section aria-label="What the Hub will do" className="warm-panel rounded-[28px] p-7 sm:p-10">
-        <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+      <section aria-label="What the Hub will do" className="warm-panel reveal-section rounded-[28px] p-7 sm:p-10">
+        <p className="u-kicker text-[#8A6500]">
           Hub Architecture
         </p>
-        <h2 className="font-display mt-2 text-2xl font-bold">What the Hub will do</h2>
+        <h2 className="u-h2 mt-2 text-[#10151D]">What the Hub will do</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             {

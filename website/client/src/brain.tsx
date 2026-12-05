@@ -36,10 +36,10 @@ function Head({
   return (
     <div className="max-w-3xl">
       <div className="flex flex-wrap items-center gap-3">
-        <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">{kicker}</p>
+        <p className="u-kicker text-[#e5c453]">{kicker}</p>
         <ResearchChip />
       </div>
-      <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">{title}</h2>
+      <h2 className="u-h2 mt-2 text-white">{title}</h2>
       {children ? (
         <div className="mt-3 body-copy">{children}</div>
       ) : null}

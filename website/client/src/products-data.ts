@@ -134,8 +134,8 @@ export const SIX_PRODUCTS_SPEC: Record<string, ProductSpec> = {
       "Turn a single creative brief or long recording into edited videos, branded graphics, articles, voiceovers and multi-channel campaigns inside one local-first studio.",
     phaseBadge: "Phase 1 · Existing Code · Active Development",
     isPhase2Idea: false,
-    primaryAccent: "#7545C5",
-    secondaryAccent: "#A78BFA",
+    primaryAccent: "#D4AF37",
+    secondaryAccent: "#E5C453",
     surfaceBg: "#101018",
     palette: [
       { name: "Studio Black", hex: "#101018" },
@@ -211,8 +211,8 @@ export const SIX_PRODUCTS_SPEC: Record<string, ProductSpec> = {
       "Launch an entire local commerce, service booking and city delivery ecosystem under your own brand with deterministic settlement ledgers and live tracking.",
     phaseBadge: "Phase 1 · Existing Code · Active Development",
     isPhase2Idea: false,
-    primaryAccent: "#087F72",
-    secondaryAccent: "#14B8A6",
+    primaryAccent: "#00B4D8",
+    secondaryAccent: "#7EEEFF",
     surfaceBg: "#073B35",
     palette: [
       { name: "Deep Teal", hex: "#073B35" },
@@ -291,8 +291,8 @@ export const SIX_PRODUCTS_SPEC: Record<string, ProductSpec> = {
       "Coordinate personal safety check-ins, live location sharing, trusted contacts and institutional safety teams through one calm, privacy-first response network.",
     phaseBadge: "Phase 1 · Existing Code · Finalization",
     isPhase2Idea: false,
-    primaryAccent: "#8957B5",
-    secondaryAccent: "#C83F62",
+    primaryAccent: "#94A3B8",
+    secondaryAccent: "#E2E8F0",
     surfaceBg: "#30243D",
     palette: [
       { name: "Deep Plum", hex: "#30243D" },

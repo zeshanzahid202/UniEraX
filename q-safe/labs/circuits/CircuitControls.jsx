@@ -81,7 +81,7 @@ export function CircuitControls({
                 onClick={() => onChangeQubits(num)}
                 className={`flex-1 py-1 rounded text-xs font-mono font-bold border transition-colors ${
                   qubitCount === num
-                    ? 'bg-[#D4AF37]/30 border-violet-400 text-[#ffc300]'
+                    ? 'bg-[#D4AF37]/25 border-[#D4AF37] text-[#ffc300]'
                     : 'bg-[#080A0F] border-white/10 text-[#94A3B8] hover:text-white'
                 }`}
               >

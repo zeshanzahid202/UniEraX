@@ -55,7 +55,7 @@ export function CalibrationCurveChart() {
 
               {/* Accuracy Bar */}
               <div
-                className="w-full bg-gradient-to-t from-violet-600 to-[#00D9FF] rounded-t transition-all duration-200"
+                className="w-full bg-gradient-to-t from-[#D4AF37]/80 to-[#00D9FF] rounded-t transition-all duration-200"
                 style={{ height: `${accHeight}%` }}
               />
 
@@ -81,7 +81,7 @@ export function CalibrationCurveChart() {
             step="0.05"
             value={temperature}
             onChange={(e) => setTemperature(parseFloat(e.target.value))}
-            className="w-full accent-violet-500 bg-[#080A0F]"
+            className="w-full accent-[#00D9FF] bg-[#080A0F]"
           />
         </div>
 

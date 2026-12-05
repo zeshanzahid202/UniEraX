@@ -13,7 +13,6 @@ import {
   UniCard,
   UniEraXLogo,
   founderImg,
-  heroImg,
   type Product,
 } from "./shared";
 import { ContactForm } from "./contact";
@@ -27,6 +26,11 @@ import {
   StatusStrip,
   type PageKey,
 } from "./home-blocks";
+
+const HeroPolyhedron = lazy(async () => {
+  const m = await import("./hero-3d");
+  return { default: m.HeroPolyhedron };
+});
 
 const ProductDetailSections = lazy(async () => {
   const m = await import("./product-pages");
@@ -473,11 +477,35 @@ function ProductCard({
   const accent = PRODUCT_ACCENTS[product.slug];
   const spec = SIX_PRODUCTS_SPEC[product.slug];
 
+  const badgeNode = spec?.isPhase2Idea ? (
+    <span className="inline-flex items-center rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold text-[#e5c453]">
+      Selected idea · Pending
+    </span>
+  ) : (
+    <StatusBadge status={product.status} />
+  );
+
+  const eyebrowNode = (
+    <>
+      {accent ? (
+        <span
+          aria-hidden
+          className="h-2 w-2 shrink-0 rounded-full"
+          style={{ background: accent.color }}
+        />
+      ) : null}
+      {product.category}
+    </>
+  );
+
   if (featured) {
     return (
-      <article className="uni-card glass card-lift group overflow-hidden rounded-[24px] lg:grid lg:grid-cols-[1.08fr_1.15fr]" data-card-surface="dark">
+      <article
+        data-card-surface="dark"
+        className="uni-card reveal-item glass-gold card-lift group overflow-hidden rounded-[24px] lg:grid lg:grid-cols-[1.08fr_1.15fr]"
+      >
         {img ? (
-          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#0b0f16] lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
             <ResponsiveImg
               src={img}
               alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
@@ -486,28 +514,23 @@ function ProductCard({
               sizes="(max-width: 1024px) 100vw, 560px"
               className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
-            <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
-              <StatusBadge status={product.status} />
-              <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
-                Phase 1 Flagship
-              </span>
-            </div>
           </div>
         ) : null}
         <div className="flex flex-col justify-between p-6 sm:p-8">
           <div>
-            <p className="u-kicker flex items-center gap-2 text-[#a6b4c6]">
-              {accent ? (
-                <span
-                  aria-hidden
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ background: accent.color }}
-                />
-              ) : null}
-              {product.category}
-            </p>
-            <h3 className="u-h2 mt-2 text-white">{product.name}</h3>
-            <p className="mt-1.5 text-base font-semibold text-[#e5c453]">{product.tagline}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="u-kicker flex items-center gap-2 text-[#a6b4c6]">
+                {eyebrowNode}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {badgeNode}
+                <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
+                  Phase 1 Flagship
+                </span>
+              </div>
+            </div>
+            <h3 className="u-h2 mt-3 text-white">{product.name}</h3>
+            <p className="mt-2 text-[15px] font-semibold text-[#e5c453]">{product.tagline}</p>
             <p className="body-copy mt-3">{product.description}</p>
             {product.features.length > 0 ? (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -546,28 +569,9 @@ function ProductCard({
       image={img}
       imageAlt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
       accentColor={accent?.color}
-      revealDelay={(index % 3) * 80}
-      badge={
-        spec?.isPhase2Idea ? (
-          <span className="inline-flex items-center rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold text-[#e5c453]">
-            Selected idea · Pending
-          </span>
-        ) : (
-          <StatusBadge status={product.status} />
-        )
-      }
-      eyebrow={
-        <>
-          {accent ? (
-            <span
-              aria-hidden
-              className="h-2 w-2 shrink-0 rounded-full"
-              style={{ background: accent.color }}
-            />
-          ) : null}
-          {product.category}
-        </>
-      }
+      revealDelay={(index % 3) * 90}
+      badge={badgeNode}
+      eyebrow={eyebrowNode}
       title={product.name}
       tagline={product.tagline}
       description={product.description}
@@ -635,9 +639,8 @@ function ProductPage({
             </span>
             {PRODUCT_ACCENTS[product.slug] ? (
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold"
+                className="inline-flex items-center gap-1.5 rounded-full border bg-[#0d121a] px-3 py-1 text-xs font-bold text-[#E2E8F0]"
                 style={{
-                  color: PRODUCT_ACCENTS[product.slug]?.color,
                   borderColor: `${PRODUCT_ACCENTS[product.slug]?.color}88`,
                 }}
               >
@@ -722,7 +725,7 @@ function ProductPage({
       ) : null}
 
       {product.slug === "q-safe-research" ? (
-        <div className="mt-12 space-y-10">
+        <div id="qsafe-labs" className="mt-12 space-y-10 scroll-mt-24">
           <QSafePublicLaunch onContact={() => onPage("contact")} />
           <QSafePublicSections onContact={() => onPage("contact")} />
           <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
@@ -811,82 +814,117 @@ export function SiteView({
 
   return (
     <main id="top">
-      {/* 1. Hero — dedicated typography column + framed architectural visual (never overlaps at any width) */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:pt-8">
-        <div className="rise hero-glow relative">
-          <div className="hero-panel relative overflow-hidden rounded-[28px] p-6 sm:p-10 lg:p-12">
-            <div className="hero-3d-stage relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-              <div>
-                <p className="text-xs font-bold tracking-[0.24em] text-[#e5c453] uppercase sm:text-[13px]">
-                  {siteInfo?.site_tagline || "UniEraX Technology Ecosystem · Honest Pre-Launch"}
-                </p>
-                <h1 className="font-display hero-3d-text text-3d mt-4 text-[30px] leading-[1.14] font-bold text-white sm:text-5xl lg:text-[52px]">
-                  {siteInfo?.hero_heading || (
-                    <>
-                      A New Era.
-                      <br />
-                      <span className="text-3d-gold">Unlimited Possibilities.</span>
-                    </>
-                  )}
-                </h1>
-                <p className="mt-5 max-w-xl text-base leading-[1.7] text-[#f1f5f9] sm:text-[17px]">
-                  {siteInfo?.hero_sub ||
-                    "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#products" className="btn-gold inline-flex items-center rounded-xl px-7 py-3.5 text-base">
-                    Explore the 6 Products
-                  </a>
-                  <a href="#waitlist" className="btn-ghost inline-flex items-center rounded-xl px-7 py-3.5 text-base font-bold">
-                    Join the Waitlist
-                  </a>
-                </div>
-                <p className="mt-5 text-sm font-semibold text-[#c9d2dd]">
-                  Founded by {FOUNDER.name} · {FOUNDER.location}
-                </p>
-              </div>
-              <div className="relative overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.32)] bg-[#0b0f16] shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
-                <ResponsiveImg
-                  src={heroImg}
-                  alt="UniEraX ecosystem diagram showing all six commercial platforms (Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, Trust Shield) and separate Q-Safe Research"
-                  width={1120}
-                  height={630}
-                  eager
-                  className="product-visual-img aspect-[16/10] w-full object-cover"
-                />
-              </div>
+      {/* 1. Hero — APPROVED Vercel-style minimal centered hero (monochrome + gold only, zero cyan) */}
+      <section className="hero-minimal relative overflow-hidden pt-8 pb-10 sm:pt-11 sm:pb-12">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="u-kicker text-[#D4AF37]">
+              6 PLATFORMS · 1 ECOSYSTEM · HONEST PRE-LAUNCH
+            </p>
+            <h1 className="u-hero-title mt-3">
+              <span className="block text-white">A New Era.</span>
+              <span className="mt-1 block text-[#94A3B8]">Unlimited Possibilities.</span>
+            </h1>
+            <p className="body-copy mx-auto mt-4 max-w-2xl text-[#CBD5E1]">
+              {siteInfo?.hero_sub ||
+                "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#products"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#F4F7FA] px-5 py-2.5 text-sm font-bold text-[#080A0F] shadow-[0_8px_24px_rgba(255,255,255,0.08)] transition hover:bg-white"
+              >
+                Explore the 6 Products
+              </a>
+              <a
+                href="#waitlist"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0D1118] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[rgba(212,175,55,0.65)] hover:bg-[#131820]"
+              >
+                Join the Waitlist
+              </a>
             </div>
           </div>
+
+          <div className="relative mt-6 grid items-center gap-5 lg:mt-4 lg:grid-cols-[1fr_auto_1fr]">
+            <div className="hidden lg:block" aria-hidden="true" />
+
+            {/* Centered floating 3D faceted obsidian-and-gold polyhedron */}
+            <div className="relative mx-auto flex flex-col items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="hero-halo absolute inset-[-48px] rounded-full sm:inset-[-64px]"
+              />
+              <div className="relative h-[220px] w-[220px] sm:h-[260px] sm:w-[260px] lg:h-[275px] lg:w-[275px]">
+                <Suspense
+                  fallback={
+                    <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
+                      <svg viewBox="0 0 220 220" className="h-52 w-52 sm:h-60 sm:w-60">
+                        <polygon
+                          points="110,16 190,62 190,158 110,204 30,158 30,62"
+                          fill="#101319"
+                          stroke="#D4AF37"
+                          strokeWidth="1.5"
+                        />
+                        <polyline
+                          points="30,62 110,98 190,62 110,16 110,98 110,204 30,158 110,98 190,158"
+                          fill="none"
+                          stroke="#D4AF37"
+                          strokeWidth="1.2"
+                          opacity="0.85"
+                        />
+                      </svg>
+                    </div>
+                  }
+                >
+                  <HeroPolyhedron />
+                </Suspense>
+              </div>
+              <div
+                aria-hidden="true"
+                className="hero-floor-shadow -mt-3 h-7 w-44 rounded-full sm:w-52"
+              />
+            </div>
+
+            <div className="space-y-1 text-center text-sm leading-relaxed text-[#CBD5E1] lg:justify-self-end lg:text-right">
+              <p className="font-semibold text-white">Built for builders</p>
+              <p>Open. Secure. Reliable.</p>
+              <p className="text-[#94A3B8]">Backed by independent research.</p>
+            </div>
+          </div>
+
+          <p className="mt-8 text-center text-xs font-medium tracking-wide text-[#94A3B8] sm:mt-10">
+            Founded by {FOUNDER.name} · {FOUNDER.location}
+          </p>
         </div>
       </section>
 
-      {/* 2. Six Commercial Products (§8) — Seamless #F5F1E8→#EFE9DC band flowing from Hero */}
-      <section id="products" className="warm-section scroll-mt-24 pt-28 pb-24">
+      {/* 2. Six Commercial Products (§8) — Seamless #F5F1E8→#EFE9DC band */}
+      <section id="products" className="warm-section reveal-section scroll-mt-24 pt-36 pb-32">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+              <p className="u-kicker text-[#8A6500]">
                 The Six Products
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+              <h2 className="u-h2 mt-2 text-[#10151D]">
                 Six platforms built step by step
               </h2>
               <p className="warm-copy mt-3">
                 Four Phase 1 builds in active development, plus two Phase 2 selected ideas — honestly labelled before launch.
               </p>
             </div>
-            <p className="max-w-sm text-base leading-relaxed text-[#2A3340]">
+            <p className="max-w-sm text-base leading-[1.68] text-[#2A3340]">
               <strong className="text-[#10151D]">Built for:</strong> enterprises, agencies, city operators, campuses, exporters &amp; consumers. Open any platform to inspect its modules and workflow.
             </p>
           </div>
 
           {flagshipProduct ? (
-            <div className="mt-8">
+            <div className="mt-9">
               <ProductCard product={flagshipProduct} onOpen={onOpenProduct} featured />
             </div>
           ) : null}
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {remainingProducts.map((p, idx) => (
               <ProductCard key={p.id} product={p} onOpen={onOpenProduct} index={idx} />
             ))}
@@ -895,7 +933,7 @@ export function SiteView({
       </section>
 
       {/* 3. Core Services Highlights (DARK band) */}
-      <section id="services" className="band-alt reveal-section scroll-mt-24 py-16">
+      <section id="services" className="band-alt reveal-section scroll-mt-24 py-20">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
@@ -911,7 +949,7 @@ export function SiteView({
               View All 20 Services →
             </button>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {CORE_SERVICE_HIGHLIGHTS.map((srv, idx) => (
               <UniCard
                 key={srv.title}
@@ -936,7 +974,7 @@ export function SiteView({
             ))}
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(212,175,55,0.24)] bg-[#131820] px-5 py-4">
-            <p className="text-base text-[#c9d2dd]">
+            <p className="body-copy">
               <strong className="text-white">Example scope:</strong> 20-point technical SEO audit or custom pharmacy ERP &amp; POS quoted per project directly with {FOUNDER.name}.
             </p>
             <button
@@ -963,17 +1001,17 @@ export function SiteView({
       <FutureSection />
 
       {/* 6. Careers / Hiring Opening Soon (§12) — Warm Off-White #F5F1E8 contrast band */}
-      <section id="careers" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
+      <section id="careers" className="reveal-section mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
         <div className="warm-panel rounded-[28px] p-6 sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.9fr]">
             <div>
-              <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#9a7208] uppercase">
+              <p className="u-kicker text-[#8A6500]">
                 Careers · Hiring Opening Soon
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold sm:text-3xl">
+              <h2 className="u-h2 mt-2.5 text-[#10151D]">
                 Build with UniEraX as quality gates clear
               </h2>
-              <p className="mt-3">
+              <p className="body-copy mt-3 text-[#2A3340]">
                 Hiring opens soon once initial Phase 1 commercial pilots clear Gate F. We never post fake openings or invented salaries — engineers, designers and researchers can introduce themselves anytime through our single Contact Form.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -994,20 +1032,20 @@ export function SiteView({
               </div>
             </div>
             <div className="warm-subcard space-y-3 rounded-2xl p-5">
-              <p className="font-mono text-xs font-bold tracking-wider text-[#9a7208] uppercase">
+              <p className="u-kicker text-[#8A6500]">
                 What to send early
               </p>
-              <ul className="space-y-2 text-[15px]">
+              <ul className="space-y-2 text-[15px] leading-[1.6] text-[#2A3340]">
                 <li className="flex gap-2">
-                  <span aria-hidden className="text-[#9a7208]">◆</span>
+                  <span aria-hidden className="text-[#8A6500]">◆</span>
                   <span>Your GitHub, portfolio, or shipped work samples</span>
                 </li>
                 <li className="flex gap-2">
-                  <span aria-hidden className="text-[#9a7208]">◆</span>
+                  <span aria-hidden className="text-[#8A6500]">◆</span>
                   <span>Your primary craft (Full-Stack, AI, UI/UX, or Security)</span>
                 </li>
                 <li className="flex gap-2">
-                  <span aria-hidden className="text-[#9a7208]">◆</span>
+                  <span aria-hidden className="text-[#8A6500]">◆</span>
                   <span>Preferred collaboration style (Bahawalpur / remote)</span>
                 </li>
               </ul>
@@ -1017,7 +1055,7 @@ export function SiteView({
       </section>
 
       {/* 7. Founder & Team (founderImg rendered ONCE on the entire homepage) */}
-      <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
+      <section id="about" className="reveal-section mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
         <div className="glass-gold rounded-[28px] p-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
             <div>
@@ -1030,10 +1068,10 @@ export function SiteView({
                 decoding="async"
                 className="mb-5 h-28 w-28 rounded-full border-2 border-[#d4af37] object-cover shadow-[0_10px_28px_rgba(8,10,15,0.45)]"
               />
-              <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#00d9ff] uppercase">
+              <p className="u-kicker text-[#00d9ff]">
                 The Founder
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="u-h2 mt-2 text-white">
                 {FOUNDER.name}
               </h2>
               <p className="mt-1 text-base font-bold text-[#e5c453]">{FOUNDER.role}</p>
@@ -1081,15 +1119,15 @@ export function SiteView({
       <TeamSection showSunPhoto={false} />
 
       {/* 8. Waitlist & Contact — Consolidated inside one seamlessly blended light band */}
-      <section className="warm-section pt-28 pb-24">
+      <section className="warm-section reveal-section pt-36 pb-32">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-start gap-8 lg:grid-cols-2">
             <div id="waitlist" className="scroll-mt-24 space-y-5">
               <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+                <p className="u-kicker text-[#8A6500]">
                   Waitlist
                 </p>
-                <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+                <h2 className="u-h2 mt-2 text-[#10151D]">
                   Be first when it launches
                 </h2>
                 <p className="warm-copy mt-2">
@@ -1101,10 +1139,10 @@ export function SiteView({
 
             <div id="contact" className="scroll-mt-24 space-y-5">
               <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-[#0e7490] uppercase">
+                <p className="u-kicker text-[#0e7490]">
                   Contact
                 </p>
-                <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+                <h2 className="u-h2 mt-2 text-[#10151D]">
                   Talk to UniEraX
                 </h2>
                 <p className="warm-copy mt-2">

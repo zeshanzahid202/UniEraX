@@ -32,13 +32,13 @@ export function QSafePublicLaunch({
         </div>
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="vault-chip">Q-Safe · Quantum Violet</span>
+            <span className="vault-chip">Q-Safe · Defensive Security</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
               Launching January 2027 · In Development
             </span>
           </div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="u-h2 text-white">
             Security for the post-quantum era
           </h2>
           <p className="body-copy max-w-2xl leading-[1.75]">
@@ -196,14 +196,14 @@ export function QSafePublicSections({
   return (
     <div className="mt-14 space-y-16 sm:space-y-20">
       {/* Why quantum-safe security matters (Visual Split Arctic Panel) */}
-      <section aria-label="Why quantum-safe security matters">
+      <section aria-label="Why quantum-safe security matters" className="reveal-section">
         <div className="arctic-panel rounded-[28px] p-8 sm:p-12">
           <div className="grid items-center gap-9 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="space-y-6">
-              <p className="text-xs font-bold tracking-[0.22em] text-[#334155] uppercase">
+              <p className="u-kicker text-[#334155]">
                 Plain-Language Overview · Proposed Research
               </p>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-[#080a0f] sm:text-3xl">
+              <h2 className="u-h2 text-[#080a0f]">
                 Why quantum-safe security matters
               </h2>
               <p className="text-[16px] leading-[1.85] tracking-[0.005em] text-[#131820]">
@@ -319,26 +319,26 @@ export function QSafePublicSections({
       </section>
 
       {/* Three principles (Warm off-white #F5F1E8 contrast band) */}
-      <section aria-label="Q-Safe core principles">
+      <section aria-label="Q-Safe core principles" className="reveal-section">
         <div className="warm-panel rounded-[28px] p-7 sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#8A6500] uppercase">
+            <p className="u-kicker text-[#8A6500]">
               Principles
             </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#10151D] sm:text-3xl">
+            <h2 className="u-h2 mt-2 text-[#10151D]">
               Three non-negotiable rules
             </h2>
           </div>
           <div className="mt-7 grid gap-6 md:grid-cols-3">
             {QSAFE_PRINCIPLES.map((pr) => (
               <article key={pr.num} className="warm-subcard rounded-2xl p-6">
-                <p className="font-mono text-xs font-bold tracking-[0.2em] text-[#0e7490]">
+                <p className="u-kicker text-[#0e7490]">
                   {pr.num}
                 </p>
-                <h3 className="font-display mt-3 text-lg font-bold text-[#10151D]">
+                <h3 className="u-card-title mt-3 text-[#10151D]">
                   {pr.title}
                 </h3>
-                <p className="mt-3 text-base leading-[1.7] text-[#2A3340]">{pr.body}</p>
+                <p className="body-copy mt-3 text-[#2A3340]">{pr.body}</p>
               </article>
             ))}
           </div>
@@ -346,14 +346,14 @@ export function QSafePublicSections({
       </section>
 
       {/* Roadmap to January 2027 */}
-      <section aria-label="Q-Safe roadmap to January 2027">
+      <section aria-label="Q-Safe roadmap to January 2027" className="reveal-section">
         <div className="glass rounded-[28px] p-7 sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-[#e5c453] uppercase">
+              <p className="u-kicker text-[#e5c453]">
                 Target Roadmap · Proposed
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-white">
+              <h2 className="u-h2 mt-2 text-white">
                 Path to January 2027
               </h2>
             </div>
@@ -367,13 +367,13 @@ export function QSafePublicSections({
                 key={step.phase}
                 className="rounded-2xl border border-[rgba(244,247,250,0.12)] bg-[rgba(16,21,30,0.65)] p-6"
               >
-                <p className="font-mono text-xs font-bold text-[#e5c453] uppercase">
+                <p className="u-kicker text-[#e5c453]">
                   {step.phase}
                 </p>
-                <h3 className="font-display mt-2.5 text-base font-bold text-white">
+                <h3 className="u-card-title mt-2.5 text-white">
                   {step.title}
                 </h3>
-                <p className="body-copy mt-2.5 leading-[1.7]">{step.body}</p>
+                <p className="body-copy mt-2.5">{step.body}</p>
               </div>
             ))}
           </div>
@@ -381,14 +381,14 @@ export function QSafePublicSections({
       </section>
 
       {/* FAQ on Arctic White surface */}
-      <section aria-label="Q-Safe frequently asked questions">
+      <section aria-label="Q-Safe frequently asked questions" className="reveal-section">
         <div className="arctic-panel rounded-[28px] p-7 sm:p-11">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-[#334155] uppercase">
+              <p className="u-kicker text-[#334155]">
                 Frequently Asked Questions
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-[#080a0f]">
+              <h2 className="u-h2 mt-2 text-[#080a0f]">
                 Straight answers about Q-Safe
               </h2>
             </div>
@@ -405,10 +405,10 @@ export function QSafePublicSections({
           <div className="mt-7 grid gap-5 md:grid-cols-2">
             {QSAFE_FAQ.map((item) => (
               <article key={item.q} className="arctic-subcard rounded-2xl p-6">
-                <h3 className="font-display text-base font-bold text-[#080a0f]">
+                <h3 className="u-card-title text-[#080a0f]">
                   {item.q}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-[1.7] text-[#1e293b]">
+                <p className="body-copy mt-2.5 text-[#1e293b]">
                   {item.a}
                 </p>
               </article>

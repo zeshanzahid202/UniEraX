@@ -56,7 +56,7 @@ export function SectionReference({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="flex min-h-[44px] items-center gap-2.5 text-left text-sm font-bold text-white transition hover:text-[#00d9ff]"
+          className="flex min-h-[44px] flex-wrap items-center gap-x-2.5 gap-y-1 text-left text-sm font-bold text-white transition hover:text-[#00d9ff]"
         >
           <span
             aria-hidden

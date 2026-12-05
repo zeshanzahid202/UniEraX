@@ -67,7 +67,7 @@ export function QSafeLabsHub() {
   }
 
   return (
-    <section id="qsafe-labs" className="mt-14 space-y-12 min-w-0 max-w-full scroll-mt-24">
+    <section aria-label="Q-Safe interactive laboratories" className="space-y-12 min-w-0 max-w-full">
       {/* Entry Directory: 3 Visual Lab Cards */}
       <div className="vault-panel p-7 sm:p-11">
         <div className="max-w-3xl space-y-4">
