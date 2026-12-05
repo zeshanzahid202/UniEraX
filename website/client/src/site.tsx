@@ -502,7 +502,7 @@ function ProductCard({
     return (
       <article
         data-card-surface="dark"
-        className="uni-card reveal-item glass-gold card-lift group overflow-hidden rounded-[24px] lg:grid lg:grid-cols-[1.08fr_1.15fr]"
+        className="uni-card reveal-item glass card-lift group overflow-hidden rounded-[24px] lg:grid lg:grid-cols-[1.08fr_1.15fr]"
       >
         {img ? (
           <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#0b0f16] lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
@@ -743,24 +743,28 @@ const CORE_SERVICE_HIGHLIGHTS = [
   {
     title: "AI Automation & Agents",
     tag: "AI & Automation",
+    tagline: "Workflows that do the repetitive work for you",
     body: "Custom workflows, support assistants trained on your docs (RAG), and inbox/data automation built with human oversight.",
     img: SERVICE_IMAGES["ai-automation"],
   },
   {
     title: "Web, SaaS & Mobile Apps",
     tag: "Web & Software",
+    tagline: "Fast, premium websites & web apps in React / Next.js",
     body: "Fast React / Next.js websites, custom admin dashboards, e-commerce stores, REST APIs, and cross-platform apps.",
     img: SERVICE_IMAGES["web-development"],
   },
   {
     title: "ERP & Business Systems",
     tag: "Business Systems",
+    tagline: "CRM, inventory, accounting, POS & HR in one system",
     body: "Tailored CRM, inventory, accounting, POS, pharmacy ERP, and defensive website security audits.",
     img: SERVICE_IMAGES["business-systems"],
   },
   {
     title: "SEO, Growth & Brand Design",
     tag: "Growth & Design",
+    tagline: "Get found on Google for what your customers search",
     body: "Technical 20-point SEO, content systems, UI/UX interfaces, brand identity, and short-form video repurposing.",
     img: SERVICE_IMAGES["seo"],
   },
@@ -814,22 +818,22 @@ export function SiteView({
 
   return (
     <main id="top">
-      {/* 1. Hero — APPROVED Vercel-style minimal centered hero (monochrome + gold only, zero cyan) */}
-      <section className="hero-minimal relative overflow-hidden pt-8 pb-10 sm:pt-11 sm:pb-12">
+      {/* 1. Hero — APPROVED Vercel-style minimal centered hero (fits cleanly above fold at 1280x800, 1440x900, 1920x842) */}
+      <section className="hero-minimal relative overflow-hidden pt-5 pb-6 sm:pt-7 sm:pb-8">
         <div className="mx-auto max-w-6xl px-4">
           <div className="mx-auto max-w-4xl text-center">
             <p className="u-kicker text-[#D4AF37]">
               6 PLATFORMS · 1 ECOSYSTEM · HONEST PRE-LAUNCH
             </p>
-            <h1 className="u-hero-title mt-3">
+            <h1 className="u-hero-title mt-2.5">
               <span className="block text-white">A New Era.</span>
-              <span className="mt-1 block text-[#94A3B8]">Unlimited Possibilities.</span>
+              <span className="mt-0.5 block text-[#94A3B8]">Unlimited Possibilities.</span>
             </h1>
-            <p className="body-copy mx-auto mt-4 max-w-2xl text-[#CBD5E1]">
+            <p className="body-copy mx-auto mt-3 max-w-2xl text-[#CBD5E1]">
               {siteInfo?.hero_sub ||
                 "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#products"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#F4F7FA] px-5 py-2.5 text-sm font-bold text-[#080A0F] shadow-[0_8px_24px_rgba(255,255,255,0.08)] transition hover:bg-white"
@@ -845,20 +849,20 @@ export function SiteView({
             </div>
           </div>
 
-          <div className="relative mt-6 grid items-center gap-5 lg:mt-4 lg:grid-cols-[1fr_auto_1fr]">
+          <div className="relative mt-4 grid items-center gap-4 lg:mt-3 lg:grid-cols-[1fr_auto_1fr]">
             <div className="hidden lg:block" aria-hidden="true" />
 
-            {/* Centered floating 3D faceted obsidian-and-gold polyhedron */}
+            {/* Centered floating 3D faceted obsidian-and-gold polyhedron — viewport-scaled to never clip */}
             <div className="relative mx-auto flex flex-col items-center justify-center">
               <div
                 aria-hidden="true"
-                className="hero-halo absolute inset-[-48px] rounded-full sm:inset-[-64px]"
+                className="hero-halo absolute inset-[-36px] rounded-full sm:inset-[-52px]"
               />
-              <div className="relative h-[220px] w-[220px] sm:h-[260px] sm:w-[260px] lg:h-[275px] lg:w-[275px]">
+              <div className="relative h-[clamp(168px,22vh,228px)] w-[clamp(168px,22vh,228px)]">
                 <Suspense
                   fallback={
                     <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
-                      <svg viewBox="0 0 220 220" className="h-52 w-52 sm:h-60 sm:w-60">
+                      <svg viewBox="0 0 220 220" className="h-[85%] w-[85%]">
                         <polygon
                           points="110,16 190,62 190,158 110,204 30,158 30,62"
                           fill="#101319"
@@ -881,18 +885,18 @@ export function SiteView({
               </div>
               <div
                 aria-hidden="true"
-                className="hero-floor-shadow -mt-3 h-7 w-44 rounded-full sm:w-52"
+                className="hero-floor-shadow -mt-2 h-5 w-40 rounded-full sm:w-44"
               />
             </div>
 
-            <div className="space-y-1 text-center text-sm leading-relaxed text-[#CBD5E1] lg:justify-self-end lg:text-right">
+            <div className="space-y-0.5 text-center text-sm leading-relaxed text-[#CBD5E1] lg:justify-self-end lg:text-right">
               <p className="font-semibold text-white">Built for builders</p>
               <p>Open. Secure. Reliable.</p>
               <p className="text-[#94A3B8]">Backed by independent research.</p>
             </div>
           </div>
 
-          <p className="mt-8 text-center text-xs font-medium tracking-wide text-[#94A3B8] sm:mt-10">
+          <p className="mt-4 text-center text-xs font-medium tracking-wide text-[#94A3B8] sm:mt-5">
             Founded by {FOUNDER.name} · {FOUNDER.location}
           </p>
         </div>
@@ -959,13 +963,13 @@ export function SiteView({
                 revealDelay={(idx % 2) * 80}
                 eyebrow={srv.tag}
                 title={srv.title}
+                tagline={srv.tagline}
                 description={srv.body}
-                footerLeft="Available today · Scoped per project"
                 actions={
                   <button
                     type="button"
                     onClick={() => onPage("services")}
-                    className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+                    className="btn-sig rounded-xl px-4 py-2.5 text-sm"
                   >
                     Explore service →
                   </button>

@@ -40,7 +40,7 @@ export function HeroPolyhedron() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
-    camera.position.set(0, 0.08, 5.2);
+    camera.position.set(0, 0.06, 5.45);
 
     // Monochrome neutral studio lighting + warm gold rim (zero cyan)
     const ambient = new THREE.AmbientLight(0xffffff, 0.72);
@@ -61,7 +61,7 @@ export function HeroPolyhedron() {
     const group = new THREE.Group();
     scene.add(group);
 
-    const geo = new THREE.IcosahedronGeometry(1.36, 0);
+    const geo = new THREE.IcosahedronGeometry(1.24, 0);
     const mat = new THREE.MeshStandardMaterial({
       color: 0x1d232f,
       metalness: 0.62,

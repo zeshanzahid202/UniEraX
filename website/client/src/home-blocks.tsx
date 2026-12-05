@@ -208,25 +208,25 @@ export function StatusStrip() {
           </p>
         </div>
 
-        {/* RIGHT PANEL — DARK Editorial Ledger matching Milestone Log's spacing, typography & borders */}
+        {/* RIGHT PANEL — DARK Editorial Milestone & Gate Ledger matching Milestone Log's spacing, rules & typography */}
         <div className="glass-gold flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="u-kicker text-[#e5c453]">
-                Gate A → G Status
+                Quality Gates A–G
               </p>
-              <span className="font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
-                6 Commercial Platforms
+              <span className="u-kicker text-[#94A3B8]">
+                6 Platforms
               </span>
             </div>
             <h2 className="u-h2 mt-2.5 text-white">
               Where each platform stands today
             </h2>
             <p className="body-copy mt-3">
-              Phase 1 builds progress sequentially through quality gates A–G; Phase 2 ideas wait on flagship validation.
+              Phase 1 builds advance sequentially along the A–G editorial timeline; Phase 2 ideas wait on flagship validation.
             </p>
 
-            <ol className="mt-7 divide-y divide-[rgba(212,175,55,0.16)] border-t border-[rgba(212,175,55,0.16)]">
+            <ol className="mt-8 divide-y divide-[rgba(212,175,55,0.18)] border-t border-[rgba(212,175,55,0.18)]">
               {PRODUCT_GATE_PROGRESS.map((item) => (
                 <li key={item.name} className="py-4 first:pt-4 last:pb-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -236,9 +236,9 @@ export function StatusStrip() {
                         className="h-2 w-2 shrink-0 rounded-full"
                         style={{ backgroundColor: item.accent }}
                       />
-                      <span className="font-display text-[17px] font-bold text-white">
+                      <h3 className="u-card-title text-white">
                         {item.name}
-                      </span>
+                      </h3>
                       <span className="font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
                         {item.phase}
                       </span>
@@ -254,29 +254,44 @@ export function StatusStrip() {
 
                   {!item.isPhase2 ? (
                     <div
-                      className="mt-3 grid grid-cols-7 gap-1.5"
+                      className="relative mt-3.5 flex items-start justify-between"
                       aria-label={`${item.name}: gates A through ${GATE_LETTERS[item.completedGates - 1] ?? "A"} active out of 7`}
                     >
+                      <span
+                        aria-hidden
+                        className="absolute top-[7px] right-[7%] left-[7%] h-px bg-white/12"
+                      />
+                      <span
+                        aria-hidden
+                        className="absolute top-[7px] left-[7%] h-px bg-[#e5c453]"
+                        style={{
+                          width: `${((Math.max(item.completedGates, 1) - 1) / (GATE_LETTERS.length - 1)) * 86}%`,
+                        }}
+                      />
                       {GATE_LETTERS.map((letter, idx) => {
-                        const active = idx < item.completedGates;
+                        const completed = idx < item.completedGates - 1;
                         const current = idx === item.completedGates - 1;
                         return (
-                          <div key={letter} className="flex flex-col items-center gap-1">
-                            <div
-                              className={`h-1 w-full rounded-full transition-colors ${
-                                current
-                                  ? "bg-[#00D9FF] shadow-[0_0_8px_rgba(0,217,255,0.55)]"
-                                  : active
-                                    ? "bg-[rgba(0,217,255,0.62)]"
-                                    : "bg-white/10"
-                              }`}
-                            />
+                          <div key={letter} className="relative z-10 flex flex-1 flex-col items-center gap-1.5">
                             <span
-                              className={`font-mono text-[10px] leading-none ${
+                              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border transition ${
+                                current
+                                  ? "border-[#00D9FF] bg-[#080A0F] ring-2 ring-[rgba(0,217,255,0.28)]"
+                                  : completed
+                                    ? "border-[#D4AF37] bg-[#D4AF37]"
+                                    : "border-white/20 bg-[#131820]"
+                              }`}
+                            >
+                              {current ? (
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />
+                              ) : null}
+                            </span>
+                            <span
+                              className={`font-mono text-[10.5px] leading-none ${
                                 current
                                   ? "font-bold text-[#00D9FF]"
-                                  : active
-                                    ? "font-semibold text-[#cbd5e1]"
+                                  : completed
+                                    ? "font-semibold text-[#e5c453]"
                                     : "text-[#64748B]"
                               }`}
                             >
@@ -288,7 +303,7 @@ export function StatusStrip() {
                     </div>
                   ) : null}
 
-                  <p className="mt-2 text-[13px] leading-relaxed text-[#94A3B8]">
+                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#94A3B8]">
                     {item.footnote}
                   </p>
                 </li>
@@ -296,7 +311,7 @@ export function StatusStrip() {
             </ol>
           </div>
 
-          <p className="mt-6 border-t border-[rgba(212,175,55,0.16)] pt-4 text-sm text-[#94A3B8]">
+          <p className="mt-8 border-t border-[rgba(212,175,55,0.18)] pt-4 text-sm text-[#94A3B8]">
             Reported local check counts are not independent production audits.
           </p>
         </div>

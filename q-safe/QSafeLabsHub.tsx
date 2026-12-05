@@ -7,12 +7,10 @@
 
 import { useState } from "react";
 import { CommonLabLayout } from "./labs/components/CommonLabLayout";
+import { UniCard } from "../website/client/src/shared";
 import quantumLabImg from "../website/client/src/assets/qsafe-quantum-lab.webp";
-import quantumLabSmImg from "../website/client/src/assets/qsafe-quantum-lab-sm.webp";
 import pqcLabImg from "../website/client/src/assets/qsafe-pqc-lab.webp";
-import pqcLabSmImg from "../website/client/src/assets/qsafe-pqc-lab-sm.webp";
 import aiLabImg from "../website/client/src/assets/qsafe-ai-lab.webp";
-import aiLabSmImg from "../website/client/src/assets/qsafe-ai-lab-sm.webp";
 
 type LabId = "quantum" | "pqc" | "ai-security";
 
@@ -20,40 +18,40 @@ const LAB_CARDS: Array<{
   id: LabId;
   code: string;
   title: string;
+  tagline: string;
   learn: string;
   steps: string;
   image: string;
-  imageSm: string;
   alt: string;
 }> = [
   {
     id: "quantum",
     code: "LAB 01 · QUANTUM",
     title: "Quantum Computing Lab",
+    tagline: "Single-qubit Bloch sphere & interactive gate circuit sandbox",
     learn: "See how a single qubit turns on a 3D sphere, combine basic gates, and watch measurement probabilities shift.",
     steps: "3 Guided Steps",
     image: quantumLabImg,
-    imageSm: quantumLabSmImg,
     alt: "Obsidian crystal Bloch sphere with cyan orbital rings and gold state axis",
   },
   {
     id: "pqc",
     code: "LAB 02 · NIST PQC",
     title: "Post-Quantum Cryptography Lab",
+    tagline: "NIST FIPS 203 & 204 key exchange, signatures, and tamper test",
     learn: "Walk through NIST FIPS 203 & 204 key exchange and digital signatures — and test what happens when ciphertext is tampered with.",
     steps: "3 Guided Steps",
     image: pqcLabImg,
-    imageSm: pqcLabSmImg,
     alt: "Geometric obsidian glass lattice cube and imperial gold security shield",
   },
   {
     id: "ai-security",
     code: "LAB 03 · DEFENSIVE AI",
     title: "Defensive AI Security Lab",
+    tagline: "Certified smoothing radius & confidence calibration evaluation",
     learn: "Test how smoothing radius protects AI predictions from subtle noise and inspect confidence calibration step by step.",
     steps: "3 Guided Steps",
     image: aiLabImg,
-    imageSm: aiLabSmImg,
     alt: "Concentric protective geometric obsidian prism layers guarding an AI core",
   },
 ];
@@ -68,7 +66,7 @@ export function QSafeLabsHub() {
 
   return (
     <section aria-label="Q-Safe interactive laboratories" className="space-y-12 min-w-0 max-w-full">
-      {/* Entry Directory: 3 Visual Lab Cards */}
+      {/* Entry Directory: 3 Unified Visual Lab Cards (zero image-overlapping badges) */}
       <div className="vault-panel p-7 sm:p-11">
         <div className="max-w-3xl space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -78,64 +76,47 @@ export function QSafeLabsHub() {
               Proposed · In Development · Launching January 2027
             </span>
           </div>
-          <h2 className="font-display pt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="u-h2 pt-1 text-white">
             Interactive Guided Laboratories
           </h2>
-          <p className="body-copy leading-[1.75]">
+          <p className="body-copy">
             Choose a laboratory below to explore one concept at a time — plain language first, math optional, and completely client-side.
           </p>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {LAB_CARDS.map((card) => {
+          {LAB_CARDS.map((card, idx) => {
             const isSelected = activeLab === card.id;
             return (
-              <article
+              <UniCard
                 key={card.id}
-                className={`glass flex flex-col overflow-hidden rounded-3xl transition ${
-                  isSelected
-                    ? "border-[rgba(0,217,255,0.55)] shadow-[0_0_28px_rgba(0,217,255,0.12)]"
-                    : ""
-                }`}
-              >
-                <div className="relative overflow-hidden border-b border-white/10 bg-[#0d131d]">
-                  <img
-                    src={card.image}
-                    srcSet={`${card.imageSm} 680w, ${card.image} 1120w`}
-                    sizes="(max-width: 768px) 680px, 420px"
-                    alt={card.alt}
-                    width={1120}
-                    height={630}
-                    loading="eager"
-                    decoding="async"
-                    className="aspect-video w-full object-cover brightness-110 transition duration-500 hover:scale-[1.03]"
-                  />
-                  <span className="absolute top-3 left-3 rounded-full border border-[rgba(244,247,250,0.2)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#00d9ff]">
-                    {card.code}
+                surface="dark"
+                featuredGold={isSelected}
+                image={card.image}
+                imageAlt={card.alt}
+                eager
+                revealDelay={idx * 80}
+                eyebrow={card.code}
+                badge={
+                  <span className="rounded-full border border-[rgba(244,247,250,0.16)] bg-[#0d121a] px-2.5 py-1 text-xs font-bold tracking-wider text-[#e5c453] uppercase">
+                    {card.steps}
                   </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-7">
-                  <span className="self-start rounded-full border border-[rgba(244,247,250,0.16)] bg-[rgba(244,247,250,0.05)] px-3 py-1 text-xs font-bold tracking-wider text-[#e5c453] uppercase">
-                    {card.steps} · Proposed
-                  </span>
-                  <h3 className="font-display mt-3.5 text-lg font-bold text-white">
-                    {card.title}
-                  </h3>
-                  <p className="body-copy mt-3 flex-1 leading-[1.8]">
-                    {card.learn}
-                  </p>
+                }
+                title={card.title}
+                tagline={card.tagline}
+                description={card.learn}
+                actions={
                   <button
                     type="button"
                     onClick={() => openLab(card.id)}
-                    className={`mt-6 w-full rounded-xl px-4 py-3 text-sm font-bold transition ${
+                    className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${
                       isSelected ? "btn-gold" : "btn-sig"
                     }`}
                   >
                     {isSelected ? "Active Below ↓" : "Start Lab →"}
                   </button>
-                </div>
-              </article>
+                }
+              />
             );
           })}
         </div>
