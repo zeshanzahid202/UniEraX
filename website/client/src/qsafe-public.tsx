@@ -3,12 +3,18 @@
 // 2 Dec 2026): Q-Safe's private research fields, collaborator roster,
 // counts, and founder blueprint stay strictly behind the founder passcode
 // in the Researcher Panel (qsafe.tsx, loaded lazily after passcode check).
-// Publicly, Q-Safe presents its launch face ("Launching January 2027 ·
-// In Development"), guided 5-step visual walkthrough, principles, roadmap
-// to January 2027, FAQ, and client-side educational sandboxes.
 
-import { useState } from "react";
-import { PRODUCT_IMAGES, QSAFE_IMAGES, ResponsiveImg, useInView } from "./shared";
+import { useState, type MouseEvent } from "react";
+import { useInView } from "./shared";
+import { ConceptDiagram, type DiagramKind } from "./diagrams";
+
+function spaNav(e: MouseEvent<HTMLAnchorElement>, fn?: () => void) {
+  if (!fn) return;
+  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault();
+    fn();
+  }
+}
 
 export function QSafePublicLaunch({
   onContact,
@@ -22,53 +28,53 @@ export function QSafePublicLaunch({
         <div
           ref={badgeRef}
           className={`orbit-badge ${badgeInView ? "in-view" : ""}`}
-          aria-hidden
+          aria-hidden="true"
         >
           <span className="orbit-core">
-            JAN
+            TARGET
             <br />
             2027
           </span>
         </div>
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="vault-chip">Q-Safe · Defensive Security</span>
+            <span className="vault-chip">Q-Safe · Founder-Led Defensive Research</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-              Launching January 2027 · In Development
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+              In Research · 2027 Target (Date TBD)
             </span>
           </div>
           <h2 className="u-h2 text-white">
-            Security for the post-quantum era
+            Defensive security for the post-quantum transition
           </h2>
           <p className="body-copy max-w-2xl leading-[1.75]">
-            As quantum computers advance, classical encryption must evolve. Q-Safe researches that transition and turns it into clear, defensive guidance and tools — built step by step ahead of January 2027.
+            As quantum hardware evolves, classical encryption must transition cleanly. Q-Safe researches NIST post-quantum standards and defensive AI checks — founder-led by Zeshan Zahid and reviewed against public NIST guidance.
           </p>
           <p className="text-sm leading-relaxed text-[#94a3b8]">
-            Status: <strong className="text-white">In Development</strong> · Target Launch:{" "}
-            <strong className="text-white">January 2027</strong> · Private research fields stay behind the founder passcode.
+            Status: <strong className="text-white">In Research</strong> · Target Window:{" "}
+            <strong className="text-white">2027 (date to be confirmed by founder)</strong> · Private research fields remain behind the founder passcode.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <a
               href="#waitlist"
               className="btn-gold inline-flex items-center rounded-xl px-6 py-3 text-sm"
             >
-              Join the Q-Safe Waitlist →
+              Join Q-Safe Waitlist →
             </a>
             <a
               href="#qsafe-labs"
               className="btn-sig inline-flex items-center rounded-xl px-6 py-3 text-sm"
             >
-              Try Guided Labs
+              Jump to Interactive Labs ↓
             </a>
             {onContact ? (
-              <button
-                type="button"
-                onClick={onContact}
-                className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold"
+              <a
+                href="/contact"
+                onClick={(e) => spaNav(e, onContact)}
+                className="btn-ghost inline-flex items-center rounded-xl px-5 py-3 text-sm font-bold"
               >
                 Ask about Q-Safe
-              </button>
+              </a>
             ) : null}
           </div>
         </div>
@@ -77,56 +83,63 @@ export function QSafePublicLaunch({
   );
 }
 
-const GUIDED_JOURNEY = [
+const GUIDED_JOURNEY: Array<{
+  step: number;
+  tag: string;
+  title: string;
+  summary: string;
+  keyPoint: string;
+  diagram: DiagramKind;
+}> = [
   {
     step: 1,
     tag: "Step 1 · Threat Landscape · Proposed",
-    title: "Why Today's Locks Will Need Replacing",
+    title: "Why Classical Keys Need Upgrade Paths",
     summary:
-      "Online banking, logins, and messages depend on math problems (RSA & ECC) that classical computers cannot easily crack — but future fault-tolerant quantum computers can solve them much faster.",
-    keyPoint: "Risk: Long-lived data captured today can be stored and decrypted later once quantum hardware matures.",
-    image: QSAFE_IMAGES.matters,
-    alt: "Obsidian crystal vault transitioning from classical glass shards to cyan post-quantum lattice armor",
+      "Everyday banking, logins, and messages depend on RSA and ECC math locks that future fault-tolerant quantum computers could factor far faster than classical machines.",
+    keyPoint:
+      "Risk: Long-lived encrypted archives recorded today can remain readable years later once quantum hardware matures.",
+    diagram: "qsafe-classical-vs-pqc",
   },
   {
     step: 2,
     tag: "Step 2 · NIST Standards · Proposed",
-    title: "Post-Quantum Cryptography (PQC)",
+    title: "Post-Quantum Cryptography (FIPS 203 & 204)",
     summary:
-      "Q-Safe adopts open NIST standards released in 2024 — ML-KEM (FIPS 203) for key exchange, plus ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for tamper-proof signatures.",
-    keyPoint: "Defense: Runs smoothly on everyday classical servers and laptops — no quantum hardware needed.",
-    image: QSAFE_IMAGES.pqcLab,
-    alt: "Obsidian geometric lattice cube and imperial gold cryptographic shield with cyan key pulses",
+      "Q-Safe adopts published NIST standards — ML-KEM (FIPS 203) for key exchange, plus ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for digital signatures.",
+    keyPoint:
+      "Defense: Runs on standard classical servers and laptops today — no specialized quantum hardware needed.",
+    diagram: "qsafe-pqc",
   },
   {
     step: 3,
-    tag: "Step 3 · Quantum Modeling · Sandbox",
-    title: "How Qubits & Quantum Circuits Behave",
+    tag: "Step 3 · Quantum Sandbox · Client-Side",
+    title: "How Qubits & Quantum Gates Behave",
     summary:
-      "Understanding security starts with understanding the physics. Our interactive Quantum Sandbox lets learners manipulate a single qubit on a 3D Bloch sphere and inspect gate probabilities cleanly.",
-    keyPoint: "Honest scope: Educational client-side simulator built for plain-language learning.",
-    image: QSAFE_IMAGES.quantumLab,
-    alt: "Obsidian crystal sphere inside electric cyan orbital rings and imperial gold state vector axes",
+      "Understanding post-quantum urgency starts with qubit state transitions. Our interactive Bloch sphere simulator lets learners apply single gates and inspect measurement odds directly.",
+    keyPoint:
+      "Honest scope: Educational browser simulator built for learning — not a quantum hardware benchmark.",
+    diagram: "qsafe-quantum",
   },
   {
     step: 4,
     tag: "Step 4 · Defensive AI · Proposed",
-    title: "Protecting AI Models Against Manipulation",
+    title: "Hardening AI Pipelines Against Perturbations",
     summary:
-      "Security covers modern AI pipelines too. Q-Safe explores adversarial perturbation defense, calibrated confidence guarantees, and privacy audits strictly for defensive hardening.",
-    keyPoint: "Rule: Zero offensive exploitation tools — strictly protective evaluation.",
-    image: QSAFE_IMAGES.aiLab,
-    alt: "Concentric layered geometric obsidian prism barriers guarding a glowing cyan and violet core",
+      "Security extends to applied ML models too. Q-Safe explores adversarial smoothing bounds, confidence calibration, and dataset privacy checks strictly for defensive reliability.",
+    keyPoint:
+      "Policy: Zero offensive exploitation tooling — defensive hardening and audit checks only.",
+    diagram: "qsafe-ai",
   },
   {
     step: 5,
-    tag: "Step 5 · Target Launch · Jan 2027",
-    title: "Crypto-Agile Migration Without Disruption",
+    tag: "Step 5 · Target Window · 2027",
+    title: "Crypto-Agile Migration Guides Ahead of 2027",
     summary:
-      "Everything feeds into practical migration guides and hybrid classical + PQC tooling for small teams ahead of the planned January 2027 initial release.",
-    keyPoint: "Next step: Explore the 3 guided interactive laboratories right below.",
-    image: PRODUCT_IMAGES["q-safe"] ?? QSAFE_IMAGES.matters,
-    alt: "Q-Safe flagship obsidian crystal shield emblem",
+      "Everything feeds into practical hybrid key-exchange checklists and developer migration tooling targeting initial public publication in 2027.",
+    keyPoint:
+      "Next step: Scroll to the 3 interactive client-side laboratories below.",
+    diagram: "qsafe-vault",
   },
 ];
 
@@ -139,49 +152,49 @@ const QSAFE_PRINCIPLES = [
   {
     num: "02",
     title: "Standards-Based",
-    body: "Grounded in open NIST cryptography standards (FIPS 203, 204, 205) instead of closed, unverifiable claims.",
+    body: "Reviewed against open NIST cryptography standards (FIPS 203, 204, 205) instead of proprietary, unverifiable claims.",
   },
   {
     num: "03",
     title: "Honest Status",
-    body: "Q-Safe is in research and development targeting January 2027 — every concept is clearly marked Proposed.",
+    body: "Founder-led research targeting 2027 (exact date TBD) — no shipped product or external certification claimed yet.",
   },
 ];
 
 const QSAFE_ROADMAP = [
   {
-    phase: "Today · In Development",
-    title: "Public Labs & Concept Validation",
-    body: "Guided browser sandboxes for Quantum Physics, PQC standards, and Defensive AI open publicly while private planning continues.",
+    phase: "Today · In Research",
+    title: "Educational Labs & NIST Alignment",
+    body: "Three browser sandboxes (Bloch sphere, PQC byte checks, AI smoothing curves) open publicly while internal notes remain behind the founder passcode.",
   },
   {
     phase: "Pre-Launch · Target",
-    title: "Hybrid Migration Guides & Testing",
-    body: "Verifying hybrid classical + ML-KEM tooling and developer migration checklists through staged quality gates.",
+    title: "Hybrid Migration Guides & Verification",
+    body: "Checking hybrid classical + ML-KEM tooling and developer migration checklists through staged quality gates.",
   },
   {
-    phase: "January 2027 · Target Launch",
-    title: "Initial Public Q-Safe Release",
-    body: "Planned initial public launch of documented tools and research outputs for waitlist members.",
+    phase: "2027 (Target · Date TBD)",
+    title: "Initial Public Q-Safe Publication",
+    body: "Planned initial public release of documented tools and guides for waitlist members.",
   },
 ];
 
 const QSAFE_FAQ = [
   {
-    q: "Is Q-Safe a finished or live product today?",
-    a: "No. Q-Safe is in Development and Research Planning targeting January 2027. No paid plans or production guarantees exist today.",
+    q: "Is Q-Safe a finished or shipped product today?",
+    a: "No. Q-Safe is in founder-led research targeting 2027 (exact date to be confirmed). Nothing is on sale today.",
   },
   {
     q: "What are the interactive laboratories on this page?",
-    a: "They are free, browser-based guided sandboxes (Quantum, PQC, AI Security) designed so anyone can learn step by step.",
+    a: "They are free browser-based educational sandboxes (Quantum, PQC, Defensive AI) running locally in JavaScript with no server tracking.",
   },
   {
-    q: "Why are research fields and collaborators hidden?",
-    a: "Per founder policy, internal study fields, collaborator rosters, and planning records stay locked behind the founder passcode.",
+    q: "Why are private research fields and notes locked?",
+    a: "Per founder policy, internal study fields and planning records stay strictly behind the founder passcode.",
   },
   {
     q: "How do I follow updates or ask a question?",
-    a: "Join the Q-Safe waitlist on this page for January 2027 launch news, or send a note via our single UniEraX contact form.",
+    a: "Join the Q-Safe waitlist on this page for 2027 release updates, or send a note via the single UniEraX contact form.",
   },
 ];
 
@@ -195,7 +208,6 @@ export function QSafePublicSections({
 
   return (
     <div className="mt-14 space-y-16 sm:space-y-20">
-      {/* Why quantum-safe security matters (Visual Split Arctic Panel) */}
       <section aria-label="Why quantum-safe security matters" className="reveal-section">
         <div className="arctic-panel rounded-[28px] p-8 sm:p-12">
           <div className="grid items-center gap-9 lg:grid-cols-[1.15fr_0.85fr]">
@@ -215,43 +227,45 @@ export function QSafePublicSections({
                     Harvest-Now, Decrypt-Later
                   </p>
                   <p className="mt-2 text-[14.5px] leading-[1.75] text-[#1e293b]">
-                    Attackers can record encrypted data now and unlock it years later when quantum hardware arrives.
+                    Attackers can record encrypted traffic today and decrypt sensitive records once capable quantum hardware arrives.
                   </p>
                 </div>
                 <div className="arctic-subcard rounded-2xl p-5 sm:p-6">
                   <p className="font-display text-sm font-bold text-[#080a0f]">
-                    Calm Early Transition
+                    Early NIST Upgrade Path
                   </p>
                   <p className="mt-2 text-[14.5px] leading-[1.75] text-[#1e293b]">
-                    Q-Safe prepares clean, NIST-aligned upgrade steps long before emergency migrations hit.
+                    Q-Safe documents clean, NIST-aligned upgrade steps long before emergency migrations hit.
                   </p>
                 </div>
               </div>
             </div>
             <div className="overflow-hidden rounded-2xl border border-[rgba(19,24,32,0.12)] bg-[#0b0f16] shadow-xl">
-              <ResponsiveImg
-                src={QSAFE_IMAGES.matters}
-                alt="Transitioning classical encryption shards into cyan post-quantum lattice armor"
-                className="aspect-video w-full object-cover"
+              <ConceptDiagram
+                kind="qsafe-classical-vs-pqc"
+                caption="Classical RSA/ECC vs NIST FIPS 203–205 transition schematic"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Guided 5-Step Journey */}
       <section aria-label="Five-step Q-Safe guided walkthrough">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="sig-chip">Guided Path · Step {journeyStep + 1} of {GUIDED_JOURNEY.length}</p>
+            <p className="sig-chip">
+              {`Guided Path · Step ${journeyStep + 1} of ${GUIDED_JOURNEY.length}`}
+            </p>
             <h2 className="t-section mt-3">How Q-Safe Works — Step by Step</h2>
-            <span aria-hidden className="sig-underline mt-3" />
+            <span aria-hidden="true" className="sig-underline mt-3" />
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Walkthrough steps">
             {GUIDED_JOURNEY.map((item, idx) => (
               <button
                 key={item.step}
                 type="button"
+                aria-label={`Step ${item.step}: ${item.title}`}
+                aria-pressed={idx === journeyStep}
                 onClick={() => setJourneyStep(idx)}
                 className={`rounded-xl px-3.5 py-2 font-mono text-xs font-bold transition ${
                   idx === journeyStep
@@ -268,11 +282,7 @@ export function QSafePublicSections({
         <div className="glass mt-7 overflow-hidden rounded-[28px] p-7 sm:p-11">
           <div className="grid items-center gap-9 lg:grid-cols-2">
             <div className="overflow-hidden rounded-2xl border border-[rgba(244,247,250,0.12)] bg-[#0b0f16]">
-              <ResponsiveImg
-                src={activeJourney.image}
-                alt={activeJourney.alt}
-                className="aspect-video w-full object-cover"
-              />
+              <ConceptDiagram kind={activeJourney.diagram} caption={activeJourney.tag} />
             </div>
             <div className="space-y-5">
               <span className="inline-block rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3.5 py-1.5 font-mono text-xs font-bold tracking-wider text-[#bdf4ff] uppercase">
@@ -302,7 +312,7 @@ export function QSafePublicSections({
                     onClick={() => setJourneyStep((s) => Math.min(GUIDED_JOURNEY.length - 1, s + 1))}
                     className="btn-gold rounded-xl px-5 py-2.5 text-sm"
                   >
-                    Next: Step {journeyStep + 2} of {GUIDED_JOURNEY.length} →
+                    {`Next: Step ${journeyStep + 2} of ${GUIDED_JOURNEY.length} →`}
                   </button>
                 ) : (
                   <a
@@ -318,26 +328,17 @@ export function QSafePublicSections({
         </div>
       </section>
 
-      {/* Three principles (Warm off-white #F5F1E8 contrast band) */}
       <section aria-label="Q-Safe core principles" className="reveal-section">
         <div className="warm-panel rounded-[28px] p-7 sm:p-10">
           <div className="max-w-2xl">
-            <p className="u-kicker text-[#8A6500]">
-              Principles
-            </p>
-            <h2 className="u-h2 mt-2 text-[#10151D]">
-              Three non-negotiable rules
-            </h2>
+            <p className="u-kicker text-[#8A6500]">Principles</p>
+            <h2 className="u-h2 mt-2 text-[#10151D]">Three non-negotiable rules</h2>
           </div>
           <div className="mt-7 grid gap-6 md:grid-cols-3">
             {QSAFE_PRINCIPLES.map((pr) => (
               <article key={pr.num} className="warm-subcard rounded-2xl p-6">
-                <p className="u-kicker text-[#0e7490]">
-                  {pr.num}
-                </p>
-                <h3 className="u-card-title mt-3 text-[#10151D]">
-                  {pr.title}
-                </h3>
+                <p className="u-kicker text-[#0e7490]">{pr.num}</p>
+                <h3 className="u-card-title mt-3 text-[#10151D]">{pr.title}</h3>
                 <p className="body-copy mt-3 text-[#2A3340]">{pr.body}</p>
               </article>
             ))}
@@ -345,34 +346,22 @@ export function QSafePublicSections({
         </div>
       </section>
 
-      {/* Roadmap to January 2027 */}
-      <section aria-label="Q-Safe roadmap to January 2027" className="reveal-section">
+      <section aria-label="Q-Safe roadmap" className="reveal-section">
         <div className="vault-panel rounded-[28px] p-7 sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="u-kicker text-[#e5c453]">
-                Target Roadmap · Proposed
-              </p>
-              <h2 className="u-h2 mt-2 text-white">
-                Path to January 2027
-              </h2>
+              <p className="u-kicker text-[#e5c453]">Target Roadmap · Proposed</p>
+              <h2 className="u-h2 mt-2 text-white">Path toward 2027 release</h2>
             </div>
             <span className="rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3 py-1 font-mono text-xs font-bold text-[#bdf4ff] uppercase">
-              Target · Not Finalized
+              Target · Date TBD
             </span>
           </div>
           <div className="mt-7 grid gap-5 md:grid-cols-3">
             {QSAFE_ROADMAP.map((step) => (
-              <div
-                key={step.phase}
-                className="glass rounded-2xl p-6"
-              >
-                <p className="u-kicker text-[#e5c453]">
-                  {step.phase}
-                </p>
-                <h3 className="u-card-title mt-2.5 text-white">
-                  {step.title}
-                </h3>
+              <div key={step.phase} className="glass rounded-2xl p-6">
+                <p className="u-kicker text-[#e5c453]">{step.phase}</p>
+                <h3 className="u-card-title mt-2.5 text-white">{step.title}</h3>
                 <p className="body-copy mt-2.5">{step.body}</p>
               </div>
             ))}
@@ -380,37 +369,28 @@ export function QSafePublicSections({
         </div>
       </section>
 
-      {/* FAQ on Arctic White surface */}
       <section aria-label="Q-Safe frequently asked questions" className="reveal-section">
         <div className="arctic-panel rounded-[28px] p-7 sm:p-11">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="u-kicker text-[#334155]">
-                Frequently Asked Questions
-              </p>
-              <h2 className="u-h2 mt-2 text-[#080a0f]">
-                Straight answers about Q-Safe
-              </h2>
+              <p className="u-kicker text-[#334155]">Frequently Asked Questions</p>
+              <h2 className="u-h2 mt-2 text-[#080a0f]">Straight answers about Q-Safe</h2>
             </div>
             {onContact ? (
-              <button
-                type="button"
-                onClick={onContact}
-                className="btn-gold rounded-xl px-5 py-2.5 text-sm"
+              <a
+                href="/contact"
+                onClick={(e) => spaNav(e, onContact)}
+                className="btn-gold inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
               >
                 Ask a Question →
-              </button>
+              </a>
             ) : null}
           </div>
           <div className="mt-7 grid gap-5 md:grid-cols-2">
             {QSAFE_FAQ.map((item) => (
               <article key={item.q} className="arctic-subcard rounded-2xl p-6">
-                <h3 className="u-card-title text-[#080a0f]">
-                  {item.q}
-                </h3>
-                <p className="body-copy mt-2.5 text-[#1e293b]">
-                  {item.a}
-                </p>
+                <h3 className="u-card-title text-[#080a0f]">{item.q}</h3>
+                <p className="body-copy mt-2.5 text-[#1e293b]">{item.a}</p>
               </article>
             ))}
           </div>
@@ -429,37 +409,35 @@ export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="min-w-0 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="vault-chip">Independent Research · Q-Safe</span>
+              <span className="vault-chip">Founder-Led Research · Q-Safe</span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.08em] text-[#bdf4ff] uppercase">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-                Launching January 2027 · In Development
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
+                In Research · 2027 Target (Date TBD)
               </span>
             </div>
             <h2 className="font-display max-w-2xl text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Independent post-quantum security research
+              Founder-led post-quantum security research
             </h2>
             <p className="body-copy max-w-2xl">
-              Separate from our six commercial platforms: Q-Safe researches quantum-safe cryptography and defensive AI robustness, with 3 guided client-side sandboxes (3D Bloch sphere, NIST ML-KEM check, AI robustness curve) open publicly while internal studies stay passcode-locked.
+              Separate from our six software platforms: Q-Safe researches quantum-safe cryptography reviewed against public NIST guidance and defensive AI robustness, with 3 interactive client-side educational labs open publicly while internal notes stay passcode-locked.
             </p>
             <p className="text-sm font-medium text-[#a6b4c6]">
-              <strong className="text-white">Built for:</strong> learners, developers and security teams preparing for NIST post-quantum encryption standards.
+              <strong className="text-white">Built for:</strong> learners, developers and security teams exploring NIST post-quantum encryption standards.
             </p>
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={onOpen}
-                className="btn-gold rounded-xl px-6 py-3 text-sm"
+              <a
+                href="/qsafe"
+                onClick={(e) => spaNav(e, onOpen)}
+                className="btn-gold inline-flex items-center rounded-xl px-6 py-3 text-sm"
               >
                 Explore Q-Safe &amp; Interactive Labs →
-              </button>
+              </a>
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.28)] bg-[#0b0f16]">
-            <ResponsiveImg
-              src={QSAFE_IMAGES.matters}
-              alt="Q-Safe quantum-safe security armor visual"
-              eager
-              className="product-visual-img aspect-video w-full object-cover"
+            <ConceptDiagram
+              kind="qsafe-vault"
+              caption="Post-quantum key & defensive AI perimeter schematic"
             />
           </div>
         </div>

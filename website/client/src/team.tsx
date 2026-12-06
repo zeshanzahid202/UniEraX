@@ -11,15 +11,13 @@ import { api } from "./api";
 import { FOUNDER, UniEraXLogo, founderImg, useInView, type TeamMember } from "./shared";
 import { Tilt } from "./tilt";
 
-const DIVISIONS = [
-  "UniEraX Digital",
-  "UniEraX AI",
-  "UniEraX Automation",
-  "UniEraX Products",
-  "UniEraX Security",
-  "UniEraX Research",
-  "UniEraX Academy",
-  "UniEraX Creative",
+const SOLO_FOCUS_AREAS = [
+  { area: "Business & ERP Software", detail: "Business OS — CRM, POS, accounting, inventory & approval workflows" },
+  { area: "Creator & Media Tooling", detail: "Creator Engine — local-first clipping, graphics & campaign packaging" },
+  { area: "Urban & Local Marketplaces", detail: "OneCity — multi-role service booking & settlement ledgers" },
+  { area: "Safety Check-In Software", detail: "AURA SAFE — opt-in commute monitoring & incident logs" },
+  { area: "Post-Quantum Security Research", detail: "Q-Safe — founder-led research aligned with public NIST guidance" },
+  { area: "Client Engineering Services", detail: "Websites, React/Next.js apps, automation, ERP & technical SEO" },
 ];
 
 const FOUNDER_FALLBACK: TeamMember = {
@@ -27,12 +25,21 @@ const FOUNDER_FALLBACK: TeamMember = {
   slug: "zeshan-zahid",
   name: FOUNDER.name,
   role: FOUNDER.role,
-  division: "UniEraX — All Divisions",
-  bio: "Founder of UniEraX. Full-stack developer (React, Next.js, Node.js) with hands-on experience in SEO growth, AI automation and business software, including pharmacy ERP systems. He leads every UniEraX division today — strategy, engineering, research and design — with automation doing the heavy lifting.",
+  division: "Solo Founder · Bahawalpur, Pakistan",
+  bio: "Founder of UniEraX. Full-stack developer (React, Next.js, Node.js) with hands-on experience in SEO growth, AI automation, and business software including pharmacy ERP. UniEraX is a one-person operation today — Zeshan builds, tests, and ships everything directly.",
   is_founder: true,
   sort_order: 0,
   is_published: true,
 };
+
+const ORBIT_TOPICS = [
+  "Business OS",
+  "Creator",
+  "OneCity",
+  "AURA SAFE",
+  "Q-Safe",
+  "Services",
+];
 
 type Selection =
   | { kind: "member"; member: TeamMember }
@@ -74,7 +81,7 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
 
   const openOrbits = useMemo(() => {
     const covered = new Set(others.map((m) => m.division));
-    return DIVISIONS.filter((d) => !covered.has(d)).slice(0, 6);
+    return ORBIT_TOPICS.filter((d) => !covered.has(d)).slice(0, 6);
   }, [others]);
 
   type Node = { sel: Selection; label: string };
@@ -119,12 +126,10 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
           The Team
         </p>
         <h2 className="u-h2 mt-2 text-white">
-          One sun. Every orbit earned.
+          Built by one founder, honestly structured
         </h2>
         <p className="body-copy mt-3">
-          UniEraX is founder-led: Zeshan Zahid anchors every division today
-          while automated workflows support delivery. Select any orbit to
-          inspect a division or verified team member.
+          UniEraX is a solo founder-led operation today: Zeshan Zahid handles strategy, engineering, design, and client delivery directly without inflated titles or placeholder profiles.
         </p>
       </div>
 
@@ -201,7 +206,7 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
                 aria-label={
                   member
                     ? `View ${member.name}, ${member.role}`
-                    : `Founder-led division — ${n.label}`
+                    : `Focus track — ${n.label}`
                 }
                 aria-pressed={active}
                 className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition hover:scale-110 ${
@@ -286,13 +291,10 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
                   {selection.division}
                 </h3>
                 <p className="mt-3 text-base leading-[1.65] text-[#2A3340]">
-                  Led directly by founder {FOUNDER.name} during Phase 1 build
-                  gates, supported by structured internal workflows. Division
-                  specialists are added only after Gate F validation and real
-                  hiring — zero placeholder profiles.
+                  {`Handled directly by ${FOUNDER.name} during current solo development — dedicated collaborators join only after real pilot validation.`}
                 </p>
-                <a href="#contact" className="btn-gold mt-5 inline-flex items-center rounded-xl px-5 py-2.5 text-sm">
-                  Work with UniEraX
+                <a href="/contact" className="btn-gold mt-5 inline-flex items-center rounded-xl px-5 py-2.5 text-sm">
+                  Contact Founder
                 </a>
               </div>
             ) : null}
@@ -300,30 +302,24 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
         </Tilt>
       </div>
 
-      {/* Light panel #2: Verified division ownership summary */}
       {showSunPhoto ? (
         <div className="arctic-panel mt-10 rounded-[28px] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-[#334155] uppercase">
-                Verified Structure · Zero Placeholder Profiles
-              </p>
-              <h3 className="font-display mt-1.5 text-xl font-bold text-[#10151D]">
-                Eight UniEraX Divisions — Anchored by the Founder
-              </h3>
-            </div>
-            <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white px-4 py-1.5 text-xs font-bold text-[#10151D]">
-              1 Verified Founder · {others.length} Additional Members
-            </span>
+          <div>
+            <p className="text-xs font-bold tracking-[0.18em] text-[#334155] uppercase">
+              Solo Operation · Focus Areas
+            </p>
+            <h3 className="font-display mt-1.5 text-xl font-bold text-[#10151D]">
+              What the founder works on directly
+            </h3>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {DIVISIONS.map((divName) => (
-              <div key={divName} className="arctic-subcard rounded-2xl p-4">
-                <p className="font-display text-sm font-bold text-[#10151D]">{divName}</p>
-                <p className="mt-1 text-sm text-[#334155]">Led by {FOUNDER.name}</p>
-              </div>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {SOLO_FOCUS_AREAS.map((item) => (
+              <li key={item.area} className="arctic-subcard rounded-2xl p-4">
+                <p className="font-display text-sm font-bold text-[#10151D]">{item.area}</p>
+                <p className="mt-1 text-sm text-[#334155]">{item.detail}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ) : null}
     </section>

@@ -7,24 +7,52 @@
 // they are labelled REPORTED, never presented as verified production
 // results. Future concepts live only in the Future / On hold section.
 
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type MouseEvent, type ReactNode } from "react";
 import {
   Evidence,
   FOUNDER,
-  INDUSTRY_IMAGES,
   PRODUCT_IMAGES,
-  ResponsiveImg,
-  SECTION_IMAGES,
-  SERVICE_IMAGES,
+  PRODUCT_VISUAL_LABELS,
   UniCard,
   UniEraXLogo,
   type Product,
 } from "./shared";
+import { ConceptDiagram } from "./diagrams";
 import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 export { PAGE_TITLES, type PageKey };
 import { SIX_PRODUCTS_SPEC, PRODUCT_SLUG_ORDER } from "./products-data";
 import { DirectPageView, DIRECT_PAGE_KEYS, PageShell, PendingBadge } from "./direct-pages";
 import { SectionReference } from "./reference";
+
+function spaHrefClick(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
+  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault();
+    fn();
+  }
+}
+
+const PATH_BY_PAGE: Record<PageKey, string> = {
+  strategy: "/strategy",
+  brain: "/brain",
+  qsafe: "/qsafe",
+  services: "/services",
+  careers: "/careers",
+  contact: "/contact",
+  team: "/team",
+  solutions: "/solutions",
+  research: "/research-private",
+  developers: "/developers",
+  pricing: "/pricing",
+  about: "/about",
+  resources: "/resources",
+  downloads: "/downloads",
+  hub: "/hub",
+  privacy: "/privacy",
+  terms: "/terms",
+  disclosure: "/disclosure",
+  accessibility: "/accessibility",
+  contribution: "/contribution",
+};
 
 const strategyLazy = eagerLazy(async () => {
   const m = await import("./strategy");
@@ -281,8 +309,7 @@ export function BusinessOsDetail() {
           <div className="mt-3 flex flex-wrap gap-2">
             <Evidence kind="reported" />
             <span className="text-sm text-[var(--dim)]">
-              Frontend build reported passed · 51/51 backend tests reported
-              passed (10 core + 12 commerce + 12 CRM + 17 finance)
+              Business OS — in local development, unaudited (CRM, POS, commerce &amp; finance modules active in dev builds)
             </span>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -399,7 +426,7 @@ export function BusinessOsDetail() {
               requirements from the master report —
             </span>
             <Evidence kind="target" />
-            <span>not demonstrated live integrations yet.</span>
+            <span>not active integrations yet.</span>
           </p>
         </div>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -407,8 +434,6 @@ export function BusinessOsDetail() {
             <UniCard
               key={ind.name}
               surface="dark"
-              image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
-              imageAlt={`${ind.name} industry — Business OS workflow preview`}
               revealDelay={(idx % 3) * 80}
               eyebrow="Industry Preset · Planned"
               title={ind.name}
@@ -648,7 +673,7 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
               Industry Presets · Planned Scope
             </p>
             <p className="body-copy mt-2 text-[#2A3340]">
-              These ten industry presets are designed and specified inside Business OS — each one ships only when its own evidence exists. Nothing here is launched yet.
+              These ten industry presets are planned specifications inside Business OS — each ships only after real validation. Nothing here is launched yet.
             </p>
           </div>
           <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white/80 px-4 py-1.5 text-xs font-bold text-[#10151D]">
@@ -662,9 +687,6 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
           <UniCard
             key={ind.name}
             surface="dark"
-            image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
-            imageAlt={`${ind.name} industry — Business OS workflow preview`}
-            eager={idx < 3}
             revealDelay={(idx % 3) * 80}
             eyebrow="Industry Preset · Planned"
             title={ind.name}
@@ -673,13 +695,13 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
             description={ind.detail}
             footerLeft="Business OS Preset"
             actions={
-              <button
-                type="button"
-                onClick={onOpenBusinessOs}
-                className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+              <a
+                href="/products/business-os"
+                onClick={(e) => spaHrefClick(e, onOpenBusinessOs)}
+                className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
               >
                 Inspect OS →
-              </button>
+              </a>
             }
           />
         ))}
@@ -690,19 +712,15 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
           <p className="u-card-title text-[#10151D]">Presets are product requirements</p>
         </div>
         <p className="body-copy mt-3 max-w-3xl text-[#2A3340]">
-          The master report is explicit: many industry presets and advanced
-          AI modules are requirements, not demonstrated live integrations.
-          The reported working areas are CRM, POS/commerce, finance, RBAC,
-          onboarding and multi-branch — with payments simulated. Each preset
-          ships only when its own evidence exists.
+          Industry presets are specification goals inside Business OS — core local development currently covers CRM, POS, finance, RBAC, onboarding, and multi-branch schemas with simulated payments. Each preset ships only once verified in pilot testing.
         </p>
-        <button
-          type="button"
-          onClick={onOpenBusinessOs}
-          className="btn-gold mt-5 rounded-xl px-5 py-2.5 text-sm"
+        <a
+          href="/products/business-os"
+          onClick={(e) => spaHrefClick(e, onOpenBusinessOs)}
+          className="btn-gold mt-5 inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
         >
           See Business OS &amp; its 18 modules →
-        </button>
+        </a>
       </div>
     </div>
   );
@@ -720,28 +738,21 @@ const API_FAMILIES = [
 function DevelopersPage() {
   return (
     <div className="space-y-10">
-      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.1fr_0.9fr]">
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2.5">
-            <PendingBadge />
+            <PendingBadge label="Proposal · Not Deployed" />
             <Evidence kind="target" />
           </div>
           <h2 className="font-display mt-4 text-xl font-bold text-white sm:text-2xl">
             Proposed internal API architecture
           </h2>
           <p className="body-copy mt-3">
-            This is a <strong className="text-white">design proposal</strong> from
-            the master report. No live endpoints, keys or SDKs exist yet —
-            nothing on this page is a working public API today.
+            This is a <strong className="text-white">design proposal</strong> only. No public endpoints, API keys, or external SDKs are published today.
           </p>
         </div>
-        <div className="relative min-h-[190px] bg-[#0b0f16]">
-          <ResponsiveImg
-            src={SECTION_IMAGES.strategyBlueprint}
-            alt="UniEraX proposed developer API architecture blueprint visual"
-            eager
-            className="product-visual-img h-full w-full object-cover"
-          />
+        <div className="bg-[#0b0f16] border-t border-white/10 lg:border-t-0 lg:border-l">
+          <ConceptDiagram kind="developers-api" caption="Proposed family layout — design draft" />
         </div>
       </div>
 
@@ -759,7 +770,7 @@ function DevelopersPage() {
       <div className="rounded-3xl border border-[rgba(212,175,55,0.28)] bg-[#0B0F16] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
-            Proposed Contract Shape · Not a Live Endpoint
+            Proposed Contract Shape · Draft Schema Only
           </p>
           <Evidence kind="target" />
         </div>
@@ -802,11 +813,11 @@ function DevelopersPage() {
             },
             {
               name: "Own stack, no rented core",
-              body: "The platform runs on UniEraX's own APIs and local engines — the same independence rule as the agent system. Developer access will not depend on a third-party API gateway or a rented AI endpoint.",
+              body: "The platform runs on UniEraX's own APIs and local engines — the same approach used across the agent architecture. Developer access will not depend on external third-party AI wrappers.",
             },
             {
               name: "Documentation with the product",
-              body: "Docs, authentication guides and a changelog publish with each product — not before it, and never describing an endpoint that does not exist. This page updates the day the first family goes live.",
+              body: "Docs, authentication guides and a changelog publish alongside each shipped product — never describing endpoints that do not exist yet.",
             },
           ].map((f) => (
             <article key={f.name} className="warm-subcard rounded-2xl p-5">
@@ -830,119 +841,116 @@ function ResourcesPage({
     title: string;
     eyebrow: string;
     body: string;
-    image: string;
-    action: () => void;
+    href: string;
+    external?: boolean;
+    onClick?: () => void;
     cta: string;
   }> = [
     {
       title: "Strategy & Engineering Blueprint",
       eyebrow: "Architecture",
-      body: "The complete ecosystem strategy: Intelligence Core, shared services, the agent architecture (now the AIX-650 650-bot registry), open-source stack, skills roadmap and the 7-phase delivery plan.",
-      image: SECTION_IMAGES.strategyBlueprint,
-      action: () => onPage("strategy"),
+      body: "Complete ecosystem architecture: shared core services, AIX-650 bot specification, open-source tooling, and 7 release gates.",
+      href: "/strategy",
+      onClick: () => onPage("strategy"),
       cta: "Read the strategy →",
     },
     {
-      title: "Q-Safe — Launching January 2027",
-      eyebrow: "Independent Research",
-      body: "What Q-Safe is and when it launches: UniEraX's quantum-safe security initiative, in development today. Its research is private and is not published here.",
-      image: PRODUCT_IMAGES["q-safe"],
-      action: () => onPage("qsafe"),
-      cta: "See the launch page →",
+      title: "Q-Safe Research (2027 Target)",
+      eyebrow: "Founder-Led Research",
+      body: "Defensive post-quantum cryptography overview and 3 interactive client-side labs. Internal research notes remain behind the founder passcode.",
+      href: "/qsafe",
+      onClick: () => onPage("qsafe"),
+      cta: "Open Q-Safe Labs →",
     },
     {
-      title: "Team Panel",
-      eyebrow: "Leadership & Orbits",
-      body: "The founder and the solar-system team — one sun, every orbit earned, no placeholder people.",
-      image: SECTION_IMAGES.careersWorkspace,
-      action: () => onPage("team"),
-      cta: "Meet the team →",
+      title: "Founder & Focus Areas",
+      eyebrow: "Solo Operation",
+      body: "Built directly by Zeshan Zahid in Bahawalpur — transparent leadership overview with zero placeholder team profiles.",
+      href: "/team",
+      onClick: () => onPage("team"),
+      cta: "View founder page →",
     },
     {
       title: "Contact Form",
       eyebrow: "Founder Channel",
-      body: "The one UniEraX contact form. Every message lands directly with the founder — there is no other form on this site.",
-      image: SECTION_IMAGES.contactDesk,
-      action: () => onPage("contact"),
-      cta: "Open the contact form →",
+      body: "The single UniEraX contact form. Every inquiry goes directly to the founder's inbox — nothing is shared or sold.",
+      href: "/contact",
+      onClick: () => onPage("contact"),
+      cta: "Open contact form →",
     },
     {
       title: "Research — Private",
       eyebrow: "Passcode Gated",
-      body: "The Research Panel is founder-only: it sits behind the founder passcode, inside the admin area. No research content appears on the public website.",
-      image: SERVICE_IMAGES.cybersecurity,
-      action: () => onPage("research"),
+      body: "Internal studies sit strictly behind the founder passcode; public pages never expose private notes.",
+      href: "/research-private",
+      onClick: () => onPage("research"),
       cta: "Open vault notice →",
     },
     {
       title: "Developers",
       eyebrow: "API Proposal",
-      body: "The proposed API families — labelled as a design proposal, with no fake live endpoints.",
-      image: SERVICE_IMAGES["api-cloud"],
-      action: () => onPage("developers"),
-      cta: "See the proposal →",
+      body: "Proposed API families — marked clearly as a design draft with zero active external endpoints yet.",
+      href: "/developers",
+      onClick: () => onPage("developers"),
+      cta: "See API proposal →",
     },
     {
       title: "Downloads",
-      eyebrow: "Markdown Specs",
-      body: "Installers and files will live here when products launch. Today: downloadable product specifications.",
-      image: SECTION_IMAGES.downloadsSpecs,
-      action: () => onPage("downloads"),
-      cta: "Check downloads →",
+      eyebrow: "Spec Proposals",
+      body: "Pre-launch Markdown conceptual specs for all six products (no product installers until release).",
+      href: "/downloads",
+      onClick: () => onPage("downloads"),
+      cta: "View spec drafts →",
     },
     {
       title: "Founder's Portfolio",
       eyebrow: "External Link",
-      body: "Zeshan's own portfolio site — his work, in his own words.",
-      image: SECTION_IMAGES.hubBoard,
-      action: () => window.open(FOUNDER.portfolio, "_blank", "noreferrer"),
+      body: "Zeshan Zahid's personal developer portfolio outside UniEraX.",
+      href: FOUNDER.portfolio,
+      external: true,
       cta: "Open portfolio →",
     },
   ];
   return (
     <div className="space-y-8">
-      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="p-6 sm:p-8">
-          <p className="u-kicker text-[#e5c453]">
-            Public Directory
-          </p>
-          <h2 className="u-h2 mt-2 text-white">
-            Every blueprint, guide, and lab in one place
-          </h2>
-          <p className="body-copy mt-2.5">
-            Navigate straight to UniEraX specifications, Q-Safe guided educational labs, developer proposals, or the founder contact route.
-          </p>
-        </div>
-        <div className="relative min-h-[180px] bg-[#0b0f16]">
-          <ResponsiveImg
-            src={SECTION_IMAGES.resourcesLibrary}
-            alt="UniEraX public blueprints, guided labs and specification index visual"
-            eager
-            className="product-visual-img h-full w-full object-cover"
-          />
-        </div>
+      <div className="glass-gold rounded-3xl p-6 sm:p-8">
+        <p className="u-kicker text-[#e5c453]">Public Directory</p>
+        <h2 className="u-h2 mt-2 text-white">
+          Blueprints, guides, and educational labs in one directory
+        </h2>
+        <p className="body-copy mt-2.5 max-w-3xl">
+          Jump straight to UniEraX architecture notes, interactive Q-Safe sandboxes, API design proposals, or the founder contact route.
+        </p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((it, idx) => (
           <UniCard
             key={it.title}
             surface="dark"
-            image={it.image}
-            imageAlt={`${it.title} preview`}
-            eager={idx < 3}
             revealDelay={(idx % 3) * 80}
             eyebrow={it.eyebrow}
             title={it.title}
             titleAs="h2"
             description={it.body}
             actions={
-              <button
-                type="button"
-                onClick={it.action}
-                className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
-              >
-                {it.cta}
-              </button>
+              it.external ? (
+                <a
+                  href={it.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
+                >
+                  {it.cta}
+                </a>
+              ) : (
+                <a
+                  href={it.href}
+                  onClick={(e) => it.onClick && spaHrefClick(e, it.onClick)}
+                  className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
+                >
+                  {it.cta}
+                </a>
+              )
             }
           />
         ))}
@@ -969,56 +977,58 @@ function DownloadsPage() {
     title: string;
     body: string;
     meta: string;
-    image: string;
+    slug?: string;
     build: () => string;
   }> = [
     {
-      title: "UniEraX Six-Product Overview",
-      body: "Complete overview of the six UniEraX commercial products, honest phase statuses, and Q-Safe independent research.",
-      meta: "Markdown · generated from the current 6-product specification",
-      image: SECTION_IMAGES.downloadsSpecs,
+      title: "UniEraX Ecosystem Concept Overview (Pre-Launch Proposal)",
+      body: "High-level pre-launch conceptual summary across all six platforms and founder-led Q-Safe research.",
+      meta: "Markdown · Pre-launch spec proposal",
       build: () =>
         [
-          "# UniEraX — Six-Product Ecosystem Overview",
+          "# UniEraX — Pre-Launch Ecosystem Overview (Proposal)",
           "",
-          "A New Era. Unlimited Possibilities.",
           `Founded by ${FOUNDER.name} · ${FOUNDER.location}`,
           "",
-          "## Six Commercial Products",
+          "## Six Software Platforms (Pre-Launch)",
           ...PRODUCT_SLUG_ORDER.map((slug) => {
             const sp = SIX_PRODUCTS_SPEC[slug]!;
             return `- **${sp.name}** (${sp.phaseBadge}) — ${sp.tagline}`;
           }),
           "",
-          "## Independent Security Research (Separate)",
-          "- **Q-Safe Research** — Launching January 2027 · Proposed · In Development.",
+          "## Founder-Led Security Research (Separate)",
+          "- **Q-Safe Research** — In Research · Target: 2027 (date TBD).",
           "",
           "## Honest status",
-          "No UniEraX product is sold today. Join the waitlist to receive launch announcements first.",
+          "Nothing is launched or on sale today. These files are planning and specification drafts, not shipped product releases.",
         ].join("\n"),
     },
     ...PRODUCT_SLUG_ORDER.map((slug) => {
       const sp = SIX_PRODUCTS_SPEC[slug]!;
       return {
-        title: `${sp.name} — Specification`,
-        body: `${sp.tagline} Complete modules/engines list, 5 standout innovations, commercial facts and honest status.`,
-        meta: `Markdown · ${sp.phaseBadge}`,
-        image: PRODUCT_IMAGES[slug] ?? SECTION_IMAGES.downloadsSpecs,
+        title: `${sp.name} — Spec Proposal`,
+        body: `Pre-launch module outline and scope notes (${sp.phaseBadge}). Planning document — not downloadable software.`,
+        meta: `Spec Proposal · ${sp.phaseBadge}`,
+        slug,
         build: () =>
           [
-            `# ${sp.name}`,
+            `# ${sp.name} (Pre-Launch Specification Proposal)`,
             `> ${sp.tagline}`,
             "",
             `**Status:** ${sp.phaseBadge}`,
-            `**Vision:** ${sp.vision}`,
-            `**Signature USP:** ${sp.uspTitle} — ${sp.uspSummary}`,
+            `**Scope:** ${sp.vision}`,
+            `**Workflow:** ${sp.uspTitle} — ${sp.uspSummary}`,
             "",
             `## ${sp.modulesTitle}`,
             ...sp.modules.map((m) => `- **${m.name}** — ${m.scope}`),
             "",
-            "## 5 Standout Innovations",
-            ...sp.innovations.map((inv, idx) => `${idx + 1}. **${inv.name}** — ${inv.desc}`),
-            "",
+            ...(sp.innovations.length > 0
+              ? [
+                  "## Core Design Priorities",
+                  ...sp.innovations.map((inv, idx) => `${idx + 1}. **${inv.name}** — ${inv.desc}`),
+                  "",
+                ]
+              : []),
             "## Honesty Notice",
             sp.honestyNotice,
           ].join("\n"),
@@ -1028,70 +1038,67 @@ function DownloadsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="p-6 sm:p-8">
-          <p className="u-kicker text-[#00d9ff]">
-            Verified Specification Files
-          </p>
-          <h2 className="u-h2 mt-2 text-white">
-            Download Markdown product specifications today
-          </h2>
-          <p className="body-copy mt-2.5">
-            Review the complete modules, innovations, and honest pre-launch status of all six UniEraX platforms offline as clean Markdown files.
-          </p>
-        </div>
-        <div className="relative min-h-[180px] bg-[#0b0f16]">
-          <ResponsiveImg
-            src={SECTION_IMAGES.downloadsSpecs}
-            alt="UniEraX downloadable Markdown product specifications visual"
-            eager
-            className="product-visual-img h-full w-full object-cover"
-          />
-        </div>
+      <div className="glass-gold rounded-3xl p-6 sm:p-8">
+        <p className="u-kicker text-[#00d9ff]">Pre-Launch Spec Proposals · No Installers Yet</p>
+        <h2 className="u-h2 mt-2 text-white">
+          Download written specification proposals (planning drafts only)
+        </h2>
+        <p className="body-copy mt-2.5 max-w-3xl">
+          None of the six UniEraX products are shipped software yet — there are no binaries or app installers here. The Markdown files below are pre-launch planning and module proposals you can read offline.
+        </p>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {docs.map((d, idx) => (
-          <UniCard
-            key={d.title}
-            surface="dark"
-            image={d.image}
-            imageAlt={`${d.title} preview`}
-            eager={idx < 3}
-            revealDelay={(idx % 3) * 80}
-            badge={
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#009ec2] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#7eeeff] uppercase">
-                Ready · Download
-              </span>
-            }
-            eyebrow={d.meta}
-            title={d.title}
-            titleAs="h2"
-            description={d.body}
-            actions={
-              <button
-                type="button"
-                onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.build())}
-                className="btn-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm"
-                aria-label={`Download ${d.title} as Markdown`}
-              >
-                <FIcon name="download" className="h-4 w-4" />
-                Download .md
-              </button>
-            }
-          />
-        ))}
+        {docs.map((d, idx) => {
+          const isIdea = d.slug === "trade-os" || d.slug === "trust-shield";
+          const img = d.slug && !isIdea ? PRODUCT_IMAGES[d.slug] : undefined;
+          return (
+            <UniCard
+              key={d.title}
+              surface="dark"
+              image={img}
+              imageAlt={img ? `${d.title} local build preview` : undefined}
+              visual={
+                d.slug === "trade-os" ? (
+                  <ConceptDiagram kind="trade-os" compact />
+                ) : d.slug === "trust-shield" ? (
+                  <ConceptDiagram kind="trust-shield" compact />
+                ) : undefined
+              }
+              visualContain={d.slug === "aura-safe"}
+              visualCaption={d.slug && !isIdea ? PRODUCT_VISUAL_LABELS[d.slug] : undefined}
+              eager={idx < 3}
+              revealDelay={(idx % 3) * 80}
+              badge={
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#e5c453] uppercase">
+                  Spec Draft (.md)
+                </span>
+              }
+              eyebrow={d.meta}
+              title={d.title}
+              titleAs="h2"
+              description={d.body}
+              actions={
+                <button
+                  type="button"
+                  onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.build())}
+                  className="btn-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm"
+                  aria-label={`Download ${d.title} as Markdown proposal`}
+                >
+                  <FIcon name="download" className="h-4 w-4" />
+                  Download Proposal (.md)
+                </button>
+              }
+            />
+          );
+        })}
       </div>
 
       <div className="warm-panel reveal-section rounded-3xl p-8 text-center">
-        <p className="u-kicker text-[#8A6500]">
-          Installers · Pending Launch
-        </p>
-        <p className="u-h2 mt-3 text-[#10151D]">Product installers — not yet</p>
+        <p className="u-kicker text-[#8A6500]">Installers · None Released Yet</p>
+        <p className="u-h2 mt-3 text-[#10151D]">Zero downloadable product binaries today</p>
         <p className="body-copy mx-auto mt-3 max-w-lg text-[#2A3340]">
-          No UniEraX product has launched, so there are no desktop or mobile
-          installers to download yet. When the first product passes Gate F and
-          ships, installers will appear here with version numbers and checksums.
+          Desktop or mobile installers will only appear here after a platform completes Gate F pilot testing and ships with signed checksums.
         </p>
       </div>
     </div>
@@ -1100,52 +1107,55 @@ function DownloadsPage() {
 
 function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProduct: (p: Product) => void }) {
   const STATUS_LABEL: Record<Product["status"], string> = {
-    coming_soon: "Coming Soon",
+    coming_soon: "Development Pending",
     in_development: "In Development",
     research: "Research",
-    live: "Live",
+    live: "In Development",
   };
   const visibleProducts = products.filter(
     (p) => p.slug !== "digital-marketplace" && p.slug !== "q-safe-research",
   );
   return (
     <div className="space-y-10">
-      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <Evidence kind="target" />
-            <PendingBadge />
-            <p className="font-display text-sm font-bold text-white">Web prototype concept</p>
-          </div>
-          <p className="mt-3 body-copy">
-            The UniEraX Hub is the ecosystem's unified launcher concept where all six platforms live side by side with clear development status. Today it exists as a web status overview; a native desktop app is a future Gate G milestone.
-          </p>
+      <div className="glass-gold rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Evidence kind="target" />
+          <PendingBadge label="6/6 In Development" />
         </div>
-        <div className="relative min-h-[190px] bg-[#0b0f16]">
-          <ResponsiveImg
-            src={SECTION_IMAGES.hubBoard}
-            alt="UniEraX Hub live 6-platform status board visual"
-            eager
-            className="product-visual-img h-full w-full object-cover"
-          />
-        </div>
+        <h2 className="font-display mt-3 text-xl font-bold text-white sm:text-2xl">
+          Unified pre-launch platform status directory
+        </h2>
+        <p className="mt-2.5 body-copy max-w-3xl">
+          UniEraX Hub shows all six platforms side by side in their actual development state (4 Phase 1 builds active in local development; 2 Phase 2 ideas pending). Nothing has shipped to production yet.
+        </p>
       </div>
 
-      {/* The ecosystem today — unified UniCard grid */}
-      <section aria-label="Ecosystem status today" className="reveal-section">
-        <h2 className="u-h2 text-white">The ecosystem today — live status</h2>
+      <section aria-label="Ecosystem pre-launch status" className="reveal-section">
+        <h2 className="u-h2 text-white">6/6 Platforms — Pre-Launch Status</h2>
         <p className="body-copy mt-2 max-w-3xl">
-          Every platform's real development stage from the catalog — never inflated, and never showing raw single-digit waitlist counts.
+          Four Phase 1 codebases are in unaudited local development and two Phase 2 concepts await Phase 1 validation.
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleProducts.map((p, idx) => {
-            const isPhase1 = p.status === "in_development";
+            const spec = SIX_PRODUCTS_SPEC[p.slug];
+            const isPhase1 = p.status === "in_development" && !spec?.isPhase2Idea;
+            const label = spec?.isPhase2Idea ? "Selected Idea · Pending" : STATUS_LABEL[p.status];
+            const shortName = p.name.replace("UniEraX ", "").replace(" by UniEraX", "");
             return (
               <UniCard
                 key={p.id}
                 surface="dark"
-                image={PRODUCT_IMAGES[p.image_key]}
-                imageAlt={`${p.name} — platform status preview`}
+                image={spec?.isPhase2Idea ? undefined : PRODUCT_IMAGES[p.slug] ?? PRODUCT_IMAGES[p.image_key]}
+                imageAlt={spec?.isPhase2Idea ? undefined : `${p.name} — real local build screenshot`}
+                visual={
+                  p.slug === "trade-os" ? (
+                    <ConceptDiagram kind="trade-os" compact />
+                  ) : p.slug === "trust-shield" ? (
+                    <ConceptDiagram kind="trust-shield" compact />
+                  ) : undefined
+                }
+                visualContain={p.slug === "aura-safe"}
+                visualCaption={spec?.isPhase2Idea ? undefined : PRODUCT_VISUAL_LABELS[p.slug]}
                 eager={idx < 3}
                 revealDelay={(idx % 3) * 80}
                 badge={
@@ -1156,23 +1166,23 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
                         : "border-[#D4AF37] bg-[rgba(14,19,27,0.92)] text-[#e5c453]"
                     }`}
                   >
-                    {STATUS_LABEL[p.status]}
+                    {label}
                   </span>
                 }
                 eyebrow={p.category}
                 title={p.name}
-                tagline={p.tagline}
+                tagline={spec?.tagline ?? p.tagline}
                 description={p.description}
-                footerLeft={`Waitlist open · ${STATUS_LABEL[p.status]}`}
+                footerLeft={`Waitlist open · ${label}`}
                 actions={
-                  <button
-                    type="button"
-                    onClick={() => onOpenProduct(p)}
-                    className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+                  <a
+                    href={`/products/${p.slug}`}
+                    onClick={(e) => spaHrefClick(e, () => onOpenProduct(p))}
+                    className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
                     aria-label={`Open ${p.name}`}
                   >
-                    Open {p.name.replace("UniEraX ", "").replace(" by UniEraX", "")} →
-                  </button>
+                    {`Open ${shortName} →`}
+                  </a>
                 }
               />
             );
@@ -1180,29 +1190,26 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
         </div>
       </section>
 
-      {/* What the Hub will do — Warm contrast panel */}
-      <section aria-label="What the Hub will do" className="warm-panel reveal-section rounded-[28px] p-7 sm:p-10">
-        <p className="u-kicker text-[#8A6500]">
-          Hub Architecture
-        </p>
-        <h2 className="u-h2 mt-2 text-[#10151D]">What the Hub will do</h2>
+      <section aria-label="What the Hub is planned to do" className="warm-panel reveal-section rounded-[28px] p-7 sm:p-10">
+        <p className="u-kicker text-[#8A6500]">Hub Architecture (Planned)</p>
+        <h2 className="u-h2 mt-2 text-[#10151D]">Planned unified workspace goals</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             {
               name: "One launcher",
-              body: "Every UniEraX product in one place — open Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, or Trust Shield from a single home screen.",
+              body: "Planned home screen linking Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, and Trust Shield once released.",
             },
             {
               name: "One account",
-              body: "A single UniEraX identity across the ecosystem: one sign-in, one profile, and role permissions that follow you from product to product.",
+              body: "Single sign-in and workspace permission layer shared across shipped products.",
             },
             {
-              name: "Status at a glance",
-              body: "The board above, built in: what is live, what is in development, and what is waiting — with the same honest labels used site-wide.",
+              name: "Clear release status",
+              body: "Transparent state tracking showing what is shipped, what is in development, and what remains an idea.",
             },
             {
-              name: "Updates & downloads",
-              body: "New versions, changelogs and installers arrive through the Hub — matching the Downloads page with verified versions and checksums.",
+              name: "Verified downloads",
+              body: "Signed installers and checksums distributed only after Gate F validation.",
             },
           ].map((a) => (
             <article key={a.name} className="warm-subcard rounded-2xl p-5">
@@ -1222,46 +1229,46 @@ const POLICIES: Partial<Record<PageKey, { kicker: string; sections: Array<{ h: s
   privacy: {
     kicker: "Governance · Q-SAFE & UniEraX",
     sections: [
-      { h: "What this website stores", body: "Only what you give it: waitlist signups (name, email, the product you picked, an optional note) and contact-form messages (name, email, subject, message). Contact-form messages are stored in this website's own database, visible in the founder's admin panel, and each one is also emailed directly to the founder's own inbox (zeshanzahid202@gmail.com) — they go nowhere else." },
-      { h: "First-party only — zero third-party trackers", body: "Any basic operational or status counters on this site are strictly first-party server records. We run zero third-party analytics scripts, zero ad trackers, zero external font requests, and never sell or share your details with third parties." },
-      { h: "Products are not launched", body: "Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, Trust Shield and Q-Safe are in development. Each product will publish its own privacy policy before launch." },
-      { h: "Your control", body: "Ask for your waitlist entry or message to be deleted at any time — use the contact form or email the founder directly. It will be removed from the admin panel." },
+      { h: "What this website stores", body: "Only what you submit intentionally: waitlist signups (name, email, the product you selected, optional note) and contact-form messages (name, email, subject, message). Messages go directly to founder Zeshan Zahid at zeshanzahid202@gmail.com and are stored strictly on UniEraX's first-party database — nothing is shared or sold." },
+      { h: "First-party only — zero third-party trackers", body: "We run zero third-party analytics scripts, zero ad trackers, zero external Google Fonts or CDN requests, and never share or sell your contact details." },
+      { h: "Products are not launched", body: "Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS, Trust Shield, and Q-Safe are pre-launch. Each product will publish a specific privacy policy prior to release." },
+      { h: "Your control", body: "Request removal of any waitlist signup or message anytime through the Contact Form or by emailing zeshanzahid202@gmail.com directly." },
     ],
   },
   terms: {
     kicker: "Governance · UniEraX",
     sections: [
-      { h: "A pre-launch website", body: "This website presents UniEraX, its products in development and its research proposals. Statuses are labelled honestly (Reported / Implemented / Target / Blocked) and describe development state — they are not offers, guarantees or certifications." },
-      { h: "No sales yet", body: "Nothing is sold here. There are no prices in force, no pre-orders and no contracts. Joining a waitlist creates no obligation on either side — it is a notification list, nothing more." },
-      { h: "Content", body: "The content of this website belongs to UniEraX and its founder. The master documents it renders are the founder's own planning documents; proposed material in them is direction, not launched fact." },
-      { h: "Changes", body: "These terms describe the website as it is today and will be updated as products launch. Product terms will ship with each product." },
+      { h: "A pre-launch website", body: "This website presents UniEraX's six software products (4 in active local development, 2 Phase 2 ideas) and founder-led Q-Safe research. Development labels describe work in progress — never shipped guarantees or certifications." },
+      { h: "No software products on sale yet", body: "None of the six software platforms or Q-Safe tools are on sale. Joining a waitlist creates zero commercial obligation on either side." },
+      { h: "Per-project client services", body: "Custom engineering services (web apps, automation, ERP modules, design, and SEO) are open today and quoted per project in writing before work begins." },
+      { h: "Updates", body: "These terms apply to the pre-launch site today and update individually as individual software platforms release." },
     ],
   },
   disclosure: {
     kicker: "Governance · Responsible Disclosure",
     sections: [
-      { h: "Defensive research only", body: "Q-SAFE is a defensive research initiative. Its work — and any security testing connected to UniEraX — is performed only on systems the researcher owns or is explicitly authorized to test." },
-      { h: "Found something?", body: "If you believe you have found a security issue in this website or a UniEraX property, report it privately through the contact form on the home page or by emailing the founder. Please include what you found, where, and how it can be reproduced." },
-      { h: "How reports are handled", body: "Reports are read by the founder personally. Please allow reasonable time for a fix before any public discussion, and do not access, modify or delete other people's data while investigating." },
-      { h: "No bug bounty (yet)", body: "There is no paid bounty program — UniEraX is a pre-launch, founder-led venture. Good-faith reports are acknowledged with thanks and, with your permission, credit." },
+      { h: "Defensive research only", body: "Q-SAFE is a founder-led defensive research initiative. Testing connected to UniEraX covers only systems owned by the founder or explicitly authorized." },
+      { h: "Found something?", body: "If you spot a security flaw in this site or any UniEraX code, report it privately via the single Contact Form or by emailing zeshanzahid202@gmail.com with clear reproduction steps." },
+      { h: "How reports are handled", body: "Reports are reviewed personally by the founder. Please allow reasonable time for remediation before public disclosure and never access other users' records." },
+      { h: "Good-faith credit", body: "There is no paid bounty program while UniEraX is pre-launch. Good-faith reports are acknowledged promptly and credited with your permission." },
     ],
   },
   accessibility: {
     kicker: "Governance · Accessibility",
     sections: [
-      { h: "The commitment", body: "UniEraX aims for its website and products to be usable by everyone: semantic structure, keyboard-reachable controls, visible focus, readable contrast and layouts that work from a phone upward." },
-      { h: "Motion", body: "The site's 3D scene, tilt and animation all honor the prefers-reduced-motion setting — with it on, the scene renders a single still frame and motion effects switch off." },
-      { h: "Known limits", body: "This is a founder-built site and it is not perfect. Accessibility is Gate B acceptance criteria (no blank routes, broken buttons or overflow) and it improves gate by gate." },
-      { h: "Feedback", body: "If any part of this site is hard for you to use, tell us through the contact form — accessibility reports are treated as bugs, not suggestions." },
+      { h: "Core standards implemented", body: "This site uses semantic landmarks (<header>, <nav>, <main>, <footer>), single-level heading hierarchy, accessible text contrast across dark Obsidian and light Warm/Arctic panels, and responsive layouts down to 360px mobile screens." },
+      { h: "Keyboard navigation & focus order", body: "Every top-bar link, product card link, and footer route is an anchor (<a href>) supporting standard Tab, Enter, right-click, and middle-click navigation. The side navigation drawer moves focus inside on open, closes cleanly on Escape, and restores focus to the Menu trigger. Interactive Q-Safe lab tabs support Left/Right/Home/End keyboard controls." },
+      { h: "Motion preference", body: "The 3D hero scene, hover tilt, and reveal transitions respect prefers-reduced-motion — when enabled, motion effects disable cleanly and content displays statically." },
+      { h: "Accessibility feedback", body: "If any screen-reader control, contrast pair, or keyboard shortcut behaves unexpectedly for you, report it directly through the single Contact Form so it can be fixed." },
     ],
   },
   contribution: {
     kicker: "Governance · Q-SAFE Contribution Policy",
     sections: [
-      { h: "Proposals first", body: "Q-SAFE contributions begin as proposals — a research question, a protocol draft or a scoped engineering task. The founder reviews proposals before any work starts, so effort lands on questions that fit the blueprint." },
-      { h: "Evidence rules", body: "Contributed work follows the methodology: versioned protocols, preserved raw data, like-with-like comparisons and limitations stated next to results. Fabricated or decorated results end a contribution, permanently." },
-      { h: "Attribution", body: "Real contributors are credited by name on real outputs. No contributor, publication or affiliation is ever listed that did not actually happen." },
-      { h: "Defensive scope", body: "Contributions stay defensive: post-quantum migration, benchmarking, education and secure engineering. Work aimed at breaking systems the contributor does not own is out of scope." },
+      { h: "Proposals first", body: "Future Q-SAFE contributions begin as scoped written proposals reviewed by the founder before research or implementation starts." },
+      { h: "Evidence rules", body: "All reported benchmarks or checks must preserve raw logs, state exact environment conditions, and never extrapolate unverified numbers." },
+      { h: "Attribution", body: "Collaborators are credited only when real contributions occur — never placeholder names." },
+      { h: "Defensive scope", body: "Contributions focus strictly on post-quantum transition planning, defensive AI verification, and secure software engineering." },
     ],
   },
 };
@@ -1299,7 +1306,6 @@ function PolicyPage({ page, onPage }: { page: PageKey; onPage: (p: PageKey) => v
         </p>
       </div>
 
-      {/* Light Quick Guide / Governance Sidebar (P0-6 light frame) */}
       <aside aria-label="Governance quick guide" className="arctic-panel space-y-4 rounded-[28px] p-6 sm:p-7">
         <p className="text-xs font-bold tracking-[0.18em] text-[#0e7490] uppercase">
           Governance Quick Guide
@@ -1308,14 +1314,14 @@ function PolicyPage({ page, onPage }: { page: PageKey; onPage: (p: PageKey) => v
           All five UniEraX policies
         </h2>
         <p className="text-base leading-[1.6] text-[#2A3340]">
-          Every policy applies consistently across our 6 pre-launch products and independent Q-Safe research.
+          Every policy applies consistently across our 6 pre-launch platforms and founder-led Q-Safe research.
         </p>
         <nav aria-label="Policy directory" className="space-y-2 pt-1">
           {(["privacy", "terms", "disclosure", "accessibility", "contribution"] as PageKey[]).map((pk) => (
-            <button
+            <a
               key={pk}
-              type="button"
-              onClick={() => onPage(pk)}
+              href={PATH_BY_PAGE[pk]}
+              onClick={(e) => spaHrefClick(e, () => onPage(pk))}
               className={`flex w-full items-center justify-between rounded-xl border px-4 py-2.5 text-left text-sm font-bold transition ${
                 pk === page
                   ? "border-[#009ec2] bg-[rgba(0,217,255,0.12)] text-[#0c4a6e]"
@@ -1323,17 +1329,17 @@ function PolicyPage({ page, onPage }: { page: PageKey; onPage: (p: PageKey) => v
               }`}
             >
               <span>{PAGE_TITLES[pk]}</span>
-              <span aria-hidden>→</span>
-            </button>
+              <span aria-hidden="true">→</span>
+            </a>
           ))}
         </nav>
-        <button
-          type="button"
-          onClick={() => onPage("contact")}
-          className="btn-gold mt-2 w-full rounded-xl px-4 py-3 text-sm"
+        <a
+          href="/contact"
+          onClick={(e) => spaHrefClick(e, () => onPage("contact"))}
+          className="btn-gold mt-2 inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm"
         >
           Ask Founder via Contact Form
-        </button>
+        </a>
       </aside>
     </div>
   );
@@ -1420,6 +1426,7 @@ export function PageView({
           who="Architects and partners reviewing platform planning."
           example="10 shared modules (Identity, Sync, Observability) powering all six products."
           nextLabel="View Brain Blueprint →"
+          href="/brain"
           onAction={() => onPage("brain")}
         />,
       );
@@ -1466,6 +1473,7 @@ export function PageView({
           who="Businesses needing web, AI, ERP or 20-point SEO delivery."
           example="Scoped pharmacy ERP & POS setup or technical SEO audit directly with Zeshan Zahid."
           nextLabel="Request a quote via Contact Form →"
+          href="/contact"
           onAction={() => onPage("contact")}
         />,
       );

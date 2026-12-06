@@ -1785,19 +1785,11 @@ html {
   color: #2a3340;
 }
 
-/* Scroll-triggered reveal animations — transform/opacity only (0 CLS) */
+/* Content paints immediately visible on every route (zero 1-frame blank flash, 0 CLS) */
 .public-site .reveal-section,
 .public-site .reveal-item {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-}
-.public-site .reveal-section.revealed,
-.public-site .reveal-item.revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .gate-bar-fill {

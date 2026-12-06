@@ -4,62 +4,14 @@ import { api } from "./api";
 import heroImg from "./assets/hero.webp";
 import heroSmImg from "./assets/hero-sm.webp";
 import founderImg from "./assets/founder.jpg";
-import industryPharmacyImg from "./assets/industry-pharmacy.webp";
-import industryPharmacySmImg from "./assets/industry-pharmacy-sm.webp";
-import industryRetailImg from "./assets/industry-retail.webp";
-import industryRetailSmImg from "./assets/industry-retail-sm.webp";
-import industryRestaurantImg from "./assets/industry-restaurant.webp";
-import industryRestaurantSmImg from "./assets/industry-restaurant-sm.webp";
-import industryWholesaleImg from "./assets/industry-wholesale.webp";
-import industryWholesaleSmImg from "./assets/industry-wholesale-sm.webp";
-import industryAgencyImg from "./assets/industry-agency.webp";
-import industryAgencySmImg from "./assets/industry-agency-sm.webp";
-import industryEcommerceImg from "./assets/industry-ecommerce.webp";
-import industryEcommerceSmImg from "./assets/industry-ecommerce-sm.webp";
-import industryManufacturingImg from "./assets/industry-manufacturing.webp";
-import industryManufacturingSmImg from "./assets/industry-manufacturing-sm.webp";
-import industryEducationImg from "./assets/industry-education.webp";
-import industryEducationSmImg from "./assets/industry-education-sm.webp";
-import industryRealestateImg from "./assets/industry-realestate.webp";
-import industryRealestateSmImg from "./assets/industry-realestate-sm.webp";
-import industryHealthcareImg from "./assets/industry-healthcare.webp";
-import industryHealthcareSmImg from "./assets/industry-healthcare-sm.webp";
-import businessOsImg from "./assets/business-os.webp";
-import businessOsSmImg from "./assets/business-os-sm.webp";
-import creatorEngineImg from "./assets/creator-engine.webp";
-import creatorEngineSmImg from "./assets/creator-engine-sm.webp";
-import onecityImg from "./assets/onecity.webp";
-import onecitySmImg from "./assets/onecity-sm.webp";
-import auraSafeImg from "./assets/aura-safe.webp";
-import auraSafeSmImg from "./assets/aura-safe-sm.webp";
-import tradeOsImg from "./assets/trade-os.webp";
-import tradeOsSmImg from "./assets/trade-os-sm.webp";
-import trustShieldImg from "./assets/trust-shield.webp";
-import trustShieldSmImg from "./assets/trust-shield-sm.webp";
-import qSafeImg from "./assets/q-safe.webp";
-import qSafeSmImg from "./assets/q-safe-sm.webp";
-import qSafeMattersImg from "./assets/qsafe-matters.webp";
-import qSafeMattersSmImg from "./assets/qsafe-matters-sm.webp";
-import qSafeQuantumLabImg from "./assets/qsafe-quantum-lab.webp";
-import qSafeQuantumLabSmImg from "./assets/qsafe-quantum-lab-sm.webp";
-import qSafePqcLabImg from "./assets/qsafe-pqc-lab.webp";
-import qSafePqcLabSmImg from "./assets/qsafe-pqc-lab-sm.webp";
-import qSafeAiLabImg from "./assets/qsafe-ai-lab.webp";
-import qSafeAiLabSmImg from "./assets/qsafe-ai-lab-sm.webp";
-import pricingPlanImg from "./assets/pricing-plan.webp";
-import pricingPlanSmImg from "./assets/pricing-plan-sm.webp";
-import contactDeskImg from "./assets/contact-desk.webp";
-import contactDeskSmImg from "./assets/contact-desk-sm.webp";
-import careersWorkspaceImg from "./assets/careers-workspace.webp";
-import careersWorkspaceSmImg from "./assets/careers-workspace-sm.webp";
-import hubBoardImg from "./assets/hub-board.webp";
-import hubBoardSmImg from "./assets/hub-board-sm.webp";
-import resourcesLibraryImg from "./assets/resources-library.webp";
-import resourcesLibrarySmImg from "./assets/resources-library-sm.webp";
-import downloadsSpecsImg from "./assets/downloads-specs.webp";
-import downloadsSpecsSmImg from "./assets/downloads-specs-sm.webp";
-import strategyBlueprintImg from "./assets/strategy-blueprint.webp";
-import strategyBlueprintSmImg from "./assets/strategy-blueprint-sm.webp";
+import realBusinessOsImg from "./assets/real-business-os.webp";
+import realBusinessOsSmImg from "./assets/real-business-os-sm.webp";
+import realCreatorEngineImg from "./assets/real-creator-engine.webp";
+import realCreatorEngineSmImg from "./assets/real-creator-engine-sm.webp";
+import realOnecityImg from "./assets/real-onecity.webp";
+import realOnecitySmImg from "./assets/real-onecity-sm.webp";
+import realAuraSafeImg from "./assets/real-aura-safe.webp";
+import realAuraSafeSmImg from "./assets/real-aura-safe-sm.webp";
 import serviceAiAutomationImg from "./assets/service-ai-automation.webp";
 import serviceAiAutomationSmImg from "./assets/service-ai-automation-sm.webp";
 import serviceAiChatbotsImg from "./assets/service-ai-chatbots.webp";
@@ -76,10 +28,6 @@ import serviceWordpressImg from "./assets/service-wordpress.webp";
 import serviceWordpressSmImg from "./assets/service-wordpress-sm.webp";
 import serviceApiCloudImg from "./assets/service-api-cloud.webp";
 import serviceApiCloudSmImg from "./assets/service-api-cloud-sm.webp";
-import serviceBusinessSystemsImg from "./assets/service-business-systems.webp";
-import serviceBusinessSystemsSmImg from "./assets/service-business-systems-sm.webp";
-import serviceSeoImg from "./assets/service-seo.webp";
-import serviceSeoSmImg from "./assets/service-seo-sm.webp";
 import serviceDigitalMarketingImg from "./assets/service-digital-marketing.webp";
 import serviceDigitalMarketingSmImg from "./assets/service-digital-marketing-sm.webp";
 import serviceContentWritingImg from "./assets/service-content-writing.webp";
@@ -125,33 +73,12 @@ export function useInView<T extends HTMLElement>() {
   return { ref, inView };
 }
 
-export const QSAFE_IMAGES = {
-  matters: qSafeMattersImg,
-  quantumLab: qSafeQuantumLabImg,
-  pqcLab: qSafePqcLabImg,
-  aiLab: qSafeAiLabImg,
-};
-
 export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [heroImg]: heroSmImg,
-  [businessOsImg]: businessOsSmImg,
-  [creatorEngineImg]: creatorEngineSmImg,
-  [onecityImg]: onecitySmImg,
-  [auraSafeImg]: auraSafeSmImg,
-  [tradeOsImg]: tradeOsSmImg,
-  [trustShieldImg]: trustShieldSmImg,
-  [qSafeImg]: qSafeSmImg,
-  [qSafeMattersImg]: qSafeMattersSmImg,
-  [qSafeQuantumLabImg]: qSafeQuantumLabSmImg,
-  [qSafePqcLabImg]: qSafePqcLabSmImg,
-  [qSafeAiLabImg]: qSafeAiLabSmImg,
-  [pricingPlanImg]: pricingPlanSmImg,
-  [contactDeskImg]: contactDeskSmImg,
-  [careersWorkspaceImg]: careersWorkspaceSmImg,
-  [hubBoardImg]: hubBoardSmImg,
-  [resourcesLibraryImg]: resourcesLibrarySmImg,
-  [downloadsSpecsImg]: downloadsSpecsSmImg,
-  [strategyBlueprintImg]: strategyBlueprintSmImg,
+  [realBusinessOsImg]: realBusinessOsSmImg,
+  [realCreatorEngineImg]: realCreatorEngineSmImg,
+  [realOnecityImg]: realOnecitySmImg,
+  [realAuraSafeImg]: realAuraSafeSmImg,
   [serviceAiAutomationImg]: serviceAiAutomationSmImg,
   [serviceAiChatbotsImg]: serviceAiChatbotsSmImg,
   [serviceWebDevelopmentImg]: serviceWebDevelopmentSmImg,
@@ -160,8 +87,6 @@ export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [serviceEcommerceImg]: serviceEcommerceSmImg,
   [serviceWordpressImg]: serviceWordpressSmImg,
   [serviceApiCloudImg]: serviceApiCloudSmImg,
-  [serviceBusinessSystemsImg]: serviceBusinessSystemsSmImg,
-  [serviceSeoImg]: serviceSeoSmImg,
   [serviceDigitalMarketingImg]: serviceDigitalMarketingSmImg,
   [serviceContentWritingImg]: serviceContentWritingSmImg,
   [serviceGraphicDesignImg]: serviceGraphicDesignSmImg,
@@ -172,29 +97,6 @@ export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [serviceDataAnalyticsImg]: serviceDataAnalyticsSmImg,
   [serviceMaintenanceImg]: serviceMaintenanceSmImg,
   [serviceConsultingImg]: serviceConsultingSmImg,
-  [industryPharmacyImg]: industryPharmacySmImg,
-  [industryRetailImg]: industryRetailSmImg,
-  [industryRestaurantImg]: industryRestaurantSmImg,
-  [industryWholesaleImg]: industryWholesaleSmImg,
-  [industryAgencyImg]: industryAgencySmImg,
-  [industryEcommerceImg]: industryEcommerceSmImg,
-  [industryManufacturingImg]: industryManufacturingSmImg,
-  [industryEducationImg]: industryEducationSmImg,
-  [industryRealestateImg]: industryRealestateSmImg,
-  [industryHealthcareImg]: industryHealthcareSmImg,
-};
-
-export const INDUSTRY_IMAGES: Record<string, string> = {
-  Pharmacy: industryPharmacyImg,
-  Retail: industryRetailImg,
-  Restaurant: industryRestaurantImg,
-  Wholesale: industryWholesaleImg,
-  "Agency / services": industryAgencyImg,
-  "E-commerce": industryEcommerceImg,
-  Manufacturing: industryManufacturingImg,
-  Education: industryEducationImg,
-  "Real estate": industryRealestateImg,
-  "Healthcare clinics": industryHealthcareImg,
 };
 
 export function ResponsiveImg({
@@ -230,17 +132,6 @@ export function ResponsiveImg({
   );
 }
 
-/* Purpose-matched bespoke page visuals (zero generic stock photos) */
-export const SECTION_IMAGES = {
-  pricingPlan: pricingPlanImg,
-  contactDesk: contactDeskImg,
-  careersWorkspace: careersWorkspaceImg,
-  hubBoard: hubBoardImg,
-  resourcesLibrary: resourcesLibraryImg,
-  downloadsSpecs: downloadsSpecsImg,
-  strategyBlueprint: strategyBlueprintImg,
-};
-
 export { founderImg };
 
 export { heroImg };
@@ -250,18 +141,24 @@ export type ProductStatus = Product["status"];
 export type TeamMember = ApiResponse<typeof api, "listTeam">["members"][number];
 export type ResearchField = ApiResponse<typeof api, "listResearchFields">["fields"][number];
 
+/* Real local build screenshots only — Phase 2 ideas (Trade OS, Trust Shield)
+   and Q-Safe render ConceptDiagram components directly in code. */
 export const PRODUCT_IMAGES: Record<string, string> = {
-  "business-os": businessOsImg,
-  "creator-engine": creatorEngineImg,
-  onecity: onecityImg,
-  "aura-safe": auraSafeImg,
-  "trade-os": tradeOsImg,
-  "trust-shield": trustShieldImg,
-  "q-safe": qSafeImg,
+  "business-os": realBusinessOsImg,
+  "creator-engine": realCreatorEngineImg,
+  onecity: realOnecityImg,
+  "aura-safe": realAuraSafeImg,
 };
 
-/* Every one of the 20 services maps to its own unique purpose-matched visual
-   by slug, with image_key fallbacks for custom admin services. */
+export const PRODUCT_VISUAL_LABELS: Record<string, string> = {
+  "business-os": "Real local P0 build screenshot — in development",
+  "creator-engine": "Real local P0 MVP screenshot — in development",
+  onecity: "Real local pilot build (MVP) screenshot — in development",
+  "aura-safe": "Real local Flutter build screenshot — in development",
+};
+
+/* Clean schematic visuals by service slug (`business-systems` and `seo` render
+   code-built ConceptDiagram components instead of screenshots with invented metrics). */
 export const SERVICE_IMAGES: Record<string, string> = {
   "ai-automation": serviceAiAutomationImg,
   "ai-chatbots": serviceAiChatbotsImg,
@@ -271,8 +168,6 @@ export const SERVICE_IMAGES: Record<string, string> = {
   ecommerce: serviceEcommerceImg,
   wordpress: serviceWordpressImg,
   "api-cloud": serviceApiCloudImg,
-  "business-systems": serviceBusinessSystemsImg,
-  seo: serviceSeoImg,
   "digital-marketing": serviceDigitalMarketingImg,
   "content-writing": serviceContentWritingImg,
   "graphic-design": serviceGraphicDesignImg,
@@ -284,10 +179,8 @@ export const SERVICE_IMAGES: Record<string, string> = {
   maintenance: serviceMaintenanceImg,
   consulting: serviceConsultingImg,
   "service-ai": serviceAiAutomationImg,
-  "service-seo": serviceSeoImg,
   "service-design": serviceUiUxDesignImg,
   "service-web": serviceWebDevelopmentImg,
-  "business-os": serviceBusinessSystemsImg,
   "creator-engine": serviceVideoContentImg,
   "q-safe": serviceCybersecurityImg,
   marketplace: serviceEcommerceImg,
@@ -375,6 +268,9 @@ export function UniCard({
   horizontal = false,
   image,
   imageAlt = "",
+  visual,
+  visualContain = false,
+  visualCaption,
   eager = false,
   accentColor,
   badge,
@@ -395,6 +291,9 @@ export function UniCard({
   horizontal?: boolean;
   image?: string;
   imageAlt?: string;
+  visual?: ReactNode;
+  visualContain?: boolean;
+  visualCaption?: string;
   eager?: boolean;
   accentColor?: string;
   badge?: ReactNode;
@@ -442,7 +341,17 @@ export function UniCard({
         />
       ) : null}
 
-      {image ? (
+      {visual ? (
+        <div
+          className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0b0f16] border-b ${
+            horizontal ? "lg:aspect-auto lg:h-full lg:border-r lg:border-b-0" : ""
+          } ${
+            isLight ? "border-[rgba(16,21,29,0.12)]" : "border-white/12"
+          }`}
+        >
+          {visual}
+        </div>
+      ) : image ? (
         <div
           className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0b0f16] border-b ${
             horizontal ? "lg:aspect-auto lg:h-full lg:border-r lg:border-b-0" : ""
@@ -457,8 +366,17 @@ export function UniCard({
             height={horizontal ? 630 : 425}
             eager={eager}
             sizes={horizontal ? "(max-width: 1024px) 100vw, 560px" : "(max-width: 768px) 680px, 460px"}
-            className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            className={`product-visual-img h-full w-full ${
+              visualContain
+                ? "object-contain p-2"
+                : "object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+            }`}
           />
+          {visualCaption ? (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080a0f]/95 via-[#080a0f]/75 to-transparent px-3 py-1.5 text-[11px] font-medium text-[#CBD5E1]">
+              {visualCaption}
+            </div>
+          ) : null}
         </div>
       ) : null}
 

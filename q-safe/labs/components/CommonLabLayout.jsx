@@ -24,7 +24,7 @@ const LAB_LIST = [
     title: "Quantum State & Circuit Simulation",
     shortLabel: "Quantum Lab",
     description:
-      "Rotate a single qubit on an interactive sphere, stack custom quantum gates, and observe live measurement odds in plain language.",
+      "Rotate a single qubit on an interactive sphere, stack custom quantum gates, and observe real-time measurement odds in plain language.",
     icon: Atom,
     accent: "text-[#00D9FF]",
     activeBg:
@@ -35,7 +35,7 @@ const LAB_LIST = [
     title: "Post-Quantum Cryptography Workbench",
     shortLabel: "Post-Quantum",
     description:
-      "Step through NIST FIPS 203 & 204 key exchange and signatures, compare byte sizes against legacy locks, and test live tampering.",
+      "Step through NIST FIPS 203 & 204 key exchange and signatures, compare byte sizes against legacy locks, and test ciphertext tamper detection.",
     icon: Lock,
     accent: "text-[#e5c453]",
     activeBg:
@@ -79,7 +79,7 @@ export function CommonLabLayout({
             <ChevronRight className="h-3.5 w-3.5 text-[#64748b]" />
             <span className="font-mono uppercase">Guided Laboratory</span>
             <span className="ml-1 rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.1)] px-3 py-1 font-mono text-xs font-bold tracking-widest text-[#f5d77a] uppercase">
-              Proposed · In Development · Jan 2027
+              Research Sandbox · 2027 Target
             </span>
           </div>
 
@@ -88,23 +88,39 @@ export function CommonLabLayout({
             aria-label="Select interactive laboratory"
             className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/12 bg-[#0b0f16] p-1.5"
           >
-            {LAB_LIST.map((lab) => {
+            {LAB_LIST.map((lab, tabIdx) => {
               const Icon = lab.icon;
               const isSelected = activeLab === lab.id;
               return (
                 <button
                   key={lab.id}
+                  id={`qsafe-tab-${lab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="qsafe-lab-panel"
+                  tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectLab(lab.id)}
+                  onKeyDown={(ev) => {
+                    let next = -1;
+                    if (ev.key === "ArrowRight") next = (tabIdx + 1) % LAB_LIST.length;
+                    else if (ev.key === "ArrowLeft") next = (tabIdx - 1 + LAB_LIST.length) % LAB_LIST.length;
+                    else if (ev.key === "Home") next = 0;
+                    else if (ev.key === "End") next = LAB_LIST.length - 1;
+                    if (next >= 0) {
+                      ev.preventDefault();
+                      const nextLab = LAB_LIST[next];
+                      selectLab(nextLab.id);
+                      document.getElementById(`qsafe-tab-${nextLab.id}`)?.focus();
+                    }
+                  }}
                   className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold tracking-wide transition-all ${
                     isSelected
                       ? lab.activeBg
                       : "border border-transparent text-[#cbd5e1] hover:bg-white/5 hover:text-white"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{lab.shortLabel}</span>
                 </button>
               );
@@ -113,7 +129,7 @@ export function CommonLabLayout({
         </div>
 
         <div className="mt-6 flex items-start gap-4">
-          <div className="hidden rounded-2xl border border-white/12 bg-[#0d121b] p-3.5 sm:flex">
+          <div className="hidden rounded-2xl border border-white/12 bg-[#0d121b] p-3.5 sm:flex" aria-hidden="true">
             <ActiveIcon className={`h-6 w-6 ${currentLab.accent}`} />
           </div>
           <div className="min-w-0 space-y-2.5">
@@ -128,7 +144,12 @@ export function CommonLabLayout({
       </div>
 
       {/* Main Guided Lab Workspace */}
-      <div className="mt-7 min-w-0 max-w-full">
+      <div
+        id="qsafe-lab-panel"
+        role="tabpanel"
+        aria-labelledby={`qsafe-tab-${currentLab.id}`}
+        className="mt-7 min-w-0 max-w-full"
+      >
         <Suspense
           fallback={
             <div className="glass rounded-3xl p-12 text-center">

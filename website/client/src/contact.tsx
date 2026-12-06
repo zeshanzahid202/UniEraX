@@ -54,10 +54,10 @@ export function ContactForm() {
           Message sent.
         </p>
         <p className="mt-2.5 text-[15.5px] leading-[1.7] text-[#131820]">
-          Thank you — your message has been emailed directly to the founder at{" "}
+          Thank you — your message goes directly to founder Zeshan Zahid at{" "}
           <span className="font-bold text-[#080a0f]">zeshanzahid202@gmail.com</span>{" "}
-          and saved in his panel. Zeshan reads every message personally and
-          replies to the email you gave.
+          — nothing is shared or sold. Zeshan reads every message personally
+          and replies to the email you gave.
         </p>
       </div>
     );
@@ -133,9 +133,8 @@ export function ContactForm() {
         {send.isPending ? "Sending…" : "Send Message"}
       </button>
       <p className="arctic-muted mt-3 text-center">
-        This is the one UniEraX contact form — your message is emailed
-        straight to the founder at zeshanzahid202@gmail.com and saved in his
-        admin panel.
+        This is the one UniEraX contact form — your message goes directly to
+        the founder at zeshanzahid202@gmail.com — nothing is shared or sold.
       </p>
     </form>
   );

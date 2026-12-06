@@ -592,13 +592,18 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             {showFullSpec ? "Hide full specification ↑" : "Read the full blueprint →"}
           </button>
           {onPage ? (
-            <button
-              type="button"
-              onClick={() => onPage("downloads")}
-              className="btn-ghost rounded-xl px-5 py-2.5 text-sm font-bold"
+            <a
+              href="/downloads"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onPage("downloads");
+                }
+              }}
+              className="btn-ghost inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-bold"
             >
               Open Downloads
-            </button>
+            </a>
           ) : null}
         </div>
       </div>
@@ -607,14 +612,17 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         <div className="space-y-16">
           <nav aria-label="Blueprint contents" className="flex flex-wrap gap-2">
             {TOC.map((t) => (
-              <button
+              <a
                 key={t.id}
-                type="button"
-                onClick={() => scrollToId(t.id)}
-                className="btn-ghost rounded-full px-3.5 py-1.5 text-xs font-bold"
+                href={`#${t.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId(t.id);
+                }}
+                className="btn-ghost inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold"
               >
                 {t.label}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -862,9 +870,9 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             on the public website. Q-Safe's research is the founder's
             private work and lives only in the passcode-gated Research
             Panel. Publicly, Q-Safe is stated at launch level only:
-            UniEraX's quantum-safe security initiative, in development,
-            launching January 2027. Security products must always be
-            labelled separately from research prototypes.
+            UniEraX's founder-led quantum-safe security initiative targeting
+            2027 (date to be confirmed by founder). Security products must
+            always be labelled separately from research prototypes.
           </p>
         </div>
 
@@ -1203,13 +1211,18 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             yet.
           </p>
           {onPage ? (
-            <button
-              type="button"
-              onClick={() => onPage("brain")}
-              className="btn-sig mt-5 rounded-xl px-6 py-3 text-sm"
+            <a
+              href="/brain"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onPage("brain");
+                }
+              }}
+              className="btn-sig mt-5 inline-flex items-center rounded-xl px-6 py-3 text-sm"
             >
               Read the Brain Blueprint →
-            </button>
+            </a>
           ) : null}
         </div>
       </section>

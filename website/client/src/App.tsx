@@ -14,7 +14,8 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 1,
     slug: "business-os",
     name: "UniEraX Business OS",
-    tagline: "Your Entire Business. One Intelligent Operating System.",
+    tagline:
+      "Replace disconnected finance, CRM, inventory, and HR tools with one approval-gated operating system.",
     description:
       "Unified enterprise operating system connecting finance, CRM, HR, commerce, inventory, projects, analytics and Business Autopilot into one modular platform — Phase 1 active development.",
     category: "Enterprise Operating System",
@@ -28,7 +29,7 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
       "Double-Entry Accounting & Invoicing",
       "HR, Projects & Role Permissions",
     ],
-    price_label: "Illustrative target after validation: $5,000–$25,000",
+    price_label: "Pre-launch — quoted per project after pilot validation",
     image_key: "business-os",
     sort_order: 1,
     is_published: true,
@@ -39,7 +40,8 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 2,
     slug: "creator-engine",
     name: "UniEraX Creator Engine",
-    tagline: "One Vision. Infinite Creative Possibilities.",
+    tagline:
+      "Turn one recording or brief into video cuts, 2D graphics, copy drafts, and campaign assets in a local studio.",
     description:
       "Intelligent creative production ecosystem turning one brief into videos, graphics, articles, voiceovers, social campaigns and presentations — Phase 1 active development.",
     category: "Creative Production",
@@ -53,7 +55,7 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
       "15 Specialized Production Studios",
       "Client Collaboration & Review",
     ],
-    price_label: "Illustrative target after validation: $5,000–$20,000",
+    price_label: "Pre-launch — quoted per project after pilot validation",
     image_key: "creator-engine",
     sort_order: 2,
     is_published: true,
@@ -64,7 +66,8 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 3,
     slug: "onecity",
     name: "OneCity by UniEraX",
-    tagline: "One City. One Platform. Everything Connected.",
+    tagline:
+      "White-label local services and urban delivery infrastructure with four role apps and a settlement ledger.",
     description:
       "White-label urban commerce and local services marketplace infrastructure with Customer, Provider, Delivery Partner and Admin apps — Phase 1 active development.",
     category: "Urban Commerce",
@@ -78,7 +81,7 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
       "Deterministic Commission Ledger",
       "White-Label City Infrastructure",
     ],
-    price_label: "Illustrative target after validation: $5,000–$20,000",
+    price_label: "Pre-launch — quoted per project after pilot validation",
     image_key: "onecity",
     sort_order: 3,
     is_published: true,
@@ -89,7 +92,8 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 4,
     slug: "aura-safe",
     name: "AURA SAFE by UniEraX",
-    tagline: "Your Safety. Always Connected.",
+    tagline:
+      "Opt-in commute check-ins, trusted contact alerts, and institutional safety coordination in a Flutter build.",
     description:
       "Intelligent personal safety and institutional response coordination platform — Phase 1 finalization (proposed workflow, does not guarantee rescue).",
     category: "Personal Safety",
@@ -98,12 +102,12 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     features: [
       "Safety Response Network (Proposed)",
       "Journey Guardian & Check-ins",
-      "Trusted Contacts & Live Coordinates",
+      "Trusted Contacts & Bounded Coordinates",
       "Intelligent Escalation Matrix",
       "Institutional Safety Command Center",
       "Privacy-First Protection",
     ],
-    price_label: "Illustrative target after validation: $3,000–$15,000",
+    price_label: "Pre-launch — quoted per project after pilot validation",
     image_key: "aura-safe",
     sort_order: 4,
     is_published: true,
@@ -114,7 +118,8 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 5,
     slug: "trade-os",
     name: "UniEraX Trade OS",
-    tagline: "Every Transaction. Every Document. Greater Confidence.",
+    tagline:
+      "Selected Phase 2 concept for cross-checking export invoices, packing lists, customs files, and ESG records before executive sign-off.",
     description:
       "Selected idea (development pending): intelligent trade, supply chain and compliance assistance operating system built around Evidence-to-Approval Gate verification.",
     category: "Trade & Compliance",
@@ -128,7 +133,7 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
       "Audit Dossier & Replay",
       "Selected idea · Development pending",
     ],
-    price_label: "Illustrative target after validation: $10,000–$40,000",
+    price_label: "Pre-development idea — scope defined after Phase 1 gates",
     image_key: "trade-os",
     sort_order: 5,
     is_published: true,
@@ -139,7 +144,8 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
     id: 6,
     slug: "trust-shield",
     name: "UniEraX Trust Shield",
-    tagline: "Know Your Rights. Protect What Matters.",
+    tagline:
+      "Selected Phase 2 concept for bilingual Urdu and English contract reading, scam warning checks, and dispute tracking.",
     description:
       "Selected idea (development pending): intelligent digital, financial and consumer protection platform helping detect risks, explain agreements in Urdu & English and track verified disputes.",
     category: "Digital & Financial Protection",
@@ -153,7 +159,7 @@ const BOOTSTRAP_PRODUCTS: Product[] = [
       "Evidence Vault & Complaint Router",
       "Selected idea · Development pending",
     ],
-    price_label: "Illustrative target after validation: $7,500–$30,000",
+    price_label: "Pre-development idea — scope defined after Phase 1 gates",
     image_key: "trust-shield",
     sort_order: 6,
     is_published: true,
@@ -179,10 +185,12 @@ const pageViewLazy = eagerLazy(async () => {
 });
 const PageView = pageViewLazy.Component;
 export const preloadPageView = pageViewLazy.preload;
-const AdminView = lazy(async () => {
+const adminViewLazy = eagerLazy(async () => {
   const m = await import("./admin");
   return { default: m.AdminView };
 });
+const AdminView = adminViewLazy.Component;
+export const preloadAdminView = adminViewLazy.preload;
 const BotsWorkspace = lazy(async () => {
   const m = await import("./bots");
   return { default: m.BotsWorkspace };
@@ -594,7 +602,7 @@ export function App() {
           selected={selected}
           sectionRequest={sectionRequest}
           onOpenProduct={openProduct}
-          onCloseProduct={() => setSelectedSlug(null)}
+          onCloseProduct={() => openSection("products")}
           onPage={openPage}
         />
       )}

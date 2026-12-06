@@ -19,9 +19,9 @@ export type SeoConfig = {
 const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
   qsafe: {
     path: "/qsafe",
-    title: "Q-Safe Research — Post-Quantum Initiative (Jan 2027)",
+    title: "Q-Safe Research — Post-Quantum Initiative (2027 Target)",
     description:
-      "Explore Q-Safe Research, UniEraX's independent defensive post-quantum cryptography initiative targeting January 2027, with interactive educational labs.",
+      "Explore Q-Safe Research, UniEraX's founder-led defensive post-quantum cryptography initiative targeting 2027, with interactive educational labs.",
     isFaq: true,
   },
   services: {
@@ -32,21 +32,21 @@ const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
   },
   careers: {
     path: "/careers",
-    title: "Careers at UniEraX — Hiring Opening Soon | Join Waitlist",
+    title: "Careers at UniEraX — Solo-Built Today | Future Hiring Direction",
     description:
-      "Hiring at UniEraX is opening soon. No invented roles or listings — register interest or reach founder Zeshan Zahid directly through our single contact form.",
+      "UniEraX is currently built by one founder with zero open roles yet. Share real work or register interest via our single contact form.",
   },
   pricing: {
     path: "/pricing",
-    title: "UniEraX Pricing — Honest Pre-Launch & Service Scope Model",
+    title: "UniEraX Pricing — Honest Pre-Launch & Per-Project Service Quoting",
     description:
-      "All six UniEraX software products are pre-launch with pricing announced on release. Client engineering services are scoped and quoted per project honestly.",
+      "All six UniEraX software products are pre-launch with pricing announced only after validation. Client engineering services are quoted individually per project.",
   },
   about: {
     path: "/about",
     title: "About UniEraX — Founder Vision, Mission & Honest Status",
     description:
-      "Learn about UniEraX, founded by full-stack developer Zeshan Zahid in Bahawalpur: six technology products and defensive research built cleanly step by step.",
+      "Learn about UniEraX, founded by full-stack developer Zeshan Zahid in Bahawalpur: six technology products and founder-led security research.",
   },
   solutions: {
     path: "/solutions",
@@ -58,43 +58,43 @@ const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
     path: "/developers",
     title: "UniEraX Developers — Proposed API Architecture & Standards",
     description:
-      "Review UniEraX's proposed API families: identity, multi-tenant branches, business core, workflows, AI gateway and audit events — honestly marked proposed.",
+      "Review UniEraX's proposed API families: identity, multi-tenant branches, business core, workflows, AI gateway and audit events — marked as design drafts.",
   },
   strategy: {
     path: "/strategy",
     title: "UniEraX Strategy Blueprint — Core Architecture & 7 Gates",
     description:
-      "Read UniEraX's engineering strategy summary: local-first AI core, shared services, draft AIX-650 agent architecture and seven launch gates.",
+      "Read UniEraX's engineering strategy summary: local-first AI core, shared services, AIX-650 specification and seven launch gates.",
   },
   brain: {
     path: "/brain",
     title: "AIX-650 Brain Blueprint — Local-First AI Research Design",
     description:
-      "Explore the proposed AIX-650 local-first AI architecture built on open models, deterministic tool gates and audit trails without external paid APIs.",
+      "Explore the proposed AIX-650 local-first AI architecture built on open models, deterministic tool gates and audit trails.",
   },
   team: {
     path: "/team",
-    title: "UniEraX Team Panel — Founder-Led Ecosystem & Orbits",
+    title: "UniEraX Founder & Team — Built by Zeshan Zahid",
     description:
-      "Meet UniEraX founder Zeshan Zahid and explore our transparent orbit structure showing only verified people — never invented team placeholders.",
+      "UniEraX is built by founder Zeshan Zahid in Bahawalpur, Pakistan — transparent structure with zero invented placeholder members.",
   },
   resources: {
     path: "/resources",
     title: "UniEraX Resources — Public Blueprints, Panels & Guides",
     description:
-      "Access UniEraX's public architecture summaries, Q-Safe guided educational labs, developer proposals and downloadable specification files in one directory.",
+      "Access UniEraX's public architecture summaries, Q-Safe guided educational labs, developer proposals and specification drafts.",
   },
   downloads: {
     path: "/downloads",
-    title: "UniEraX Downloads — Specifications & Pre-Launch Status",
+    title: "UniEraX Downloads — Pre-Launch Specification Proposals",
     description:
-      "Download honest Markdown specifications for Business OS, Creator Engine and the six-product ecosystem while desktop installers wait for product launch.",
+      "Download pre-launch Markdown specification proposals for Business OS, Creator Engine and the six-product lineup while installers await validation.",
   },
   hub: {
     path: "/hub",
-    title: "UniEraX Hub — Unified Pre-Launch Product Status Board",
+    title: "UniEraX Hub — Unified Pre-Launch Platform Directory",
     description:
-      "Preview the UniEraX Hub prototype displaying live waitlist status across Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield.",
+      "View current pre-launch status (6/6 in development or pending) across Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield.",
   },
   contact: {
     path: "/contact",
@@ -240,20 +240,20 @@ function upsertLink(rel: string, href: string) {
 
 const QSAFE_FAQ_LD = [
   {
-    q: "Is Q-Safe a finished or live product today?",
-    a: "No. Q-Safe is in Development and Research Planning targeting January 2027. No paid plans or production guarantees exist today.",
+    q: "Is Q-Safe a finished or shipped product today?",
+    a: "No. Q-Safe is in founder-led research targeting 2027 (exact date to be confirmed). Nothing is on sale today.",
   },
   {
     q: "What are the interactive laboratories on this page?",
-    a: "They are free, browser-based guided sandboxes (Quantum, PQC, AI Security) designed so anyone can learn step by step.",
+    a: "They are free, browser-based educational sandboxes (Quantum, PQC, Defensive AI) running locally in JavaScript.",
   },
   {
-    q: "Why are research fields and collaborators hidden?",
-    a: "Per founder policy, internal study fields, collaborator rosters, and planning records stay locked behind the founder passcode.",
+    q: "Why are private research fields and notes locked?",
+    a: "Per founder policy, internal study fields and planning records stay strictly behind the founder passcode.",
   },
   {
     q: "How do I follow updates or ask a question?",
-    a: "Join the Q-Safe waitlist on this page for January 2027 launch news, or send a note via our single UniEraX contact form.",
+    a: "Join the Q-Safe waitlist on this page for 2027 release news, or send a note via our single UniEraX contact form.",
   },
 ];
 

@@ -1,16 +1,12 @@
 // Public Q-Safe Educational Hub & Guided Lab Entry Screen.
-// Styled in UniEraX v24 theme (Obsidian #080A0F, Carbon #131820, Cyan #00D9FF, Gold #D4AF37).
-// Privacy & Epistemic rules:
-//   - Displays ONLY the public launch banner ("Launching January 2027 · In Development"),
-//     the 3 guided laboratory cards with custom visual artwork, and the active guided lab.
-//   - Never displays private research_fields, collaborator names, counts, or founder blueprint.
+// Styled in UniEraX theme (Obsidian #080A0F, Carbon #131820, Cyan #00D9FF, Gold #D4AF37).
+// Displays ONLY the public launch status, 3 guided laboratory cards with
+// code-built ConceptDiagram schematics, and the active client-side educational lab.
 
 import { useState } from "react";
 import { CommonLabLayout } from "./labs/components/CommonLabLayout";
 import { UniCard } from "../website/client/src/shared";
-import quantumLabImg from "../website/client/src/assets/qsafe-quantum-lab.webp";
-import pqcLabImg from "../website/client/src/assets/qsafe-pqc-lab.webp";
-import aiLabImg from "../website/client/src/assets/qsafe-ai-lab.webp";
+import { ConceptDiagram, type DiagramKind } from "../website/client/src/diagrams";
 
 type LabId = "quantum" | "pqc" | "ai-security";
 
@@ -21,38 +17,34 @@ const LAB_CARDS: Array<{
   tagline: string;
   learn: string;
   steps: string;
-  image: string;
-  alt: string;
+  diagram: DiagramKind;
 }> = [
   {
     id: "quantum",
     code: "LAB 01 · QUANTUM",
     title: "Quantum Computing Lab",
     tagline: "Single-qubit Bloch sphere & interactive gate circuit sandbox",
-    learn: "See how a single qubit turns on a 3D sphere, combine basic gates, and watch measurement probabilities shift.",
+    learn: "See how a single qubit turns on a 3D sphere, combine basic gates, and inspect measurement odds step by step.",
     steps: "3 Guided Steps",
-    image: quantumLabImg,
-    alt: "Obsidian crystal Bloch sphere with cyan orbital rings and gold state axis",
+    diagram: "qsafe-quantum",
   },
   {
     id: "pqc",
     code: "LAB 02 · NIST PQC",
     title: "Post-Quantum Cryptography Lab",
-    tagline: "NIST FIPS 203 & 204 key exchange, signatures, and tamper test",
-    learn: "Walk through NIST FIPS 203 & 204 key exchange and digital signatures — and test what happens when ciphertext is tampered with.",
+    tagline: "NIST FIPS 203 & 204 key exchange, signatures, and tamper check",
+    learn: "Walk through NIST FIPS 203 & 204 key exchange and digital signatures — and test what happens when ciphertext is altered.",
     steps: "3 Guided Steps",
-    image: pqcLabImg,
-    alt: "Geometric obsidian glass lattice cube and imperial gold security shield",
+    diagram: "qsafe-pqc",
   },
   {
     id: "ai-security",
     code: "LAB 03 · DEFENSIVE AI",
     title: "Defensive AI Security Lab",
     tagline: "Certified smoothing radius & confidence calibration evaluation",
-    learn: "Test how smoothing radius protects AI predictions from subtle noise and inspect confidence calibration step by step.",
+    learn: "Test how smoothing radius shields AI predictions from subtle noise and inspect confidence calibration step by step.",
     steps: "3 Guided Steps",
-    image: aiLabImg,
-    alt: "Concentric protective geometric obsidian prism layers guarding an AI core",
+    diagram: "qsafe-ai",
   },
 ];
 
@@ -66,19 +58,10 @@ export function QSafeLabsHub() {
 
   return (
     <section aria-label="Q-Safe interactive laboratories" className="space-y-12 min-w-0 max-w-full">
-      {/* Entry Directory: 3 Unified Visual Lab Cards (zero image-overlapping badges) */}
       <div className="vault-panel p-7 sm:p-11">
         <div className="max-w-3xl space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="vault-chip">Q-Safe · Interactive Educational Wing</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,217,255,0.42)] bg-[rgba(0,217,255,0.07)] px-3 py-1 text-xs font-bold tracking-[0.1em] text-[#bdf4ff] uppercase">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#00d9ff]" />
-              Proposed · In Development · Launching January 2027
-            </span>
-          </div>
-          <h2 className="u-h2 pt-1 text-white">
-            Interactive Guided Laboratories
-          </h2>
+          <span className="vault-chip">Q-Safe · Interactive Educational Wing · 2027 Target (Date TBD)</span>
+          <h2 className="u-h2 pt-1 text-white">Interactive Guided Laboratories</h2>
           <p className="body-copy">
             Choose a laboratory below to explore one concept at a time — plain language first, math optional, and completely client-side.
           </p>
@@ -92,8 +75,7 @@ export function QSafeLabsHub() {
                 key={card.id}
                 surface="dark"
                 featuredGold={isSelected}
-                image={card.image}
-                imageAlt={card.alt}
+                visual={<ConceptDiagram kind={card.diagram} compact />}
                 eager
                 revealDelay={idx * 80}
                 eyebrow={card.code}
@@ -109,6 +91,7 @@ export function QSafeLabsHub() {
                   <button
                     type="button"
                     onClick={() => openLab(card.id)}
+                    aria-pressed={isSelected}
                     className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${
                       isSelected ? "btn-gold" : "btn-sig"
                     }`}
@@ -122,14 +105,13 @@ export function QSafeLabsHub() {
         </div>
       </div>
 
-      {/* Active Guided Laboratory Workspace */}
       <div id="qsafe-lab-workspace" className="scroll-mt-24 min-w-0 max-w-full">
         <CommonLabLayout activeLab={activeLab} onSelectLab={setActiveLab} />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[rgba(0,217,255,0.25)] bg-[#111722] px-6 py-4">
         <p className="text-[15px] text-[#c9d2dd]">
-          Want Q-Safe January 2027 release updates when documentation and tooling publish?
+          Want Q-Safe updates when documentation and 2027 release timing are confirmed?
         </p>
         <a
           href="#waitlist"

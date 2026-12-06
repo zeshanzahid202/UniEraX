@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState, type FormEvent } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { actionFields } from "./fields";
 import type { Actions } from "../../server/src/actions";
@@ -7,6 +7,7 @@ import {
   FOUNDER,
   PRODUCT_ACCENTS,
   PRODUCT_IMAGES,
+  PRODUCT_VISUAL_LABELS,
   ResponsiveImg,
   SERVICE_IMAGES,
   StatusBadge,
@@ -15,6 +16,7 @@ import {
   founderImg,
   type Product,
 } from "./shared";
+import { ConceptDiagram, type DiagramKind } from "./diagrams";
 import { ContactForm } from "./contact";
 import { QSafePublicLaunch, QSafePublicSections, QSafeTeaser } from "./qsafe-public";
 import { TeamSection } from "./team";
@@ -28,6 +30,36 @@ import {
   type PageKey,
 } from "./home-blocks";
 import { QSafeLabsHub } from "./direct-pages";
+
+function handleSpaNav(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
+  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault();
+    fn();
+  }
+}
+
+const PAGE_HREF: Record<PageKey, string> = {
+  strategy: "/strategy",
+  brain: "/brain",
+  qsafe: "/qsafe",
+  services: "/services",
+  careers: "/careers",
+  contact: "/contact",
+  team: "/team",
+  solutions: "/solutions",
+  research: "/research-private",
+  developers: "/developers",
+  pricing: "/pricing",
+  about: "/about",
+  resources: "/resources",
+  downloads: "/downloads",
+  hub: "/hub",
+  privacy: "/privacy",
+  terms: "/terms",
+  disclosure: "/disclosure",
+  accessibility: "/accessibility",
+  contribution: "/contribution",
+};
 
 const HeroPolyhedron = lazy(async () => {
   const m = await import("./hero-3d");
@@ -170,7 +202,7 @@ export function WaitlistForm({
               {p.name}
             </option>
           ))}
-          <option value="q-safe-research">Q-Safe Research (Independent · Jan 2027)</option>
+          <option value="q-safe-research">Q-Safe Research (Founder-Led · 2027 Target)</option>
           <option value="careers">Careers &amp; Future Hiring Updates</option>
         </select>
       </div>
@@ -227,9 +259,9 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
     title: "Explore",
     links: [
       { kind: "section", id: "products", label: "The 6 Products", hint: "Business OS · Creator Engine · OneCity · AURA SAFE · Trade OS · Trust Shield" },
-      { kind: "page", page: "qsafe", label: "Q-Safe Research (Jan 2027)", hint: "Independent defensive research + interactive educational labs" },
+      { kind: "page", page: "qsafe", label: "Q-Safe Research (2027 Target)", hint: "Founder-led defensive research + interactive educational labs" },
       { kind: "page", page: "services", label: "All 20 Services", hint: "AI automation, React/Next.js apps, ERP, SEO & brand design" },
-      { kind: "page", page: "careers", label: "Careers — Hiring Soon", hint: "Future team expansion & honest joining route (no invented roles)" },
+      { kind: "page", page: "careers", label: "Careers — Future Team Direction", hint: "Solo-built today; honest future hiring direction" },
       { kind: "page", page: "contact", label: "Contact Form", hint: "The one UniEraX contact form — emailed directly to the founder" },
     ],
   },
@@ -240,10 +272,10 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
       { kind: "page", page: "brain", label: "Brain Blueprint", hint: "The AIX-650 local AI brain — proposed architecture" },
       { kind: "page", page: "solutions", label: "Solutions & Industries", hint: "Ten Business OS industry presets" },
       { kind: "page", page: "developers", label: "Developers", hint: "Proposed API families — a design proposal" },
-      { kind: "page", page: "pricing", label: "Pricing", hint: "Honest pre-launch & per-project service pricing" },
+      { kind: "page", page: "pricing", label: "Pricing", hint: "Honest pre-launch & per-project service quoting" },
       { kind: "page", page: "hub", label: "UniEraX Hub", hint: "Unified status board across the 6 products" },
       { kind: "page", page: "resources", label: "Resources", hint: "Blueprints, panels and proposals" },
-      { kind: "page", page: "downloads", label: "Downloads", hint: "Markdown product specifications" },
+      { kind: "page", page: "downloads", label: "Downloads", hint: "Pre-launch specification proposals" },
       { kind: "page", page: "research", label: "Research — Private", hint: "Founder only — research sits behind the passcode" },
     ],
   },
@@ -251,7 +283,7 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
     title: "Company",
     links: [
       { kind: "page", page: "about", label: "About UniEraX", hint: "Mission, vision, founder & honest status policy" },
-      { kind: "page", page: "team", label: "Team Panel", hint: "Founder Zeshan Zahid & verified team structure" },
+      { kind: "page", page: "team", label: "Founder & Team", hint: "Built by Zeshan Zahid in Bahawalpur — solo today" },
       { kind: "section", id: "roadmap", label: "Roadmap Gates", hint: "Seven gates from local review to scale" },
       { kind: "section", id: "contact", label: "Contact", hint: "Talk to UniEraX directly" },
     ],
@@ -262,7 +294,7 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
       { kind: "page", page: "privacy", label: "Privacy Policy", hint: "What is collected, and what never is" },
       { kind: "page", page: "terms", label: "Terms of Use", hint: "Honest pre-launch status terms" },
       { kind: "page", page: "disclosure", label: "Responsible Disclosure", hint: "Report a security issue the right way" },
-      { kind: "page", page: "accessibility", label: "Accessibility", hint: "Inclusive layout and contrast standards" },
+      { kind: "page", page: "accessibility", label: "Accessibility", hint: "Inclusive layout and keyboard standards" },
       { kind: "page", page: "contribution", label: "Contribution Policy", hint: "How contributions are reviewed" },
     ],
   },
@@ -278,6 +310,19 @@ export function SiteHeader({
   onHome: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      closeRef.current?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -286,15 +331,15 @@ export function SiteHeader({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open ]);
+  }, [open]);
 
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-[rgba(212,175,55,0.28)] bg-[#080A0F] shadow-[0_8px_24px_rgba(0,0,0,0.82)] pt-safe">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-4">
-          <button
-            type="button"
-            onClick={onHome}
+          <a
+            href="/"
+            onClick={(e) => handleSpaNav(e, onHome)}
             className="flex shrink-0 items-center gap-2 sm:gap-2.5"
             aria-label="UniEraX home"
           >
@@ -302,40 +347,49 @@ export function SiteHeader({
             <span className="font-display text-sm font-bold tracking-wide text-white sm:text-base">
               Uni<span className="text-[#d4af37]">EraX</span>
             </span>
-          </button>
+          </a>
 
           <nav
             aria-label="Primary sections"
             className="hidden items-center gap-1 lg:flex lg:gap-2"
           >
-            {PRIMARY_NAV.map((n) => (
-              <button
-                key={n.label}
-                type="button"
-                onClick={() => (n.page ? onPage(n.page) : n.id ? onSection(n.id) : undefined)}
-                className="rounded-lg px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-[#e2e8f0] transition hover:text-[#00d9ff] lg:px-3"
-              >
-                {n.label}
-              </button>
-            ))}
+            {PRIMARY_NAV.map((n) => {
+              const href = n.page ? PAGE_HREF[n.page] : `/#${n.id ?? ""}`;
+              return (
+                <a
+                  key={n.label}
+                  href={href}
+                  onClick={(e) =>
+                    handleSpaNav(e, () =>
+                      n.page ? onPage(n.page) : n.id ? onSection(n.id) : undefined,
+                    )
+                  }
+                  className="rounded-lg px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-[#e2e8f0] transition hover:text-[#00d9ff] lg:px-3"
+                >
+                  {n.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => onSection("waitlist")}
+            <a
+              href="/#waitlist"
+              onClick={(e) => handleSpaNav(e, () => onSection("waitlist"))}
               className="btn-gold inline-flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
             >
               Join Waitlist
-            </button>
+            </a>
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => setOpen(true)}
               aria-expanded={open}
+              aria-controls="site-sections-drawer"
               aria-label="Open all sections menu"
               className="btn-ghost flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-bold sm:px-3.5 sm:py-2"
             >
-              <span aria-hidden className="text-base leading-none text-[#00d9ff]">☰</span>
+              <span aria-hidden="true" className="text-base leading-none text-[#00d9ff]">☰</span>
               <span className="sr-only sm:not-sr-only">Menu</span>
             </button>
           </div>
@@ -343,9 +397,16 @@ export function SiteHeader({
       </header>
 
       {open ? (
-        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="All site sections">
+        <div
+          id="site-sections-drawer"
+          className="fixed inset-0 z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-label="All site sections"
+        >
           <button
             type="button"
+            tabIndex={-1}
             aria-label="Close sections menu"
             onClick={() => setOpen(false)}
             className="drawer-scrim absolute inset-0 h-full w-full bg-[rgba(5,5,5,0.82)]"
@@ -356,6 +417,7 @@ export function SiteHeader({
                 Uni<span className="text-[#d4af37]">EraX</span>
               </p>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
@@ -365,7 +427,7 @@ export function SiteHeader({
               </button>
             </div>
             <p className="mt-1 text-xs font-semibold text-[var(--dim)]">
-              A New Era. Unlimited Possibilities.
+              Pre-launch platforms · Services available today
             </p>
             {DRAWER_GROUPS.map((g) => (
               <nav key={g.title} aria-label={g.title} className="mt-6">
@@ -373,53 +435,60 @@ export function SiteHeader({
                   {g.title}
                 </p>
                 <div className="mt-2.5 space-y-1.5">
-                  {g.links.map((l) => (
-                    <button
-                      key={l.label}
-                      type="button"
-                      onClick={() => {
-                        setOpen(false);
-                        if (l.kind === "page") onPage(l.page);
-                        else onSection(l.id);
-                      }}
-                      className="glass block w-full rounded-2xl px-4 py-3 text-left transition hover:border-[rgba(255,195,0,0.45)]"
-                    >
-                      <span className="font-display block text-sm font-bold">{l.label}</span>
-                      <span className="mt-0.5 block text-xs text-[var(--dim)]">{l.hint}</span>
-                    </button>
-                  ))}
+                  {g.links.map((l) => {
+                    const href = l.kind === "page" ? PAGE_HREF[l.page] : `/#${l.id}`;
+                    return (
+                      <a
+                        key={l.label}
+                        href={href}
+                        onClick={(e) =>
+                          handleSpaNav(e, () => {
+                            setOpen(false);
+                            if (l.kind === "page") onPage(l.page);
+                            else onSection(l.id);
+                          })
+                        }
+                        className="glass block w-full rounded-2xl px-4 py-3 text-left transition hover:border-[rgba(255,195,0,0.45)]"
+                      >
+                        <span className="font-display block text-sm font-bold">{l.label}</span>
+                        <span className="mt-0.5 block text-xs text-[var(--dim)]">{l.hint}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               </nav>
             ))}
             <div className="mt-7 space-y-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  onPage("contact");
-                }}
+              <a
+                href="/contact"
+                onClick={(e) =>
+                  handleSpaNav(e, () => {
+                    setOpen(false);
+                    onPage("contact");
+                  })
+                }
                 className="btn-gold block w-full rounded-xl px-5 py-3 text-center text-sm"
               >
                 Get Started — Contact Us
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  onSection("waitlist");
-                }}
+              </a>
+              <a
+                href="/#waitlist"
+                onClick={(e) =>
+                  handleSpaNav(e, () => {
+                    setOpen(false);
+                    onSection("waitlist");
+                  })
+                }
                 className="btn-ghost block w-full rounded-xl px-5 py-3 text-center text-sm font-bold"
               >
                 Join the Waitlist
-              </button>
+              </a>
               <p className="px-1 pt-1 text-center text-[13px] leading-relaxed text-[#a6b4c6]">
-                Private research fields, collaborator rosters, and founder
-                planning notes remain passcode-gated and never appear on public
-                pages.
+                Private research fields and founder planning notes remain passcode-gated and never appear on public pages.
               </p>
             </div>
             <p className="mt-auto pt-8 text-xs leading-relaxed text-[var(--dim)]">
-              Founded by {FOUNDER.name} · {FOUNDER.location}
+              {`Founded by ${FOUNDER.name} · ${FOUNDER.location}`}
             </p>
           </aside>
         </div>
@@ -453,13 +522,32 @@ function SectionHeading({
 }
 
 const PRODUCT_VISUAL_ALTS: Record<string, string> = {
-  "business-os": "UniEraX Business OS — multi-panel enterprise dashboard showing revenue, CRM pipeline, inventory and invoice approval",
-  "creator-engine": "UniEraX Creator Engine — video production studio with cinema camera, editing timeline, captions and content calendar",
-  onecity: "OneCity by UniEraX — connected city skyline with local shops, delivery routes and map location pins",
-  "aura-safe": "AURA SAFE by UniEraX — personal safety platform showing live location pin, protective aura and trusted guardian beacons",
-  "trade-os": "UniEraX Trade OS — maritime container port, global trade route map and compliance approval dossier",
-  "trust-shield": "UniEraX Trust Shield — safe checkout terminal, fraud-blocked alert and bilingual agreement inspection lens",
+  "business-os": "Real screenshot of UniEraX Business OS local P0 workspace setup screen",
+  "creator-engine": "Real screenshot of UniEraX Creator Engine local P0 MVP workspace",
+  onecity: "Real screenshot of OneCity by UniEraX local pilot build",
+  "aura-safe": "Real screenshot of AURA SAFE by UniEraX local Flutter application dashboard",
 };
+
+function getProductVisualProps(product: Product, compactDiagram = false) {
+  const realImg = PRODUCT_IMAGES[product.slug] ?? PRODUCT_IMAGES[product.image_key];
+  const caption = PRODUCT_VISUAL_LABELS[product.slug];
+  if (product.slug === "trade-os") {
+    return {
+      visual: <ConceptDiagram kind="trade-os" compact={compactDiagram} />,
+    };
+  }
+  if (product.slug === "trust-shield") {
+    return {
+      visual: <ConceptDiagram kind="trust-shield" compact={compactDiagram} />,
+    };
+  }
+  return {
+    image: realImg,
+    imageAlt: PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — real local build screenshot`,
+    visualContain: product.slug === "aura-safe",
+    visualCaption: caption,
+  };
+}
 
 function ProductCard({
   product,
@@ -472,9 +560,11 @@ function ProductCard({
   featured?: boolean;
   index?: number;
 }) {
-  const img = PRODUCT_IMAGES[product.image_key];
   const accent = PRODUCT_ACCENTS[product.slug];
   const spec = SIX_PRODUCTS_SPEC[product.slug];
+  const tagline = spec?.tagline ?? product.tagline;
+  const media = getProductVisualProps(product, !featured);
+  const shortTitle = product.name.replace("UniEraX ", "").replace(" by UniEraX", "");
 
   const badgeNode = spec?.isPhase2Idea ? (
     <span className="inline-flex items-center rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold text-[#e5c453]">
@@ -488,7 +578,7 @@ function ProductCard({
     <>
       {accent ? (
         <span
-          aria-hidden
+          aria-hidden="true"
           className="h-2 w-2 shrink-0 rounded-full"
           style={{ background: accent.color }}
         />
@@ -502,8 +592,7 @@ function ProductCard({
       <UniCard
         surface="dark"
         horizontal
-        image={img}
-        imageAlt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
+        {...media}
         accentColor={accent?.color}
         badge={
           <>
@@ -515,19 +604,19 @@ function ProductCard({
         }
         eyebrow={eyebrowNode}
         title={product.name}
-        tagline={product.tagline}
+        tagline={tagline}
         description={product.description}
         pills={product.features.slice(0, 4)}
         footerLeft="Waitlist open · Pre-launch"
         actions={
-          <button
-            type="button"
-            onClick={() => onOpen(product)}
-            className="btn-gold rounded-xl px-5 py-2.5 text-sm"
+          <a
+            href={`/products/${product.slug}`}
+            onClick={(e) => handleSpaNav(e, () => onOpen(product))}
+            className="btn-gold inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
             aria-label={`Explore ${product.name}`}
           >
-            Open Business OS →
-          </button>
+            {`Open ${shortTitle} →`}
+          </a>
         }
       />
     );
@@ -536,25 +625,24 @@ function ProductCard({
   return (
     <UniCard
       surface="dark"
-      image={img}
-      imageAlt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
+      {...media}
       accentColor={accent?.color}
       revealDelay={(index % 3) * 90}
       badge={badgeNode}
       eyebrow={eyebrowNode}
       title={product.name}
-      tagline={product.tagline}
+      tagline={tagline}
       description={product.description}
       footerLeft="Waitlist open"
       actions={
-        <button
-          type="button"
-          onClick={() => onOpen(product)}
-          className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+        <a
+          href={`/products/${product.slug}`}
+          onClick={(e) => handleSpaNav(e, () => onOpen(product))}
+          className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
           aria-label={`Explore ${product.name}`}
         >
-          Open {product.name.replace("UniEraX ", "").replace(" by UniEraX", "")} →
-        </button>
+          {`Open ${shortTitle} →`}
+        </a>
       }
     />
   );
@@ -573,27 +661,49 @@ function ProductPage({
   onOpenProduct: (p: Product) => void;
   onPage: (p: PageKey) => void;
 }) {
-  const img = PRODUCT_IMAGES[product.image_key];
+  const realImg = PRODUCT_IMAGES[product.slug] ?? PRODUCT_IMAGES[product.image_key];
+  const caption = PRODUCT_VISUAL_LABELS[product.slug];
   const spec = SIX_PRODUCTS_SPEC[product.slug];
+  const tagline = spec?.tagline ?? product.tagline;
+  const diagramKind: DiagramKind | null =
+    product.slug === "trade-os"
+      ? "trade-os"
+      : product.slug === "trust-shield"
+        ? "trust-shield"
+        : null;
+
   return (
     <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">
-      <button
-        type="button"
-        onClick={onBack}
-        className="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold"
+      <a
+        href="/#products"
+        onClick={(e) => handleSpaNav(e, onBack)}
+        className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold"
       >
         ← All 6 UniEraX Products
-      </button>
+      </a>
       <div className="mt-5 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          {img ? (
+          {diagramKind ? (
             <div className="glass overflow-hidden rounded-3xl">
+              <ConceptDiagram kind={diagramKind} caption={`Conceptual architecture schematic — ${product.name} is Phase 2 (development pending)`} />
+            </div>
+          ) : realImg ? (
+            <div className="glass overflow-hidden rounded-3xl bg-[#0b0f16]">
               <ResponsiveImg
-                src={img}
-                alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
+                src={realImg}
+                alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — real local build screenshot`}
                 eager
-                className="h-64 w-full object-cover sm:h-80"
+                className={`w-full ${
+                  product.slug === "aura-safe"
+                    ? "h-72 object-contain p-3 sm:h-88"
+                    : "h-64 object-cover object-top sm:h-80"
+                }`}
               />
+              {caption ? (
+                <p className="border-t border-white/10 bg-[#0b0f16] px-4 py-2 text-xs font-medium text-[#CBD5E1]">
+                  {caption}
+                </p>
+              ) : null}
             </div>
           ) : null}
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -615,28 +725,25 @@ function ProductPage({
                 }}
               >
                 <span
-                  aria-hidden
+                  aria-hidden="true"
                   className="h-2 w-2 rounded-full"
                   style={{ background: PRODUCT_ACCENTS[product.slug]?.color }}
                 />
                 {PRODUCT_ACCENTS[product.slug]?.label}
               </span>
             ) : null}
-            <span className="text-[13px] font-semibold text-[#a6b4c6]">
-              Waitlist open
-            </span>
           </div>
           <h1 className="font-display mt-3 text-3xl font-bold text-white sm:text-4xl">
             {product.name}
           </h1>
-          <p className="mt-2 text-lg font-semibold text-[#e2e8f0]">{product.tagline}</p>
+          <p className="mt-2 text-lg font-semibold text-[#e2e8f0]">{tagline}</p>
           <p className="body-copy mt-4">{product.description}</p>
           <p className="mt-5 flex flex-wrap items-baseline gap-2">
             <span className="text-xs font-bold tracking-[0.16em] text-[#cbd5e1] uppercase">
-              License Target
+              Availability
             </span>
             <span className="font-display text-base font-bold text-[#e5c453]">
-              {product.price_label || "Announced at launch — no pre-orders, no sales yet"}
+              Pre-launch — quoted per project after pilot validation; no sales yet
             </span>
           </p>
           {product.audience ? (
@@ -649,22 +756,25 @@ function ProductPage({
             <div className="mt-7">
               <h2 className="font-display text-base font-bold text-white">Core highlights</h2>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                {product.features.map((f) => (
-                  <li
-                    key={f}
-                    className="glass flex items-start gap-2.5 rounded-xl px-4 py-3 text-[15px] leading-[1.6] font-medium text-[#f1f5f9]"
-                  >
-                    <span aria-hidden className="mt-0.5 text-[#00d9ff]">◆</span>
-                    {f}
-                  </li>
-                ))}
+                {product.features.map((rawFeat) => {
+                  const f = rawFeat.replace(/Live Coordinates/i, "Bounded Coordinates");
+                  return (
+                    <li
+                      key={rawFeat}
+                      className="glass flex items-start gap-2.5 rounded-xl px-4 py-3 text-[15px] leading-[1.6] font-medium text-[#f1f5f9]"
+                    >
+                      <span aria-hidden="true" className="mt-0.5 text-[#00d9ff]">◆</span>
+                      {f}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ) : null}
         </div>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="body-copy mb-3">
-            No sales or pre-orders yet. Join the waitlist below to hear directly when {product.name} enters pilot release.
+            {`No sales or pre-orders yet. Join the waitlist below to hear directly when ${product.name} enters pilot release.`}
           </p>
           <WaitlistForm
             key={product.slug}
@@ -672,13 +782,13 @@ function ProductPage({
             defaultInterest={product.slug}
             heading={`Join the ${product.name} Waitlist`}
           />
-          <button
-            type="button"
-            onClick={() => onPage("contact")}
-            className="btn-ghost mt-3 w-full rounded-xl px-5 py-3 text-sm font-bold"
+          <a
+            href="/contact"
+            onClick={(e) => handleSpaNav(e, () => onPage("contact"))}
+            className="btn-ghost mt-3 inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-bold"
           >
-            Ask founder about {product.name} →
-          </button>
+            {`Ask founder about ${product.name} →`}
+          </a>
         </div>
       </div>
 
@@ -709,7 +819,14 @@ function ProductPage({
 
 /* ---------------- home highlights ---------------- */
 
-const CORE_SERVICE_HIGHLIGHTS = [
+const CORE_SERVICE_HIGHLIGHTS: Array<{
+  title: string;
+  tag: string;
+  tagline: string;
+  body: string;
+  img?: string;
+  diagram?: DiagramKind;
+}> = [
   {
     title: "AI Automation & Agents",
     tag: "AI & Automation",
@@ -729,14 +846,14 @@ const CORE_SERVICE_HIGHLIGHTS = [
     tag: "Business Systems",
     tagline: "CRM, inventory, accounting, POS & HR in one system",
     body: "Tailored CRM, inventory, accounting, POS, pharmacy ERP, and defensive website security audits.",
-    img: SERVICE_IMAGES["business-systems"],
+    diagram: "service-business-systems",
   },
   {
     title: "SEO, Growth & Brand Design",
     tag: "Growth & Design",
     tagline: "Get found on Google for what your customers search",
     body: "Technical 20-point SEO, content systems, UI/UX interfaces, brand identity, and short-form video repurposing.",
-    img: SERVICE_IMAGES["seo"],
+    diagram: "service-seo",
   },
 ];
 
@@ -796,12 +913,12 @@ export function SiteView({
               6 PLATFORMS · 1 ECOSYSTEM · HONEST PRE-LAUNCH
             </p>
             <h1 className="u-hero-title mt-2.5">
-              <span className="block text-white">A New Era.</span>
+              <span className="block text-white">{"A New Era. "}</span>
               <span className="mt-0.5 block text-[#94A3B8]">Unlimited Possibilities.</span>
             </h1>
             <p className="body-copy mx-auto mt-3 max-w-2xl text-[#CBD5E1]">
               {siteInfo?.hero_sub ||
-                "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside independent Q-Safe security research."}
+                "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside founder-led Q-Safe security research."}
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <a
@@ -860,14 +977,14 @@ export function SiteView({
             </div>
 
             <div className="space-y-0.5 text-center text-sm leading-relaxed text-[#CBD5E1] lg:justify-self-end lg:text-right">
-              <p className="font-semibold text-white">Built for builders</p>
-              <p>Open. Secure. Reliable.</p>
-              <p className="text-[#94A3B8]">Backed by independent research.</p>
+              <p className="font-semibold text-white">Built by one founder</p>
+              <p>Clear scope. Honest status.</p>
+              <p className="text-[#94A3B8]">Reviewed against public NIST guidance.</p>
             </div>
           </div>
 
           <p className="mt-4 text-center text-xs font-medium tracking-wide text-[#94A3B8] sm:mt-5">
-            Founded by {FOUNDER.name} · {FOUNDER.location}
+            {`Founded by ${FOUNDER.name} · ${FOUNDER.location}`}
           </p>
         </div>
       </section>
@@ -915,13 +1032,13 @@ export function SiteView({
               title="Core services — available today"
               sub="Real web, AI, ERP and SEO engineering delivered per project to fund product development."
             />
-            <button
-              type="button"
-              onClick={() => onPage("services")}
-              className="btn-gold shrink-0 rounded-xl px-5 py-3 text-sm"
+            <a
+              href="/services"
+              onClick={(e) => handleSpaNav(e, () => onPage("services"))}
+              className="btn-gold inline-flex shrink-0 items-center rounded-xl px-5 py-3 text-sm"
             >
               View All 20 Services →
-            </button>
+            </a>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {CORE_SERVICE_HIGHLIGHTS.map((srv, idx) => (
@@ -930,19 +1047,20 @@ export function SiteView({
                 surface="dark"
                 image={srv.img}
                 imageAlt={`${srv.title} visual`}
+                visual={srv.diagram ? <ConceptDiagram kind={srv.diagram} compact /> : undefined}
                 revealDelay={(idx % 2) * 80}
                 eyebrow={srv.tag}
                 title={srv.title}
                 tagline={srv.tagline}
                 description={srv.body}
                 actions={
-                  <button
-                    type="button"
-                    onClick={() => onPage("services")}
-                    className="btn-sig rounded-xl px-4 py-2.5 text-sm"
+                  <a
+                    href="/services"
+                    onClick={(e) => handleSpaNav(e, () => onPage("services"))}
+                    className="btn-sig inline-flex items-center rounded-xl px-4 py-2.5 text-sm"
                   >
                     Explore service →
-                  </button>
+                  </a>
                 }
               />
             ))}
@@ -951,13 +1069,13 @@ export function SiteView({
             <p className="body-copy">
               <strong className="text-white">Example scope:</strong> 20-point technical SEO audit or custom pharmacy ERP &amp; POS quoted per project directly with {FOUNDER.name}.
             </p>
-            <button
-              type="button"
-              onClick={() => onPage("services")}
+            <a
+              href="/services"
+              onClick={(e) => handleSpaNav(e, () => onPage("services"))}
               className="text-sm font-bold text-[#00d9ff] underline decoration-[rgba(0,217,255,0.45)] underline-offset-4 transition hover:text-[#7eeeff]"
             >
               Browse all 20 services →
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -965,7 +1083,7 @@ export function SiteView({
       {/* 4. Milestone Log + Quality Gates A–G (Unified LIGHT Editorial Ledger) */}
       <StatusStrip />
 
-      {/* 5. Q-Safe Independent Research (DARK vault) */}
+      {/* 5. Q-Safe Founder-Led Research (DARK vault) */}
       <QSafeTeaser onOpen={() => onPage("qsafe")} />
 
       {/* 6. Roadmap & Strategy Summary (LIGHT #F5F1E8 band) */}
@@ -974,35 +1092,35 @@ export function SiteView({
       {/* 7. Future Concepts (DARK band) */}
       <FutureSection />
 
-      {/* 6. Careers / Hiring Opening Soon (§12) — Warm Off-White #F5F1E8 contrast band */}
+      {/* 6. Careers / Hiring Direction (§12) — Warm Off-White #F5F1E8 contrast band */}
       <section id="careers" className="reveal-section mx-auto max-w-6xl scroll-mt-28 px-4 py-12">
         <div className="warm-panel rounded-[28px] p-6 sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.9fr]">
             <div>
               <p className="u-kicker text-[#8A6500]">
-                Careers · Hiring Opening Soon
+                Careers · Solo Founder Today
               </p>
               <h2 className="u-h2 mt-2.5 text-[#10151D]">
-                Build with UniEraX as quality gates clear
+                Solo-built today; future roles follow validation
               </h2>
               <p className="body-copy mt-3 text-[#2A3340]">
-                Hiring opens soon once initial Phase 1 commercial pilots clear Gate F. We never post fake openings or invented salaries — engineers, designers and researchers can introduce themselves anytime through our single Contact Form.
+                UniEraX is currently built by one founder, with zero active job openings yet. Once Phase 1 pilots clear Gate F, engineers, designers, and researchers can introduce themselves anytime through our single Contact Form.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onPage("careers")}
-                  className="btn-gold rounded-xl px-5 py-3 text-sm"
+                <a
+                  href="/careers"
+                  onClick={(e) => handleSpaNav(e, () => onPage("careers"))}
+                  className="btn-gold inline-flex items-center rounded-xl px-5 py-3 text-sm"
                 >
-                  View Hiring Process &amp; Direction →
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onPage("contact")}
-                  className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold"
+                  View Hiring Direction →
+                </a>
+                <a
+                  href="/contact"
+                  onClick={(e) => handleSpaNav(e, () => onPage("contact"))}
+                  className="btn-ghost inline-flex items-center rounded-xl px-5 py-3 text-sm font-bold"
                 >
                   Send Portfolio via Contact Form
-                </button>
+                </a>
               </div>
             </div>
             <div className="warm-subcard space-y-3 rounded-2xl p-5">
@@ -1077,13 +1195,13 @@ export function SiteView({
                 Built from Bahawalpur with hands-on full-stack experience in React, Next.js, Node.js, SEO growth, AI automation and pharmacy ERP — strictly separate from his employment at Neffto IT Solutions.
               </p>
               <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onPage("about")}
-                  className="btn-ghost rounded-xl px-4 py-2 text-sm font-bold"
+                <a
+                  href="/about"
+                  onClick={(e) => handleSpaNav(e, () => onPage("about"))}
+                  className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
                 >
                   Read full About &amp; Strategy Story →
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -1120,14 +1238,14 @@ export function SiteView({
                   Talk to UniEraX
                 </h2>
                 <p className="warm-copy mt-2">
-                  One contact form site-wide: saved in Admin and sent straight to founder{" "}
+                  One contact form site-wide: delivered directly to founder{" "}
                   <a
                     href={`mailto:${FOUNDER.email}`}
                     className="font-bold text-[#0e7490] underline underline-offset-4"
                   >
                     {FOUNDER.email}
-                  </a>
-                  .
+                  </a>{" "}
+                  — nothing is shared or sold.
                 </p>
               </div>
               <ContactForm />
@@ -1205,35 +1323,35 @@ export function SiteFooter({
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => onPage("contact")}
-              className="btn-gold rounded-xl px-5 py-3 text-sm"
+            <a
+              href="/contact"
+              onClick={(e) => handleSpaNav(e, () => onPage("contact"))}
+              className="btn-gold inline-flex items-center rounded-xl px-5 py-3 text-sm"
             >
               Get Started
-            </button>
-            <button
-              type="button"
-              onClick={() => onSection("waitlist")}
-              className="btn-sig rounded-xl px-5 py-3 text-sm"
+            </a>
+            <a
+              href="/#waitlist"
+              onClick={(e) => handleSpaNav(e, () => onSection("waitlist"))}
+              className="btn-sig inline-flex items-center rounded-xl px-5 py-3 text-sm"
             >
               Join the Waitlist
-            </button>
-            <button
-              type="button"
-              onClick={() => onPage("contact")}
-              className="btn-ghost rounded-xl px-5 py-3 text-sm font-bold"
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => handleSpaNav(e, () => onPage("contact"))}
+              className="btn-ghost inline-flex items-center rounded-xl px-5 py-3 text-sm font-bold"
             >
               Contact Us
-            </button>
+            </a>
           </div>
         </div>
 
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
           <div>
-            <button
-              type="button"
-              onClick={onHome}
+            <a
+              href="/"
+              onClick={(e) => handleSpaNav(e, onHome)}
               className="flex items-center gap-2.5"
               aria-label="UniEraX home"
             >
@@ -1241,14 +1359,13 @@ export function SiteFooter({
               <span className="font-display text-base font-bold">
                 Uni<span className="text-[#ffc300]">EraX</span>
               </span>
-            </button>
+            </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#c9d2dd]">
-              A New Era. Unlimited Possibilities. Business software, creator
-              AI and quantum-safe security — built by one founder, labelled
-              honestly.
+              Business software, creator tools, local marketplace systems, and
+              quantum-safe security research — built by one founder, labelled honestly.
             </p>
             <p className="mt-4 text-xs leading-relaxed text-[#c9d2dd]">
-              Founded by {FOUNDER.name} · {FOUNDER.location}
+              {`Founded by ${FOUNDER.name} · ${FOUNDER.location}`}
               <br />
               <a href={`mailto:${FOUNDER.email}`} className="font-semibold text-[#e5c453]">
                 {FOUNDER.email}
@@ -1259,102 +1376,100 @@ export function SiteFooter({
           <nav aria-label="Products in footer">
             <p className={colTitle}>Six Products</p>
             <div className="mt-3">
-              <button type="button" className={linkCls} onClick={() => openProd("business-os")}>
-                Business OS
-              </button>
-              <button type="button" className={linkCls} onClick={() => openProd("creator-engine")}>
-                Creator Engine
-              </button>
-              <button type="button" className={linkCls} onClick={() => openProd("onecity")}>
-                OneCity
-              </button>
-              <button type="button" className={linkCls} onClick={() => openProd("aura-safe")}>
-                AURA SAFE
-              </button>
-              <button type="button" className={linkCls} onClick={() => openProd("trade-os")}>
-                Trade OS
-              </button>
-              <button type="button" className={linkCls} onClick={() => openProd("trust-shield")}>
-                Trust Shield
-              </button>
+              {[
+                { slug: "business-os", label: "Business OS" },
+                { slug: "creator-engine", label: "Creator Engine" },
+                { slug: "onecity", label: "OneCity" },
+                { slug: "aura-safe", label: "AURA SAFE" },
+                { slug: "trade-os", label: "Trade OS" },
+                { slug: "trust-shield", label: "Trust Shield" },
+              ].map((item) => (
+                <a
+                  key={item.slug}
+                  href={`/products/${item.slug}`}
+                  className={linkCls}
+                  onClick={(e) => handleSpaNav(e, () => openProd(item.slug))}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </nav>
 
           <nav aria-label="Explore in footer">
             <p className={colTitle}>Explore</p>
             <div className="mt-3">
-              <button type="button" className={linkCls} onClick={() => onPage("qsafe")}>
-                Q-Safe Research (Jan 2027)
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("strategy")}>
-                Strategy &amp; Blueprint
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("brain")}>
-                Brain Blueprint
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("solutions")}>
-                Solutions &amp; Industries
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("pricing")}>
-                Pricing
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("developers")}>
-                Developers
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("resources")}>
-                Resources
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("downloads")}>
-                Downloads
-              </button>
+              {(
+                [
+                  { page: "qsafe", label: "Q-Safe Research (2027 Target)" },
+                  { page: "strategy", label: "Strategy & Blueprint" },
+                  { page: "brain", label: "Brain Blueprint" },
+                  { page: "solutions", label: "Solutions & Industries" },
+                  { page: "pricing", label: "Pricing" },
+                  { page: "developers", label: "Developers" },
+                  { page: "resources", label: "Resources" },
+                  { page: "downloads", label: "Downloads" },
+                ] as const
+              ).map((item) => (
+                <a
+                  key={item.page}
+                  href={PAGE_HREF[item.page]}
+                  className={linkCls}
+                  onClick={(e) => handleSpaNav(e, () => onPage(item.page))}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </nav>
 
           <nav aria-label="Company in footer">
             <p className={colTitle}>Company</p>
             <div className="mt-3">
-              <button type="button" className={linkCls} onClick={() => onPage("about")}>
-                About UniEraX
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("careers")}>
-                Careers — Hiring Soon
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("services")}>
-                All 20 Services
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("team")}>
-                Team Panel
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("research")}>
-                Research — Private
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("hub")}>
-                UniEraX Hub
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("contact")}>
-                Contact Form
-              </button>
+              {(
+                [
+                  { page: "about", label: "About UniEraX" },
+                  { page: "careers", label: "Careers" },
+                  { page: "services", label: "All 20 Services" },
+                  { page: "team", label: "Founder & Team" },
+                  { page: "research", label: "Research — Private" },
+                  { page: "hub", label: "UniEraX Hub" },
+                  { page: "contact", label: "Contact Form" },
+                ] as const
+              ).map((item) => (
+                <a
+                  key={item.page}
+                  href={PAGE_HREF[item.page]}
+                  className={linkCls}
+                  onClick={(e) => handleSpaNav(e, () => onPage(item.page))}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </nav>
 
           <nav aria-label="Governance in footer">
             <p className={colTitle}>Governance</p>
             <div className="mt-3">
-              <button type="button" className={linkCls} onClick={() => onPage("privacy")}>
-                Privacy Policy
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("terms")}>
-                Terms of Use
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("disclosure")}>
-                Responsible Disclosure
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("accessibility")}>
-                Accessibility
-              </button>
-              <button type="button" className={linkCls} onClick={() => onPage("contribution")}>
-                Contribution Policy
-              </button>
+              {(
+                [
+                  { page: "privacy", label: "Privacy Policy" },
+                  { page: "terms", label: "Terms of Use" },
+                  { page: "disclosure", label: "Responsible Disclosure" },
+                  { page: "accessibility", label: "Accessibility" },
+                  { page: "contribution", label: "Contribution Policy" },
+                ] as const
+              ).map((item) => (
+                <a
+                  key={item.page}
+                  href={PAGE_HREF[item.page]}
+                  className={linkCls}
+                  onClick={(e) => handleSpaNav(e, () => onPage(item.page))}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </nav>
         </div>
@@ -1362,13 +1477,10 @@ export function SiteFooter({
         <div className="mt-10 flex flex-col gap-4 border-t border-[rgba(255,255,255,0.08)] pt-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-[13.5px] leading-relaxed text-[#a6b4c6]">
-              Honest status: every UniEraX product is in development or
-              research — nothing is launched or on sale. Figures shown as
-              "Reported" come from the founder's local build reports and are
-              not independently verified.
+              Honest status: every UniEraX product is in development or research — nothing is launched or on sale. Progress figures reflect local founder builds and are not independently audited.
             </p>
             <p className="mt-2 text-[13px] text-[#a6b4c6]">
-              © 2026 UniEraX · Founded and built by {FOUNDER.name}
+              {`© 2026 UniEraX · Founded and built by ${FOUNDER.name}`}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">

@@ -81,7 +81,7 @@ const DECISIONS: Array<{ title: string; body: ReactNode }> = [
     title: "Memory — pgvector",
     body: (
       <>
-        Agent memory and knowledge live in <strong className="text-[var(--text)]">PostgreSQL with pgvector</strong> —
+        Agent memory and knowledge reside in <strong className="text-[var(--text)]">PostgreSQL with pgvector</strong> —
         one database for records and vector search, nothing external.
       </>
     ),
@@ -127,8 +127,8 @@ const DECISIONS: Array<{ title: string; body: ReactNode }> = [
         The research report's Q-Safe starting notes are no longer shown
         publicly: Q-Safe's research is the founder's private work and
         lives only in his passcode-gated Research Panel. Publicly, Q-Safe
-        is stated at launch level only — UniEraX's quantum-safe security
-        initiative, in development, launching January 2027.
+        is stated at launch level only — UniEraX's founder-led quantum-safe
+        security research, in development, targeting 2027 (date TBD).
       </>
     ),
   },
@@ -276,7 +276,7 @@ const C1_FIXES = [
 /* ---------------- 7. C5 warning ---------------- */
 
 const C5_PRIORITIES = [
-  "Small-model quality must be measured per task before any live routing.",
+  "Small-model quality must be measured per task before any active routing.",
   "The offline boundary must be defined — downloads vs offline operation vs approved web access.",
   "Founder approvals can bottleneck the system — measure the turnaround.",
   "Tool contracts are incomplete.",
@@ -329,12 +329,13 @@ export function BrainPage() {
           <Evidence kind="target" />
           <div className="min-w-0 flex-1 body-copy">
             <p>
-              <strong className="text-[var(--text)]">Sources:</strong> two research
-              documents received 1 December 2026 —{" "}
-              <em>UniEraX_AIX500_Research_Report.pdf</em> (the consolidated
-              deep-research tracks G1–G6 and the Pro code/audit tracks C1–C6)
-              and the <em>GitHub agent-brain research report</em> (15
-              repositories, 7 categories).
+              <strong className="text-[var(--text)]">Sources &amp; naming note:</strong>{" "}
+              Two research documents received 1 December 2026 —{" "}
+              <em>UniEraX_AIX500_Research_Report.pdf</em> (covering the baseline
+              AIX-500 registry spec across deep-research tracks G1–G6 and code/audit
+              tracks C1–C6, later expanded in drafting into the AIX-650 650-bot
+              taxonomy; active release SKU to be confirmed by founder) and the{" "}
+              <em>GitHub agent-brain research report</em> (15 repositories, 7 categories).
             </p>
             <p className="mt-2">
               Everything on this page is{" "}
@@ -351,14 +352,17 @@ export function BrainPage() {
         </div>
         <nav aria-label="Brain Blueprint contents" className="mt-5 flex flex-wrap gap-2">
           {TOC.map((t) => (
-            <button
+            <a
               key={t.id}
-              type="button"
-              onClick={() => scrollToId(t.id)}
-              className="btn-ghost rounded-full px-3.5 py-1.5 text-xs font-bold"
+              href={`#${t.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId(t.id);
+              }}
+              className="btn-ghost inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold"
             >
               {t.label}
-            </button>
+            </a>
           ))}
         </nav>
       </div>

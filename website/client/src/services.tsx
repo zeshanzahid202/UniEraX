@@ -7,10 +7,11 @@
 // below mirrors the server seed exactly and is used only until the first
 // database response arrives — the section never renders empty or partial.
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
 import { SERVICE_IMAGES, UniCard } from "./shared";
+import { ConceptDiagram } from "./diagrams";
 
 export type Service = ApiResponse<typeof api, "listServices">["services"][number];
 
@@ -58,13 +59,20 @@ function ServiceCard({
   index?: number;
 }) {
   const [open, setOpen] = useState(false);
-  const img = SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES[service.image_key];
+  const diagramKind =
+    service.slug === "business-systems"
+      ? "service-business-systems"
+      : service.slug === "seo"
+        ? "service-seo"
+        : null;
+  const img = diagramKind ? undefined : SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES[service.image_key];
 
   return (
     <UniCard
       surface="dark"
       image={img}
       imageAlt={`${service.title} — ${service.tagline}`}
+      visual={diagramKind ? <ConceptDiagram kind={diagramKind} compact /> : undefined}
       eager={index < 3}
       revealDelay={(index % 3) * 80}
       eyebrow={service.category}
@@ -99,10 +107,12 @@ function ServiceCard({
             {open ? "Hide deliverables" : "What's included →"}
           </button>
           <a
-            href="#contact"
-            onClick={(ev) => {
-              ev.preventDefault();
-              onContact();
+            href="/contact"
+            onClick={(ev: MouseEvent<HTMLAnchorElement>) => {
+              if (!ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && ev.button === 0) {
+                ev.preventDefault();
+                onContact();
+              }
             }}
             className="btn-sig inline-flex items-center rounded-xl px-4 py-2.5 text-sm"
             aria-label={`Start a conversation about ${service.title} — opens the one UniEraX contact form`}
@@ -142,7 +152,7 @@ export function ServicesSection({ onContact }: { onContact: () => void }) {
             </p>
           </div>
           <span className="rounded-full border border-[rgba(16,21,29,0.2)] bg-white/80 px-4 py-1.5 text-xs font-bold text-[#10151D]">
-            {services.length} Services Active
+            {services.length} Services Available
           </span>
         </div>
       </div>

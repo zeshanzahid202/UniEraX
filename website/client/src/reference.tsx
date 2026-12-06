@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 
 /**
  * Contextual, single-per-page collapsible orientation bar (replaces the old
@@ -27,24 +27,31 @@ export function SectionReference({
 }) {
   const [expanded, setExpanded] = useState(defaultOpen);
 
-  const actionEl: ReactNode = onAction ? (
-    <button
-      type="button"
-      onClick={onAction}
-      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
-    >
-      {nextLabel}
-    </button>
-  ) : href ? (
-    <a
-      href={href}
-      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
-    >
-      {nextLabel}
-    </a>
-  ) : (
-    <span className="text-sm font-semibold text-[#e5c453]">{nextLabel}</span>
-  );
+  const actionEl: ReactNode =
+    href ? (
+      <a
+        href={href}
+        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+          if (onAction && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+            e.preventDefault();
+            onAction();
+          }
+        }}
+        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
+      >
+        {nextLabel}
+      </a>
+    ) : onAction ? (
+      <button
+        type="button"
+        onClick={onAction}
+        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#e5c453] underline decoration-[rgba(212,175,55,0.45)] underline-offset-4 transition hover:text-[#ffe27a]"
+      >
+        {nextLabel}
+      </button>
+    ) : (
+      <span className="text-sm font-semibold text-[#e5c453]">{nextLabel}</span>
+    );
 
   return (
     <aside

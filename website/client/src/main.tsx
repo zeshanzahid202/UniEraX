@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Component, StrictMode, type ErrorInfo, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { App, preloadPageView } from "./App";
+import { App, preloadAdminView, preloadPageView } from "./App";
 import { DIRECT_PAGE_KEYS, preloadQSafeLabsHub } from "./direct-pages";
 import { preloadProductDetailSections } from "./site";
 import { parseRoutePath } from "./seo";
@@ -64,6 +64,9 @@ if (!rootEl) {
 /* Pre-resolve code-split chunks for direct cold loads of sub-routes so
    real page content paints on first render without any skeleton flash. */
 function preloadInitialRoute(pathname: string): Promise<unknown> | null {
+  if (pathname === "/admin") {
+    return preloadAdminView();
+  }
   const parsed = parseRoutePath(pathname);
   if (parsed.notFound) return null;
   if (parsed.productSlug) {

@@ -59,7 +59,7 @@ export type PageKey =
 export const PAGE_TITLES: Record<PageKey, string> = {
   strategy: "Strategy & Engineering Blueprint",
   brain: "Brain Blueprint",
-  qsafe: "Q-Safe — Launching January 2027",
+  qsafe: "Q-Safe — Post-Quantum Security Research (2027 Target)",
   services: "All 20 UniEraX Services",
   careers: "Careers — Join UniEraX",
   contact: "Contact UniEraX",
@@ -107,33 +107,33 @@ const PRODUCT_GATE_PROGRESS: Array<{
   {
     name: "Business OS",
     phase: "Phase 1",
-    stage: "Gate B active",
+    stage: "Gate B active · In local development, unaudited",
     completedGates: 2,
-    footnote: "51/51 backend checks reported in local build logs",
+    footnote: "In local development, unaudited — Enterprise OS & Lead-to-Cash workflows",
     accent: "#2563EB",
   },
   {
     name: "Creator Engine",
     phase: "Phase 1",
-    stage: "Gate B active",
+    stage: "Gate B active · In local development, unaudited",
     completedGates: 2,
-    footnote: "93/93 checks & FastAPI health reported locally",
+    footnote: "In local development, unaudited — FastAPI/FFmpeg clipping & Brand Studio",
     accent: "#D4AF37",
   },
   {
     name: "OneCity",
     phase: "Phase 1",
-    stage: "Gate B active",
+    stage: "Gate B active · In local development, unaudited",
     completedGates: 2,
-    footnote: "4-app booking & commission ledger in build",
+    footnote: "In local development, unaudited — Customer/Provider/Admin SQLite pilot build",
     accent: "#00B4D8",
   },
   {
     name: "AURA SAFE",
     phase: "Phase 1",
-    stage: "Finalization · Gate B",
+    stage: "Finalization · In local development, unaudited",
     completedGates: 2,
-    footnote: "Safety workflow · release gates pending",
+    footnote: "In local development, unaudited — Flutter check-in & safety workflow pending field verification",
     accent: "#94A3B8",
   },
   {
@@ -159,18 +159,18 @@ const PRODUCT_GATE_PROGRESS: Array<{
 const MILESTONE_TIMELINE = [
   {
     date: "21 Nov 2026",
-    title: "Local staging verification reported",
-    detail: "193 staging checks reported across local workspaces from founder build logs.",
+    title: "Local development checkpoint",
+    detail: "Four Phase 1 codebases active in local development (unaudited; awaiting external QA and pilot testing).",
   },
   {
     date: "Dec 2026",
-    title: "Public ecosystem & Q-Safe guided labs live",
+    title: "Public ecosystem & Q-Safe educational labs published",
     detail: "Unified 6-product portal, waitlist & inquiry routing, and 3 client-side educational Q-Safe labs online.",
   },
   {
-    date: "Jan 2027 (Target)",
-    title: "Q-Safe initial public research launch",
-    detail: "Target release window for documented post-quantum migration tooling and public research outputs.",
+    date: "2027 (Target)",
+    title: "Q-Safe initial public research target",
+    detail: "Target window (exact date to be confirmed by founder) for documented post-quantum migration tooling and research outputs.",
   },
 ];
 
@@ -191,7 +191,7 @@ export function StatusStrip() {
               Recorded progress, honestly dated
             </h2>
             <p className="body-copy mt-3 text-[#2A3340]">
-              Build figures come from local logs and are not independently audited.
+              Build status reflects local development progress and has not been independently audited.
             </p>
 
             <ol className="mt-8 space-y-6">
@@ -226,7 +226,7 @@ export function StatusStrip() {
           </div>
 
           <p className="mt-8 border-t border-[rgba(16,21,29,0.12)] pt-4 text-sm text-[#475569]">
-            Verification reported once from local logs; not independently audited.
+            Status reflects local founder development only — external QA and audits are still ahead.
           </p>
         </div>
 
@@ -365,7 +365,7 @@ export function GatesRoadmap() {
               Seven gates between here and launch
             </h2>
             <p className="warm-copy mt-3">
-              Every UniEraX product ships in sequence — from local verification (Gate A) through commercial pilot validation (Gate F: live customer pilot with real users &amp; confirmed pricing) before scale.
+              Every UniEraX product ships in sequence — from local verification (Gate A) through commercial pilot validation (Gate F: authorized customer pilot with real users &amp; confirmed pricing) before scale.
             </p>
           </div>
           <Evidence kind="target" />
