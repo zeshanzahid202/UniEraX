@@ -347,7 +347,7 @@ export function QSafePublicSections({
 
       {/* Roadmap to January 2027 */}
       <section aria-label="Q-Safe roadmap to January 2027" className="reveal-section">
-        <div className="glass rounded-[28px] p-7 sm:p-10">
+        <div className="vault-panel rounded-[28px] p-7 sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="u-kicker text-[#e5c453]">
@@ -365,7 +365,7 @@ export function QSafePublicSections({
             {QSAFE_ROADMAP.map((step) => (
               <div
                 key={step.phase}
-                className="rounded-2xl border border-[rgba(244,247,250,0.12)] bg-[rgba(16,21,30,0.65)] p-6"
+                className="glass rounded-2xl p-6"
               >
                 <p className="u-kicker text-[#e5c453]">
                   {step.phase}

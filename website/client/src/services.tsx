@@ -65,6 +65,7 @@ function ServiceCard({
       surface="dark"
       image={img}
       imageAlt={`${service.title} — ${service.tagline}`}
+      eager={index < 3}
       revealDelay={(index % 3) * 80}
       eyebrow={service.category}
       title={service.title}

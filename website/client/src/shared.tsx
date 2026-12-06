@@ -372,6 +372,7 @@ export const PRODUCT_ACCENTS: Record<
  */
 export function UniCard({
   surface = "dark",
+  horizontal = false,
   image,
   imageAlt = "",
   eager = false,
@@ -391,6 +392,7 @@ export function UniCard({
   revealDelay = 0,
 }: {
   surface?: "dark" | "warm" | "arctic";
+  horizontal?: boolean;
   image?: string;
   imageAlt?: string;
   eager?: boolean;
@@ -424,11 +426,13 @@ export function UniCard({
     <article
       data-card-surface={surface}
       style={{ ["--reveal-delay" as string]: `${revealDelay}ms` }}
-      className={`uni-card reveal-item card-lift group flex h-full flex-col overflow-hidden rounded-[24px] ${surfaceCls} ${
+      className={`uni-card reveal-item card-lift group flex h-full overflow-hidden rounded-[24px] ${
+        horizontal ? "flex-col lg:grid lg:grid-cols-[1.08fr_1.15fr]" : "flex-col"
+      } ${surfaceCls} ${
         featuredGold && isLight ? "border-2 border-[#D4AF37]" : ""
       } ${className}`}
     >
-      {accentColor ? (
+      {accentColor && !horizontal ? (
         <div
           aria-hidden
           className="h-[3px] w-full shrink-0"
@@ -441,22 +445,24 @@ export function UniCard({
       {image ? (
         <div
           className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0b0f16] border-b ${
-            isLight ? "border-[rgba(16,21,29,0.12)]" : "border-white/10"
+            horizontal ? "lg:aspect-auto lg:h-full lg:border-r lg:border-b-0" : ""
+          } ${
+            isLight ? "border-[rgba(16,21,29,0.12)]" : "border-white/12"
           }`}
         >
           <ResponsiveImg
             src={image}
             alt={imageAlt}
-            width={680}
-            height={425}
+            width={horizontal ? 1120 : 680}
+            height={horizontal ? 630 : 425}
             eager={eager}
-            sizes="(max-width: 768px) 680px, 460px"
+            sizes={horizontal ? "(max-width: 1024px) 100vw, 560px" : "(max-width: 768px) 680px, 460px"}
             className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
           />
         </div>
       ) : null}
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className={`flex flex-1 flex-col ${horizontal ? "p-6 sm:p-8" : "p-6"}`}>
         {eyebrow || badge ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             {eyebrow ? (

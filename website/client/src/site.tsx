@@ -24,23 +24,22 @@ import {
   GatesRoadmap,
   PageSkeleton,
   StatusStrip,
+  eagerLazy,
   type PageKey,
 } from "./home-blocks";
+import { QSafeLabsHub } from "./direct-pages";
 
 const HeroPolyhedron = lazy(async () => {
   const m = await import("./hero-3d");
   return { default: m.HeroPolyhedron };
 });
 
-const ProductDetailSections = lazy(async () => {
+const productDetailLazy = eagerLazy(async () => {
   const m = await import("./product-pages");
   return { default: m.ProductDetailSections };
 });
-
-const QSafeLabsHub = lazy(async () => {
-  const m = await import("../../../q-safe/QSafeLabsHub");
-  return { default: m.QSafeLabsHub };
-});
+const ProductDetailSections = productDetailLazy.Component;
+export const preloadProductDetailSections = productDetailLazy.preload;
 
 const FIELDS = actionFields<typeof Actions>();
 
@@ -500,66 +499,37 @@ function ProductCard({
 
   if (featured) {
     return (
-      <article
-        data-card-surface="dark"
-        className="uni-card reveal-item glass card-lift group overflow-hidden rounded-[24px] lg:grid lg:grid-cols-[1.08fr_1.15fr]"
-      >
-        {img ? (
-          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#0b0f16] lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
-            <ResponsiveImg
-              src={img}
-              alt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
-              width={1120}
-              height={630}
-              sizes="(max-width: 1024px) 100vw, 560px"
-              className="product-visual-img h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-        ) : null}
-        <div className="flex flex-col justify-between p-6 sm:p-8">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="u-kicker flex items-center gap-2 text-[#a6b4c6]">
-                {eyebrowNode}
-              </p>
-              <div className="flex flex-wrap items-center gap-2">
-                {badgeNode}
-                <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
-                  Phase 1 Flagship
-                </span>
-              </div>
-            </div>
-            <h3 className="u-h2 mt-3 text-white">{product.name}</h3>
-            <p className="mt-2 text-[15px] font-semibold text-[#e5c453]">{product.tagline}</p>
-            <p className="body-copy mt-3">{product.description}</p>
-            {product.features.length > 0 ? (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {product.features.slice(0, 4).map((f) => (
-                  <span
-                    key={f}
-                    className="rounded-full border border-white/15 bg-[#0d121a] px-3 py-1 text-xs font-semibold text-[#c9d2dd]"
-                  >
-                    {f}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <span className="text-[13px] font-semibold text-[#a6b4c6]">
-              Waitlist open · Pre-launch
+      <UniCard
+        surface="dark"
+        horizontal
+        image={img}
+        imageAlt={PRODUCT_VISUAL_ALTS[product.slug] ?? `${product.name} — platform visual`}
+        accentColor={accent?.color}
+        badge={
+          <>
+            {badgeNode}
+            <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
+              Phase 1 Flagship
             </span>
-            <button
-              type="button"
-              onClick={() => onOpen(product)}
-              className="btn-gold rounded-xl px-5 py-2.5 text-sm"
-              aria-label={`Explore ${product.name}`}
-            >
-              Open Business OS →
-            </button>
-          </div>
-        </div>
-      </article>
+          </>
+        }
+        eyebrow={eyebrowNode}
+        title={product.name}
+        tagline={product.tagline}
+        description={product.description}
+        pills={product.features.slice(0, 4)}
+        footerLeft="Waitlist open · Pre-launch"
+        actions={
+          <button
+            type="button"
+            onClick={() => onOpen(product)}
+            className="btn-gold rounded-xl px-5 py-2.5 text-sm"
+            aria-label={`Explore ${product.name}`}
+          >
+            Open Business OS →
+          </button>
+        }
+      />
     );
   }
 
@@ -992,7 +962,7 @@ export function SiteView({
         </div>
       </section>
 
-      {/* 4. Milestone Log (LIGHT) + Platform Status (DARK) */}
+      {/* 4. Milestone Log + Quality Gates A–G (Unified LIGHT Editorial Ledger) */}
       <StatusStrip />
 
       {/* 5. Q-Safe Independent Research (DARK vault) */}

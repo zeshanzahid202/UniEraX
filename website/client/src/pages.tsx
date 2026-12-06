@@ -7,7 +7,7 @@
 // they are labelled REPORTED, never presented as verified production
 // results. Future concepts live only in the Future / On hold section.
 
-import { Suspense, lazy, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import {
   Evidence,
   FOUNDER,
@@ -20,26 +20,32 @@ import {
   UniEraXLogo,
   type Product,
 } from "./shared";
-import { PAGE_TITLES, PageSkeleton, type PageKey } from "./home-blocks";
+import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 export { PAGE_TITLES, type PageKey };
 import { SIX_PRODUCTS_SPEC, PRODUCT_SLUG_ORDER } from "./products-data";
 import { DirectPageView, DIRECT_PAGE_KEYS, PageShell, PendingBadge } from "./direct-pages";
 import { SectionReference } from "./reference";
 
-const StrategyPage = lazy(async () => {
+const strategyLazy = eagerLazy(async () => {
   const m = await import("./strategy");
   return { default: m.StrategyPage };
 });
+const StrategyPage = strategyLazy.Component;
+export const preloadStrategyPage = strategyLazy.preload;
 
-const BrainPage = lazy(async () => {
+const brainLazy = eagerLazy(async () => {
   const m = await import("./brain");
   return { default: m.BrainPage };
 });
+const BrainPage = brainLazy.Component;
+export const preloadBrainPage = brainLazy.preload;
 
-const ServicesSection = lazy(async () => {
+const servicesLazy = eagerLazy(async () => {
   const m = await import("./services");
   return { default: m.ServicesSection };
 });
+const ServicesSection = servicesLazy.Component;
+export const preloadServicesSection = servicesLazy.preload;
 
 /* ---------------- feature icons ----------------
    One consistent line-icon set for product features: every feature on
@@ -400,7 +406,7 @@ export function BusinessOsDetail() {
           {INDUSTRIES.map((ind, idx) => (
             <UniCard
               key={ind.name}
-              surface={idx % 2 === 0 ? "dark" : "warm"}
+              surface="dark"
               image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
               imageAlt={`${ind.name} industry — Business OS workflow preview`}
               revealDelay={(idx % 3) * 80}
@@ -658,6 +664,7 @@ function SolutionsPage({ onOpenBusinessOs }: { onOpenBusinessOs: () => void }) {
             surface="dark"
             image={INDUSTRY_IMAGES[ind.name] ?? SERVICE_IMAGES[ind.image_key]}
             imageAlt={`${ind.name} industry — Business OS workflow preview`}
+            eager={idx < 3}
             revealDelay={(idx % 3) * 80}
             eyebrow="Industry Preset · Planned"
             title={ind.name}
@@ -922,6 +929,7 @@ function ResourcesPage({
             surface="dark"
             image={it.image}
             imageAlt={`${it.title} preview`}
+            eager={idx < 3}
             revealDelay={(idx % 3) * 80}
             eyebrow={it.eyebrow}
             title={it.title}
@@ -1049,6 +1057,7 @@ function DownloadsPage() {
             surface="dark"
             image={d.image}
             imageAlt={`${d.title} preview`}
+            eager={idx < 3}
             revealDelay={(idx % 3) * 80}
             badge={
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#009ec2] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#7eeeff] uppercase">
@@ -1137,6 +1146,7 @@ function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProdu
                 surface="dark"
                 image={PRODUCT_IMAGES[p.image_key]}
                 imageAlt={`${p.name} — platform status preview`}
+                eager={idx < 3}
                 revealDelay={(idx % 3) * 80}
                 badge={
                   <span

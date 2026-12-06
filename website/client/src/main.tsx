@@ -1,7 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Component, StrictMode, type ErrorInfo, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
+import { App, preloadPageView } from "./App";
+import { DIRECT_PAGE_KEYS, preloadQSafeLabsHub } from "./direct-pages";
+import { preloadProductDetailSections } from "./site";
+import { parseRoutePath } from "./seo";
 import "./theme.css";
 
 class RootErrorBoundary extends Component<
@@ -58,14 +61,56 @@ if (!rootEl) {
   throw new Error("missing generated space root element");
 }
 
-createRoot(rootEl).render(
-  <StrictMode>
-    <RootErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <div className="hatch-space-root" data-hatch-space-root>
-          <App />
-        </div>
-      </QueryClientProvider>
-    </RootErrorBoundary>
-  </StrictMode>,
-);
+/* Pre-resolve code-split chunks for direct cold loads of sub-routes so
+   real page content paints on first render without any skeleton flash. */
+function preloadInitialRoute(pathname: string): Promise<unknown> | null {
+  const parsed = parseRoutePath(pathname);
+  if (parsed.notFound) return null;
+  if (parsed.productSlug) {
+    const jobs: Promise<unknown>[] = [preloadProductDetailSections()];
+    if (parsed.productSlug === "q-safe-research") {
+      jobs.push(preloadQSafeLabsHub());
+    }
+    return Promise.all(jobs);
+  }
+  if (parsed.page === "qsafe") {
+    return preloadQSafeLabsHub();
+  }
+  if (parsed.page && !DIRECT_PAGE_KEYS.has(parsed.page)) {
+    const p = parsed.page;
+    return preloadPageView().then(async () => {
+      if (p === "services") {
+        const m = await import("./pages");
+        await m.preloadServicesSection();
+      } else if (p === "strategy") {
+        const m = await import("./pages");
+        await m.preloadStrategyPage();
+      } else if (p === "brain") {
+        const m = await import("./pages");
+        await m.preloadBrainPage();
+      }
+    });
+  }
+  return null;
+}
+
+function mountApp() {
+  createRoot(rootEl!).render(
+    <StrictMode>
+      <RootErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <div className="hatch-space-root" data-hatch-space-root>
+            <App />
+          </div>
+        </QueryClientProvider>
+      </RootErrorBoundary>
+    </StrictMode>,
+  );
+}
+
+const initialPreload = preloadInitialRoute(window.location.pathname);
+if (initialPreload) {
+  initialPreload.catch(() => undefined).finally(mountApp);
+} else {
+  mountApp();
+}

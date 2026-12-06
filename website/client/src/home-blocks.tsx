@@ -1,7 +1,38 @@
 // Lightweight shared Home sections, skeletons & page key metadata so
 // initial public JS stays well under the 500 KB budget.
 
+import { lazy, type ComponentProps, type ComponentType } from "react";
 import { Evidence } from "./shared";
+
+/**
+ * Code-split wrapper that renders synchronously (bypassing Suspense fallback)
+ * once preloaded before first render, eliminating cold-load skeleton flashes.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function eagerLazy<T extends ComponentType<any>>(
+  loader: () => Promise<{ default: T }>,
+) {
+  let Loaded: T | null = null;
+  let pending: Promise<{ default: T }> | null = null;
+  const preload = () => {
+    if (!pending) {
+      pending = loader().then((m) => {
+        Loaded = m.default;
+        return m;
+      });
+    }
+    return pending;
+  };
+  const LazyComp = lazy(preload);
+  function EagerWrapper(props: ComponentProps<T>) {
+    if (Loaded) {
+      const Comp = Loaded;
+      return <Comp {...props} />;
+    }
+    return <LazyComp {...props} />;
+  }
+  return { Component: EagerWrapper, preload };
+}
 
 export type PageKey =
   | "strategy"
@@ -49,24 +80,15 @@ export const PAGE_TITLES: Record<PageKey, string> = {
 };
 
 /**
- * Layout-matching skeleton for heavy code-split routes (strategy, brain,
- * services, admin, bots, labs) so direct loads never flash a bare text message.
+ * Minimal accessible boundary fallback while an authenticated founder panel loads.
+ * Public routes pre-resolve their chunks before first render so visitors never see grey skeleton bars.
  */
 export function PageSkeleton({ label = "Section" }: { label?: string }) {
   return (
-    <main aria-label={`${label} layout preview`} className="mx-auto max-w-6xl px-4 pt-6 pb-16">
-      <div className="skeleton-block h-11 w-40 rounded-xl" />
-      <div className="mt-6 max-w-2xl space-y-3">
-        <div className="skeleton-block h-4 w-36 rounded-full" />
-        <div className="skeleton-block h-10 w-3/4 rounded-xl" />
-        <div className="skeleton-block h-5 w-full rounded-lg" />
-        <div className="skeleton-block h-5 w-5/6 rounded-lg" />
-      </div>
-      <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="skeleton-block h-52 rounded-3xl" />
-        <div className="skeleton-block h-52 rounded-3xl" />
-        <div className="skeleton-block h-52 rounded-3xl" />
-      </div>
+    <main aria-label={`Preparing ${label}`} aria-busy="true" className="mx-auto max-w-6xl px-4 pt-10 pb-16">
+      <p className="font-mono text-xs font-semibold tracking-widest text-[#94A3B8] uppercase">
+        {label}
+      </p>
     </main>
   );
 }
@@ -208,25 +230,25 @@ export function StatusStrip() {
           </p>
         </div>
 
-        {/* RIGHT PANEL — DARK Editorial Milestone & Gate Ledger matching Milestone Log's spacing, rules & typography */}
-        <div className="glass-gold flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
+        {/* RIGHT PANEL — LIGHT Editorial Gate Ledger sharing one warm-panel design language with Milestone Log */}
+        <div className="warm-panel flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="u-kicker text-[#e5c453]">
+              <p className="u-kicker text-[#8A6500]">
                 Quality Gates A–G
               </p>
-              <span className="u-kicker text-[#94A3B8]">
+              <span className="u-kicker text-[#475569]">
                 6 Platforms
               </span>
             </div>
-            <h2 className="u-h2 mt-2.5 text-white">
+            <h2 className="u-h2 mt-2.5 text-[#10151D]">
               Where each platform stands today
             </h2>
-            <p className="body-copy mt-3">
+            <p className="body-copy mt-3 text-[#2A3340]">
               Phase 1 builds advance sequentially along the A–G editorial timeline; Phase 2 ideas wait on flagship validation.
             </p>
 
-            <ol className="mt-8 divide-y divide-[rgba(212,175,55,0.18)] border-t border-[rgba(212,175,55,0.18)]">
+            <ol className="mt-8 divide-y divide-[rgba(16,21,29,0.12)] border-t border-[rgba(16,21,29,0.12)]">
               {PRODUCT_GATE_PROGRESS.map((item) => (
                 <li key={item.name} className="py-4 first:pt-4 last:pb-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -236,16 +258,16 @@ export function StatusStrip() {
                         className="h-2 w-2 shrink-0 rounded-full"
                         style={{ backgroundColor: item.accent }}
                       />
-                      <h3 className="u-card-title text-white">
+                      <h3 className="u-card-title text-[#10151D]">
                         {item.name}
                       </h3>
-                      <span className="font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+                      <span className="font-mono text-[11px] font-semibold tracking-wider text-[#475569] uppercase">
                         {item.phase}
                       </span>
                     </div>
                     <span
                       className={`font-mono text-xs font-bold tracking-wide ${
-                        item.isPhase2 ? "text-[#e5c453]" : "text-[#7eeeff]"
+                        item.isPhase2 ? "text-[#8A6500]" : "text-[#0e7490]"
                       }`}
                     >
                       {item.stage}
@@ -259,11 +281,11 @@ export function StatusStrip() {
                     >
                       <span
                         aria-hidden
-                        className="absolute top-[7px] right-[7%] left-[7%] h-px bg-white/12"
+                        className="absolute top-[7px] right-[7%] left-[7%] h-px bg-[rgba(16,21,29,0.15)]"
                       />
                       <span
                         aria-hidden
-                        className="absolute top-[7px] left-[7%] h-px bg-[#e5c453]"
+                        className="absolute top-[7px] left-[7%] h-px bg-[#D4AF37]"
                         style={{
                           width: `${((Math.max(item.completedGates, 1) - 1) / (GATE_LETTERS.length - 1)) * 86}%`,
                         }}
@@ -276,22 +298,22 @@ export function StatusStrip() {
                             <span
                               className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border transition ${
                                 current
-                                  ? "border-[#00D9FF] bg-[#080A0F] ring-2 ring-[rgba(0,217,255,0.28)]"
+                                  ? "border-[#009ec2] bg-[#F5F1E8] ring-2 ring-[rgba(0,158,194,0.28)]"
                                   : completed
-                                    ? "border-[#D4AF37] bg-[#D4AF37]"
-                                    : "border-white/20 bg-[#131820]"
+                                    ? "border-[#8A6500] bg-[#D4AF37]"
+                                    : "border-[rgba(16,21,29,0.26)] bg-[#F5F1E8]"
                               }`}
                             >
                               {current ? (
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#009ec2]" />
                               ) : null}
                             </span>
                             <span
                               className={`font-mono text-[10.5px] leading-none ${
                                 current
-                                  ? "font-bold text-[#00D9FF]"
+                                  ? "font-bold text-[#0e7490]"
                                   : completed
-                                    ? "font-semibold text-[#e5c453]"
+                                    ? "font-semibold text-[#8A6500]"
                                     : "text-[#64748B]"
                               }`}
                             >
@@ -303,7 +325,7 @@ export function StatusStrip() {
                     </div>
                   ) : null}
 
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#94A3B8]">
+                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#475569]">
                     {item.footnote}
                   </p>
                 </li>
@@ -311,7 +333,7 @@ export function StatusStrip() {
             </ol>
           </div>
 
-          <p className="mt-8 border-t border-[rgba(212,175,55,0.18)] pt-4 text-sm text-[#94A3B8]">
+          <p className="mt-8 border-t border-[rgba(16,21,29,0.12)] pt-4 text-sm text-[#475569]">
             Reported local check counts are not independent production audits.
           </p>
         </div>

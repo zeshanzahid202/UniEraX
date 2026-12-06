@@ -1,8 +1,8 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, startTransition, useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { SiteFooter, SiteHeader, SiteView } from "./site";
-import { PageSkeleton, type PageKey } from "./home-blocks";
+import { PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 import { DIRECT_PAGE_KEYS, DirectPageView, NotFoundPage } from "./direct-pages";
 import { PRODUCT_IMAGES, heroImg, type Product } from "./shared";
 import { applyDocumentSeo, parseRoutePath, resolveSeoConfig } from "./seo";
@@ -173,10 +173,12 @@ const BOOTSTRAP_SITE_INFO = {
 /* Code-split heavy views and standalone pages so public visitors only
    download the code they actively open — Admin, Bots, Strategy/Brain,
    and Three.js never bloat the initial public bundle. */
-const PageView = lazy(async () => {
+const pageViewLazy = eagerLazy(async () => {
   const m = await import("./pages");
   return { default: m.PageView };
 });
+const PageView = pageViewLazy.Component;
+export const preloadPageView = pageViewLazy.preload;
 const AdminView = lazy(async () => {
   const m = await import("./admin");
   return { default: m.AdminView };
@@ -236,11 +238,13 @@ export function App() {
     const onPop = () => {
       const pathname = window.location.pathname;
       const parsed = parseRoutePath(pathname);
-      setView("site");
-      setPage(parsed.page);
-      setSelectedSlug(parsed.productSlug);
-      setNotFound(parsed.notFound);
-      setCurrentPath(pathname);
+      startTransition(() => {
+        setView("site");
+        setPage(parsed.page);
+        setSelectedSlug(parsed.productSlug);
+        setNotFound(parsed.notFound);
+        setCurrentPath(pathname);
+      });
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -269,7 +273,7 @@ export function App() {
     setPage(null);
     setSelectedSlug(null);
     setNotFound(false);
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function openBots() {
@@ -277,7 +281,7 @@ export function App() {
     setPage(null);
     setSelectedSlug(null);
     setNotFound(false);
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   /* The Researcher Panel is FULLY PRIVATE (founder's decision, 2 Dec
@@ -300,16 +304,18 @@ export function App() {
     setPage(null);
     setSelectedSlug(null);
     setNotFound(false);
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function openProduct(p: Product) {
-    setView("site");
-    setPage(null);
-    setSelectedSlug(p.slug);
-    setNotFound(false);
-    setCurrentPath(`/products/${p.slug}`);
-    window.scrollTo({ top: 0 });
+    startTransition(() => {
+      setView("site");
+      setPage(null);
+      setSelectedSlug(p.slug);
+      setNotFound(false);
+      setCurrentPath(`/products/${p.slug}`);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function openProductSlug(slug: string) {
@@ -318,22 +324,26 @@ export function App() {
   }
 
   function openPage(p: PageKey) {
-    setView("site");
-    setPage(p);
-    setSelectedSlug(null);
-    setNotFound(false);
-    setCurrentPath(p === "research" ? "/research-private" : `/${p}`);
-    window.scrollTo({ top: 0 });
+    startTransition(() => {
+      setView("site");
+      setPage(p);
+      setSelectedSlug(null);
+      setNotFound(false);
+      setCurrentPath(p === "research" ? "/research-private" : `/${p}`);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function openHome() {
-    setView("site");
-    setPage(null);
-    setSelectedSlug(null);
-    setNotFound(false);
-    setCurrentPath("/");
-    setSectionRequest({ id: "top", n: Date.now() });
-    window.scrollTo({ top: 0 });
+    startTransition(() => {
+      setView("site");
+      setPage(null);
+      setSelectedSlug(null);
+      setNotFound(false);
+      setCurrentPath("/");
+      setSectionRequest({ id: "top", n: Date.now() });
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   /* Section navigation works from anywhere: if a standalone page or a
@@ -342,12 +352,14 @@ export function App() {
   const openSection = useCallback(
     (id: string) => {
       const needsHome = page !== null || selectedSlug !== null || view !== "site" || notFound;
-      setView("site");
-      setPage(null);
-      setSelectedSlug(null);
-      setNotFound(false);
-      setCurrentPath("/");
-      setSectionRequest({ id, n: Date.now() });
+      startTransition(() => {
+        setView("site");
+        setPage(null);
+        setSelectedSlug(null);
+        setNotFound(false);
+        setCurrentPath("/");
+        setSectionRequest({ id, n: Date.now() });
+      });
       const scroll = () => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -385,7 +397,7 @@ export function App() {
           }
         }
       },
-      { threshold: 0.01, rootMargin: "120px 0px 80px 0px" },
+      { threshold: 0.01, rootMargin: "220px 0px 220px 0px" },
     );
 
     const sweep = () => {
@@ -394,7 +406,7 @@ export function App() {
         .querySelectorAll<HTMLElement>(".reveal-section:not(.revealed), .reveal-item:not(.revealed)")
         .forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.top < vh * 1.05) {
+          if (rect.top < vh * 1.25) {
             el.classList.add("revealed");
             observer.unobserve(el);
           } else {

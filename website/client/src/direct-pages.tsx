@@ -1,4 +1,4 @@
-import { Suspense, lazy, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import {
   Evidence,
   FOUNDER,
@@ -11,16 +11,18 @@ import {
   useInView,
   type Product,
 } from "./shared";
-import { PAGE_TITLES, PageSkeleton, type PageKey } from "./home-blocks";
+import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 import { QSafePublicLaunch, QSafePublicSections } from "./qsafe-public";
 import { ContactForm } from "./contact";
 import { TeamSection } from "./team";
 import { SectionReference } from "./reference";
 
-const QSafeLabsHub = lazy(async () => {
+const qsafeHubLazy = eagerLazy(async () => {
   const m = await import("../../../q-safe/QSafeLabsHub");
   return { default: m.QSafeLabsHub };
 });
+export const QSafeLabsHub = qsafeHubLazy.Component;
+export const preloadQSafeLabsHub = qsafeHubLazy.preload;
 
 export function PendingBadge({ label = "In Development · Pending" }: { label?: string }) {
   return (
@@ -418,9 +420,9 @@ export function DirectPageView({
                   <UniCard
                     key={p.id}
                     surface="dark"
-                    featuredGold={idx === 0}
                     image={PRODUCT_IMAGES[p.image_key]}
                     imageAlt={`${p.name} — platform license target visual`}
+                    eager={idx < 3}
                     revealDelay={(idx % 3) * 80}
                     badge={
                       <span className="rounded-full border border-[rgba(212,175,55,0.5)] bg-[rgba(14,19,27,0.92)] px-3 py-1 text-xs font-bold tracking-wide text-[#e5c453] uppercase">
