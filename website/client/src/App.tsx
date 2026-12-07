@@ -2,7 +2,7 @@ import { Suspense, lazy, startTransition, useCallback, useEffect, useState } fro
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { SiteFooter, SiteHeader, SiteView } from "./site";
-import { PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
+import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 import { DIRECT_PAGE_KEYS, DirectPageView, NotFoundPage } from "./direct-pages";
 import { PRODUCT_IMAGES, heroImg, type Product } from "./shared";
 import { applyDocumentSeo, parseRoutePath, resolveSeoConfig } from "./seo";
@@ -185,6 +185,26 @@ const pageViewLazy = eagerLazy(async () => {
 });
 const PageView = pageViewLazy.Component;
 export const preloadPageView = pageViewLazy.preload;
+export const preloadServicesView = () => import("./services");
+export const preloadStrategyView = () => import("./strategy");
+export const preloadBrainView = () => import("./brain");
+
+function LazyPageFallback({ page }: { page: PageKey }) {
+  return (
+    <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">
+      <a
+        href="/"
+        className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold"
+      >
+        ← UniEraX home
+      </a>
+      <div className="mt-6 max-w-3xl">
+        <p className="mono-label text-xs font-bold text-[#e5c453] uppercase">UniEraX</p>
+        <h1 className="t-page-title mt-2 text-white">{PAGE_TITLES[page]}</h1>
+      </div>
+    </main>
+  );
+}
 const adminViewLazy = eagerLazy(async () => {
   const m = await import("./admin");
   return { default: m.AdminView };
@@ -635,7 +655,7 @@ export function App() {
           onOpenResearcher={openResearcher}
         />
       ) : page ? (
-        <Suspense fallback={<PageSkeleton label={page} />}>
+        <Suspense fallback={<LazyPageFallback page={page} />}>
           <PageView
             page={page}
             products={products}

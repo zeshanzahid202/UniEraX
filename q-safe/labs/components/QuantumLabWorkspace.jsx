@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from "react";
+import React, { Suspense, lazy, useRef, useState } from "react";
 import { QuantumMath } from "../utils/quantumMath";
 import { QuantumSimulator } from "../utils/quantumSimulator";
 import { SvgBlochSphereFallback } from "../visualizations/SvgBlochSphereFallback";
@@ -45,28 +45,62 @@ const QUANTUM_STEPS = [
   },
 ];
 
+function formatPiRadians(rad) {
+  const eps = 1e-4;
+  if (Math.abs(rad) < eps) return "0";
+  if (Math.abs(rad - Math.PI / 2) < eps) return "π/2";
+  if (Math.abs(rad - Math.PI) < eps) return "π";
+  if (Math.abs(rad - (3 * Math.PI) / 2) < eps) return "3π/2";
+  if (Math.abs(rad - Math.PI / 4) < eps) return "π/4";
+  if (Math.abs(rad - (3 * Math.PI) / 4) < eps) return "3π/4";
+  if (Math.abs(rad - (5 * Math.PI) / 4) < eps) return "5π/4";
+  if (Math.abs(rad - (7 * Math.PI) / 4) < eps) return "7π/4";
+  return `${rad.toFixed(2)} rad`;
+}
+
 export function QuantumLabWorkspace({ onNextLab }) {
   const [step, setStep] = useState(1);
   const [fullMode, setFullMode] = useState(false);
 
   const [qubitCount, setQubitCount] = useState(1);
-  const [circuitSteps, setCircuitSteps] = useState([[{ gate: "H", target: 0 }]]);
+  const [circuitSteps, setCircuitSteps] = useState([]);
   const [selectedGate, setSelectedGate] = useState("H");
-  const [selectedTemplate, setSelectedTemplate] = useState("template-02-hadamard-superposition");
+  const [selectedTemplate, setSelectedTemplate] = useState("template-01-qubit-init");
   const [shots, setShots] = useState(1024);
   const [isSimulating, setIsSimulating] = useState(false);
   const [use3D, setUse3D] = useState(true);
   const [isDocOpen, setIsDocOpen] = useState(false);
 
-  const [simResults, setSimResults] = useState(() =>
-    QuantumSimulator.runCircuit(1, [[{ gate: "H", target: 0 }]])
-  );
+  // Authoritative 1-qubit complex state vector [α, β] for unitary gate composition.
+  const [blochState, setBlochState] = useState(() => QuantumMath.createZeroState(1));
+  const blochRef = useRef(blochState);
+  const stepsRef = useRef(circuitSteps);
+  const [simResults, setSimResults] = useState(() => QuantumSimulator.runCircuit(1, []));
   const [shotCounts, setShotCounts] = useState(() =>
     QuantumMath.sampleMeasurements(simResults.probabilities, 1024)
   );
 
-  const [manualTheta, setManualTheta] = useState(Math.PI / 2);
-  const [manualPhi, setManualPhi] = useState(0);
+  const syncSingleQubitFromVector = (nextVector, nextSteps, shotNum = shots) => {
+    const probabilities = QuantumMath.getProbabilities(nextVector);
+    const blochCoordinates = QuantumMath.getBlochCoordinates(nextVector);
+    const nextResults = {
+      qubitCount: 1,
+      finalState: nextVector,
+      probabilities,
+      isNormalized: QuantumMath.isNormalized(nextVector),
+      blochCoordinates,
+      stepStates: [nextVector],
+      log: [
+        {
+          step: nextSteps.length,
+          description: "Composed unitary gate on current qubit state",
+          state: nextVector,
+        },
+      ],
+    };
+    setSimResults(nextResults);
+    setShotCounts(QuantumMath.sampleMeasurements(probabilities, shotNum));
+  };
 
   const executeSimulation = (count = qubitCount, steps = circuitSteps, shotNum = shots) => {
     setIsSimulating(true);
@@ -75,9 +109,10 @@ export function QuantumLabWorkspace({ onNextLab }) {
       const measured = QuantumMath.sampleMeasurements(results.probabilities, shotNum);
       setSimResults(results);
       setShotCounts(measured);
-      if (results.blochCoordinates) {
-        setManualTheta(results.blochCoordinates.theta);
-        setManualPhi(results.blochCoordinates.phi);
+      if (count === 1 && Array.isArray(results.finalState) && results.finalState.length === 2) {
+        blochRef.current = results.finalState;
+        stepsRef.current = steps;
+        setBlochState(results.finalState);
       }
       setIsSimulating(false);
     }, 150);
@@ -132,16 +167,39 @@ export function QuantumLabWorkspace({ onNextLab }) {
   };
 
   const handleResetCircuit = () => {
+    const zeroState = QuantumMath.createZeroState(1);
+    blochRef.current = zeroState;
+    stepsRef.current = [];
+    setBlochState(zeroState);
     setCircuitSteps([]);
-    setSelectedTemplate("");
+    setSelectedTemplate("template-01-qubit-init");
     executeSimulation(qubitCount, [], shots);
   };
 
-  const handleApplyBlochGate = (gate) => {
-    const currentSteps = [[{ gate, target: 0 }]];
+  const handleResetBloch = () => {
+    const zeroState = QuantumMath.createZeroState(1);
+    blochRef.current = zeroState;
+    stepsRef.current = [];
     setQubitCount(1);
-    setCircuitSteps(currentSteps);
-    executeSimulation(1, currentSteps, shots);
+    setCircuitSteps([]);
+    setSelectedTemplate("template-01-qubit-init");
+    setBlochState(zeroState);
+    syncSingleQubitFromVector(zeroState, [], shots);
+  };
+
+  const handleApplyBlochGate = (gate) => {
+    const isSingle = qubitCount === 1;
+    const baseVector = isSingle ? blochRef.current : QuantumMath.createZeroState(1);
+    const baseSteps = isSingle ? stepsRef.current : [];
+    const nextVector = QuantumMath.applySingleQubitGate(baseVector, gate);
+    const nextSteps = [...baseSteps, [{ gate, target: 0 }]];
+    blochRef.current = nextVector;
+    stepsRef.current = nextSteps;
+    if (!isSingle) setQubitCount(1);
+    setSelectedTemplate("");
+    setCircuitSteps(nextSteps);
+    setBlochState(nextVector);
+    syncSingleQubitFromVector(nextVector, nextSteps, shots);
   };
 
   const handleExportJson = () => {
@@ -163,13 +221,11 @@ export function QuantumLabWorkspace({ onNextLab }) {
     URL.revokeObjectURL(url);
   };
 
-  const currentBloch = simResults.blochCoordinates || {
-    x: Math.sin(manualTheta) * Math.cos(manualPhi),
-    y: Math.sin(manualTheta) * Math.sin(manualPhi),
-    z: Math.cos(manualTheta),
-    theta: manualTheta,
-    phi: manualPhi,
-  };
+  const currentBloch =
+    qubitCount === 1
+      ? QuantumMath.getBlochCoordinates(blochState)
+      : simResults.blochCoordinates || QuantumMath.getBlochCoordinates(blochState);
+  const currentStateLabel = QuantumMath.getBlochStateLabel(currentBloch);
 
   const activeMeta = QUANTUM_STEPS[step - 1] ?? QUANTUM_STEPS[0];
 
@@ -239,12 +295,15 @@ export function QuantumLabWorkspace({ onNextLab }) {
                       Interactive Bloch Sphere (Qubit 0)
                     </h4>
                     <p className="text-xs font-mono text-[#00D9FF] mt-0.5">
-                      θ = {((currentBloch.theta * 180) / Math.PI).toFixed(1)}°, φ ={" "}
-                      {((currentBloch.phi * 180) / Math.PI).toFixed(1)}°
+                      θ = {((currentBloch.theta * 180) / Math.PI).toFixed(1)}° ({formatPiRadians(currentBloch.theta)}), φ ={" "}
+                      {((currentBloch.phi * 180) / Math.PI).toFixed(1)}° ({formatPiRadians(currentBloch.phi)})
                     </p>
                   </div>
-                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#00D9FF]/10 text-[#7ce9ff] border border-[#00D9FF]/25">
-                    |ψ⟩ VECTOR
+                  <span
+                    data-testid="bloch-state-label"
+                    className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#00D9FF]/10 text-[#7ce9ff] border border-[#00D9FF]/25"
+                  >
+                    {currentStateLabel}
                   </span>
                 </div>
 
@@ -257,9 +316,18 @@ export function QuantumLabWorkspace({ onNextLab }) {
                 )}
 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono text-[#cbd5e1] block">
-                    Quick Single-Qubit Gates (tap to rotate Qubit 0):
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-[#cbd5e1] block">
+                      Quick Single-Qubit Gates (tap to compose on current state):
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleResetBloch}
+                      className="shrink-0 rounded-lg border border-white/15 bg-[#0b0f16] px-2.5 py-1 font-mono text-xs font-bold text-[#e2e8f0] hover:border-[#D4AF37]/60 hover:text-[#f5d77a] transition-colors"
+                    >
+                      Reset |0⟩
+                    </button>
+                  </div>
                   <div className="grid grid-cols-5 gap-2 font-mono text-xs">
                     {["H", "X", "Y", "Z", "S"].map((gate) => (
                       <button

@@ -2,7 +2,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Component, StrictMode, type ErrorInfo, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { api } from "./api";
-import { App, preloadAdminView, preloadPageView } from "./App";
+import {
+  App,
+  preloadAdminView,
+  preloadBrainView,
+  preloadPageView,
+  preloadServicesView,
+  preloadStrategyView,
+} from "./App";
 import { DIRECT_PAGE_KEYS, preloadQSafeLabsHub } from "./direct-pages";
 import { preloadProductDetailSections } from "./site";
 import { parseRoutePath } from "./seo";
@@ -71,8 +78,8 @@ if (!rootEl) {
   throw new Error("missing generated space root element");
 }
 
-/* Pre-resolve code-split chunks without blocking initial first paint on /admin or /qsafe,
-   so React mounts the visible shell immediately while chunks hydrate in parallel. */
+/* Pre-resolve code-split chunks in the background without blocking initial first paint,
+   so React mounts the visible page shell immediately while secondary chunks hydrate in parallel. */
 function preloadInitialRoute(pathname: string): Promise<unknown> | null {
   if (pathname === "/admin") {
     void preloadAdminView();
@@ -85,30 +92,26 @@ function preloadInitialRoute(pathname: string): Promise<unknown> | null {
   const parsed = parseRoutePath(pathname);
   if (parsed.notFound) return null;
   if (parsed.productSlug) {
-    const jobs: Promise<unknown>[] = [preloadProductDetailSections()];
+    void preloadProductDetailSections();
     if (parsed.productSlug === "q-safe-research") {
       void preloadQSafeLabsHub();
     }
-    return Promise.all(jobs);
+    return null;
   }
   if (parsed.page === "qsafe") {
     void preloadQSafeLabsHub();
     return null;
   }
   if (parsed.page && !DIRECT_PAGE_KEYS.has(parsed.page)) {
-    const p = parsed.page;
-    return preloadPageView().then(async () => {
-      if (p === "services") {
-        const m = await import("./pages");
-        await m.preloadServicesSection();
-      } else if (p === "strategy") {
-        const m = await import("./pages");
-        await m.preloadStrategyPage();
-      } else if (p === "brain") {
-        const m = await import("./pages");
-        await m.preloadBrainPage();
-      }
-    });
+    void preloadPageView();
+    if (parsed.page === "services") {
+      void preloadServicesView();
+    } else if (parsed.page === "strategy") {
+      void preloadStrategyView();
+    } else if (parsed.page === "brain") {
+      void preloadBrainView();
+    }
+    return null;
   }
   return null;
 }

@@ -18,7 +18,7 @@ import {
   type Product,
 } from "./shared";
 import { ConceptDiagram } from "./diagrams";
-import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
+import { PAGE_TITLES, eagerLazy, type PageKey } from "./home-blocks";
 export { PAGE_TITLES, type PageKey };
 import { SIX_PRODUCTS_SPEC, PRODUCT_SLUG_ORDER } from "./products-data";
 import { DirectPageView, DIRECT_PAGE_KEYS, PageShell, PendingBadge } from "./direct-pages";
@@ -1417,7 +1417,7 @@ export function PageView({
       return shell(
         "Strategy & Engineering Blueprint",
         "High-level blueprint overview and downloads — planning scope, honestly labelled.",
-        <Suspense fallback={<PageSkeleton label="Strategy Blueprint" />}>
+        <Suspense fallback={<div className="min-h-[240px] rounded-3xl border border-white/10 bg-[#0d121a]/60 p-6 sm:p-8" aria-busy="true" />}>
           <StrategyPage onPage={onPage} />
         </Suspense>,
         <SectionReference
@@ -1434,7 +1434,7 @@ export function PageView({
       return shell(
         "Brain Blueprint",
         "AIX-650 local AI brain research specifications — proposed architecture, honestly labelled.",
-        <Suspense fallback={<PageSkeleton label="Brain Blueprint" />}>
+        <Suspense fallback={<div className="min-h-[240px] rounded-3xl border border-white/10 bg-[#0d121a]/60 p-6 sm:p-8" aria-busy="true" />}>
           <BrainPage />
         </Suspense>,
       );
@@ -1464,7 +1464,7 @@ export function PageView({
       return shell(
         "All 20 Services",
         "AI automation, custom software, business ERPs, SEO, marketing, and graphic design — filter by category or open any card to see what's included.",
-        <Suspense fallback={<PageSkeleton label="Services Catalog" />}>
+        <Suspense fallback={<div className="min-h-[240px] rounded-3xl border border-white/10 bg-[#0d121a]/60 p-6 sm:p-8" aria-busy="true" />}>
           <ServicesSection onContact={() => onPage("contact")} />
         </Suspense>,
         <SectionReference

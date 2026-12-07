@@ -232,18 +232,88 @@ export const QuantumMath = {
     const conjAlpha = Complex.conj(alpha);
     const alphaStarBeta = Complex.mul(conjAlpha, beta);
 
-    const x = 2 * alphaStarBeta.re;
-    const y = 2 * alphaStarBeta.im;
-    const z = Complex.absSq(alpha) - Complex.absSq(beta);
+    const rawX = 2 * alphaStarBeta.re;
+    const rawY = 2 * alphaStarBeta.im;
+    const rawZ = Complex.absSq(alpha) - Complex.absSq(beta);
 
-    // Continuous spherical coordinates
-    // Clamp z between -1 and 1 to prevent NaN from precision drift
+    // At the |0⟩ / |1⟩ poles, azimuthal phase φ is degenerate — snap cleanly to avoid FP noise.
+    if (Math.abs(rawX) < 1e-9 && Math.abs(rawY) < 1e-9) {
+      const poleZ = rawZ >= 0 ? 1 : -1;
+      return {
+        theta: poleZ > 0 ? 0 : Math.PI,
+        phi: 0,
+        x: 0,
+        y: 0,
+        z: poleZ,
+      };
+    }
+
+    const x = Math.abs(rawX) < 1e-12 ? 0 : rawX;
+    const y = Math.abs(rawY) < 1e-12 ? 0 : rawY;
+    const z = Math.abs(rawZ) < 1e-12 ? 0 : rawZ;
+
+    // Continuous spherical coordinates clamped against floating-point overshoot
     const clampedZ = Math.max(-1, Math.min(1, z));
     const theta = Math.acos(clampedZ);
     let phi = Math.atan2(y, x);
     if (phi < 0) phi += 2 * Math.PI;
+    if (Math.abs(phi) < 1e-9 || Math.abs(phi - 2 * Math.PI) < 1e-9) {
+      phi = 0;
+    }
 
     return { theta, phi, x, y, z };
+  },
+
+  /**
+   * Applies a single-qubit unitary gate matrix directly onto a 1-qubit statevector [α, β].
+   */
+  applySingleQubitGate: (stateVector, gateName, theta = Math.PI / 2) => {
+    const base =
+      Array.isArray(stateVector) && stateVector.length === 2
+        ? stateVector
+        : QuantumMath.createZeroState(1);
+
+    const generators = {
+      H: QuantumMath.Hadamard,
+      X: QuantumMath.PauliX,
+      Y: QuantumMath.PauliY,
+      Z: QuantumMath.PauliZ,
+      S: QuantumMath.PhaseS,
+      T: QuantumMath.PhaseT,
+      Rx: () => QuantumMath.RotationX(theta),
+      Ry: () => QuantumMath.RotationY(theta),
+      Rz: () => QuantumMath.RotationZ(theta),
+      I: QuantumMath.Identity,
+    };
+
+    const makeGate = generators[gateName] || generators.I;
+    const next = QuantumMath.matrixVectorMul(makeGate(), base);
+    const normSq = Complex.absSq(next[0]) + Complex.absSq(next[1]);
+    if (normSq > 0 && Math.abs(normSq - 1) > 1e-12) {
+      const invNorm = 1 / Math.sqrt(normSq);
+      return [
+        Complex.create(next[0].re * invNorm, next[0].im * invNorm),
+        Complex.create(next[1].re * invNorm, next[1].im * invNorm),
+      ];
+    }
+    return next;
+  },
+
+  /**
+   * Derives canonical Dirac notation label strictly from Bloch coordinates of the current statevector.
+   */
+  getBlochStateLabel: (bloch) => {
+    if (!bloch) return "|0⟩";
+    const eps = 1e-4;
+    if (bloch.z > 1 - eps) return "|0⟩";
+    if (bloch.z < -1 + eps) return "|1⟩";
+    if (bloch.x > 1 - eps) return "|+⟩";
+    if (bloch.x < -1 + eps) return "|−⟩";
+    if (bloch.y > 1 - eps) return "|+i⟩";
+    if (bloch.y < -1 + eps) return "|−i⟩";
+    const thetaDeg = ((bloch.theta * 180) / Math.PI).toFixed(1);
+    const phiDeg = ((bloch.phi * 180) / Math.PI).toFixed(1);
+    return `|ψ⟩ (${thetaDeg}°, ${phiDeg}°)`;
   },
 
   /**

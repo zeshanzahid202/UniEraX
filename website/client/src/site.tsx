@@ -793,7 +793,14 @@ function ProductPage({
       </div>
 
       {spec ? (
-        <Suspense fallback={<PageSkeleton label={product.name} />}>
+        <Suspense
+          fallback={
+            <div
+              className="mt-14 min-h-[180px] rounded-3xl border border-white/10 bg-[#0d121a]/60 p-6 sm:p-8"
+              aria-hidden="true"
+            />
+          }
+        >
           <ProductDetailSections
             slug={product.slug}
             allProducts={products}
