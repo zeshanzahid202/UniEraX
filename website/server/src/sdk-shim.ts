@@ -20,6 +20,7 @@ export interface Ctx {
     complete(prompt: string, opts?: { schema?: z.ZodTypeAny; timeout_secs?: number }): Promise<string>;
   };
   invalidateQueries(): void;
+  isAdminAuthenticated?: boolean;
 }
 
 export interface ActionDefinition<

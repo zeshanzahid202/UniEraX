@@ -6,6 +6,7 @@
 // stats, and a one-time idempotent catalog seed.
 
 import { defineAction, z, type ActionsModule, type Ctx } from "./sdk-shim";
+import { requireAdminSession } from "./admin-auth";
 import { asc, desc, eq } from "drizzle-orm";
 import * as schema from "./schema";
 import { sendFounderEmail } from "./mailer";
@@ -2873,6 +2874,7 @@ export const Actions = {
     request: z.object({}),
     response: z.object({ fields: z.array(fieldShape) }),
     async handler(ctx) {
+      requireAdminSession(ctx);
       const db = ctx.db<typeof schema>();
       const rows = await db
         .select()
@@ -2965,6 +2967,7 @@ export const Actions = {
       collaborators_total: z.number(),
     }),
     async handler(ctx) {
+      requireAdminSession(ctx);
       const db = ctx.db<typeof schema>();
       const products = await db.select().from(schema.products);
       const wl = await db.select().from(schema.waitlist);
@@ -3129,6 +3132,7 @@ export const Actions = {
       ),
     }),
     async handler(ctx, args) {
+      requireAdminSession(ctx);
       const db = ctx.db<typeof schema>();
       const rows = await db
         .select()
@@ -3202,6 +3206,7 @@ export const Actions = {
       ),
     }),
     async handler(ctx, args) {
+      requireAdminSession(ctx);
       const db = ctx.db<typeof schema>();
       const rows = await db
         .select()
@@ -3842,6 +3847,7 @@ export const Actions = {
       ),
     }),
     async handler(ctx) {
+      requireAdminSession(ctx);
       const db = ctx.db<typeof schema>();
       const rows = await db
         .select()
@@ -4017,6 +4023,7 @@ export const Actions = {
       ),
     }),
     async handler(ctx, args) {
+      requireAdminSession(ctx);
       const db = ctx.db<typeof schema>();
       const rows = await db
         .select()

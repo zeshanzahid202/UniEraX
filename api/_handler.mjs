@@ -8242,6 +8242,9 @@ function defineAction(def) {
   return def;
 }
 
+// src/admin-auth.ts
+import { createHmac, randomBytes, timingSafeEqual } from "crypto";
+
 // src/schema.ts
 var products = sqliteTable("products", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -8486,6 +8489,152 @@ var settings = sqliteTable("settings", {
   pendingPasscodeEffectiveAt: integer("pending_passcode_effective_at").notNull().default(0),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
+
+// src/admin-auth.ts
+var ADMIN_SESSION_COOKIE = "unierax_admin_session";
+var ADMIN_SESSION_TTL_SECS = 12 * 60 * 60;
+var ADMIN_AUTH_REQUIRED_ACTIONS = new Set([
+  "adminListResearchFields",
+  "adminListCollaborators",
+  "adminListResearchSubmissions",
+  "adminListInquiries",
+  "adminListWaitlist",
+  "getAdminStats"
+]);
+var SESSION_ISSUING_ACTIONS = new Set([
+  "verifyFounderPasscode",
+  "setFounderPasscode"
+]);
+
+class AdminUnauthorizedError extends Error {
+  status = 401;
+  constructor(message = "Admin session required") {
+    super(message);
+    this.name = "AdminUnauthorizedError";
+  }
+}
+function requireAdminSession(ctx) {
+  if (!ctx.isAdminAuthenticated) {
+    throw new AdminUnauthorizedError;
+  }
+}
+function deriveSigningKey(passcodeHash) {
+  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim() || "unierax-local-session-salt";
+  return createHmac("sha256", "unierax-admin-session-v1").update(`${passcodeHash}:${envSecret}`).digest();
+}
+function extractCookie(cookieHeader, name) {
+  if (!cookieHeader)
+    return "";
+  for (const part of cookieHeader.split(";")) {
+    const trimmed = part.trim();
+    const eqIdx = trimmed.indexOf("=");
+    if (eqIdx <= 0)
+      continue;
+    if (trimmed.slice(0, eqIdx).trim() === name) {
+      return trimmed.slice(eqIdx + 1).trim();
+    }
+  }
+  return "";
+}
+async function getActiveFounderPasscodeHash(ctx) {
+  const db = ctx.db();
+  const rows = await db.select().from(settings).limit(1);
+  const row = rows[0];
+  if (!row)
+    return "";
+  if (row.pendingPasscodeHash !== "" && row.pendingPasscodeEffectiveAt > 0 && row.pendingPasscodeEffectiveAt <= Date.now()) {
+    await db.update(settings).set({
+      founderPasscodeHash: row.pendingPasscodeHash,
+      pendingPasscodeHash: "",
+      pendingPasscodeEffectiveAt: 0,
+      updatedAt: new Date
+    }).where(eq(settings.id, row.id));
+    return row.pendingPasscodeHash;
+  }
+  return row.founderPasscodeHash ?? "";
+}
+function signSessionToken(passcodeHash, nowMs = Date.now()) {
+  const expMs = nowMs + ADMIN_SESSION_TTL_SECS * 1000;
+  const nonce = randomBytes(12).toString("hex");
+  const payload = `${nowMs}.${expMs}.${nonce}`;
+  const sig = createHmac("sha256", deriveSigningKey(passcodeHash)).update(payload).digest("base64url");
+  return `${payload}.${sig}`;
+}
+function verifySessionToken(token, passcodeHash) {
+  if (!token || !passcodeHash)
+    return false;
+  const parts = token.split(".");
+  if (parts.length !== 4)
+    return false;
+  const [issuedStr, expStr, nonceStr, sigStr] = parts;
+  if (!issuedStr || !expStr || !nonceStr || !sigStr)
+    return false;
+  const issuedMs = Number(issuedStr);
+  const expMs = Number(expStr);
+  const now = Date.now();
+  if (!Number.isFinite(issuedMs) || !Number.isFinite(expMs))
+    return false;
+  if (expMs <= now || issuedMs > now + 60000)
+    return false;
+  const expectedSig = createHmac("sha256", deriveSigningKey(passcodeHash)).update(`${issuedStr}.${expStr}.${nonceStr}`).digest();
+  let providedSig;
+  try {
+    providedSig = Buffer.from(sigStr, "base64url");
+  } catch {
+    return false;
+  }
+  return providedSig.length === expectedSig.length && timingSafeEqual(providedSig, expectedSig);
+}
+function buildSessionCookieHeader(passcodeHash, isHttps) {
+  const token = signSessionToken(passcodeHash);
+  const attrs = [
+    `${ADMIN_SESSION_COOKIE}=${token}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${ADMIN_SESSION_TTL_SECS}`
+  ];
+  if (isHttps)
+    attrs.push("Secure");
+  return attrs.join("; ");
+}
+async function dispatchRpcAction(opts) {
+  const { actions, createCtx, actionName, rawArgs, cookieHeader, isHttps } = opts;
+  if (!actionName || !Object.prototype.hasOwnProperty.call(actions, actionName)) {
+    return { status: 404, body: { error: `Unknown action: ${actionName}` } };
+  }
+  try {
+    const token = extractCookie(cookieHeader, ADMIN_SESSION_COOKIE);
+    const probeCtx = createCtx(false);
+    const needsAuth = ADMIN_AUTH_REQUIRED_ACTIONS.has(actionName);
+    let isAuthenticated = false;
+    if (token || needsAuth) {
+      const storedHash = await getActiveFounderPasscodeHash(probeCtx);
+      isAuthenticated = verifySessionToken(token, storedHash);
+    }
+    if (needsAuth && !isAuthenticated) {
+      return { status: 401, empty: true };
+    }
+    const def = actions[actionName];
+    const parsedArgs = def.request.parse(rawArgs ?? {});
+    const ctx = createCtx(isAuthenticated);
+    const result = await def.handler(ctx, parsedArgs);
+    let setCookie;
+    if (SESSION_ISSUING_ACTIONS.has(actionName) && result && typeof result === "object" && result.ok === true) {
+      const storedHash = await getActiveFounderPasscodeHash(ctx);
+      if (storedHash) {
+        setCookie = buildSessionCookieHeader(storedHash, isHttps);
+      }
+    }
+    return { status: 200, body: result, setCookie };
+  } catch (err) {
+    if (err instanceof AdminUnauthorizedError) {
+      return { status: 401, empty: true };
+    }
+    const message = err instanceof Error ? err.message : "Request failed.";
+    return { status: 400, body: { error: message } };
+  }
+}
 
 // src/mailer.ts
 import * as net from "net";
@@ -12536,6 +12685,7 @@ ${args.notes}` : null,
     request: object({}),
     response: object({ fields: array(fieldShape) }),
     async handler(ctx) {
+      requireAdminSession(ctx);
       const db = ctx.db();
       const rows = await db.select().from(researchFields).orderBy(asc(researchFields.sortOrder), asc(researchFields.name));
       return { fields: rows.map(toField) };
@@ -12612,6 +12762,7 @@ ${args.notes}` : null,
       collaborators_total: number2()
     }),
     async handler(ctx) {
+      requireAdminSession(ctx);
       const db = ctx.db();
       const products2 = await db.select().from(products);
       const wl = await db.select().from(waitlist);
@@ -12740,6 +12891,7 @@ ${args.notes}` : null,
       }))
     }),
     async handler(ctx, args) {
+      requireAdminSession(ctx);
       const db = ctx.db();
       const rows = await db.select().from(waitlist).orderBy(desc(waitlist.id)).limit(args.limit);
       return {
@@ -12797,6 +12949,7 @@ ${args.notes}` : null,
       }))
     }),
     async handler(ctx, args) {
+      requireAdminSession(ctx);
       const db = ctx.db();
       const rows = await db.select().from(inquiries).orderBy(desc(inquiries.id)).limit(args.limit);
       return {
@@ -13296,6 +13449,7 @@ ${args.notes}` : null,
       }))
     }),
     async handler(ctx) {
+      requireAdminSession(ctx);
       const db = ctx.db();
       const rows = await db.select().from(researchCollaborators).orderBy(asc(researchCollaborators.sortOrder), asc(researchCollaborators.name));
       return {
@@ -13442,6 +13596,7 @@ ${args.notes}` : null,
       }))
     }),
     async handler(ctx, args) {
+      requireAdminSession(ctx);
       const db = ctx.db();
       const rows = await db.select().from(researchSubmissions).orderBy(desc(researchSubmissions.id)).limit(args.limit);
       const submissions = await Promise.all(rows.map(async (r) => ({
@@ -13520,7 +13675,7 @@ function getDb() {
   sqlite.exec("PRAGMA foreign_keys = ON;");
   return drizzle(sqlite, { schema: exports_schema });
 }
-function createCtx() {
+function createCtx(isAdminAuthenticated) {
   const db = getDb();
   return {
     db() {
@@ -13540,25 +13695,31 @@ function createCtx() {
         throw new Error("Local inference engine is not connected on public cloud hosting.");
       }
     },
-    invalidateQueries() {}
+    invalidateQueries() {},
+    isAdminAuthenticated
   };
 }
 async function handleVercelAction(request) {
-  try {
-    const body = await request.json().catch(() => ({}));
-    const actionName = typeof body?.action === "string" ? body.action : "";
-    if (!actionName || !Object.prototype.hasOwnProperty.call(Actions, actionName)) {
-      return Response.json({ error: `Unknown action: ${actionName}` }, { status: 404 });
-    }
-    const def = Actions[actionName];
-    const parsedArgs = def.request.parse(body?.args ?? {});
-    const ctx = createCtx();
-    const result = await def.handler(ctx, parsedArgs);
-    return Response.json(result);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Request failed.";
-    return Response.json({ error: message }, { status: 400 });
+  const body = await request.json().catch(() => ({}));
+  const actionName = typeof body?.action === "string" ? body.action : "";
+  const url = new URL(request.url);
+  const isHttps = url.protocol === "https:" || request.headers.get("x-forwarded-proto") === "https";
+  const out = await dispatchRpcAction({
+    actions: Actions,
+    createCtx,
+    actionName,
+    rawArgs: body?.args,
+    cookieHeader: request.headers.get("cookie") ?? undefined,
+    isHttps
+  });
+  const headers = new Headers;
+  if (out.setCookie) {
+    headers.set("Set-Cookie", out.setCookie);
   }
+  if (out.empty) {
+    return new Response(null, { status: out.status, headers });
+  }
+  return Response.json(out.body, { status: out.status, headers });
 }
 export {
   handleVercelAction

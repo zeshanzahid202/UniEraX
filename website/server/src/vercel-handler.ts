@@ -4,6 +4,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { Actions } from "./actions";
+import { dispatchRpcAction } from "./admin-auth";
 import type { Ctx } from "./sdk-shim";
 import * as schema from "./schema";
 
@@ -28,7 +29,7 @@ function getDb() {
   return drizzle(sqlite, { schema });
 }
 
-function createCtx(): Ctx {
+function createCtx(isAdminAuthenticated: boolean): Ctx {
   const db = getDb();
   return {
     db<TSchema extends Record<string, unknown>>() {
@@ -49,26 +50,32 @@ function createCtx(): Ctx {
       },
     },
     invalidateQueries() {},
+    isAdminAuthenticated,
   };
 }
 
 export async function handleVercelAction(request: Request): Promise<Response> {
-  try {
-    const body = (await request.json().catch(() => ({}))) as {
-      action?: unknown;
-      args?: unknown;
-    };
-    const actionName = typeof body?.action === "string" ? body.action : "";
-    if (!actionName || !Object.prototype.hasOwnProperty.call(Actions, actionName)) {
-      return Response.json({ error: `Unknown action: ${actionName}` }, { status: 404 });
-    }
-    const def = Actions[actionName as keyof typeof Actions];
-    const parsedArgs = def.request.parse(body?.args ?? {});
-    const ctx = createCtx();
-    const result = await def.handler(ctx, parsedArgs as never);
-    return Response.json(result);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Request failed.";
-    return Response.json({ error: message }, { status: 400 });
+  const body = (await request.json().catch(() => ({}))) as {
+    action?: unknown;
+    args?: unknown;
+  };
+  const actionName = typeof body?.action === "string" ? body.action : "";
+  const url = new URL(request.url);
+  const isHttps = url.protocol === "https:" || request.headers.get("x-forwarded-proto") === "https";
+  const out = await dispatchRpcAction({
+    actions: Actions,
+    createCtx,
+    actionName,
+    rawArgs: body?.args,
+    cookieHeader: request.headers.get("cookie") ?? undefined,
+    isHttps,
+  });
+  const headers = new Headers();
+  if (out.setCookie) {
+    headers.set("Set-Cookie", out.setCookie);
   }
+  if (out.empty) {
+    return new Response(null, { status: out.status, headers });
+  }
+  return Response.json(out.body, { status: out.status, headers });
 }

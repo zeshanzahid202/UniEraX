@@ -785,7 +785,7 @@ function DevelopersPage() {
 
       {/* Proposed API shape + current honest registry surface */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl border border-[rgba(212,175,55,0.28)] bg-[#0B0F16] p-6 sm:p-8">
+        <div className="min-w-0 rounded-3xl border border-[rgba(212,175,55,0.28)] bg-[#0B0F16] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
               Proposed Contract Shape · Draft Schema Only
@@ -804,17 +804,17 @@ function DevelopersPage() {
           </pre>
         </div>
 
-        <div className="glass rounded-3xl p-6 sm:p-8">
+        <div className="glass min-w-0 rounded-3xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold tracking-[0.18em] text-[#00d9ff] uppercase">
+            <h2 className="font-display text-lg font-bold text-white">
               Current Local Server Surface
-            </p>
+            </h2>
             <Evidence kind="implemented" />
           </div>
-          <h2 className="font-display mt-3 text-lg font-bold text-white">
+          <p className="mt-2 font-mono text-xs font-bold tracking-[0.14em] text-[#00d9ff] uppercase">
             What actually runs in this repository today
-          </h2>
-          <p className="body-copy mt-2">
+          </p>
+          <p className="body-copy mt-2.5">
             Only internal RPC website actions run here (<code className="font-mono text-[#7eeeff]">listProducts</code>, <code className="font-mono text-[#7eeeff]">listServices</code>, <code className="font-mono text-[#7eeeff]">joinWaitlist</code>, <code className="font-mono text-[#7eeeff]">submitInquiry</code>). External developer access and product APIs remain unreleased until pilot gates clear.
           </p>
         </div>
@@ -846,7 +846,7 @@ function DevelopersPage() {
               body: "Writes are recorded in the Audit & Events family — who did what, in which tenant, and when. Integrations can read their own audit trail; nobody can edit it.",
             },
             {
-              name: "Own stack, no rented core",
+              name: "Own stack — no rented core",
               body: "The platform runs on UniEraX's own APIs and local engines — the same approach used across the agent architecture. Developer access will not depend on external third-party AI wrappers.",
             },
             {
@@ -1047,6 +1047,8 @@ function DownloadsPage() {
   /* PRIVACY: private Q-Safe research data is never downloadable or fetched publicly. */
   const rawDocs: Array<{
     title: string;
+    tagline?: string;
+    fileBase?: string;
     body: string;
     group: string;
     accent: string;
@@ -1054,7 +1056,9 @@ function DownloadsPage() {
     content: string;
   }> = [
     {
-      title: "UniEraX Ecosystem Concept Overview (Pre-Launch Proposal)",
+      title: "UNIERAX ARCHITECTURE SPEC",
+      tagline: "(Pre-Launch Proposal)",
+      fileBase: "UniEraX-Ecosystem-Concept-Overview-Pre-Launch-Proposal-",
       body: "High-level pre-launch conceptual summary across all six platforms and founder-led Q-Safe research.",
       group: "Ecosystem Overview",
       accent: "#D4AF37",
@@ -1164,6 +1168,7 @@ function DownloadsPage() {
               }
               title={d.title}
               titleAs="h2"
+              tagline={d.tagline}
               description={d.body}
               extra={
                 <dl className="grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-[#0b0f16]/90 p-3 font-mono text-xs">
@@ -1184,7 +1189,7 @@ function DownloadsPage() {
               actions={
                 <button
                   type="button"
-                  onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.content)}
+                  onClick={() => downloadTextFile(`${d.fileBase ?? d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.content)}
                   className="btn-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm"
                   aria-label={`Download ${d.title} as Markdown proposal (${d.sizeLabel})`}
                 >

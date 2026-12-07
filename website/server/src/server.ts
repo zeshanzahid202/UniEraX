@@ -11,6 +11,7 @@ import express from "express";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { Actions } from "./actions";
+import { dispatchRpcAction } from "./admin-auth";
 import type { Ctx } from "./sdk-shim";
 import * as schema from "./schema";
 
@@ -40,34 +41,37 @@ function safeUploadPath(key: string): string {
   return resolved;
 }
 
-const ctx: Ctx = {
-  db<TSchema extends Record<string, unknown>>() {
-    return db as unknown as ReturnType<Ctx["db"]> & ReturnType<typeof drizzle<TSchema>>;
-  },
-  blobs: {
-    async put(key: string, data: Uint8Array) {
-      const target = safeUploadPath(key);
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.writeFileSync(target, data);
+function createCtx(isAdminAuthenticated: boolean): Ctx {
+  return {
+    db<TSchema extends Record<string, unknown>>() {
+      return db as unknown as ReturnType<Ctx["db"]> & ReturnType<typeof drizzle<TSchema>>;
     },
-    async getUrl(key: string) {
-      const clean = key.replace(/\\/g, "/").replace(/^\/+/, "");
-      return `/uploads/${clean}`;
+    blobs: {
+      async put(key: string, data: Uint8Array) {
+        const target = safeUploadPath(key);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, data);
+      },
+      async getUrl(key: string) {
+        const clean = key.replace(/\\/g, "/").replace(/^\/+/, "");
+        return `/uploads/${clean}`;
+      },
+      async delete(key: string) {
+        const target = safeUploadPath(key);
+        if (fs.existsSync(target)) fs.unlinkSync(target);
+      },
     },
-    async delete(key: string) {
-      const target = safeUploadPath(key);
-      if (fs.existsSync(target)) fs.unlinkSync(target);
+    inference: {
+      async complete() {
+        throw new Error("Local inference engine is not connected in independent mode.");
+      },
     },
-  },
-  inference: {
-    async complete() {
-      throw new Error("Local inference engine is not connected in independent mode.");
+    invalidateQueries() {
+      // Client-side React Query invalidates on mutation success.
     },
-  },
-  invalidateQueries() {
-    // Client-side React Query invalidates on mutation success.
-  },
-};
+    isAdminAuthenticated,
+  };
+}
 
 const app = express();
 app.disable("x-powered-by");
@@ -85,21 +89,25 @@ app.get("/api/health", (_req, res) => {
 app.use("/uploads", express.static(UPLOADS_DIR));
 
 app.post("/actions", async (req, res) => {
-  try {
-    const body = req.body as { action?: unknown; args?: unknown } | undefined;
-    const actionName = typeof body?.action === "string" ? body.action : "";
-    if (!actionName || !Object.prototype.hasOwnProperty.call(Actions, actionName)) {
-      res.status(404).json({ error: `Unknown action: ${actionName}` });
-      return;
-    }
-    const def = Actions[actionName as keyof typeof Actions];
-    const parsedArgs = def.request.parse(body?.args ?? {});
-    const result = await def.handler(ctx, parsedArgs as never);
-    res.json(result);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Request failed.";
-    res.status(400).json({ error: message });
+  const body = req.body as { action?: unknown; args?: unknown } | undefined;
+  const actionName = typeof body?.action === "string" ? body.action : "";
+  const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
+  const out = await dispatchRpcAction({
+    actions: Actions,
+    createCtx,
+    actionName,
+    rawArgs: body?.args,
+    cookieHeader: req.headers.cookie,
+    isHttps,
+  });
+  if (out.setCookie) {
+    res.setHeader("Set-Cookie", out.setCookie);
   }
+  if (out.empty) {
+    res.status(out.status).end();
+    return;
+  }
+  res.status(out.status).json(out.body);
 });
 
 if (fs.existsSync(CLIENT_DIST)) {
