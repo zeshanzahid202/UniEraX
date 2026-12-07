@@ -194,10 +194,10 @@ export function StatusStrip() {
             Build status reflects local development progress and has not been independently audited.
           </p>
 
-          <ol className="mt-6 divide-y border-y" style={{ borderColor: "rgba(16,21,29,0.12)" }}>
+          <ol className="hl-tbl hl-rows mt-6">
             {MILESTONE_TIMELINE.map((m) => (
               <li key={m.date} className="hl-ms">
-                <span className="hl-m font-mono text-xs">{m.date}</span>
+                <span className="hl-m font-mono">{m.date}</span>
                 <div>
                   <span className="hl-tag font-mono">{`[${m.tag}]`}</span>
                 </div>
@@ -209,12 +209,12 @@ export function StatusStrip() {
             ))}
           </ol>
 
-          <p className="hl-m mt-4 text-sm">
+          <p className="hl-m mt-4">
             Status reflects local founder development only — external QA and audits are still ahead.
           </p>
         </div>
 
-        <div className="my-8 border-t sm:my-10" style={{ borderColor: "rgba(16,21,29,0.14)" }} />
+        <div className="hl-sep my-9" />
 
         {/* Bottom Half: Quality Gates A–G */}
         <div>
@@ -223,7 +223,7 @@ export function StatusStrip() {
             <span>6 PLATFORMS</span>
           </div>
           <h3 className="hl-s mt-2.5">Q4 2026 — Every gate has a job</h3>
-          <p className="hl-b mt-2.5 flex flex-wrap items-center gap-2 text-sm">
+          <p className="hl-b mt-2.5 flex flex-wrap items-center gap-2">
             <span className="hl-tag font-mono">[GATE B ACTIVE]</span>
             <span>· In local development, unaudited</span>
           </p>
@@ -231,8 +231,8 @@ export function StatusStrip() {
             Where each platform stands today — Phase 1 builds advance sequentially along the A–G editorial timeline; Phase 2 ideas wait on flagship validation.
           </p>
 
-          <div className="mt-6 border-y" style={{ borderColor: "rgba(16,21,29,0.14)" }}>
-            <div className="hl-g hl-k border-b py-3 font-mono" style={{ borderColor: "rgba(16,21,29,0.12)" }}>
+          <div className="hl-tbl mt-6">
+            <div className="hl-g hl-k hl-hd py-3 font-mono">
               <span>PLATFORM</span>
               {GATE_LETTERS.map((letter) => (
                 <span key={letter} className="text-center">
@@ -241,16 +241,16 @@ export function StatusStrip() {
               ))}
             </div>
 
-            <ol className="divide-y" style={{ borderColor: "rgba(16,21,29,0.12)" }}>
+            <ol className="hl-rows">
               {PRODUCT_GATE_PROGRESS.map((item) => (
                 <li
                   key={item.name}
-                  className="hl-g py-4"
+                  className="hl-g py-5"
                   aria-label={`${item.name} (${item.phase}): ${item.stage}`}
                 >
                   <div className="min-w-0 pr-2">
                     <h4 className="hl-i">{item.name}</h4>
-                    <p className="hl-m mt-1 font-mono text-xs">
+                    <p className="hl-m mt-1 font-mono">
                       {`${item.phase} · ${item.stage}`}
                     </p>
                     <p className="hl-d mt-1">{item.footnote}</p>
@@ -275,14 +275,14 @@ export function StatusStrip() {
             </ol>
           </div>
 
-          <div className="hl-m mt-4 flex flex-wrap items-baseline justify-between gap-2 text-xs">
+          <div className="hl-m mt-4 flex flex-wrap items-baseline justify-between gap-2">
             <span>Reported local check counts are not independent production audits.</span>
             <span>Dates are targets, not commitments.</span>
           </div>
         </div>
 
         {/* Clerk-style bottom "What's next" strip */}
-        <div className="hl-b mt-8 border-t pt-5 text-sm leading-relaxed" style={{ borderColor: "rgba(16,21,29,0.14)" }}>
+        <div className="hl-m hl-sep mt-8 pt-6">
           <span className="font-mono" style={{ color: "#111110" }}>What&apos;s next:</span>{" "}
           Gate C (Security) — passcode gating, validation, and role isolation proven by negative tests; next milestone: 2027 (Target) Q-Safe initial public research target.
         </div>

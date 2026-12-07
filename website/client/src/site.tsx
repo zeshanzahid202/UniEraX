@@ -836,6 +836,7 @@ const CORE_SERVICE_HIGHLIGHTS: Array<{
   tagline: string;
   body: string;
   img?: string;
+  imgAlt?: string;
   diagram?: DiagramKind;
 }> = [
   {
@@ -844,6 +845,7 @@ const CORE_SERVICE_HIGHLIGHTS: Array<{
     tagline: "Workflows that do the repetitive work for you",
     body: "Custom workflows, support assistants trained on your docs (RAG), and inbox/data automation built with human oversight.",
     img: SERVICE_IMAGES["ai-automation"],
+    imgAlt: "Articulated KUKA industrial robotics arms representing automated engineering workflows",
   },
   {
     title: "Web, SaaS & Mobile Apps",
@@ -851,6 +853,7 @@ const CORE_SERVICE_HIGHLIGHTS: Array<{
     tagline: "Fast, premium websites & web apps in React / Next.js",
     body: "Fast React / Next.js websites, custom admin dashboards, e-commerce stores, REST APIs, and cross-platform apps.",
     img: SERVICE_IMAGES["web-development"],
+    imgAlt: "Software engineer writing web application code on a laptop display",
   },
   {
     title: "ERP & Business Systems",
@@ -1057,7 +1060,7 @@ export function SiteView({
                 key={srv.title}
                 surface="dark"
                 image={srv.img}
-                imageAlt={`${srv.title} visual`}
+                imageAlt={srv.imgAlt ?? `${srv.title} visual`}
                 visual={srv.diagram ? <ConceptDiagram kind={srv.diagram} compact hideCaption /> : undefined}
                 revealDelay={(idx % 2) * 80}
                 eyebrow={srv.tag}

@@ -1,4 +1,4 @@
-import { Suspense, type MouseEvent, type ReactNode } from "react";
+import { Suspense, lazy, type MouseEvent, type ReactNode } from "react";
 import {
   Evidence,
   FOUNDER,
@@ -23,6 +23,7 @@ const qsafeHubLazy = eagerLazy(async () => {
   return { default: m.QSafeLabsHub };
 });
 export const QSafeLabsHub = qsafeHubLazy.Component;
+const ImageCredits = lazy(() => import("./image-credits"));
 export const preloadQSafeLabsHub = qsafeHubLazy.preload;
 
 function spaClick(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
@@ -547,6 +548,10 @@ export function DirectPageView({
                 </div>
               </div>
             </div>
+
+            <Suspense fallback={null}>
+              <ImageCredits />
+            </Suspense>
           </div>
         </PageShell>
       );

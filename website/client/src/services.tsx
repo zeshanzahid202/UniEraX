@@ -127,6 +127,27 @@ export const SERVICES_FALLBACK: FallbackService[] = [
   { slug: "consulting", title: "Tech Consulting & Product Strategy", category: "Business Systems", tagline: "A clear plan before you spend on building", description: "Before building anything: problem, market, audience, cost, skills, time, feasibility, competition and risks — assessed against your real resources, with a written roadmap. The same decision framework UniEraX uses for its own products.", includes: ["Idea & feasibility assessment", "Tech stack recommendation", "Roadmap & cost planning", "Open-source & tool evaluation"], image_key: "marketplace", sort_order: 20 },
 ];
 
+const SERVICE_PHOTO_ALTS: Record<string, string> = {
+  "ai-automation": "Articulated KUKA industrial robotics arms representing automated engineering workflows",
+  "ai-chatbots": "Person typing across dual laptops at a clean workstation",
+  "web-development": "Software engineer writing web application code on a laptop display",
+  "custom-software": "Dark software workstation displaying application source code on a laptop",
+  "mobile-apps": "Smartphone held in hand displaying a clean mobile app grid",
+  ecommerce: "Person entering a payment card on a laptop for online store checkout",
+  wordpress: "Desktop coding monitor workspace with warm desk lighting",
+  "api-cloud": "Structured patch and fiber cabling inside a dark network server rack",
+  "digital-marketing": "Marketing strategy plan notebook beside a laptop and desk accessories",
+  "content-writing": "Close-up of mechanical keyboard switches and keycaps on a clean desk",
+  "graphic-design": "Graphic designer illustrating on a digital tablet with a stylus",
+  "ui-ux-design": "Hand-drawn interface wireframe sketches and notes beside a laptop",
+  "brand-identity": "Physical metal and wood letterpress typography blocks in a print tray",
+  "video-content": "Arriflex 16mm cinema camera rig mounted on a production tripod",
+  cybersecurity: "Managed rackmount Ethernet switches and patch panels in a network cabinet",
+  "data-analytics": "Laptop computer displaying analytics charts, cohort data, and reports",
+  maintenance: "Black rackmount server enclosure hardware for infrastructure care and uptime",
+  consulting: "Hands writing product strategy notes in a notebook beside a laptop",
+};
+
 const CATEGORY_ACCENTS: Record<string, string> = {
   "AI & Automation": "#00D9FF",
   "Web & Software": "#3B82F6",
@@ -159,7 +180,7 @@ function ServiceCard({
       surface="dark"
       accentColor={accent}
       image={img}
-      imageAlt={`${service.title} — ${service.tagline}`}
+      imageAlt={SERVICE_PHOTO_ALTS[service.slug] ?? `${service.title} — ${service.tagline}`}
       visual={diagramKind ? <ConceptDiagram kind={diagramKind} compact hideCaption /> : undefined}
       eager={index < 3}
       revealDelay={(index % 3) * 80}
