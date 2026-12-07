@@ -543,7 +543,7 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
         </div>
       </section>
 
-      {/* 10 · 7-phase roadmap (DARK band alternating between light panels) */}
+      {/* 10 · 7-phase roadmap (Unified with UniCard / glass editorial card system) */}
       <section id="bp-roadmap" className="scroll-mt-28 rounded-[28px] border border-[rgba(212,175,55,0.28)] bg-[#0E131B] p-7 sm:p-10" aria-label="Development roadmap">
         <Head kicker="02 · Delivery sequence" title="The 7-phase development roadmap">
           <p>
@@ -553,23 +553,61 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             widening scope.
           </p>
         </Head>
-        <div className="mt-7 grid gap-4 md:grid-cols-2">
-          {PHASES.map((p) => (
-            <article key={p.phase} className="rounded-2xl border border-[rgba(212,175,55,0.22)] bg-[#141A22] p-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-display text-sm font-bold text-[#e5c453]">{p.phase}</h3>
-                <Evidence kind="target" />
-              </div>
-              <p className="mt-2 text-base leading-[1.6] text-[#C9D2DD]">
-                <strong className="text-white">Scope: </strong>
-                {p.scope}
-              </p>
-              <p className="mt-1.5 text-base leading-[1.6] text-[#C9D2DD]">
-                <strong className="text-white">Exit criteria: </strong>
-                {p.exit}
-              </p>
-            </article>
-          ))}
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {PHASES.map((p, idx) => {
+            const dotColor = idx < 4 ? "#00D9FF" : "#D4AF37";
+            const parts = p.phase.split(" · ");
+            const phaseLabel = parts[0] ?? `Phase ${idx + 1}`;
+            const phaseTitle = parts.slice(1).join(" · ") || p.phase;
+            return (
+              <article
+                key={p.phase}
+                data-card-surface="dark"
+                className={`glass glow-card card-lift group flex flex-col overflow-hidden rounded-[24px] ${
+                  idx === PHASES.length - 1 ? "md:col-span-2" : ""
+                }`}
+              >
+                <div
+                  aria-hidden
+                  className="h-[3px] w-full shrink-0"
+                  style={{
+                    background: `linear-gradient(90deg, ${dotColor}, transparent 78%)`,
+                  }}
+                />
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="u-kicker flex items-center gap-2 text-[#a6b4c6]">
+                      <span
+                        aria-hidden
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: dotColor }}
+                      />
+                      {phaseLabel}
+                    </span>
+                    <Evidence kind="target" />
+                  </div>
+                  <h3 className="u-card-title card-title-hover mt-3 text-white">
+                    {p.phase}
+                    <span className="sr-only"> ({phaseTitle})</span>
+                  </h3>
+                  <div className="mt-4 grid flex-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl border border-white/10 bg-[#0b0f16]/85 p-3.5">
+                      <p className="font-mono text-[11px] font-bold tracking-wider text-[#e5c453] uppercase">
+                        Scope
+                      </p>
+                      <p className="mt-1.5 text-[15px] leading-[1.6] text-[#C9D2DD]">{p.scope}</p>
+                    </div>
+                    <div className="rounded-xl border border-white/10 bg-[#0b0f16]/85 p-3.5">
+                      <p className="font-mono text-[11px] font-bold tracking-wider text-[#00D9FF] uppercase">
+                        Exit criteria
+                      </p>
+                      <p className="mt-1.5 text-[15px] leading-[1.6] text-[#C9D2DD]">{p.exit}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -1204,8 +1242,8 @@ export function StrategyPage({ onPage }: { onPage?: (p: PageKey) => void }) {
             From the parallel research received 1 December 2026: how the
             agents&apos; brain gets built by UniEraX itself — one local model, its
             own orchestration, memory and permission code, zero external or
-            paid LLM APIs. The locked decisions, the unconfirmed hardware
-            question, the three-agent pilot, the 15-repository study list,
+            paid LLM APIs. The locked decisions, bounded local execution
+            constraints, the three-agent pilot, the 15-repository study list,
             the registry audit&apos;s 20 fixes and the 15 acceptance criteria —
             all research and proposed; nothing is built, installed or tested
             yet.

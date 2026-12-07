@@ -18,6 +18,7 @@ import {
 } from "./shared";
 import { ConceptDiagram, type DiagramKind } from "./diagrams";
 import { ContactForm } from "./contact";
+import { Tilt } from "./tilt";
 import { QSafePublicLaunch, QSafePublicSections, QSafeTeaser } from "./qsafe-public";
 import { TeamSection } from "./team";
 import { SIX_PRODUCTS_SPEC } from "./products-data";
@@ -589,36 +590,38 @@ function ProductCard({
 
   if (featured) {
     return (
-      <UniCard
-        surface="dark"
-        horizontal
-        {...media}
-        accentColor={accent?.color}
-        badge={
-          <>
-            {badgeNode}
-            <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
-              Phase 1 Flagship
-            </span>
-          </>
-        }
-        eyebrow={eyebrowNode}
-        title={product.name}
-        tagline={tagline}
-        description={product.description}
-        pills={product.features.slice(0, 4)}
-        footerLeft="Waitlist open · Pre-launch"
-        actions={
-          <a
-            href={`/products/${product.slug}`}
-            onClick={(e) => handleSpaNav(e, () => onOpen(product))}
-            className="btn-gold inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
-            aria-label={`Explore ${product.name}`}
-          >
-            {`Open ${shortTitle} →`}
-          </a>
-        }
-      />
+      <Tilt max={2} scale={1.005} className="rounded-[24px]">
+        <UniCard
+          surface="dark"
+          horizontal
+          {...media}
+          accentColor={accent?.color}
+          badge={
+            <>
+              {badgeNode}
+              <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(8,10,15,0.9)] px-3 py-1 font-mono text-xs font-bold text-[#e5c453] uppercase">
+                Phase 1 Flagship
+              </span>
+            </>
+          }
+          eyebrow={eyebrowNode}
+          title={product.name}
+          tagline={tagline}
+          description={product.description}
+          pills={product.features.slice(0, 4)}
+          footerLeft="Waitlist open · Pre-launch"
+          actions={
+            <a
+              href={`/products/${product.slug}`}
+              onClick={(e) => handleSpaNav(e, () => onOpen(product))}
+              className="btn-gold inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
+              aria-label={`Explore ${product.name}`}
+            >
+              {`Open ${shortTitle} →`}
+            </a>
+          }
+        />
+      </Tilt>
     );
   }
 
@@ -1054,7 +1057,7 @@ export function SiteView({
                 surface="dark"
                 image={srv.img}
                 imageAlt={`${srv.title} visual`}
-                visual={srv.diagram ? <ConceptDiagram kind={srv.diagram} compact /> : undefined}
+                visual={srv.diagram ? <ConceptDiagram kind={srv.diagram} compact hideCaption /> : undefined}
                 revealDelay={(idx % 2) * 80}
                 eyebrow={srv.tag}
                 title={srv.title}
@@ -1215,7 +1218,7 @@ export function SiteView({
         </div>
       </section>
 
-      <TeamSection showSunPhoto={false} />
+      <TeamSection showSunPhoto />
 
       {/* 8. Waitlist & Contact — Consolidated inside one seamlessly blended light band */}
       <section className="warm-section reveal-section pt-36 pb-32">

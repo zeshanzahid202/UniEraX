@@ -149,7 +149,11 @@ function ModulesBlock({
 
       <div className={`mt-7 grid gap-3.5 ${compact ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {spec.modules.map((m, idx) => (
-          <article key={m.name} className="arctic-subcard flex items-start gap-3.5 rounded-2xl px-4 py-4">
+          <article
+            key={m.name}
+            data-card-surface="arctic"
+            className="arctic-subcard glow-card flex items-start gap-3.5 rounded-2xl px-4 py-4"
+          >
             <span className="font-mono mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[rgba(16,21,29,0.16)] bg-[#F4F7FA] text-xs font-bold text-[#0e7490]">
               {String(idx + 1).padStart(2, "0")}
             </span>
@@ -179,9 +183,13 @@ function HighlightsBlock({ spec }: { spec: ProductSpec }) {
       </h2>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {spec.innovations.map((inv, i) => (
-          <article key={inv.name} className="rounded-2xl border border-[rgba(212,175,55,0.24)] bg-[#141A22] p-5">
+          <article
+            key={inv.name}
+            data-card-surface="dark"
+            className="glow-card rounded-2xl border border-[rgba(212,175,55,0.24)] bg-[#141A22] p-5"
+          >
             <p className="font-mono text-xs font-bold text-[#00D9FF]">0{i + 1}</p>
-            <h3 className="font-display mt-1.5 text-base font-bold text-white">{inv.name}</h3>
+            <h3 className="font-display card-title-hover mt-1.5 text-base font-bold text-white">{inv.name}</h3>
             <p className="mt-2 text-sm leading-[1.65] text-[#C9D2DD]">{inv.desc}</p>
           </article>
         ))}
@@ -257,101 +265,51 @@ export function ProductDetailSections({
     .filter((p): p is Product => Boolean(p));
 
   const renderBody = () => {
-    switch (slug) {
-      case "business-os":
-        return (
-          <>
-            <ScopePanel spec={spec} variant="warm" />
-            <HighlightsBlock spec={spec} />
-            <ModulesBlock spec={spec} onPage={onPage} />
-            <FlowBand spec={spec} onPage={onPage} />
-            <CommercialProfile spec={spec} />
-          </>
-        );
+    const phase2Diagram =
+      slug === "trade-os"
+        ? {
+            kicker: "Conceptual System Diagram · Phase 2",
+            title: "Planned document verification flow",
+            desc: "Code implementation has not started. This schematic shows how invoice, packing list, and LC cross-checks are planned to route to executive sign-off.",
+            kind: "trade-os" as const,
+            accent: "#5EEAD4",
+          }
+        : slug === "trust-shield"
+          ? {
+              kicker: "Conceptual Bilingual Flow · Phase 2",
+              title: "Planned Urdu & English risk clarity loop",
+              desc: "Development is pending Phase 1 completion. The diagram outlines the planned flow before sending money or signing contracts.",
+              kind: "trust-shield" as const,
+              accent: "#38E3AA",
+            }
+          : null;
 
-      case "creator-engine":
-        return (
-          <>
-            <ModulesBlock spec={spec} onPage={onPage} />
-            <FlowBand spec={spec} onPage={onPage} />
-            <ScopePanel spec={spec} variant="dark" />
-            <CommercialProfile spec={spec} sideSlot={<HighlightsBlock spec={spec} />} />
-          </>
-        );
-
-      case "onecity":
-        return (
-          <>
-            <FlowBand spec={spec} onPage={onPage} />
-            <ScopePanel spec={spec} variant="warm" />
-            <HighlightsBlock spec={spec} />
-            <ModulesBlock spec={spec} onPage={onPage} compact />
-            <CommercialProfile spec={spec} />
-          </>
-        );
-
-      case "aura-safe":
-        return (
-          <>
-            <ScopePanel spec={spec} variant="warm" />
-            <FlowBand spec={spec} onPage={onPage} />
-            <CommercialProfile spec={spec} sideSlot={<HighlightsBlock spec={spec} />} />
-            <ModulesBlock spec={spec} onPage={onPage} compact />
-          </>
-        );
-
-      case "trade-os":
-        return (
-          <>
-            <ScopePanel spec={spec} variant="warm" />
-            <section aria-label="Trade OS planned architecture schematic" className="reveal-section">
-              <div className="glass rounded-3xl p-6 sm:p-8">
-                <p className="u-kicker text-[#5EEAD4]">Conceptual System Diagram · Phase 2</p>
-                <h2 className="u-h2 mt-2 text-white">Planned document verification flow</h2>
-                <p className="body-copy mt-2 max-w-2xl">
-                  Code implementation has not started. This schematic shows how invoice, packing list, and LC cross-checks are planned to route to executive sign-off.
-                </p>
-                <div className="mt-6 overflow-hidden rounded-2xl border border-white/12">
-                  <ConceptDiagram kind="trade-os" caption="Schematic diagram of planned Phase 2 workflow — not built software" />
-                </div>
+    return (
+      <>
+        <ScopePanel spec={spec} variant="warm" />
+        <FlowBand spec={spec} onPage={onPage} />
+        {phase2Diagram ? (
+          <section aria-label={`${spec.name} planned architecture schematic`} className="reveal-section">
+            <div className="glass rounded-3xl p-6 sm:p-8">
+              <p className="u-kicker" style={{ color: phase2Diagram.accent }}>
+                {phase2Diagram.kicker}
+              </p>
+              <h2 className="u-h2 mt-2 text-white">{phase2Diagram.title}</h2>
+              <p className="body-copy mt-2 max-w-2xl">{phase2Diagram.desc}</p>
+              <div className="mt-6 overflow-hidden rounded-2xl border border-white/12">
+                <ConceptDiagram
+                  kind={phase2Diagram.kind}
+                  caption="Schematic diagram of planned Phase 2 workflow — not built software"
+                />
               </div>
-            </section>
-            <ModulesBlock spec={spec} onPage={onPage} compact />
-            <CommercialProfile spec={spec} />
-          </>
-        );
-
-      case "trust-shield":
-        return (
-          <>
-            <ScopePanel spec={spec} variant="warm" />
-            <FlowBand spec={spec} onPage={onPage} />
-            <section aria-label="Trust Shield planned architecture schematic" className="reveal-section">
-              <div className="glass rounded-3xl p-6 sm:p-8">
-                <p className="u-kicker text-[#38E3AA]">Conceptual Bilingual Flow · Phase 2</p>
-                <h2 className="u-h2 mt-2 text-white">Planned Urdu &amp; English risk clarity loop</h2>
-                <p className="body-copy mt-2 max-w-2xl">
-                  Development is pending Phase 1 completion. The diagram outlines the planned flow before sending money or signing contracts.
-                </p>
-                <div className="mt-6 overflow-hidden rounded-2xl border border-white/12">
-                  <ConceptDiagram kind="trust-shield" caption="Schematic diagram of planned Phase 2 workflow — not built software" />
-                </div>
-              </div>
-            </section>
-            <ModulesBlock spec={spec} onPage={onPage} compact />
-            <CommercialProfile spec={spec} />
-          </>
-        );
-
-      default:
-        return (
-          <>
-            <ScopePanel spec={spec} />
-            <ModulesBlock spec={spec} onPage={onPage} />
-            <CommercialProfile spec={spec} />
-          </>
-        );
-    }
+            </div>
+          </section>
+        ) : null}
+        <ModulesBlock spec={spec} onPage={onPage} compact={slug !== "business-os" && slug !== "creator-engine"} />
+        <HighlightsBlock spec={spec} />
+        <CommercialProfile spec={spec} />
+      </>
+    );
   };
 
   return (

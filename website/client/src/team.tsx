@@ -239,9 +239,21 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
             {selectedMember ? (
               <div>
                 <div className="flex items-center gap-4">
-                  <span className="font-display flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#d4af37] bg-[#0d121b] text-xl font-bold text-[#e5c453] shadow-[0_0_24px_rgba(212,175,55,0.22)]">
-                    {selectedMember.is_founder ? <UniEraXLogo size={42} /> : initials(selectedMember.name)}
-                  </span>
+                  {selectedMember.is_founder ? (
+                    <img
+                      src={founderImg}
+                      alt={`${FOUNDER.name} — founder of UniEraX`}
+                      width={200}
+                      height={200}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-16 w-16 shrink-0 rounded-full border-2 border-[#d4af37] object-cover shadow-[0_0_24px_rgba(212,175,55,0.22)]"
+                    />
+                  ) : (
+                    <span className="font-display flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#d4af37] bg-[#0d121b] text-xl font-bold text-[#e5c453] shadow-[0_0_24px_rgba(212,175,55,0.22)]">
+                      {initials(selectedMember.name)}
+                    </span>
+                  )}
                   <div>
                     <h3 className="font-display text-xl font-bold text-[#10151D]">
                       {selectedMember.name}
@@ -314,7 +326,11 @@ export function TeamSection({ showSunPhoto = true }: { showSunPhoto?: boolean })
           </div>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {SOLO_FOCUS_AREAS.map((item) => (
-              <li key={item.area} className="arctic-subcard rounded-2xl p-4">
+              <li
+                key={item.area}
+                data-card-surface="arctic"
+                className="arctic-subcard glow-card rounded-2xl p-4"
+              >
                 <p className="font-display text-sm font-bold text-[#10151D]">{item.area}</p>
                 <p className="mt-1 text-sm text-[#334155]">{item.detail}</p>
               </li>

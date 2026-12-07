@@ -1819,3 +1819,58 @@ html {
 .public-site select {
   min-height: 44px;
 }
+
+/* ---- P4: Cursor-follow spotlight, border illumination & micro-interactions ---- */
+.public-site .glow-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+  --glow-op: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+}
+.public-site .glow-card::before,
+.public-site .glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glow-op, 0);
+  transition: opacity 0.25s ease;
+}
+.public-site .glow-card::after {
+  background: radial-gradient(400px circle at var(--mx) var(--my), rgba(212, 175, 55, 0.13), rgba(0, 217, 255, 0.05) 40%, transparent 70%);
+  z-index: 2;
+}
+.public-site .glow-card::before {
+  padding: 1px;
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(212, 175, 55, 0.6), rgba(0, 217, 255, 0.3) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .public-site .glow-card:hover .card-title-hover { color: #f5d77a; transform: translateX(2px); }
+  .public-site :where([data-card-surface="warm"], [data-card-surface="arctic"], .gate-phase-card).glow-card:hover .card-title-hover { color: #8a6500; }
+}
+.public-site .card-title-hover { transition: color 0.22s ease, transform 0.22s ease; }
+
+.public-site .diag-backdrop {
+  background-image:
+    radial-gradient(85% 65% at 50% 0%, rgba(0, 217, 255, 0.08), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, rgba(212, 175, 55, 0.06), transparent 70%);
+}
+.public-site .gate-phase-card {
+  background: linear-gradient(180deg, #fcfaf5 0%, #f7f2e7 100%);
+  color: #10151d;
+  border: 1px solid rgba(16, 21, 29, 0.14);
+  box-shadow: 0 8px 22px rgba(8, 10, 15, 0.06);
+}
+.public-site .gate-phase-card h3, .public-site .gate-phase-card strong { color: #10151d; }
+:where(.public-site .gate-phase-card) :where(p, li) { color: #2a3340; }
+
+@media (prefers-reduced-motion: reduce) {
+  .public-site .glow-card, .public-site .card-title-hover { transition: none !important; transform: none !important; }
+  .public-site .glow-card::before, .public-site .glow-card::after { display: none !important; }
+}

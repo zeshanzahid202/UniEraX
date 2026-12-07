@@ -414,6 +414,39 @@ export function App() {
     [page, selectedSlug, view, notFound],
   );
 
+  /* P4: Delegated cursor-follow spotlight for all .glow-card surfaces (mouse-only, reduced-motion safe) */
+  useEffect(() => {
+    if (view !== "site") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let lastCard: HTMLElement | null = null;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".glow-card") ?? null;
+      if (lastCard && lastCard !== card) {
+        lastCard.style.setProperty("--glow-op", "0");
+      }
+      lastCard = card;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+      card.style.setProperty("--glow-op", "1");
+    };
+    const onLeave = () => {
+      if (lastCard) {
+        lastCard.style.setProperty("--glow-op", "0");
+        lastCard = null;
+      }
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }, [view]);
+
   /* Scroll-triggered reveal observer across sections and card groups.
      Respects prefers-reduced-motion; animates transform/opacity only (0 CLS). */
   useEffect(() => {

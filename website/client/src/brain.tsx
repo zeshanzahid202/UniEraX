@@ -53,7 +53,7 @@ function scrollToId(id: string) {
 
 const TOC = [
   { id: "bb-decisions", label: "Locked Decisions" },
-  { id: "bb-hardware", label: "Hardware — Unconfirmed" },
+  { id: "bb-constraints", label: "Execution Constraints" },
   { id: "bb-pilot", label: "Three-Agent Pilot" },
   { id: "bb-top5", label: "Top 5 to Study" },
   { id: "bb-shortlist", label: "15-Repo Shortlist" },
@@ -395,8 +395,8 @@ export function BrainPage() {
         <h3 className="font-display mt-10 text-lg font-bold text-[#10151D]">Model options (from G1)</h3>
         <p className="mt-2 max-w-3xl text-base text-[#2A3340]">
           The candidate local models the research compared. These are
-          publisher figures — on-device benchmarks have not been run yet, and
-          which of these is realistic depends on the hardware question below.
+          publisher figures — empirical benchmarks remain to be measured
+          under the bounded execution architecture outlined below.
         </p>
         <div className="arctic-subcard mt-5 overflow-x-auto rounded-2xl">
           <table className="w-full min-w-[560px] text-left text-base">
@@ -422,48 +422,54 @@ export function BrainPage() {
         </div>
       </section>
 
-      {/* 2 · Hardware flag */}
-      <section id="bb-hardware" className="scroll-mt-28" aria-label="Hardware — unconfirmed">
-        <div className="rounded-3xl border border-[rgba(255,138,112,0.55)] bg-[rgba(255,110,80,0.06)] p-6 sm:p-8">
+      {/* 2 · Bounded execution constraints (architecture only — no personal machine specs) */}
+      <section id="bb-constraints" className="scroll-mt-28" aria-label="Execution constraints and resource boundaries">
+        <div className="glass-gold rounded-3xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
-            <Evidence kind="blocked" />
+            <Evidence kind="target" />
             <ResearchChip />
           </div>
-          <h2 className="font-display mt-3 text-2xl font-bold sm:text-3xl">
-            Hardware: <span className="text-[#ffab97]">UNCONFIRMED</span> — awaiting founder confirmation
+          <h2 className="font-display mt-3 text-2xl font-bold text-white sm:text-3xl">
+            Bounded Execution Architecture — Local-First Discipline
           </h2>
           <p className="mt-3 max-w-3xl body-copy">
-            The research reports <strong className="text-[var(--text)]">disagree about the machine</strong>,
-            and the founder has <strong className="text-[var(--text)]">not confirmed which is real</strong>.
-            Model feasibility depends on the answer, so nothing is sized until
-            this is settled.
+            The AIX-650 blueprint prioritizes <strong className="text-[var(--text)]">quantized parameter tiers, strict resource budgets, and deterministic orchestration</strong>{" "}
+            over unthrottled concurrency so agents stay predictable, inspectable, and cost-controlled on standard compute targets.
           </p>
-          <div className="mt-6 grid gap-3 md:grid-cols-2">
-            <article className="glass rounded-2xl p-5">
-              <h3 className="font-display text-sm font-bold">One report says</h3>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <article
+              data-card-surface="dark"
+              className="glass glow-card rounded-2xl p-5"
+            >
+              <p className="font-mono text-xs font-bold text-[#00D9FF] uppercase">Inference Discipline</p>
+              <h3 className="font-display mt-1.5 text-base font-bold text-white">Quantized Compact Models</h3>
               <ul className="mt-2.5 space-y-1.5 body-copy">
-                <li>Processor: i5, 3rd generation</li>
-                <li>Memory: <strong className="text-[var(--text)]">4 GB RAM</strong></li>
-                <li>Storage: 500 GB HDD</li>
-                <li>Graphics: integrated GPU</li>
+                <li>Focus on compact 0.8B–4B quantized checkpoints first</li>
+                <li>Route simple classification and drafting away from oversized models</li>
+                <li>Deterministic grammar-constrained JSON schemas for tool calls</li>
               </ul>
             </article>
-            <article className="glass rounded-2xl p-5">
-              <h3 className="font-display text-sm font-bold">The PDFs say</h3>
+            <article
+              data-card-surface="dark"
+              className="glass glow-card rounded-2xl p-5"
+            >
+              <p className="font-mono text-xs font-bold text-[#e5c453] uppercase">Orchestration Discipline</p>
+              <h3 className="font-display mt-1.5 text-base font-bold text-white">Sequential Queue &amp; Gates</h3>
               <ul className="mt-2.5 space-y-1.5 body-copy">
-                <li>A Windows 11 PC</li>
-                <li>Memory: <strong className="text-[var(--text)]">8 GB RAM</strong></li>
+                <li>One bounded task executed sequentially with explicit state logging</li>
+                <li>Strict token, retry, and execution timeout caps per workflow step</li>
+                <li>Human approval required before irreversible or external writes</li>
               </ul>
             </article>
           </div>
-          <h3 className="font-display mt-7 text-base font-bold">What the research says follows from this</h3>
+          <h3 className="font-display mt-7 text-base font-bold text-white">Architectural consequences</h3>
           <ul className="mt-3 grid gap-2 body-copy sm:grid-cols-2">
-            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>The 2B model fits on 8 GB RAM.</span></li>
-            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>The 4B model is tight — try it with other apps closed.</span></li>
-            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>7B–14B models are not recommended.</span></li>
-            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>500 simultaneous agents are not practical.</span></li>
-            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Training foundation models is not practical.</span></li>
-            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>One shared model, sequential execution, one active request at a time.</span></li>
+            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Compact quantized tiers benchmarked before larger parameter footprints.</span></li>
+            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Sequential task execution with deterministic queue backpressure.</span></li>
+            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Zero background swarm storms — concurrency gated by measured throughput.</span></li>
+            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Zero foundation-model pre-training; build orchestration, memory, and safety tooling.</span></li>
+            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Isolated PostgreSQL + pgvector memory per tenant with retention controls.</span></li>
+            <li className="flex gap-2.5"><span aria-hidden className="mt-0.5 text-[#e5c453]">◆</span><span>Shared runtime adapter, single active request path, full audit logging.</span></li>
           </ul>
         </div>
       </section>
@@ -741,9 +747,9 @@ export function BrainPage() {
           ))}
         </ul>
         <p className="mt-8 text-center text-sm text-[#334155]">
-          Research received 1 December 2026 · Proposed, not built · The brain
-          gets built only when the hardware question above is answered and the
-          20 registry fixes are applied.
+          Research received 1 December 2026 · Proposed, not built · Execution
+          proceeds only after target environment sizing and the 20 registry fixes
+          are verified.
         </p>
       </section>
     </div>

@@ -373,43 +373,74 @@ export function GatesRoadmap() {
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {GATES.map((g, idx) => {
             const active = g.state === "In progress";
+            const next = g.state === "Next";
             return (
               <li
                 key={g.gate}
                 style={{ ["--reveal-delay" as string]: `${(idx % 4) * 70}ms` }}
-                className={`warm-subcard reveal-item card-lift flex flex-col rounded-2xl p-5 ${
+                className={`gate-phase-card glow-card reveal-item card-lift group flex flex-col overflow-hidden rounded-2xl ${
                   active ? "border-[rgba(212,175,55,0.75)] ring-1 ring-[rgba(212,175,55,0.35)]" : ""
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-base font-bold text-[#8A6500]">
-                    Gate {g.gate}
-                  </span>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${
-                      active
-                        ? "border-[#009ec2] bg-[rgba(0,217,255,0.12)] text-[#0c4a6e]"
-                        : "border-[rgba(16,21,29,0.2)] text-[#334155]"
-                    }`}
-                  >
-                    {g.state}
-                  </span>
+                <div
+                  aria-hidden
+                  className="h-[3px] w-full shrink-0"
+                  style={{
+                    background: active
+                      ? "linear-gradient(90deg, #00D9FF, #D4AF37 78%, transparent)"
+                      : next
+                        ? "linear-gradient(90deg, #D4AF37, transparent 78%)"
+                        : "linear-gradient(90deg, rgba(16,21,29,0.22), transparent 72%)",
+                  }}
+                />
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-sm font-bold text-[#8A6500]">
+                      <span className="font-mono mr-1.5 text-xs text-[#64748B]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      Gate {g.gate}
+                    </span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${
+                        active
+                          ? "border-[#009ec2] bg-[rgba(0,217,255,0.12)] text-[#0c4a6e]"
+                          : next
+                            ? "border-[#8A6500] bg-[rgba(212,175,55,0.12)] text-[#8A6500]"
+                            : "border-[rgba(16,21,29,0.2)] text-[#334155]"
+                      }`}
+                    >
+                      {g.state}
+                    </span>
+                  </div>
+                  <h3 className="u-card-title card-title-hover mt-3 text-[#10151D]">{g.title}</h3>
+                  <p className="body-copy mt-2 text-[#2A3340]">{g.body}</p>
                 </div>
-                <h3 className="u-card-title mt-2.5 text-[#10151D]">{g.title}</h3>
-                <p className="body-copy mt-2 text-[#2A3340]">{g.body}</p>
               </li>
             );
           })}
-          <li className="keep-dark glass-gold reveal-item flex flex-col justify-center rounded-2xl p-5 text-white">
-            <p className="u-kicker text-[#D4AF37]">
-              Release Rule
-            </p>
-            <h3 className="u-card-title mt-2 text-white">
-              Evidence before launch
-            </h3>
-            <p className="body-copy mt-2 text-[#C9D2DD]">
-              No product goes on sale until Gate F (commercial pilot) proves reliability, security, and real pricing.
-            </p>
+          <li className="keep-dark glass-gold glow-card reveal-item card-lift group flex flex-col overflow-hidden rounded-2xl text-white">
+            <div
+              aria-hidden
+              className="h-[3px] w-full shrink-0"
+              style={{ background: "linear-gradient(90deg, #D4AF37, #00D9FF 78%, transparent)" }}
+            />
+            <div className="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="u-kicker text-[#D4AF37]">Release Rule</p>
+                  <span className="rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.12)] px-2.5 py-0.5 text-xs font-bold text-[#f5d77a] uppercase">
+                    Gate F Policy
+                  </span>
+                </div>
+                <h3 className="u-card-title card-title-hover mt-3 text-white">
+                  Evidence before launch
+                </h3>
+                <p className="body-copy mt-2 text-[#C9D2DD]">
+                  No product goes on sale until Gate F (commercial pilot) proves reliability, security, and real pricing.
+                </p>
+              </div>
+            </div>
           </li>
         </ol>
       </div>

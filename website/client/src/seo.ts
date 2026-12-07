@@ -196,6 +196,9 @@ export function parseRoutePath(pathname: string): {
   if (clean === "/") {
     return { page: null, productSlug: null, notFound: false };
   }
+  if (clean === "/products") {
+    return { page: "hub", productSlug: null, notFound: false };
+  }
   if (clean === "/research" || clean === "/research-private") {
     return { page: "research", productSlug: null, notFound: false };
   }

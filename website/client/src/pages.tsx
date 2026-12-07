@@ -735,11 +735,13 @@ const API_FAMILIES = [
   { name: "Audit & Events", body: "Immutable event and audit records — who did what, in which tenant, and when." },
 ];
 
+const FAMILY_ACCENTS = ["#00D9FF", "#3B82F6", "#D4AF37", "#38E3AA", "#E5C453", "#94A3B8"];
+
 function DevelopersPage() {
   return (
     <div className="space-y-10">
-      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="p-6 sm:p-8">
+      <div className="glass-gold overflow-hidden rounded-3xl lg:grid lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="flex flex-col justify-center p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <PendingBadge label="Proposal · Not Deployed" />
             <Evidence kind="target" />
@@ -748,33 +750,49 @@ function DevelopersPage() {
             Proposed internal API architecture
           </h2>
           <p className="body-copy mt-3">
-            This is a <strong className="text-white">design proposal</strong> only. No public endpoints, API keys, or external SDKs are published today.
+            This is a <strong className="text-white">design proposal</strong> only. No public endpoints, API keys, or external SDKs are published today — only the internal website actions running in this repository exist now.
           </p>
         </div>
-        <div className="bg-[#0b0f16] border-t border-white/10 lg:border-t-0 lg:border-l">
+        <div className="border-t border-white/10 bg-[#0b0f16] lg:border-t-0 lg:border-l">
           <ConceptDiagram kind="developers-api" caption="Proposed family layout — design draft" />
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {API_FAMILIES.map((f, idx) => (
-          <article key={f.name} className="arctic-panel card-lift rounded-2xl p-6">
-            <p className="font-mono text-xs font-bold text-[#0e7490]">FAMILY 0{idx + 1}</p>
-            <h2 className="font-display mt-1.5 text-base font-bold text-[#10151D]">{f.name}</h2>
-            <p className="mt-2 text-base leading-[1.65] text-[#2A3340]">{f.body}</p>
-          </article>
-        ))}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {API_FAMILIES.map((f, idx) => {
+          const accent = FAMILY_ACCENTS[idx % FAMILY_ACCENTS.length]!;
+          return (
+            <UniCard
+              key={f.name}
+              surface="dark"
+              accentColor={accent}
+              revealDelay={(idx % 3) * 80}
+              eyebrow={
+                <>
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: accent }} />
+                  {`FAMILY 0${idx + 1}`}
+                </>
+              }
+              badge={<Evidence kind="target" />}
+              title={f.name}
+              titleAs="h2"
+              description={f.body}
+              footerLeft="Internal Spec Draft"
+            />
+          );
+        })}
       </div>
 
-      {/* Proposed API shape — code stays dark-on-dark by convention */}
-      <div className="rounded-3xl border border-[rgba(212,175,55,0.28)] bg-[#0B0F16] p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
-            Proposed Contract Shape · Draft Schema Only
-          </p>
-          <Evidence kind="target" />
-        </div>
-        <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-[#080A0F] p-5 font-mono text-[13.5px] leading-relaxed text-[#7eeeff]">
+      {/* Proposed API shape + current honest registry surface */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-3xl border border-[rgba(212,175,55,0.28)] bg-[#0B0F16] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#e5c453] uppercase">
+              Proposed Contract Shape · Draft Schema Only
+            </p>
+            <Evidence kind="target" />
+          </div>
+          <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-[#080A0F] p-5 font-mono text-[13px] leading-relaxed text-[#7eeeff]">
 {`// Proposed UniEraX API envelope (design specification only)
 {
   "version": "2026-draft",
@@ -783,7 +801,23 @@ function DevelopersPage() {
   "requiresApproval": true,
   "auditEvent": "recorded"
 }`}
-        </pre>
+          </pre>
+        </div>
+
+        <div className="glass rounded-3xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#00d9ff] uppercase">
+              Current Local Server Surface
+            </p>
+            <Evidence kind="implemented" />
+          </div>
+          <h2 className="font-display mt-3 text-lg font-bold text-white">
+            What actually runs in this repository today
+          </h2>
+          <p className="body-copy mt-2">
+            Only internal RPC website actions run here (<code className="font-mono text-[#7eeeff]">listProducts</code>, <code className="font-mono text-[#7eeeff]">listServices</code>, <code className="font-mono text-[#7eeeff]">joinWaitlist</code>, <code className="font-mono text-[#7eeeff]">submitInquiry</code>). External developer access and product APIs remain unreleased until pilot gates clear.
+          </p>
+        </div>
       </div>
 
       <section className="warm-panel rounded-[28px] p-7 sm:p-10">
@@ -793,7 +827,7 @@ function DevelopersPage() {
         <h2 className="font-display mt-2 text-2xl font-bold">
           How the platform is designed to work
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               name: "Authentication & keys",
@@ -819,10 +853,14 @@ function DevelopersPage() {
               name: "Documentation with the product",
               body: "Docs, authentication guides and a changelog publish alongside each shipped product — never describing endpoints that do not exist yet.",
             },
-          ].map((f) => (
-            <article key={f.name} className="warm-subcard rounded-2xl p-5">
-              <h3 className="font-display text-base font-bold">{f.name}</h3>
-              <p className="mt-1.5 text-[15px] leading-[1.65]">{f.body}</p>
+          ].map((f, idx) => (
+            <article
+              key={f.name}
+              className="gate-phase-card glow-card rounded-2xl p-5"
+            >
+              <p className="font-mono text-xs font-bold text-[#8A6500]">0{idx + 1}</p>
+              <h3 className="font-display card-title-hover mt-1.5 text-base font-bold text-[#10151D]">{f.name}</h3>
+              <p className="mt-2 text-[15px] leading-[1.65] text-[#2A3340]">{f.body}</p>
             </article>
           ))}
         </div>
@@ -971,70 +1009,112 @@ function downloadTextFile(filename: string, text: string) {
   URL.revokeObjectURL(url);
 }
 
+function DownloadsOverviewVisual() {
+  return (
+    <div
+      className="diag-backdrop flex h-full w-full flex-col justify-center bg-[#0a0f17] p-4 sm:p-5"
+      role="img"
+      aria-label="UniEraX Architecture Spec schematic showing Phase 1, Phase 2, and Q-Safe Research"
+    >
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between text-[11px] font-mono tracking-wider text-[#94A3B8] uppercase">
+          <span>UniEraX Architecture Spec</span>
+          <span className="text-[#e5c453]">6 Platforms + Q-Safe</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { label: "Phase 1", items: "Business OS · Creator · OneCity · AURA", top: "border-t-[#00d9ff] bg-[#0b1119]" },
+            { label: "Phase 2", items: "Trade OS · Trust Shield", top: "border-t-[#d4af37] bg-[#14120d]" },
+            { label: "Research", items: "Q-Safe PQC Track", top: "border-t-[#94A3B8] bg-[#0d121a]" },
+          ].map((col) => (
+            <div key={col.label} className={`rounded-xl border border-white/15 border-t-2 px-2.5 py-2.5 ${col.top}`}>
+              <p className="font-mono text-[10px] font-bold text-white uppercase">{col.label}</p>
+              <p className="mt-1 text-[10.5px] leading-snug text-[#cbd5e1]">{col.items}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function formatSpecBytes(text: string): string {
+  const bytes = new TextEncoder().encode(text).length;
+  return bytes >= 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+}
+
 function DownloadsPage() {
   /* PRIVACY: private Q-Safe research data is never downloadable or fetched publicly. */
-  const docs: Array<{
+  const rawDocs: Array<{
     title: string;
     body: string;
-    meta: string;
+    group: string;
+    accent: string;
     slug?: string;
-    build: () => string;
+    content: string;
   }> = [
     {
       title: "UniEraX Ecosystem Concept Overview (Pre-Launch Proposal)",
       body: "High-level pre-launch conceptual summary across all six platforms and founder-led Q-Safe research.",
-      meta: "Markdown · Pre-launch spec proposal",
-      build: () =>
-        [
-          "# UniEraX — Pre-Launch Ecosystem Overview (Proposal)",
-          "",
-          `Founded by ${FOUNDER.name} · ${FOUNDER.location}`,
-          "",
-          "## Six Software Platforms (Pre-Launch)",
-          ...PRODUCT_SLUG_ORDER.map((slug) => {
-            const sp = SIX_PRODUCTS_SPEC[slug]!;
-            return `- **${sp.name}** (${sp.phaseBadge}) — ${sp.tagline}`;
-          }),
-          "",
-          "## Founder-Led Security Research (Separate)",
-          "- **Q-Safe Research** — In Research · Target: 2027 (date TBD).",
-          "",
-          "## Honest status",
-          "Nothing is launched or on sale today. These files are planning and specification drafts, not shipped product releases.",
-        ].join("\n"),
+      group: "Ecosystem Overview",
+      accent: "#D4AF37",
+      content: [
+        "# UniEraX — Pre-Launch Ecosystem Overview (Proposal)",
+        "",
+        `Founded by ${FOUNDER.name} · ${FOUNDER.location}`,
+        "",
+        "## Six Software Platforms (Pre-Launch)",
+        ...PRODUCT_SLUG_ORDER.map((slug) => {
+          const sp = SIX_PRODUCTS_SPEC[slug]!;
+          return `- **${sp.name}** (${sp.phaseBadge}) — ${sp.tagline}`;
+        }),
+        "",
+        "## Founder-Led Security Research (Separate)",
+        "- **Q-Safe Research** — In Research · Target: 2027 (date TBD).",
+        "",
+        "## Honest status",
+        "Nothing is launched or on sale today. These files are planning and specification drafts, not shipped product releases.",
+      ].join("\n"),
     },
     ...PRODUCT_SLUG_ORDER.map((slug) => {
       const sp = SIX_PRODUCTS_SPEC[slug]!;
       return {
         title: `${sp.name} — Spec Proposal`,
         body: `Pre-launch module outline and scope notes (${sp.phaseBadge}). Planning document — not downloadable software.`,
-        meta: `Spec Proposal · ${sp.phaseBadge}`,
+        group: sp.isPhase2Idea ? "Phase 2 · Selected Idea" : "Phase 1 · Active Development",
+        accent: sp.primaryAccent,
         slug,
-        build: () =>
-          [
-            `# ${sp.name} (Pre-Launch Specification Proposal)`,
-            `> ${sp.tagline}`,
-            "",
-            `**Status:** ${sp.phaseBadge}`,
-            `**Scope:** ${sp.vision}`,
-            `**Workflow:** ${sp.uspTitle} — ${sp.uspSummary}`,
-            "",
-            `## ${sp.modulesTitle}`,
-            ...sp.modules.map((m) => `- **${m.name}** — ${m.scope}`),
-            "",
-            ...(sp.innovations.length > 0
-              ? [
-                  "## Core Design Priorities",
-                  ...sp.innovations.map((inv, idx) => `${idx + 1}. **${inv.name}** — ${inv.desc}`),
-                  "",
-                ]
-              : []),
-            "## Honesty Notice",
-            sp.honestyNotice,
-          ].join("\n"),
+        content: [
+          `# ${sp.name} (Pre-Launch Specification Proposal)`,
+          `> ${sp.tagline}`,
+          "",
+          `**Status:** ${sp.phaseBadge}`,
+          `**Scope:** ${sp.vision}`,
+          `**Workflow:** ${sp.uspTitle} — ${sp.uspSummary}`,
+          "",
+          `## ${sp.modulesTitle}`,
+          ...sp.modules.map((m) => `- **${m.name}** — ${m.scope}`),
+          "",
+          ...(sp.innovations.length > 0
+            ? [
+                "## Core Design Priorities",
+                ...sp.innovations.map((inv, idx) => `${idx + 1}. **${inv.name}** — ${inv.desc}`),
+                "",
+              ]
+            : []),
+          "## Honesty Notice",
+          sp.honestyNotice,
+        ].join("\n"),
       };
     }),
   ];
+
+  const docs = rawDocs.map((d) => ({
+    ...d,
+    format: "Markdown (.md)",
+    sizeLabel: formatSpecBytes(d.content),
+    draftDate: "30 Nov 2026",
+  }));
 
   return (
     <div className="space-y-8">
@@ -1044,7 +1124,7 @@ function DownloadsPage() {
           Download written specification proposals (planning drafts only)
         </h2>
         <p className="body-copy mt-2.5 max-w-3xl">
-          None of the six UniEraX products are shipped software yet — there are no binaries or app installers here. The Markdown files below are pre-launch planning and module proposals you can read offline.
+          None of the six UniEraX products are shipped software yet — there are no binaries or app installers here. Each Markdown card below shows its exact file size and planning scope from the 30 Nov 2026 repository spec drafts.
         </p>
       </div>
 
@@ -1052,41 +1132,64 @@ function DownloadsPage() {
         {docs.map((d, idx) => {
           const isIdea = d.slug === "trade-os" || d.slug === "trust-shield";
           const img = d.slug && !isIdea ? PRODUCT_IMAGES[d.slug] : undefined;
+          const visualNode = !d.slug ? (
+            <DownloadsOverviewVisual />
+          ) : d.slug === "trade-os" ? (
+            <ConceptDiagram kind="trade-os" compact />
+          ) : d.slug === "trust-shield" ? (
+            <ConceptDiagram kind="trust-shield" compact />
+          ) : undefined;
           return (
             <UniCard
               key={d.title}
               surface="dark"
+              accentColor={d.accent}
               image={img}
               imageAlt={img ? `${d.title} local build preview` : undefined}
-              visual={
-                d.slug === "trade-os" ? (
-                  <ConceptDiagram kind="trade-os" compact />
-                ) : d.slug === "trust-shield" ? (
-                  <ConceptDiagram kind="trust-shield" compact />
-                ) : undefined
-              }
+              visual={visualNode}
               visualContain={d.slug === "aura-safe"}
               visualCaption={d.slug && !isIdea ? PRODUCT_VISUAL_LABELS[d.slug] : undefined}
               eager={idx < 3}
               revealDelay={(idx % 3) * 80}
               badge={
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(212,175,55,0.45)] bg-[rgba(14,19,27,0.92)] px-2.5 py-1 text-xs font-bold tracking-[0.1em] text-[#e5c453] uppercase">
-                  Spec Draft (.md)
+                  {d.format}
                 </span>
               }
-              eyebrow={d.meta}
+              eyebrow={
+                <>
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: d.accent }} />
+                  {d.group}
+                </>
+              }
               title={d.title}
               titleAs="h2"
               description={d.body}
+              extra={
+                <dl className="grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-[#0b0f16]/90 p-3 font-mono text-xs">
+                  <div>
+                    <dt className="text-[10px] text-[#94A3B8] uppercase">Format</dt>
+                    <dd className="mt-0.5 font-bold text-white">.md</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] text-[#94A3B8] uppercase">Exact Size</dt>
+                    <dd className="mt-0.5 font-bold text-[#00d9ff]">{d.sizeLabel}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] text-[#94A3B8] uppercase">Spec Date</dt>
+                    <dd className="mt-0.5 font-bold text-[#e5c453]">{d.draftDate}</dd>
+                  </div>
+                </dl>
+              }
               actions={
                 <button
                   type="button"
-                  onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.build())}
+                  onClick={() => downloadTextFile(`${d.title.replace(/[^a-z0-9]+/gi, "-")}.md`, d.content)}
                   className="btn-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm"
-                  aria-label={`Download ${d.title} as Markdown proposal`}
+                  aria-label={`Download ${d.title} as Markdown proposal (${d.sizeLabel})`}
                 >
                   <FIcon name="download" className="h-4 w-4" />
-                  Download Proposal (.md)
+                  Download ({d.sizeLabel})
                 </button>
               }
             />

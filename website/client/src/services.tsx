@@ -10,8 +10,86 @@
 import { useState, type MouseEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
-import { SERVICE_IMAGES, UniCard } from "./shared";
+import { SERVICE_IMAGES, UniCard, registerMobileImages } from "./shared";
 import { ConceptDiagram } from "./diagrams";
+import serviceAiChatbotsImg from "./assets/service-ai-chatbots.webp";
+import serviceAiChatbotsSmImg from "./assets/service-ai-chatbots-sm.webp";
+import serviceCustomSoftwareImg from "./assets/service-custom-software.webp";
+import serviceCustomSoftwareSmImg from "./assets/service-custom-software-sm.webp";
+import serviceMobileAppsImg from "./assets/service-mobile-apps.webp";
+import serviceMobileAppsSmImg from "./assets/service-mobile-apps-sm.webp";
+import serviceEcommerceImg from "./assets/service-ecommerce.webp";
+import serviceEcommerceSmImg from "./assets/service-ecommerce-sm.webp";
+import serviceWordpressImg from "./assets/service-wordpress.webp";
+import serviceWordpressSmImg from "./assets/service-wordpress-sm.webp";
+import serviceApiCloudImg from "./assets/service-api-cloud.webp";
+import serviceApiCloudSmImg from "./assets/service-api-cloud-sm.webp";
+import serviceDigitalMarketingImg from "./assets/service-digital-marketing.webp";
+import serviceDigitalMarketingSmImg from "./assets/service-digital-marketing-sm.webp";
+import serviceContentWritingImg from "./assets/service-content-writing.webp";
+import serviceContentWritingSmImg from "./assets/service-content-writing-sm.webp";
+import serviceGraphicDesignImg from "./assets/service-graphic-design.webp";
+import serviceGraphicDesignSmImg from "./assets/service-graphic-design-sm.webp";
+import serviceUiUxDesignImg from "./assets/service-ui-ux-design.webp";
+import serviceUiUxDesignSmImg from "./assets/service-ui-ux-design-sm.webp";
+import serviceBrandIdentityImg from "./assets/service-brand-identity.webp";
+import serviceBrandIdentitySmImg from "./assets/service-brand-identity-sm.webp";
+import serviceVideoContentImg from "./assets/service-video-content.webp";
+import serviceVideoContentSmImg from "./assets/service-video-content-sm.webp";
+import serviceCybersecurityImg from "./assets/service-cybersecurity.webp";
+import serviceCybersecuritySmImg from "./assets/service-cybersecurity-sm.webp";
+import serviceDataAnalyticsImg from "./assets/service-data-analytics.webp";
+import serviceDataAnalyticsSmImg from "./assets/service-data-analytics-sm.webp";
+import serviceMaintenanceImg from "./assets/service-maintenance.webp";
+import serviceMaintenanceSmImg from "./assets/service-maintenance-sm.webp";
+import serviceConsultingImg from "./assets/service-consulting.webp";
+import serviceConsultingSmImg from "./assets/service-consulting-sm.webp";
+
+registerMobileImages({
+  [serviceAiChatbotsImg]: serviceAiChatbotsSmImg,
+  [serviceCustomSoftwareImg]: serviceCustomSoftwareSmImg,
+  [serviceMobileAppsImg]: serviceMobileAppsSmImg,
+  [serviceEcommerceImg]: serviceEcommerceSmImg,
+  [serviceWordpressImg]: serviceWordpressSmImg,
+  [serviceApiCloudImg]: serviceApiCloudSmImg,
+  [serviceDigitalMarketingImg]: serviceDigitalMarketingSmImg,
+  [serviceContentWritingImg]: serviceContentWritingSmImg,
+  [serviceGraphicDesignImg]: serviceGraphicDesignSmImg,
+  [serviceUiUxDesignImg]: serviceUiUxDesignSmImg,
+  [serviceBrandIdentityImg]: serviceBrandIdentitySmImg,
+  [serviceVideoContentImg]: serviceVideoContentSmImg,
+  [serviceCybersecurityImg]: serviceCybersecuritySmImg,
+  [serviceDataAnalyticsImg]: serviceDataAnalyticsSmImg,
+  [serviceMaintenanceImg]: serviceMaintenanceSmImg,
+  [serviceConsultingImg]: serviceConsultingSmImg,
+});
+
+const CATALOG_SERVICE_IMAGES: Record<string, string> = {
+  ...SERVICE_IMAGES,
+  "ai-chatbots": serviceAiChatbotsImg,
+  "custom-software": serviceCustomSoftwareImg,
+  "mobile-apps": serviceMobileAppsImg,
+  ecommerce: serviceEcommerceImg,
+  wordpress: serviceWordpressImg,
+  "api-cloud": serviceApiCloudImg,
+  "digital-marketing": serviceDigitalMarketingImg,
+  "content-writing": serviceContentWritingImg,
+  "graphic-design": serviceGraphicDesignImg,
+  "ui-ux-design": serviceUiUxDesignImg,
+  "brand-identity": serviceBrandIdentityImg,
+  "video-content": serviceVideoContentImg,
+  cybersecurity: serviceCybersecurityImg,
+  "data-analytics": serviceDataAnalyticsImg,
+  maintenance: serviceMaintenanceImg,
+  consulting: serviceConsultingImg,
+  "service-ai": SERVICE_IMAGES["ai-automation"]!,
+  "service-design": serviceUiUxDesignImg,
+  "service-web": SERVICE_IMAGES["web-development"]!,
+  "creator-engine": serviceVideoContentImg,
+  "q-safe": serviceCybersecurityImg,
+  marketplace: serviceEcommerceImg,
+  hero: serviceApiCloudImg,
+};
 
 export type Service = ApiResponse<typeof api, "listServices">["services"][number];
 
@@ -49,6 +127,14 @@ export const SERVICES_FALLBACK: FallbackService[] = [
   { slug: "consulting", title: "Tech Consulting & Product Strategy", category: "Business Systems", tagline: "A clear plan before you spend on building", description: "Before building anything: problem, market, audience, cost, skills, time, feasibility, competition and risks — assessed against your real resources, with a written roadmap. The same decision framework UniEraX uses for its own products.", includes: ["Idea & feasibility assessment", "Tech stack recommendation", "Roadmap & cost planning", "Open-source & tool evaluation"], image_key: "marketplace", sort_order: 20 },
 ];
 
+const CATEGORY_ACCENTS: Record<string, string> = {
+  "AI & Automation": "#00D9FF",
+  "Web & Software": "#3B82F6",
+  "Business Systems": "#D4AF37",
+  "Marketing & Growth": "#38E3AA",
+  "Design & Media": "#E5C453",
+};
+
 function ServiceCard({
   service,
   onContact,
@@ -65,17 +151,29 @@ function ServiceCard({
       : service.slug === "seo"
         ? "service-seo"
         : null;
-  const img = diagramKind ? undefined : SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES[service.image_key];
+  const img = diagramKind ? undefined : CATALOG_SERVICE_IMAGES[service.slug] ?? CATALOG_SERVICE_IMAGES[service.image_key];
+  const accent = CATEGORY_ACCENTS[service.category] ?? "#D4AF37";
 
   return (
     <UniCard
       surface="dark"
+      accentColor={accent}
       image={img}
       imageAlt={`${service.title} — ${service.tagline}`}
-      visual={diagramKind ? <ConceptDiagram kind={diagramKind} compact /> : undefined}
+      visual={diagramKind ? <ConceptDiagram kind={diagramKind} compact hideCaption /> : undefined}
       eager={index < 3}
       revealDelay={(index % 3) * 80}
-      eyebrow={service.category}
+      eyebrow={
+        <>
+          <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: accent }} />
+          {service.category}
+        </>
+      }
+      badge={
+        <span className="font-mono text-[11px] font-bold tracking-wider text-[#94A3B8]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      }
       title={service.title}
       tagline={service.tagline}
       description={service.description}

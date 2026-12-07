@@ -18,12 +18,14 @@ export function ConceptDiagram({
   kind,
   caption = "Concept diagram — not a product screenshot",
   compact = false,
+  hideCaption = false,
 }: {
   kind: DiagramKind;
   caption?: string;
   compact?: boolean;
+  hideCaption?: boolean;
 }) {
-  const pad = compact ? "p-4" : "p-5 sm:p-6";
+  const pad = compact ? "p-4 sm:p-5" : "p-5 sm:p-7";
 
   const renderInner = () => {
     switch (kind) {
@@ -92,26 +94,60 @@ export function ConceptDiagram({
       case "qsafe-vault":
       case "qsafe-classical-vs-pqc":
         return (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tracking-wider text-[#94A3B8] uppercase">
-              <span>NIST Post-Quantum Transition</span>
-              <span className="text-[#00d9ff]">FIPS 203 · 204 · 205</span>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-[#00d9ff] shadow-[0_0_8px_#00d9ff]" />
+                <span className="font-mono text-xs font-bold tracking-[0.16em] text-white uppercase">
+                  NIST Post-Quantum Transition
+                </span>
+              </div>
+              <span className="rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-[#7ce9ff] uppercase">
+                FIPS 203 · 204 · 205
+              </span>
             </div>
-            <div className="grid gap-2 sm:grid-cols-3">
-              <div className="rounded-xl border border-white/15 bg-[#0d121a] px-3 py-2.5">
-                <p className="font-mono text-[10px] font-bold text-[#94A3B8] uppercase">Legacy Layer</p>
-                <p className="mt-1 text-xs font-bold text-white">RSA / ECC</p>
-                <p className="text-[11px] text-[#94A3B8]">Vulnerable to future Shor algorithms</p>
+            <div className="grid gap-3 md:grid-cols-3">
+              <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0b0f16] p-4" style={{ borderTopWidth: 2, borderTopColor: "#94A3B8" }}>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono text-[11px] font-bold tracking-wider text-[#94A3B8] uppercase">
+                      Legacy Layer
+                    </p>
+                    <span className="font-mono text-[10.5px] font-bold text-[#64748B]">01</span>
+                  </div>
+                  <p className="font-display mt-2 text-base font-bold text-white">RSA / ECC</p>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#a6b4c6]">
+                  Vulnerable to future Shor algorithms
+                </p>
               </div>
-              <div className="rounded-xl border border-[rgba(0,217,255,0.45)] bg-[rgba(0,217,255,0.08)] px-3 py-2.5">
-                <p className="font-mono text-[10px] font-bold text-[#00d9ff] uppercase">Key Exchange</p>
-                <p className="mt-1 text-xs font-bold text-white">ML-KEM (FIPS 203)</p>
-                <p className="text-[11px] text-[#cbd5e1]">Hybrid migration ready</p>
+              <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0d121a] p-4" style={{ borderTopWidth: 2, borderTopColor: "#00d9ff" }}>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono text-[11px] font-bold tracking-wider text-[#00d9ff] uppercase">
+                      Key Exchange
+                    </p>
+                    <span className="font-mono text-[10.5px] font-bold text-[#00d9ff]">02 →</span>
+                  </div>
+                  <p className="font-display mt-2 text-base font-bold text-white">ML-KEM (FIPS 203)</p>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#cbd5e1]">
+                  Hybrid migration ready
+                </p>
               </div>
-              <div className="rounded-xl border border-[rgba(212,175,55,0.45)] bg-[rgba(212,175,55,0.08)] px-3 py-2.5">
-                <p className="font-mono text-[10px] font-bold text-[#e5c453] uppercase">Signatures</p>
-                <p className="mt-1 text-xs font-bold text-white">ML-DSA / SLH-DSA</p>
-                <p className="text-[11px] text-[#cbd5e1]">Tamper-evident checks</p>
+              <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0d121a] p-4" style={{ borderTopWidth: 2, borderTopColor: "#d4af37" }}>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono text-[11px] font-bold tracking-wider text-[#e5c453] uppercase">
+                      Signatures
+                    </p>
+                    <span className="font-mono text-[10.5px] font-bold text-[#e5c453]">03 ✓</span>
+                  </div>
+                  <p className="font-display mt-2 text-base font-bold text-white">ML-DSA / SLH-DSA</p>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#cbd5e1]">
+                  Tamper-evident checks
+                </p>
               </div>
             </div>
           </div>
@@ -201,20 +237,24 @@ export function ConceptDiagram({
       case "developers-api":
         return (
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-[11px] font-mono tracking-wider text-[#94A3B8] uppercase">
+            <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[11px] font-mono tracking-wider text-[#94A3B8] uppercase">
               <span>Proposed Boundary Layers</span>
               <span className="text-[#e5c453]">Design Draft</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               {[
-                { title: "Identity & Auth", sub: "Scoped session & keys" },
-                { title: "Tenant Boundary", sub: "Per-branch isolation" },
-                { title: "Business Core", sub: "POS, CRM, Ledger" },
-                { title: "Audit & Events", sub: "Append-only log" },
+                { title: "Identity & Auth", sub: "Scoped session & keys", accent: "#00d9ff" },
+                { title: "Tenant Boundary", sub: "Per-branch isolation", accent: "#3b82f6" },
+                { title: "Business Core", sub: "POS, CRM, Ledger", accent: "#d4af37" },
+                { title: "Audit & Events", sub: "Append-only log", accent: "#38e3aa" },
               ].map((b) => (
-                <div key={b.title} className="rounded-xl border border-white/15 bg-[#0d121a] px-3 py-2">
+                <div
+                  key={b.title}
+                  className="rounded-xl border border-white/15 bg-[#0d121a] px-3 py-2.5"
+                  style={{ borderTopWidth: 2, borderTopColor: b.accent }}
+                >
                   <p className="text-xs font-bold text-white">{b.title}</p>
-                  <p className="text-[11px] text-[#94A3B8]">{b.sub}</p>
+                  <p className="mt-0.5 text-[11px] text-[#94A3B8]">{b.sub}</p>
                 </div>
               ))}
             </div>
@@ -223,10 +263,10 @@ export function ConceptDiagram({
 
       case "service-business-systems":
         return (
-          <div className="space-y-3">
+          <div className="flex flex-1 flex-col justify-center space-y-2.5">
             <div className="flex items-center justify-between text-[11px] font-mono tracking-wider text-[#94A3B8] uppercase">
               <span>ERP &amp; POS Architecture</span>
-              <span className="text-[#00d9ff]">Quoted Per Project</span>
+              <span className="text-[#e5c453]">Modular Schema</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {[
@@ -235,7 +275,7 @@ export function ConceptDiagram({
                 { title: "POS & Billing", sub: "Receipts & returns" },
                 { title: "Double-Entry", sub: "Ledger & expenses" },
               ].map((b) => (
-                <div key={b.title} className="rounded-xl border border-white/15 bg-[#0d121a] px-3 py-2">
+                <div key={b.title} className="rounded-xl border border-white/15 bg-[#0d121a] px-3 py-2" style={{ borderTopWidth: 2, borderTopColor: "rgba(212,175,55,0.7)" }}>
                   <p className="text-xs font-bold text-white">{b.title}</p>
                   <p className="text-[11px] text-[#94A3B8]">{b.sub}</p>
                 </div>
@@ -246,10 +286,10 @@ export function ConceptDiagram({
 
       case "service-seo":
         return (
-          <div className="space-y-3">
+          <div className="flex flex-1 flex-col justify-center space-y-2.5">
             <div className="flex items-center justify-between text-[11px] font-mono tracking-wider text-[#94A3B8] uppercase">
               <span>20-Point Technical SEO</span>
-              <span className="text-[#e5c453]">Audit &amp; Fixes</span>
+              <span className="text-[#00d9ff]">Audit &amp; Fixes</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
@@ -257,7 +297,7 @@ export function ConceptDiagram({
                 { title: "On-Page", sub: "Headings & metadata" },
                 { title: "Core Vitals", sub: "Speed & mobile check" },
               ].map((b) => (
-                <div key={b.title} className="rounded-xl border border-white/15 bg-[#0d121a] px-2.5 py-2.5">
+                <div key={b.title} className="rounded-xl border border-white/15 bg-[#0d121a] px-2.5 py-2.5" style={{ borderTopWidth: 2, borderTopColor: "rgba(0,217,255,0.7)" }}>
                   <p className="text-xs font-bold text-white">{b.title}</p>
                   <p className="mt-0.5 text-[11px] text-[#94A3B8]">{b.sub}</p>
                 </div>
@@ -270,14 +310,16 @@ export function ConceptDiagram({
 
   return (
     <div
-      className={`flex h-full w-full flex-col justify-between bg-[#0a0f17] ${pad}`}
+      className={`diag-backdrop flex h-full w-full flex-col justify-between bg-[#0a0f17] ${pad}`}
       role="img"
       aria-label={`${caption} (${kind})`}
     >
       {renderInner()}
-      <p className="mt-3 border-t border-white/10 pt-2 font-mono text-[10.5px] tracking-wide text-[#94A3B8]">
-        {caption}
-      </p>
+      {!hideCaption ? (
+        <p className="mt-3 border-t border-white/10 pt-2 font-mono text-[10.5px] tracking-wide text-[#94A3B8]">
+          {caption}
+        </p>
+      ) : null}
     </div>
   );
 }

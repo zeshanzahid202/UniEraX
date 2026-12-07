@@ -14,40 +14,8 @@ import realAuraSafeImg from "./assets/real-aura-safe.webp";
 import realAuraSafeSmImg from "./assets/real-aura-safe-sm.webp";
 import serviceAiAutomationImg from "./assets/service-ai-automation.webp";
 import serviceAiAutomationSmImg from "./assets/service-ai-automation-sm.webp";
-import serviceAiChatbotsImg from "./assets/service-ai-chatbots.webp";
-import serviceAiChatbotsSmImg from "./assets/service-ai-chatbots-sm.webp";
 import serviceWebDevelopmentImg from "./assets/service-web-development.webp";
 import serviceWebDevelopmentSmImg from "./assets/service-web-development-sm.webp";
-import serviceCustomSoftwareImg from "./assets/service-custom-software.webp";
-import serviceCustomSoftwareSmImg from "./assets/service-custom-software-sm.webp";
-import serviceMobileAppsImg from "./assets/service-mobile-apps.webp";
-import serviceMobileAppsSmImg from "./assets/service-mobile-apps-sm.webp";
-import serviceEcommerceImg from "./assets/service-ecommerce.webp";
-import serviceEcommerceSmImg from "./assets/service-ecommerce-sm.webp";
-import serviceWordpressImg from "./assets/service-wordpress.webp";
-import serviceWordpressSmImg from "./assets/service-wordpress-sm.webp";
-import serviceApiCloudImg from "./assets/service-api-cloud.webp";
-import serviceApiCloudSmImg from "./assets/service-api-cloud-sm.webp";
-import serviceDigitalMarketingImg from "./assets/service-digital-marketing.webp";
-import serviceDigitalMarketingSmImg from "./assets/service-digital-marketing-sm.webp";
-import serviceContentWritingImg from "./assets/service-content-writing.webp";
-import serviceContentWritingSmImg from "./assets/service-content-writing-sm.webp";
-import serviceGraphicDesignImg from "./assets/service-graphic-design.webp";
-import serviceGraphicDesignSmImg from "./assets/service-graphic-design-sm.webp";
-import serviceUiUxDesignImg from "./assets/service-ui-ux-design.webp";
-import serviceUiUxDesignSmImg from "./assets/service-ui-ux-design-sm.webp";
-import serviceBrandIdentityImg from "./assets/service-brand-identity.webp";
-import serviceBrandIdentitySmImg from "./assets/service-brand-identity-sm.webp";
-import serviceVideoContentImg from "./assets/service-video-content.webp";
-import serviceVideoContentSmImg from "./assets/service-video-content-sm.webp";
-import serviceCybersecurityImg from "./assets/service-cybersecurity.webp";
-import serviceCybersecuritySmImg from "./assets/service-cybersecurity-sm.webp";
-import serviceDataAnalyticsImg from "./assets/service-data-analytics.webp";
-import serviceDataAnalyticsSmImg from "./assets/service-data-analytics-sm.webp";
-import serviceMaintenanceImg from "./assets/service-maintenance.webp";
-import serviceMaintenanceSmImg from "./assets/service-maintenance-sm.webp";
-import serviceConsultingImg from "./assets/service-consulting.webp";
-import serviceConsultingSmImg from "./assets/service-consulting-sm.webp";
 
 export function useInView<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
@@ -80,24 +48,12 @@ export const MOBILE_IMAGE_MAP: Record<string, string> = {
   [realOnecityImg]: realOnecitySmImg,
   [realAuraSafeImg]: realAuraSafeSmImg,
   [serviceAiAutomationImg]: serviceAiAutomationSmImg,
-  [serviceAiChatbotsImg]: serviceAiChatbotsSmImg,
   [serviceWebDevelopmentImg]: serviceWebDevelopmentSmImg,
-  [serviceCustomSoftwareImg]: serviceCustomSoftwareSmImg,
-  [serviceMobileAppsImg]: serviceMobileAppsSmImg,
-  [serviceEcommerceImg]: serviceEcommerceSmImg,
-  [serviceWordpressImg]: serviceWordpressSmImg,
-  [serviceApiCloudImg]: serviceApiCloudSmImg,
-  [serviceDigitalMarketingImg]: serviceDigitalMarketingSmImg,
-  [serviceContentWritingImg]: serviceContentWritingSmImg,
-  [serviceGraphicDesignImg]: serviceGraphicDesignSmImg,
-  [serviceUiUxDesignImg]: serviceUiUxDesignSmImg,
-  [serviceBrandIdentityImg]: serviceBrandIdentitySmImg,
-  [serviceVideoContentImg]: serviceVideoContentSmImg,
-  [serviceCybersecurityImg]: serviceCybersecuritySmImg,
-  [serviceDataAnalyticsImg]: serviceDataAnalyticsSmImg,
-  [serviceMaintenanceImg]: serviceMaintenanceSmImg,
-  [serviceConsultingImg]: serviceConsultingSmImg,
 };
+
+export function registerMobileImages(entries: Record<string, string>) {
+  Object.assign(MOBILE_IMAGE_MAP, entries);
+}
 
 export function ResponsiveImg({
   src,
@@ -161,30 +117,7 @@ export const PRODUCT_VISUAL_LABELS: Record<string, string> = {
    code-built ConceptDiagram components instead of screenshots with invented metrics). */
 export const SERVICE_IMAGES: Record<string, string> = {
   "ai-automation": serviceAiAutomationImg,
-  "ai-chatbots": serviceAiChatbotsImg,
   "web-development": serviceWebDevelopmentImg,
-  "custom-software": serviceCustomSoftwareImg,
-  "mobile-apps": serviceMobileAppsImg,
-  ecommerce: serviceEcommerceImg,
-  wordpress: serviceWordpressImg,
-  "api-cloud": serviceApiCloudImg,
-  "digital-marketing": serviceDigitalMarketingImg,
-  "content-writing": serviceContentWritingImg,
-  "graphic-design": serviceGraphicDesignImg,
-  "ui-ux-design": serviceUiUxDesignImg,
-  "brand-identity": serviceBrandIdentityImg,
-  "video-content": serviceVideoContentImg,
-  cybersecurity: serviceCybersecurityImg,
-  "data-analytics": serviceDataAnalyticsImg,
-  maintenance: serviceMaintenanceImg,
-  consulting: serviceConsultingImg,
-  "service-ai": serviceAiAutomationImg,
-  "service-design": serviceUiUxDesignImg,
-  "service-web": serviceWebDevelopmentImg,
-  "creator-engine": serviceVideoContentImg,
-  "q-safe": serviceCybersecurityImg,
-  marketplace: serviceEcommerceImg,
-  hero: serviceApiCloudImg,
 };
 
 export const STATUS_META: Record<
@@ -325,7 +258,7 @@ export function UniCard({
     <article
       data-card-surface={surface}
       style={{ ["--reveal-delay" as string]: `${revealDelay}ms` }}
-      className={`uni-card reveal-item card-lift group flex h-full overflow-hidden rounded-[24px] ${
+      className={`uni-card glow-card reveal-item card-lift group flex h-full overflow-hidden rounded-[24px] ${
         horizontal ? "flex-col lg:grid lg:grid-cols-[1.08fr_1.15fr]" : "flex-col"
       } ${surfaceCls} ${
         featuredGold && isLight ? "border-2 border-[#D4AF37]" : ""
@@ -399,7 +332,7 @@ export function UniCard({
         ) : null}
 
         <TitleTag
-          className={`u-card-title mt-3 ${isLight ? "text-[#10151D]" : "text-white"}`}
+          className={`u-card-title card-title-hover mt-3 ${isLight ? "text-[#10151D]" : "text-white"}`}
         >
           {title}
         </TitleTag>
