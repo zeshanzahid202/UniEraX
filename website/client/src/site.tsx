@@ -40,6 +40,7 @@ function handleSpaNav(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
 }
 
 const PAGE_HREF: Record<PageKey, string> = {
+  products: "/products",
   strategy: "/strategy",
   brain: "/brain",
   qsafe: "/qsafe",
@@ -244,7 +245,7 @@ export function WaitlistForm({
    sections carry the rest. */
 
 const PRIMARY_NAV: Array<{ id?: string; page?: PageKey; label: string }> = [
-  { id: "products", label: "Products" },
+  { page: "products", label: "Products" },
   { page: "qsafe", label: "Q-Safe" },
   { page: "services", label: "Services" },
   { page: "careers", label: "Careers" },

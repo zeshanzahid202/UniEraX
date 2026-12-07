@@ -144,6 +144,7 @@ fs.writeFileSync(path.join(DIST_DIR, "favicon.svg"), faviconSvg, "utf8");
 
 const indexablePaths = [
   "/",
+  "/products",
   "/products/business-os",
   "/products/creator-engine",
   "/products/onecity",

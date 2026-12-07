@@ -17,6 +17,12 @@ export type SeoConfig = {
 };
 
 const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
+  products: {
+    path: "/products",
+    title: "UniEraX Products — Six Software Platforms (Pre-Launch)",
+    description:
+      "Explore all six UniEraX software platforms: Business OS, Creator Engine, OneCity, AURA SAFE (Phase 1 in development), Trade OS and Trust Shield (Phase 2 selected ideas).",
+  },
   qsafe: {
     path: "/qsafe",
     title: "Q-Safe Research — Post-Quantum Initiative (2027 Target)",
@@ -195,9 +201,6 @@ export function parseRoutePath(pathname: string): {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") {
     return { page: null, productSlug: null, notFound: false };
-  }
-  if (clean === "/products") {
-    return { page: "hub", productSlug: null, notFound: false };
   }
   if (clean === "/research" || clean === "/research-private") {
     return { page: "research", productSlug: null, notFound: false };

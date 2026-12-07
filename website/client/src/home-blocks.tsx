@@ -35,6 +35,7 @@ export function eagerLazy<T extends ComponentType<any>>(
 }
 
 export type PageKey =
+  | "products"
   | "strategy"
   | "brain"
   | "qsafe"
@@ -57,6 +58,7 @@ export type PageKey =
   | "contribution";
 
 export const PAGE_TITLES: Record<PageKey, string> = {
+  products: "UniEraX Products — Six Software Platforms",
   strategy: "Strategy & Engineering Blueprint",
   brain: "Brain Blueprint",
   qsafe: "Q-Safe — Post-Quantum Security Research (2027 Target)",
@@ -102,7 +104,6 @@ const PRODUCT_GATE_PROGRESS: Array<{
   completedGates: number;
   isPhase2?: boolean;
   footnote: string;
-  accent: string;
 }> = [
   {
     name: "Business OS",
@@ -110,7 +111,6 @@ const PRODUCT_GATE_PROGRESS: Array<{
     stage: "Gate B active · In local development, unaudited",
     completedGates: 2,
     footnote: "In local development, unaudited — Enterprise OS & Lead-to-Cash workflows",
-    accent: "#2563EB",
   },
   {
     name: "Creator Engine",
@@ -118,7 +118,6 @@ const PRODUCT_GATE_PROGRESS: Array<{
     stage: "Gate B active · In local development, unaudited",
     completedGates: 2,
     footnote: "In local development, unaudited — FastAPI/FFmpeg clipping & Brand Studio",
-    accent: "#D4AF37",
   },
   {
     name: "OneCity",
@@ -126,7 +125,6 @@ const PRODUCT_GATE_PROGRESS: Array<{
     stage: "Gate B active · In local development, unaudited",
     completedGates: 2,
     footnote: "In local development, unaudited — Customer/Provider/Admin SQLite pilot build",
-    accent: "#00B4D8",
   },
   {
     name: "AURA SAFE",
@@ -134,41 +132,41 @@ const PRODUCT_GATE_PROGRESS: Array<{
     stage: "Finalization · In local development, unaudited",
     completedGates: 2,
     footnote: "In local development, unaudited — Flutter check-in & safety workflow pending field verification",
-    accent: "#94A3B8",
   },
   {
     name: "Trade OS",
     phase: "Phase 2",
-    stage: "Selected idea · Development pending",
+    stage: "DEVELOPMENT PENDING · Selected idea",
     completedGates: 0,
     isPhase2: true,
     footnote: "Scheduled after Phase 1 flagship gates clear",
-    accent: "#E5C453",
   },
   {
     name: "Trust Shield",
     phase: "Phase 2",
-    stage: "Selected idea · Development pending",
+    stage: "DEVELOPMENT PENDING · Selected idea",
     completedGates: 0,
     isPhase2: true,
     footnote: "Scheduled after Phase 1 flagship gates clear",
-    accent: "#3B82F6",
   },
 ];
 
 const MILESTONE_TIMELINE = [
   {
     date: "21 Nov 2026",
+    tag: "IN DEVELOPMENT",
     title: "Local development checkpoint",
     detail: "Four Phase 1 codebases active in local development (unaudited; awaiting external QA and pilot testing).",
   },
   {
     date: "Dec 2026",
+    tag: "PUBLISHED",
     title: "Public ecosystem & Q-Safe educational labs published",
     detail: "Unified 6-product portal, waitlist & inquiry routing, and 3 client-side educational Q-Safe labs online.",
   },
   {
     date: "2027 (Target)",
+    tag: "TARGET",
     title: "Q-Safe initial public research target",
     detail: "Target window (exact date to be confirmed by founder) for documented post-quantum migration tooling and research outputs.",
   },
@@ -178,164 +176,115 @@ export function StatusStrip() {
   return (
     <section
       aria-label="Milestone log and platform status"
-      className="reveal-section mx-auto max-w-6xl px-4 py-16"
+      className="reveal-section mx-auto max-w-6xl px-6 py-16 sm:px-8"
     >
-      <div className="grid items-stretch gap-6 lg:grid-cols-[0.95fr_1.15fr] lg:gap-8">
-        {/* LEFT PANEL — LIGHT (#F5F1E8 → #EFE9DC dot-paper, dedicated 18px spine rail so dot never overlaps date) */}
-        <div className="warm-panel flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
-          <div>
-            <p className="u-kicker text-[#8A6500]">
-              Milestone Log
-            </p>
-            <h2 className="u-h2 mt-2.5 text-[#10151D]">
-              Recorded progress, honestly dated
-            </h2>
-            <p className="body-copy mt-3 text-[#2A3340]">
-              Build status reflects local development progress and has not been independently audited.
-            </p>
+      <div className="hl p-6 sm:p-10">
+        <div className="hl-k flex flex-wrap items-center justify-between gap-2">
+          <span>UniEraX</span>
+          <span className="font-mono">HOMEPAGE · MILESTONE LOG + QUALITY GATES</span>
+        </div>
 
-            <ol className="mt-8 space-y-6">
-              {MILESTONE_TIMELINE.map((m, idx) => (
-                <li key={m.date} className="grid grid-cols-[18px_1fr] gap-4">
-                  <div className="relative flex flex-col items-center pt-1">
-                    <span
-                      aria-hidden
-                      className="z-10 h-3 w-3 shrink-0 rounded-full border-2 border-[#F5F1E8] bg-[#D4AF37] shadow-[0_0_0_1px_rgba(138,101,0,0.45)]"
-                    />
-                    {idx < MILESTONE_TIMELINE.length - 1 ? (
-                      <span
-                        aria-hidden
-                        className="mt-1.5 w-[2px] flex-1 bg-[rgba(180,138,18,0.45)]"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="min-w-0">
-                    <span className="block font-mono text-[13px] leading-snug font-bold tracking-wide text-[#8A6500]">
-                      {m.date}
-                    </span>
-                    <h3 className="u-card-title mt-1 text-[#10151D]">
-                      {m.title}
-                    </h3>
-                    <p className="body-copy mt-1.5 text-[#2A3340]">
-                      {m.detail}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <h2 className="hl-t mt-5">Milestone Log + Quality Gates</h2>
 
-          <p className="mt-8 border-t border-[rgba(16,21,29,0.12)] pt-4 text-sm text-[#475569]">
+        {/* Top Half: Milestone Log */}
+        <div className="mt-8">
+          <p className="hl-k font-mono">MILESTONE LOG</p>
+          <h3 className="hl-s mt-2.5">Recorded progress, honestly dated</h3>
+          <p className="hl-d mt-2">
+            Build status reflects local development progress and has not been independently audited.
+          </p>
+
+          <ol className="mt-6 divide-y border-y" style={{ borderColor: "rgba(16,21,29,0.12)" }}>
+            {MILESTONE_TIMELINE.map((m) => (
+              <li key={m.date} className="hl-ms">
+                <span className="hl-m font-mono text-xs">{m.date}</span>
+                <div>
+                  <span className="hl-tag font-mono">{`[${m.tag}]`}</span>
+                </div>
+                <div className="min-w-0">
+                  <h4 className="hl-i">{m.title}</h4>
+                  <p className="hl-d mt-1.5">{m.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <p className="hl-m mt-4 text-sm">
             Status reflects local founder development only — external QA and audits are still ahead.
           </p>
         </div>
 
-        {/* RIGHT PANEL — LIGHT Editorial Gate Ledger sharing one warm-panel design language with Milestone Log */}
-        <div className="warm-panel flex flex-col justify-between rounded-[28px] p-7 sm:p-9">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="u-kicker text-[#8A6500]">
-                Quality Gates A–G
-              </p>
-              <span className="u-kicker text-[#475569]">
-                6 Platforms
-              </span>
-            </div>
-            <h2 className="u-h2 mt-2.5 text-[#10151D]">
-              Where each platform stands today
-            </h2>
-            <p className="body-copy mt-3 text-[#2A3340]">
-              Phase 1 builds advance sequentially along the A–G editorial timeline; Phase 2 ideas wait on flagship validation.
-            </p>
+        <div className="my-8 border-t sm:my-10" style={{ borderColor: "rgba(16,21,29,0.14)" }} />
 
-            <ol className="mt-8 divide-y divide-[rgba(16,21,29,0.12)] border-t border-[rgba(16,21,29,0.12)]">
+        {/* Bottom Half: Quality Gates A–G */}
+        <div>
+          <div className="hl-k flex flex-wrap items-center justify-between gap-2 font-mono">
+            <span>QUALITY GATES</span>
+            <span>6 PLATFORMS</span>
+          </div>
+          <h3 className="hl-s mt-2.5">Q4 2026 — Every gate has a job</h3>
+          <p className="hl-b mt-2.5 flex flex-wrap items-center gap-2 text-sm">
+            <span className="hl-tag font-mono">[GATE B ACTIVE]</span>
+            <span>· In local development, unaudited</span>
+          </p>
+          <p className="hl-d mt-2.5">
+            Where each platform stands today — Phase 1 builds advance sequentially along the A–G editorial timeline; Phase 2 ideas wait on flagship validation.
+          </p>
+
+          <div className="mt-6 border-y" style={{ borderColor: "rgba(16,21,29,0.14)" }}>
+            <div className="hl-g hl-k border-b py-3 font-mono" style={{ borderColor: "rgba(16,21,29,0.12)" }}>
+              <span>PLATFORM</span>
+              {GATE_LETTERS.map((letter) => (
+                <span key={letter} className="text-center">
+                  {letter}
+                </span>
+              ))}
+            </div>
+
+            <ol className="divide-y" style={{ borderColor: "rgba(16,21,29,0.12)" }}>
               {PRODUCT_GATE_PROGRESS.map((item) => (
-                <li key={item.name} className="py-4 first:pt-4 last:pb-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        aria-hidden
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: item.accent }}
-                      />
-                      <h3 className="u-card-title text-[#10151D]">
-                        {item.name}
-                      </h3>
-                      <span className="font-mono text-[11px] font-semibold tracking-wider text-[#475569] uppercase">
-                        {item.phase}
-                      </span>
-                    </div>
-                    <span
-                      className={`font-mono text-xs font-bold tracking-wide ${
-                        item.isPhase2 ? "text-[#8A6500]" : "text-[#0e7490]"
-                      }`}
-                    >
-                      {item.stage}
-                    </span>
+                <li
+                  key={item.name}
+                  className="hl-g py-4"
+                  aria-label={`${item.name} (${item.phase}): ${item.stage}`}
+                >
+                  <div className="min-w-0 pr-2">
+                    <h4 className="hl-i">{item.name}</h4>
+                    <p className="hl-m mt-1 font-mono text-xs">
+                      {`${item.phase} · ${item.stage}`}
+                    </p>
+                    <p className="hl-d mt-1">{item.footnote}</p>
                   </div>
 
-                  {!item.isPhase2 ? (
-                    <div
-                      className="relative mt-3.5 flex items-start justify-between"
-                      aria-label={`${item.name}: gates A through ${GATE_LETTERS[item.completedGates - 1] ?? "A"} active out of 7`}
-                    >
-                      <span
-                        aria-hidden
-                        className="absolute top-[7px] right-[7%] left-[7%] h-px bg-[rgba(16,21,29,0.15)]"
-                      />
-                      <span
-                        aria-hidden
-                        className="absolute top-[7px] left-[7%] h-px bg-[#D4AF37]"
-                        style={{
-                          width: `${((Math.max(item.completedGates, 1) - 1) / (GATE_LETTERS.length - 1)) * 86}%`,
-                        }}
-                      />
-                      {GATE_LETTERS.map((letter, idx) => {
-                        const completed = idx < item.completedGates - 1;
-                        const current = idx === item.completedGates - 1;
-                        return (
-                          <div key={letter} className="relative z-10 flex flex-1 flex-col items-center gap-1.5">
-                            <span
-                              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border transition ${
-                                current
-                                  ? "border-[#009ec2] bg-[#F5F1E8] ring-2 ring-[rgba(0,158,194,0.28)]"
-                                  : completed
-                                    ? "border-[#8A6500] bg-[#D4AF37]"
-                                    : "border-[rgba(16,21,29,0.26)] bg-[#F5F1E8]"
-                              }`}
-                            >
-                              {current ? (
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#009ec2]" />
-                              ) : null}
-                            </span>
-                            <span
-                              className={`font-mono text-[10.5px] leading-none ${
-                                current
-                                  ? "font-bold text-[#0e7490]"
-                                  : completed
-                                    ? "font-semibold text-[#8A6500]"
-                                    : "text-[#64748B]"
-                              }`}
-                            >
-                              {letter}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#475569]">
-                    {item.footnote}
-                  </p>
+                  {GATE_LETTERS.map((letter, idx) => {
+                    const cls = item.isPhase2
+                      ? ""
+                      : idx < item.completedGates - 1
+                        ? "p"
+                        : idx === item.completedGates - 1
+                          ? "c"
+                          : "";
+                    return (
+                      <div key={letter} className="flex justify-center">
+                        <span className={`hl-dot ${cls}`} aria-hidden="true" />
+                      </div>
+                    );
+                  })}
                 </li>
               ))}
             </ol>
           </div>
 
-          <p className="mt-8 border-t border-[rgba(16,21,29,0.12)] pt-4 text-sm text-[#475569]">
-            Reported local check counts are not independent production audits.
-          </p>
+          <div className="hl-m mt-4 flex flex-wrap items-baseline justify-between gap-2 text-xs">
+            <span>Reported local check counts are not independent production audits.</span>
+            <span>Dates are targets, not commitments.</span>
+          </div>
+        </div>
+
+        {/* Clerk-style bottom "What's next" strip */}
+        <div className="hl-b mt-8 border-t pt-5 text-sm leading-relaxed" style={{ borderColor: "rgba(16,21,29,0.14)" }}>
+          <span className="font-mono" style={{ color: "#111110" }}>What&apos;s next:</span>{" "}
+          Gate C (Security) — passcode gating, validation, and role isolation proven by negative tests; next milestone: 2027 (Target) Q-Safe initial public research target.
         </div>
       </div>
     </section>

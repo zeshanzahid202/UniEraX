@@ -32,6 +32,7 @@ function spaHrefClick(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
 }
 
 const PATH_BY_PAGE: Record<PageKey, string> = {
+  products: "/products",
   strategy: "/strategy",
   brain: "/brain",
   qsafe: "/qsafe",
@@ -1213,6 +1214,120 @@ function DownloadsPage() {
   );
 }
 
+function ProductsDirectoryPage({
+  products,
+  onOpenProduct,
+}: {
+  products: Product[];
+  onOpenProduct: (p: Product) => void;
+}) {
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const items = PRODUCT_SLUG_ORDER.map((slug) => ({
+    slug,
+    spec: SIX_PRODUCTS_SPEC[slug]!,
+    product: bySlug.get(slug),
+  }));
+
+  return (
+    <div className="space-y-10">
+      <div className="glass-gold rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <PendingBadge label="Pre-Launch · Nothing Sold Yet" />
+          <Evidence kind="target" />
+        </div>
+        <h2 className="font-display mt-3 text-xl font-bold text-white sm:text-2xl">
+          Six platforms built step by step
+        </h2>
+        <p className="body-copy mt-2.5 max-w-3xl">
+          Every UniEraX product is in development or research — nothing is launched or on sale. Four Phase 1 codebases are in active local development; two Phase 2 selected ideas await Phase 1 flagship validation. Q-Safe is a separate post-quantum research initiative, not one of these six products.
+        </p>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ slug, spec, product }, idx) => {
+          const isPhase2 = spec.isPhase2Idea;
+          const shortTitle = spec.name.replace("UniEraX ", "").replace(" by UniEraX", "");
+          const phaseLabel = isPhase2 ? "Phase 2 · Selected Idea" : "Phase 1 · In Development";
+          const img = isPhase2 ? undefined : PRODUCT_IMAGES[slug];
+          const visual =
+            slug === "trade-os" ? (
+              <ConceptDiagram kind="trade-os" compact />
+            ) : slug === "trust-shield" ? (
+              <ConceptDiagram kind="trust-shield" compact />
+            ) : undefined;
+          const fallbackProduct: Product = product ?? {
+            id: idx + 1,
+            slug,
+            name: spec.name,
+            tagline: spec.tagline,
+            description: spec.vision,
+            category: spec.commercial.category,
+            status: isPhase2 ? "coming_soon" : "in_development",
+            audience: spec.commercial.buyers,
+            features: spec.modules.slice(0, 4).map((m) => m.name),
+            price_label: "Pre-launch · Scoping pending",
+            image_key: slug,
+            sort_order: idx + 1,
+            is_published: true,
+            waitlist_count: 0,
+            created_at: "",
+          };
+
+          return (
+            <UniCard
+              key={slug}
+              surface="dark"
+              accentColor={spec.primaryAccent}
+              image={img}
+              imageAlt={img ? `${spec.name} — real local build screenshot` : undefined}
+              visual={visual}
+              visualContain={slug === "aura-safe"}
+              visualCaption={img ? PRODUCT_VISUAL_LABELS[slug] : undefined}
+              eager
+              revealDelay={(idx % 3) * 80}
+              eyebrow={
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ background: spec.primaryAccent }}
+                  />
+                  {phaseLabel}
+                </>
+              }
+              badge={
+                <span
+                  className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${
+                    isPhase2
+                      ? "border-[#D4AF37] bg-[rgba(14,19,27,0.92)] text-[#e5c453]"
+                      : "border-[#009ec2] bg-[rgba(14,19,27,0.92)] text-[#7eeeff]"
+                  }`}
+                >
+                  {isPhase2 ? "Development Pending" : "In Development"}
+                </span>
+              }
+              title={spec.name}
+              tagline={spec.tagline}
+              description={product?.description ?? spec.vision}
+              footerLeft="Waitlist open · Pre-launch"
+              actions={
+                <a
+                  href={`/products/${slug}`}
+                  onClick={(e) => spaHrefClick(e, () => onOpenProduct(fallbackProduct))}
+                  className="btn-ghost inline-flex items-center rounded-xl px-4 py-2 text-sm font-bold"
+                  aria-label={`Open ${spec.name}`}
+                >
+                  {`Open ${shortTitle} →`}
+                </a>
+              }
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function HubPage({ products, onOpenProduct }: { products: Product[]; onOpenProduct: (p: Product) => void }) {
   const STATUS_LABEL: Record<Product["status"], string> = {
     coming_soon: "Development Pending",
@@ -1490,6 +1605,7 @@ export function PageView({
   const policy = POLICIES[page];
 
   const audienceByPage: Partial<Record<PageKey, string>> = {
+    products: "Organizations and builders exploring all six UniEraX platforms before launch.",
     strategy: "Architects, technical partners and engineers evaluating platform planning.",
     brain: "Systems builders reviewing zero-external-API local AI principles.",
     services: "Businesses needing verified full-stack, AI, ERP or technical SEO delivery today.",
@@ -1521,6 +1637,12 @@ export function PageView({
   );
 
   switch (page) {
+    case "products":
+      return shell(
+        "The Six Products",
+        "Four Phase 1 builds in active development, plus two Phase 2 selected ideas — honestly labelled before launch.",
+        <ProductsDirectoryPage products={products} onOpenProduct={onOpenProduct} />,
+      );
     case "strategy":
       return shell(
         "Strategy & Engineering Blueprint",
