@@ -11,7 +11,7 @@ import {
   type Product,
 } from "./shared";
 import { ConceptDiagram } from "./diagrams";
-import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
+import { PAGE_TITLES, eagerLazy, type PageKey } from "./home-blocks";
 import { QSafePublicLaunch, QSafePublicSections } from "./qsafe-public";
 import { ContactForm } from "./contact";
 import { TeamSection } from "./team";
@@ -583,7 +583,17 @@ export function DirectPageView({
             <QSafePublicLaunch onContact={() => onPage("contact")} />
             <QSafePublicSections onContact={() => onPage("contact")} />
             <div id="qsafe-labs" className="scroll-mt-24 pt-4">
-              <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
+              <Suspense
+                fallback={
+                  <div className="vault-panel p-7 sm:p-11">
+                    <span className="vault-chip">Q-Safe · Interactive Educational Wing · 2027 Target (Date TBD)</span>
+                    <h2 className="u-h2 mt-4 text-white">Interactive Guided Laboratories</h2>
+                    <p className="body-copy mt-3 max-w-2xl">
+                      Quantum Computing Lab, NIST Post-Quantum Cryptography Lab, and Defensive AI Security Lab — running client-side in your browser.
+                    </p>
+                  </div>
+                }
+              >
                 <QSafeLabsHub />
               </Suspense>
             </div>

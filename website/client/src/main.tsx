@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Component, StrictMode, type ErrorInfo, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { api } from "./api";
 import { App, preloadAdminView, preloadPageView } from "./App";
 import { DIRECT_PAGE_KEYS, preloadQSafeLabsHub } from "./direct-pages";
 import { preloadProductDetailSections } from "./site";
@@ -56,28 +57,43 @@ const queryClient = new QueryClient({
   },
 });
 
+queryClient.setQueryDefaults(["admin-gate"], {
+  placeholderData: {
+    passcode_set: true,
+    reset_pending: false,
+    reset_effective_at: 0,
+    founder_name: "Zeshan Zahid",
+  },
+});
+
 const rootEl = document.querySelector<HTMLElement>("[data-generated-space-root]");
 if (!rootEl) {
   throw new Error("missing generated space root element");
 }
 
-/* Pre-resolve code-split chunks for direct cold loads of sub-routes so
-   real page content paints on first render without any skeleton flash. */
+/* Pre-resolve code-split chunks without blocking initial first paint on /admin or /qsafe,
+   so React mounts the visible shell immediately while chunks hydrate in parallel. */
 function preloadInitialRoute(pathname: string): Promise<unknown> | null {
   if (pathname === "/admin") {
-    return preloadAdminView();
+    void preloadAdminView();
+    void queryClient.prefetchQuery({
+      queryKey: ["admin-gate"],
+      queryFn: () => api.getAdminGate({}),
+    });
+    return null;
   }
   const parsed = parseRoutePath(pathname);
   if (parsed.notFound) return null;
   if (parsed.productSlug) {
     const jobs: Promise<unknown>[] = [preloadProductDetailSections()];
     if (parsed.productSlug === "q-safe-research") {
-      jobs.push(preloadQSafeLabsHub());
+      void preloadQSafeLabsHub();
     }
     return Promise.all(jobs);
   }
   if (parsed.page === "qsafe") {
-    return preloadQSafeLabsHub();
+    void preloadQSafeLabsHub();
+    return null;
   }
   if (parsed.page && !DIRECT_PAGE_KEYS.has(parsed.page)) {
     const p = parsed.page;

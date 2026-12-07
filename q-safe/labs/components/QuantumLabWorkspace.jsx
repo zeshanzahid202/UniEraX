@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { Suspense, lazy, useState } from "react";
 import { QuantumMath } from "../utils/quantumMath";
 import { QuantumSimulator } from "../utils/quantumSimulator";
-import { ThreeBlochSphere } from "../visualizations/ThreeBlochSphere";
 import { SvgBlochSphereFallback } from "../visualizations/SvgBlochSphereFallback";
+
+const ThreeBlochSphere = lazy(async () => {
+  const m = await import("../visualizations/ThreeBlochSphere");
+  return { default: m.ThreeBlochSphere };
+});
 import { CircuitGrid } from "../circuits/CircuitGrid";
 import { GatePalette } from "../circuits/GatePalette";
 import { CircuitControls } from "../circuits/CircuitControls";
@@ -245,7 +249,9 @@ export function QuantumLabWorkspace({ onNextLab }) {
                 </div>
 
                 {use3D ? (
-                  <ThreeBlochSphere x={currentBloch.x} y={currentBloch.y} z={currentBloch.z} />
+                  <Suspense fallback={<SvgBlochSphereFallback x={currentBloch.x} y={currentBloch.y} z={currentBloch.z} />}>
+                    <ThreeBlochSphere x={currentBloch.x} y={currentBloch.y} z={currentBloch.z} />
+                  </Suspense>
                 ) : (
                   <SvgBlochSphereFallback x={currentBloch.x} y={currentBloch.y} z={currentBloch.z} />
                 )}

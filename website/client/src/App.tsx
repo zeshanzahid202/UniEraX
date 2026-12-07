@@ -226,6 +226,16 @@ export function App() {
     typeof window !== "undefined" ? window.location.pathname : "/",
   );
   const [sectionRequest, setSectionRequest] = useState<{ id: string; n: number } | null>(null);
+  const [adminBgReady, setAdminBgReady] = useState(false);
+
+  useEffect(() => {
+    if (view === "site") {
+      setAdminBgReady(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setAdminBgReady(true), 250);
+    return () => window.clearTimeout(timer);
+  }, [view]);
 
   useEffect(() => {
     const cfg = resolveSeoConfig({
@@ -491,10 +501,47 @@ export function App() {
   if (view === "admin") {
     return (
       <div className="relative z-10 min-h-screen text-[var(--text)]">
-        <Suspense fallback={null}>
-          <ThreeBackground />
-        </Suspense>
-        <Suspense fallback={<PageSkeleton label="Admin Panel" />}>
+        {adminBgReady ? (
+          <Suspense fallback={null}>
+            <ThreeBackground />
+          </Suspense>
+        ) : null}
+        <Suspense
+          fallback={
+            <main className="deck mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-14">
+              <div className="glass-gold rounded-[28px] p-7">
+                <p className="sig-chip">Founder only</p>
+                <h1 className="font-display text-3d mt-4 text-2xl font-bold">
+                  Admin Panel <span className="sig-text">is locked</span>
+                </h1>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                  This control room belongs to Zeshan Zahid — one founder, one passcode, bound to his name and email on record. Enter the founder passcode to continue.
+                </p>
+                <div className="mt-5 space-y-3">
+                  <label htmlFor="gate-pass-pending" className="mb-1 block text-xs font-semibold text-[var(--dim)]">
+                    Founder passcode
+                  </label>
+                  <input
+                    id="gate-pass-pending"
+                    type="password"
+                    readOnly
+                    className="field"
+                    aria-label="Founder passcode"
+                  />
+                  <div className="btn-sig flex min-h-[44px] w-full items-center justify-center rounded-xl px-5 py-3 text-center text-sm font-bold">
+                    Unlock the panel
+                  </div>
+                  <a
+                    href="/"
+                    className="btn-ghost flex min-h-[44px] w-full items-center justify-center rounded-xl px-5 py-2.5 text-center text-sm font-semibold"
+                  >
+                    ← Back to the public website
+                  </a>
+                </div>
+              </div>
+            </main>
+          }
+        >
           <AdminView
             onExit={() => setView("site")}
             onOpenBots={openBots}
@@ -510,9 +557,11 @@ export function App() {
   if (view === "bots") {
     return (
       <div className="relative z-10 min-h-screen text-[var(--text)]">
-        <Suspense fallback={null}>
-          <ThreeBackground />
-        </Suspense>
+        {adminBgReady ? (
+          <Suspense fallback={null}>
+            <ThreeBackground />
+          </Suspense>
+        ) : null}
         <Suspense fallback={<PageSkeleton label="Bots Workspace" />}>
           <BotsWorkspace onExit={() => setView("site")} onAdmin={openAdmin} />
         </Suspense>
@@ -524,9 +573,11 @@ export function App() {
   if (view === "researcher") {
     return (
       <div className="relative z-10 min-h-screen text-[var(--text)]">
-        <Suspense fallback={null}>
-          <ThreeBackground />
-        </Suspense>
+        {adminBgReady ? (
+          <Suspense fallback={null}>
+            <ThreeBackground />
+          </Suspense>
+        ) : null}
         <Suspense fallback={<PageSkeleton label="Researcher Panel" />}>
           <ResearcherPanel
             products={products}
