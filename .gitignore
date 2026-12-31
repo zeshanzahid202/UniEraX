@@ -11,6 +11,9 @@ website/client/dist/
 website/server/dist/
 apps/**/dist/
 *.js.map
+*.tsbuildinfo
+*.tsbuildinfo.*
+.tsbuildinfo.*
 
 # Local runtime DB sidecars & uploads
 website/app.db-wal
