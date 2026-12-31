@@ -562,6 +562,32 @@ select.field option {
   animation-play-state: paused;
 }
 
+.ux-rail-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+}
+@keyframes ux-rail-down {
+  0% { transform: translate3d(0, -50%, 0); }
+  100% { transform: translate3d(0, 0%, 0); }
+}
+@keyframes ux-rail-up {
+  0% { transform: translate3d(0, 0%, 0); }
+  100% { transform: translate3d(0, -50%, 0); }
+}
+.ux-rail-track-down {
+  animation: ux-rail-down 46s linear infinite;
+}
+.ux-rail-track-up {
+  animation: ux-rail-up 46s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-rail-track-down,
+  .ux-rail-track-up {
+    animation: none;
+  }
+}
+
 @keyframes drawer-in {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }

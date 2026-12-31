@@ -2,6 +2,7 @@ import { Suspense, lazy, startTransition, useCallback, useEffect, useState } fro
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { SiteFooter, SiteHeader, SiteView } from "./site";
+import { ScrollProgressPill, SideTextRails } from "./rails";
 import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 import { DIRECT_PAGE_KEYS, DirectPageView, NotFoundPage } from "./direct-pages";
 import { PRODUCT_IMAGES, heroImg, type Product } from "./shared";
@@ -614,6 +615,8 @@ export function App() {
 
   return (
     <div className="public-site relative z-10 min-h-screen text-[var(--text)]">
+      <SideTextRails />
+      <ScrollProgressPill />
       {announcementBar ? (
         <div className="bg-[linear-gradient(90deg,#ffb800,#ffc300)] px-4 py-2 text-center text-[13px] font-bold text-[#171106]">
           {announcementBar}

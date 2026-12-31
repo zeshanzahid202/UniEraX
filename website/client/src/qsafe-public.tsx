@@ -232,7 +232,16 @@ export function QSafePublicSections({
 }) {
   const [journeyStep, setJourneyStep] = useState(0);
   const [openTopic, setOpenTopic] = useState<string | null>(QSAFE_TOPICS[0]?.id ?? null);
+  const [faqQuery, setFaqQuery] = useState("");
   const activeJourney = GUIDED_JOURNEY[journeyStep] ?? GUIDED_JOURNEY[0]!;
+  const trimmedFaq = faqQuery.trim().toLowerCase();
+  const visibleFaq = trimmedFaq
+    ? QSAFE_FAQ.filter(
+        (item) =>
+          item.q.toLowerCase().includes(trimmedFaq) ||
+          item.a.toLowerCase().includes(trimmedFaq),
+      )
+    : QSAFE_FAQ;
 
   return (
     <div className="mt-14 space-y-16 sm:space-y-20">
@@ -470,13 +479,41 @@ export function QSafePublicSections({
               </a>
             ) : null}
           </div>
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
-            {QSAFE_FAQ.map((item) => (
-              <article key={item.q} className="arctic-subcard rounded-2xl p-6">
-                <h3 className="u-card-title text-[#080a0f]">{item.q}</h3>
-                <p className="body-copy mt-2.5 text-[#1e293b]">{item.a}</p>
-              </article>
-            ))}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <label htmlFor="qsafe-faq-search" className="sr-only">
+              Search Q-Safe FAQ
+            </label>
+            <input
+              id="qsafe-faq-search"
+              type="search"
+              value={faqQuery}
+              onChange={(e) => setFaqQuery(e.target.value)}
+              placeholder="Search FAQ (e.g. product, lab, passcode, waitlist)…"
+              className="w-full max-w-md rounded-xl border border-[rgba(19,24,32,0.22)] bg-white px-4 py-2.5 text-sm text-[#080a0f] placeholder:text-[#64748b] focus:border-[#0e7490] focus:outline-none focus:ring-2 focus:ring-[#00d9ff]/40"
+            />
+            {faqQuery ? (
+              <button
+                type="button"
+                onClick={() => setFaqQuery("")}
+                className="rounded-xl border border-[rgba(19,24,32,0.2)] px-3.5 py-2 text-xs font-bold text-[#1e293b] hover:bg-[#e2e8f0]"
+              >
+                Clear
+              </button>
+            ) : null}
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {visibleFaq.length > 0 ? (
+              visibleFaq.map((item) => (
+                <article key={item.q} className="arctic-subcard rounded-2xl p-6">
+                  <h3 className="u-card-title text-[#080a0f]">{item.q}</h3>
+                  <p className="body-copy mt-2.5 text-[#1e293b]">{item.a}</p>
+                </article>
+              ))
+            ) : (
+              <p className="body-copy text-[#334155] md:col-span-2">
+                No FAQ entries match &ldquo;{faqQuery.trim()}&rdquo;. Clear the search to view all answers.
+              </p>
+            )}
           </div>
         </div>
       </section>
