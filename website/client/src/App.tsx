@@ -623,6 +623,8 @@ export function App() {
         </div>
       ) : null}
       <SiteHeader
+        products={products}
+        onOpenProduct={openProduct}
         onPage={openPage}
         onSection={openSection}
         onHome={openHome}

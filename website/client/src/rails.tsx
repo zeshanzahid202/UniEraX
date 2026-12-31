@@ -31,13 +31,13 @@ export function SideTextRails() {
     <>
       <div
         aria-hidden="true"
-        className="ux-rail ux-rail-left pointer-events-none fixed top-0 left-0 z-20 hidden h-screen w-9 overflow-hidden border-r border-[rgba(244,247,250,0.06)] bg-[rgba(8,10,15,0.45)] 2xl:flex 2xl:flex-col"
+        className="ux-rail ux-rail-left pointer-events-none fixed top-0 left-3 z-20 hidden h-screen w-9 overflow-hidden border-r border-[rgba(244,247,250,0.08)] bg-[rgba(8,10,15,0.58)] 2xl:flex 2xl:flex-col"
       >
         <div className="ux-rail-track-down flex flex-col items-center gap-12 py-8">
           {[...LEFT_RAIL_ITEMS, ...LEFT_RAIL_ITEMS].map((item, idx) => (
             <span
               key={`l-${idx}`}
-              className="ux-rail-label font-mono text-[10px] font-semibold tracking-[0.26em] text-[#94a3b8]/75 uppercase"
+              className="ux-rail-label font-mono text-[10px] font-semibold tracking-[0.26em] text-[#CBD5E1]/90 uppercase"
             >
               {item}
             </span>
@@ -46,13 +46,13 @@ export function SideTextRails() {
       </div>
       <div
         aria-hidden="true"
-        className="ux-rail ux-rail-right pointer-events-none fixed top-0 right-0 z-20 hidden h-screen w-9 overflow-hidden border-l border-[rgba(244,247,250,0.06)] bg-[rgba(8,10,15,0.45)] 2xl:flex 2xl:flex-col"
+        className="ux-rail ux-rail-right pointer-events-none fixed top-0 right-3 z-20 hidden h-screen w-9 overflow-hidden border-l border-[rgba(244,247,250,0.08)] bg-[rgba(8,10,15,0.58)] 2xl:flex 2xl:flex-col"
       >
         <div className="ux-rail-track-up flex flex-col items-center gap-12 py-8">
           {[...RIGHT_RAIL_ITEMS, ...RIGHT_RAIL_ITEMS].map((item, idx) => (
             <span
               key={`r-${idx}`}
-              className="ux-rail-label font-mono text-[10px] font-semibold tracking-[0.26em] text-[#00d9ff]/65 uppercase"
+              className="ux-rail-label font-mono text-[10px] font-semibold tracking-[0.26em] text-[#7FE9FF]/90 uppercase"
             >
               {item}
             </span>
