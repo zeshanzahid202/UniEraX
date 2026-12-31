@@ -1,11 +1,11 @@
 // Per-page dynamic SEO, canonical URLs, Open Graph, Twitter cards, robots directives,
 // and valid JSON-LD schemas for UniEraX.
-// DOMAIN PLACEHOLDER: replace SITE_BASE_URL below once the founder confirms a custom domain.
+// SINGLE PRODUCTION URL SOURCE: replace SITE_BASE_URL below once the founder buys a custom domain.
 
 import { SIX_PRODUCTS_SPEC } from "./products-data";
 import type { PageKey } from "./home-blocks";
 
-export const SITE_BASE_URL = "https://unierax.vercel.app";
+export const SITE_BASE_URL = "https://unierax-w4w6.vercel.app";
 
 export type SeoConfig = {
   path: string;
@@ -27,7 +27,7 @@ const PAGE_SEO: Record<PageKey, Omit<SeoConfig, "path"> & { path: string }> = {
     path: "/qsafe",
     title: "Q-Safe Research — Post-Quantum Initiative (2027 Target)",
     description:
-      "Explore Q-Safe Research, UniEraX's founder-led defensive post-quantum cryptography initiative targeting 2027, with interactive educational labs.",
+      "Explore Q-Safe Research, UniEraX's founder-led defensive post-quantum cryptography initiative targeting 2027 — research overview and expandable topics.",
     isFaq: true,
   },
   services: {

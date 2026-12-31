@@ -131,8 +131,13 @@ const preloadFonts = [
   .map((href) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${href}" />`)
   .join("\n    ");
 
-// 4. Emit favicon.svg, sitemap.xml, and robots.txt (placeholder domain until founder sets custom domain)
-const SITE_BASE_URL = "https://unierax.vercel.app";
+// 4. Emit favicon.svg, sitemap.xml, and robots.txt from the single SITE_BASE_URL source in src/seo.ts
+const seoSource = fs.readFileSync(path.join(SRC_DIR, "seo.ts"), "utf8");
+const baseUrlMatch = seoSource.match(/export\s+const\s+SITE_BASE_URL\s*=\s*["']([^"']+)["']/);
+if (!baseUrlMatch) {
+  throw new Error("Could not locate SITE_BASE_URL in src/seo.ts");
+}
+const SITE_BASE_URL = baseUrlMatch[1].replace(/\/+$/, "");
 
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <path d="M24 2.5 L41 8.5 V24 C41 34.5 33.8 41.8 24 45.5 C14.2 41.8 7 34.5 7 24 V8.5 Z" fill="#080a0f" stroke="#d4af37" stroke-width="2"/>
@@ -173,7 +178,6 @@ const indexablePaths = [
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder base domain: https://unierax.vercel.app (update once custom domain is confirmed) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${indexablePaths
   .map(
@@ -187,8 +191,7 @@ ${indexablePaths
 `;
 fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), sitemapXml, "utf8");
 
-const robotsTxt = `# Placeholder domain until founder sets custom domain: ${SITE_BASE_URL}
-User-agent: *
+const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /bots
