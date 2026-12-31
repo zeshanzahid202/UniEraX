@@ -1,5 +1,37 @@
 // @bun
+var __create = Object.create;
+var __getProtoOf = Object.getPrototypeOf;
 var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+function __accessProp(key) {
+  return this[key];
+}
+var __toESMCache_node;
+var __toESMCache_esm;
+var __toESM = (mod, isNodeMode, target) => {
+  var canCache = mod != null && typeof mod === "object";
+  if (canCache) {
+    var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+    var cached = cache.get(mod);
+    if (cached)
+      return cached;
+  }
+  target = mod != null ? __create(__getProtoOf(mod)) : {};
+  const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+  if (mod && typeof mod === "object" || typeof mod === "function") {
+    for (let key of __getOwnPropNames(mod))
+      if (!__hasOwnProp.call(to, key))
+        __defProp(to, key, {
+          get: __accessProp.bind(mod, key),
+          enumerable: true
+        });
+  }
+  if (canCache)
+    cache.set(mod, to);
+  return to;
+};
+var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
 var __returnValue = (v) => v;
 function __exportSetter(name, newValue) {
   this[name] = __returnValue.bind(null, newValue);
@@ -13,6 +45,16404 @@ var __export = (target, all) => {
       set: __exportSetter.bind(all, name)
     });
 };
+var __require = import.meta.require;
+
+// ../node_modules/js-base64/base64.js
+var require_base64 = __commonJS(function(exports, module) {
+  (function(global, factory) {
+    typeof exports === "object" && typeof module !== "undefined" ? factory(exports) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, function() {
+      var current = global.Base64;
+      var exports2 = global.Base64 = {};
+      factory(exports2);
+      exports2.noConflict = function() {
+        global.Base64 = current;
+        return exports2;
+      };
+    }());
+  })(exports, function(exports2) {
+    var version = "3.9.12";
+    var VERSION = version;
+    var _TD = typeof TextDecoder === "function" ? new TextDecoder("utf-8", { ignoreBOM: true }) : undefined;
+    var _TE = typeof TextEncoder === "function" ? new TextEncoder : undefined;
+    var b64ch = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+    var b64chs = Array.prototype.slice.call(b64ch);
+    var b64tab = function(a) {
+      var tab = {};
+      a.forEach(function(c, i) {
+        return tab[c] = i;
+      });
+      return tab;
+    }(b64chs);
+    var _fromCC = String.fromCharCode.bind(String);
+    var _mkUriSafe = function(src) {
+      return src.replace(/=/g, "").replace(/[+\/]/g, function(m0) {
+        return m0 == "+" ? "-" : "_";
+      });
+    };
+    var btoaPolyfill = function(bin) {
+      bin = "" + bin;
+      var u32, c0, c1, c2, asc = "";
+      var pad = bin.length % 3;
+      for (var i = 0;i < bin.length; ) {
+        if ((c0 = bin.charCodeAt(i++)) > 255 || (c1 = bin.charCodeAt(i++)) > 255 || (c2 = bin.charCodeAt(i++)) > 255)
+          throw new TypeError("invalid character found");
+        u32 = c0 << 16 | c1 << 8 | c2;
+        asc += b64chs[u32 >> 18 & 63] + b64chs[u32 >> 12 & 63] + b64chs[u32 >> 6 & 63] + b64chs[u32 & 63];
+      }
+      return pad ? asc.slice(0, pad - 3) + "===".substring(pad) : asc;
+    };
+    var _btoa = typeof btoa === "function" ? function(bin) {
+      return btoa(bin);
+    } : btoaPolyfill;
+    var _fromUint8Array = typeof Uint8Array.prototype.toBase64 === "function" ? Function.prototype.call.bind(Uint8Array.prototype.toBase64) : function(u8a) {
+      var maxargs = 4096;
+      var strs = [];
+      for (var i = 0, l = u8a.length;i < l; i += maxargs) {
+        strs.push(_fromCC.apply(null, u8a.subarray(i, i + maxargs)));
+      }
+      return _btoa(strs.join(""));
+    };
+    var _toString = Object.prototype.toString;
+    var _asUint8Array = function(u8a) {
+      var tag = _toString.call(u8a);
+      if (tag === "[object Uint8Array]")
+        return u8a;
+      if (tag === "[object Uint8ClampedArray]")
+        return new Uint8Array(u8a.buffer, u8a.byteOffset, u8a.length);
+      throw new TypeError("Uint8Array expected");
+    };
+    var fromUint8Array = function(u8a, urlsafe) {
+      if (urlsafe === undefined) {
+        urlsafe = false;
+      }
+      var asc = _fromUint8Array(_asUint8Array(u8a));
+      return urlsafe ? _mkUriSafe(asc) : asc;
+    };
+    var cb_utob = function(c) {
+      if (c.length < 2) {
+        var cc = c.charCodeAt(0);
+        if (cc >= 55296 && cc <= 57343)
+          cc = 65533;
+        return cc < 128 ? c : cc < 2048 ? _fromCC(192 | cc >>> 6) + _fromCC(128 | cc & 63) : _fromCC(224 | cc >>> 12 & 15) + _fromCC(128 | cc >>> 6 & 63) + _fromCC(128 | cc & 63);
+      } else {
+        var cc = 65536 + (c.charCodeAt(0) - 55296) * 1024 + (c.charCodeAt(1) - 56320);
+        return _fromCC(240 | cc >>> 18 & 7) + _fromCC(128 | cc >>> 12 & 63) + _fromCC(128 | cc >>> 6 & 63) + _fromCC(128 | cc & 63);
+      }
+    };
+    var re_utob = /[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x00-\x7F]/g;
+    var utob = function(u) {
+      return u.replace(re_utob, cb_utob);
+    };
+    var _encode = _TE ? function(s) {
+      return _fromUint8Array(_TE.encode(s));
+    } : function(s) {
+      return _btoa(utob(s));
+    };
+    var encode = function(src, urlsafe) {
+      if (urlsafe === undefined) {
+        urlsafe = false;
+      }
+      return urlsafe ? _mkUriSafe(_encode(src)) : _encode(src);
+    };
+    var encodeURI2 = function(src) {
+      return encode(src, true);
+    };
+    var re_btou = /[\x80-\xFF]+/g;
+    var cb_btou = function(b) {
+      var u = "";
+      for (var i = 0;i < b.length; ) {
+        var c0 = b.charCodeAt(i);
+        var len = c0 >= 194 && c0 <= 223 ? 2 : c0 >= 224 && c0 <= 239 ? 3 : c0 >= 240 && c0 <= 244 ? 4 : 0;
+        if (!len) {
+          u += "\uFFFD";
+          i++;
+          continue;
+        }
+        var lo = c0 === 224 ? 160 : c0 === 240 ? 144 : 128;
+        var hi = c0 === 237 ? 159 : c0 === 244 ? 143 : 191;
+        var cp = c0 & 127 >> len, valid = 1;
+        while (valid < len && i + valid < b.length) {
+          var c = b.charCodeAt(i + valid);
+          if (c < (valid === 1 ? lo : 128) || c > (valid === 1 ? hi : 191))
+            break;
+          cp = cp << 6 | c & 63;
+          valid++;
+        }
+        if (valid < len) {
+          u += "\uFFFD";
+          i += valid;
+          continue;
+        }
+        i += len;
+        u += cp < 65536 ? _fromCC(cp) : _fromCC((cp - 65536 >>> 10) + 55296, (cp - 65536 & 1023) + 56320);
+      }
+      return u;
+    };
+    var btou = function(b) {
+      return b.replace(re_btou, cb_btou);
+    };
+    var atobPolyfill = function(asc) {
+      asc = asc.replace(/[\t\n\f\r ]+/g, "");
+      var pad = asc.slice(-2) === "==" ? 2 : asc.slice(-1) === "=" ? 1 : 0;
+      var len = asc.length - pad, rem = len & 3;
+      if (rem === 1 || pad && pad + rem !== 4 || /[^A-Za-z\d+\/]/.test(asc.slice(0, len)))
+        throw new TypeError("malformed base64.");
+      asc += "==".slice(2 - (asc.length & 3));
+      var u24, r1, r2;
+      var binArray = [];
+      for (var i = 0;i < asc.length; ) {
+        u24 = b64tab[asc.charAt(i++)] << 18 | b64tab[asc.charAt(i++)] << 12 | (r1 = b64tab[asc.charAt(i++)]) << 6 | (r2 = b64tab[asc.charAt(i++)]);
+        if (r1 === 64) {
+          binArray.push(_fromCC(u24 >> 16 & 255));
+        } else if (r2 === 64) {
+          binArray.push(_fromCC(u24 >> 16 & 255, u24 >> 8 & 255));
+        } else {
+          binArray.push(_fromCC(u24 >> 16 & 255, u24 >> 8 & 255, u24 & 255));
+        }
+      }
+      return binArray.join("");
+    };
+    var _atob = typeof atob === "function" ? function(asc) {
+      return atob(asc);
+    } : atobPolyfill;
+    var _atobTidied = _atob;
+    var _toUint8Array = typeof Uint8Array.fromBase64 === "function" ? function(a) {
+      return Uint8Array.fromBase64(a);
+    } : function(a) {
+      var bin = _atobTidied(a), l = bin.length, u8a = new Uint8Array(l);
+      for (var i = 0;i < l; i++)
+        u8a[i] = bin.charCodeAt(i);
+      return u8a;
+    };
+    var toUint8Array = function(a) {
+      return _toUint8Array(_unURI(a));
+    };
+    var _decode = _TD ? function(a) {
+      return _TD.decode(_toUint8Array(a));
+    } : function(a) {
+      return btou(_atobTidied(a));
+    };
+    var _unURI = function(a) {
+      var s = a.replace(/[\t\n\f\r ]+/g, "");
+      var pad = s.slice(-2) === "==" ? 2 : s.slice(-1) === "=" ? 1 : 0;
+      var data = pad ? s.slice(0, -pad) : s, rem = data.length & 3;
+      if (/[^A-Za-z0-9+\/\-_]/.test(data) || /[+\/]/.test(data) && /[-_]/.test(data) || rem === 1 || pad && pad + rem !== 4)
+        throw new TypeError("malformed base64.");
+      return data.replace(/[-_]/g, function(m0) {
+        return m0 == "-" ? "+" : "/";
+      });
+    };
+    var decode = function(src) {
+      return _decode(_unURI(src));
+    };
+    var isValid = function(src) {
+      if (typeof src !== "string")
+        return false;
+      try {
+        _unURI(src);
+        return true;
+      } catch (_a) {
+        return false;
+      }
+    };
+    var _noEnum = function(v) {
+      return {
+        value: v,
+        enumerable: false,
+        writable: true,
+        configurable: true
+      };
+    };
+    var extendString = function() {
+      var _add = function(name, body) {
+        return Object.defineProperty(String.prototype, name, _noEnum(body));
+      };
+      _add("fromBase64", function() {
+        return decode(this);
+      });
+      _add("toBase64", function(urlsafe) {
+        return encode(this, urlsafe);
+      });
+      _add("toBase64URI", function() {
+        return encode(this, true);
+      });
+      _add("toBase64URL", function() {
+        return encode(this, true);
+      });
+      _add("toUint8Array", function() {
+        return toUint8Array(this);
+      });
+    };
+    var extendUint8Array = function() {
+      var _add = function(name, body) {
+        return Object.defineProperty(Uint8Array.prototype, name, _noEnum(body));
+      };
+      _add("toBase64", function(opts) {
+        if (Object(opts) !== opts)
+          return fromUint8Array(this, opts);
+        var alphabet = opts.alphabet === undefined ? "base64" : opts.alphabet;
+        if (alphabet !== "base64" && alphabet !== "base64url")
+          throw new TypeError('alphabet must be "base64" or "base64url"');
+        var asc = fromUint8Array(this);
+        if (alphabet === "base64url")
+          asc = asc.replace(/[+\/]/g, function(m0) {
+            return m0 == "+" ? "-" : "_";
+          });
+        return opts.omitPadding ? asc.replace(/=/g, "") : asc;
+      });
+      _add("toBase64URI", function() {
+        return fromUint8Array(this, true);
+      });
+      _add("toBase64URL", function() {
+        return fromUint8Array(this, true);
+      });
+    };
+    var extendBuiltins = function() {
+      extendString();
+      extendUint8Array();
+    };
+    var gBase64 = {
+      version,
+      VERSION,
+      atob: _atob,
+      atobPolyfill,
+      btoa: _btoa,
+      btoaPolyfill,
+      fromBase64: decode,
+      toBase64: encode,
+      encode,
+      encodeURI: encodeURI2,
+      encodeURL: encodeURI2,
+      utob,
+      btou,
+      decode,
+      isValid,
+      fromUint8Array,
+      toUint8Array,
+      extendString,
+      extendUint8Array,
+      extendBuiltins
+    };
+    exports2.Base64 = gBase64;
+    exports2.VERSION = VERSION;
+    exports2.atob = _atob;
+    exports2.atobPolyfill = atobPolyfill;
+    exports2.btoa = _btoa;
+    exports2.btoaPolyfill = btoaPolyfill;
+    exports2.btou = btou;
+    exports2.decode = decode;
+    exports2.encode = encode;
+    exports2.encodeURI = encodeURI2;
+    exports2.encodeURL = encodeURI2;
+    exports2.extendBuiltins = extendBuiltins;
+    exports2.extendString = extendString;
+    exports2.extendUint8Array = extendUint8Array;
+    exports2.fromBase64 = decode;
+    exports2.fromUint8Array = fromUint8Array;
+    exports2.isValid = isValid;
+    exports2.toBase64 = encode;
+    exports2.toUint8Array = toUint8Array;
+    exports2.utob = utob;
+    exports2.version = version;
+  });
+});
+
+// ../node_modules/@neon-rs/load/dist/index.js
+var require_dist = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.load = exports.currentTarget = undefined;
+  var path = __importStar(__require("path"));
+  var fs = __importStar(__require("fs"));
+  function currentTarget() {
+    let os = null;
+    switch (process.platform) {
+      case "android":
+        switch (process.arch) {
+          case "arm":
+            return "android-arm-eabi";
+          case "arm64":
+            return "android-arm64";
+        }
+        os = "Android";
+        break;
+      case "win32":
+        switch (process.arch) {
+          case "x64":
+            return "win32-x64-msvc";
+          case "arm64":
+            return "win32-arm64-msvc";
+          case "ia32":
+            return "win32-ia32-msvc";
+        }
+        os = "Windows";
+        break;
+      case "darwin":
+        switch (process.arch) {
+          case "x64":
+            return "darwin-x64";
+          case "arm64":
+            return "darwin-arm64";
+        }
+        os = "macOS";
+        break;
+      case "linux":
+        switch (process.arch) {
+          case "x64":
+          case "arm64":
+            return isGlibc() ? `linux-${process.arch}-gnu` : `linux-${process.arch}-musl`;
+          case "arm":
+            return "linux-arm-gnueabihf";
+        }
+        os = "Linux";
+        break;
+      case "freebsd":
+        if (process.arch === "x64") {
+          return "freebsd-x64";
+        }
+        os = "FreeBSD";
+        break;
+    }
+    if (os) {
+      throw new Error(`Neon: unsupported ${os} architecture: ${process.arch}`);
+    }
+    throw new Error(`Neon: unsupported system: ${process.platform}`);
+  }
+  exports.currentTarget = currentTarget;
+  function isGlibc() {
+    const report = process.report?.getReport();
+    if (typeof report !== "object" || !report || !("header" in report)) {
+      return false;
+    }
+    const header = report.header;
+    return typeof header === "object" && !!header && "glibcVersionRuntime" in header;
+  }
+  function load(dirname) {
+    const m = path.join(dirname, "index.node");
+    return fs.existsSync(m) ? __require(m) : null;
+  }
+  exports.load = load;
+});
+
+// ../node_modules/detect-libc/lib/process.js
+var require_process = __commonJS(function(exports, module) {
+  var isLinux = () => process.platform === "linux";
+  var report = null;
+  var getReport = () => {
+    if (!report) {
+      if (isLinux() && process.report) {
+        const orig = process.report.excludeNetwork;
+        process.report.excludeNetwork = true;
+        report = process.report.getReport();
+        process.report.excludeNetwork = orig;
+      } else {
+        report = {};
+      }
+    }
+    return report;
+  };
+  module.exports = { isLinux, getReport };
+});
+
+// ../node_modules/detect-libc/lib/filesystem.js
+var require_filesystem = __commonJS(function(exports, module) {
+  var fs = __require("fs");
+  var LDD_PATH = "/usr/bin/ldd";
+  var SELF_PATH = "/proc/self/exe";
+  var MAX_LENGTH = 2048;
+  var readFileSync = (path) => {
+    const fd = fs.openSync(path, "r");
+    const buffer = Buffer.alloc(MAX_LENGTH);
+    const bytesRead = fs.readSync(fd, buffer, 0, MAX_LENGTH, 0);
+    fs.close(fd, () => {});
+    return buffer.subarray(0, bytesRead);
+  };
+  var readFile = (path) => new Promise((resolve, reject) => {
+    fs.open(path, "r", (err, fd) => {
+      if (err) {
+        reject(err);
+      } else {
+        const buffer = Buffer.alloc(MAX_LENGTH);
+        fs.read(fd, buffer, 0, MAX_LENGTH, 0, (_, bytesRead) => {
+          resolve(buffer.subarray(0, bytesRead));
+          fs.close(fd, () => {});
+        });
+      }
+    });
+  });
+  module.exports = {
+    LDD_PATH,
+    SELF_PATH,
+    readFileSync,
+    readFile
+  };
+});
+
+// ../node_modules/detect-libc/lib/elf.js
+var require_elf = __commonJS(function(exports, module) {
+  var interpreterPath = (elf) => {
+    if (elf.length < 64) {
+      return null;
+    }
+    if (elf.readUInt32BE(0) !== 2135247942) {
+      return null;
+    }
+    if (elf.readUInt8(4) !== 2) {
+      return null;
+    }
+    if (elf.readUInt8(5) !== 1) {
+      return null;
+    }
+    const offset = elf.readUInt32LE(32);
+    const size = elf.readUInt16LE(54);
+    const count = elf.readUInt16LE(56);
+    for (let i = 0;i < count; i++) {
+      const headerOffset = offset + i * size;
+      const type = elf.readUInt32LE(headerOffset);
+      if (type === 3) {
+        const fileOffset = elf.readUInt32LE(headerOffset + 8);
+        const fileSize = elf.readUInt32LE(headerOffset + 32);
+        return elf.subarray(fileOffset, fileOffset + fileSize).toString().replace(/\0.*$/g, "");
+      }
+    }
+    return null;
+  };
+  module.exports = {
+    interpreterPath
+  };
+});
+
+// ../node_modules/detect-libc/lib/detect-libc.js
+var require_detect_libc = __commonJS(function(exports, module) {
+  var childProcess = __require("child_process");
+  var { isLinux, getReport } = require_process();
+  var { LDD_PATH, SELF_PATH, readFile, readFileSync } = require_filesystem();
+  var { interpreterPath } = require_elf();
+  var cachedFamilyInterpreter;
+  var cachedFamilyFilesystem;
+  var cachedVersionFilesystem;
+  var command = "getconf GNU_LIBC_VERSION 2>&1 || true; ldd --version 2>&1 || true";
+  var commandOut = "";
+  var safeCommand = () => {
+    if (!commandOut) {
+      return new Promise((resolve) => {
+        childProcess.exec(command, (err, out) => {
+          commandOut = err ? " " : out;
+          resolve(commandOut);
+        });
+      });
+    }
+    return commandOut;
+  };
+  var safeCommandSync = () => {
+    if (!commandOut) {
+      try {
+        commandOut = childProcess.execSync(command, { encoding: "utf8" });
+      } catch (_err) {
+        commandOut = " ";
+      }
+    }
+    return commandOut;
+  };
+  var GLIBC = "glibc";
+  var RE_GLIBC_VERSION = /LIBC[a-z0-9 \-).]*?(\d+\.\d+)/i;
+  var MUSL = "musl";
+  var isFileMusl = (f) => f.includes("libc.musl-") || f.includes("ld-musl-");
+  var familyFromReport = () => {
+    const report = getReport();
+    if (report.header && report.header.glibcVersionRuntime) {
+      return GLIBC;
+    }
+    if (Array.isArray(report.sharedObjects)) {
+      if (report.sharedObjects.some(isFileMusl)) {
+        return MUSL;
+      }
+    }
+    return null;
+  };
+  var familyFromCommand = (out) => {
+    const [getconf, ldd1] = out.split(/[\r\n]+/);
+    if (getconf && getconf.includes(GLIBC)) {
+      return GLIBC;
+    }
+    if (ldd1 && ldd1.includes(MUSL)) {
+      return MUSL;
+    }
+    return null;
+  };
+  var familyFromInterpreterPath = (path) => {
+    if (path) {
+      if (path.includes("/ld-musl-")) {
+        return MUSL;
+      } else if (path.includes("/ld-linux-")) {
+        return GLIBC;
+      }
+    }
+    return null;
+  };
+  var getFamilyFromLddContent = (content) => {
+    content = content.toString();
+    if (content.includes("musl")) {
+      return MUSL;
+    }
+    if (content.includes("GNU C Library")) {
+      return GLIBC;
+    }
+    return null;
+  };
+  var familyFromFilesystem = async () => {
+    if (cachedFamilyFilesystem !== undefined) {
+      return cachedFamilyFilesystem;
+    }
+    cachedFamilyFilesystem = null;
+    try {
+      const lddContent = await readFile(LDD_PATH);
+      cachedFamilyFilesystem = getFamilyFromLddContent(lddContent);
+    } catch (e) {}
+    return cachedFamilyFilesystem;
+  };
+  var familyFromFilesystemSync = () => {
+    if (cachedFamilyFilesystem !== undefined) {
+      return cachedFamilyFilesystem;
+    }
+    cachedFamilyFilesystem = null;
+    try {
+      const lddContent = readFileSync(LDD_PATH);
+      cachedFamilyFilesystem = getFamilyFromLddContent(lddContent);
+    } catch (e) {}
+    return cachedFamilyFilesystem;
+  };
+  var familyFromInterpreter = async () => {
+    if (cachedFamilyInterpreter !== undefined) {
+      return cachedFamilyInterpreter;
+    }
+    cachedFamilyInterpreter = null;
+    try {
+      const selfContent = await readFile(SELF_PATH);
+      const path = interpreterPath(selfContent);
+      cachedFamilyInterpreter = familyFromInterpreterPath(path);
+    } catch (e) {}
+    return cachedFamilyInterpreter;
+  };
+  var familyFromInterpreterSync = () => {
+    if (cachedFamilyInterpreter !== undefined) {
+      return cachedFamilyInterpreter;
+    }
+    cachedFamilyInterpreter = null;
+    try {
+      const selfContent = readFileSync(SELF_PATH);
+      const path = interpreterPath(selfContent);
+      cachedFamilyInterpreter = familyFromInterpreterPath(path);
+    } catch (e) {}
+    return cachedFamilyInterpreter;
+  };
+  var family = async () => {
+    let family = null;
+    if (isLinux()) {
+      family = await familyFromInterpreter();
+      if (!family) {
+        family = await familyFromFilesystem();
+        if (!family) {
+          family = familyFromReport();
+        }
+        if (!family) {
+          const out = await safeCommand();
+          family = familyFromCommand(out);
+        }
+      }
+    }
+    return family;
+  };
+  var familySync = () => {
+    let family = null;
+    if (isLinux()) {
+      family = familyFromInterpreterSync();
+      if (!family) {
+        family = familyFromFilesystemSync();
+        if (!family) {
+          family = familyFromReport();
+        }
+        if (!family) {
+          const out = safeCommandSync();
+          family = familyFromCommand(out);
+        }
+      }
+    }
+    return family;
+  };
+  var isNonGlibcLinux = async () => isLinux() && await family() !== GLIBC;
+  var isNonGlibcLinuxSync = () => isLinux() && familySync() !== GLIBC;
+  var versionFromFilesystem = async () => {
+    if (cachedVersionFilesystem !== undefined) {
+      return cachedVersionFilesystem;
+    }
+    cachedVersionFilesystem = null;
+    try {
+      const lddContent = await readFile(LDD_PATH);
+      const versionMatch = lddContent.match(RE_GLIBC_VERSION);
+      if (versionMatch) {
+        cachedVersionFilesystem = versionMatch[1];
+      }
+    } catch (e) {}
+    return cachedVersionFilesystem;
+  };
+  var versionFromFilesystemSync = () => {
+    if (cachedVersionFilesystem !== undefined) {
+      return cachedVersionFilesystem;
+    }
+    cachedVersionFilesystem = null;
+    try {
+      const lddContent = readFileSync(LDD_PATH);
+      const versionMatch = lddContent.match(RE_GLIBC_VERSION);
+      if (versionMatch) {
+        cachedVersionFilesystem = versionMatch[1];
+      }
+    } catch (e) {}
+    return cachedVersionFilesystem;
+  };
+  var versionFromReport = () => {
+    const report = getReport();
+    if (report.header && report.header.glibcVersionRuntime) {
+      return report.header.glibcVersionRuntime;
+    }
+    return null;
+  };
+  var versionSuffix = (s) => s.trim().split(/\s+/)[1];
+  var versionFromCommand = (out) => {
+    const [getconf, ldd1, ldd2] = out.split(/[\r\n]+/);
+    if (getconf && getconf.includes(GLIBC)) {
+      return versionSuffix(getconf);
+    }
+    if (ldd1 && ldd2 && ldd1.includes(MUSL)) {
+      return versionSuffix(ldd2);
+    }
+    return null;
+  };
+  var version = async () => {
+    let version = null;
+    if (isLinux()) {
+      version = await versionFromFilesystem();
+      if (!version) {
+        version = versionFromReport();
+      }
+      if (!version) {
+        const out = await safeCommand();
+        version = versionFromCommand(out);
+      }
+    }
+    return version;
+  };
+  var versionSync = () => {
+    let version = null;
+    if (isLinux()) {
+      version = versionFromFilesystemSync();
+      if (!version) {
+        version = versionFromReport();
+      }
+      if (!version) {
+        const out = safeCommandSync();
+        version = versionFromCommand(out);
+      }
+    }
+    return version;
+  };
+  module.exports = {
+    GLIBC,
+    MUSL,
+    family,
+    familySync,
+    isNonGlibcLinux,
+    isNonGlibcLinuxSync,
+    version,
+    versionSync
+  };
+});
+
+// ../node_modules/libsql/auth.js
+var require_auth = __commonJS(function(exports, module) {
+  var Authorization = {
+    ALLOW: 0,
+    DENY: 1
+  };
+  module.exports = Authorization;
+});
+
+// ../node_modules/libsql/sqlite-error.js
+var require_sqlite_error = __commonJS(function(exports, module) {
+  var descriptor = { value: "SqliteError", writable: true, enumerable: false, configurable: true };
+  function SqliteError(message, code, rawCode) {
+    if (new.target !== SqliteError) {
+      return new SqliteError(message, code);
+    }
+    if (typeof code !== "string") {
+      throw new TypeError("Expected second argument to be a string");
+    }
+    Error.call(this, message);
+    descriptor.value = "" + message;
+    Object.defineProperty(this, "message", descriptor);
+    Error.captureStackTrace(this, SqliteError);
+    this.code = code;
+    this.rawCode = rawCode;
+  }
+  Object.setPrototypeOf(SqliteError, Error);
+  Object.setPrototypeOf(SqliteError.prototype, Error.prototype);
+  Object.defineProperty(SqliteError.prototype, "name", descriptor);
+  module.exports = SqliteError;
+});
+
+// ../node_modules/libsql/index.js
+var require_libsql = __commonJS(function(exports, module) {
+  var __dirname = "C:\\Users\\muhmmad zeshan zahid\\OneDrive\\Desktop\\UniEraX\\website\\node_modules\\libsql";
+  var { load, currentTarget } = require_dist();
+  var { familySync, GLIBC, MUSL } = require_detect_libc();
+  function requireNative() {
+    if (process.env.LIBSQL_JS_DEV) {
+      return load(__dirname);
+    }
+    let target = currentTarget();
+    if (familySync() == GLIBC) {
+      switch (target) {
+        case "linux-x64-musl":
+          target = "linux-x64-gnu";
+          break;
+        case "linux-arm64-musl":
+          target = "linux-arm64-gnu";
+          break;
+      }
+    }
+    if (target === "linux-arm-gnueabihf" && familySync() == MUSL) {
+      target = "linux-arm-musleabihf";
+    }
+    return __require(`@libsql/${target}`);
+  }
+  var {
+    databaseOpen,
+    databaseOpenWithSync,
+    databaseInTransaction,
+    databaseInterrupt,
+    databaseClose,
+    databaseSyncSync,
+    databaseSyncUntilSync,
+    databaseExecSync,
+    databasePrepareSync,
+    databaseDefaultSafeIntegers,
+    databaseAuthorizer,
+    databaseLoadExtension,
+    databaseMaxWriteReplicationIndex,
+    statementRaw,
+    statementIsReader,
+    statementGet,
+    statementRun,
+    statementInterrupt,
+    statementRowsSync,
+    statementColumns,
+    statementSafeIntegers,
+    rowsNext
+  } = requireNative();
+  var Authorization = require_auth();
+  var SqliteError = require_sqlite_error();
+  function convertError(err) {
+    if (err.libsqlError) {
+      return new SqliteError(err.message, err.code, err.rawCode);
+    }
+    return err;
+  }
+
+  class Database {
+    constructor(path, opts) {
+      const encryptionCipher = opts?.encryptionCipher ?? "aes256cbc";
+      if (opts && opts.syncUrl) {
+        var authToken = "";
+        if (opts.syncAuth) {
+          console.warn("Warning: The `syncAuth` option is deprecated, please use `authToken` option instead.");
+          authToken = opts.syncAuth;
+        } else if (opts.authToken) {
+          authToken = opts.authToken;
+        }
+        const encryptionKey = opts?.encryptionKey ?? "";
+        const syncPeriod = opts?.syncPeriod ?? 0;
+        const readYourWrites = opts?.readYourWrites ?? true;
+        const offline = opts?.offline ?? false;
+        const remoteEncryptionKey = opts?.remoteEncryptionKey ?? "";
+        this.db = databaseOpenWithSync(path, opts.syncUrl, authToken, encryptionCipher, encryptionKey, syncPeriod, readYourWrites, offline, remoteEncryptionKey);
+      } else {
+        const authToken = opts?.authToken ?? "";
+        const encryptionKey = opts?.encryptionKey ?? "";
+        const timeout = opts?.timeout ?? 0;
+        const remoteEncryptionKey = opts?.remoteEncryptionKey ?? "";
+        this.db = databaseOpen(path, authToken, encryptionCipher, encryptionKey, timeout, remoteEncryptionKey);
+      }
+      this.memory = path === ":memory:";
+      this.readonly = false;
+      this.name = "";
+      this.open = true;
+      const db = this.db;
+      Object.defineProperties(this, {
+        inTransaction: {
+          get() {
+            return databaseInTransaction(db);
+          }
+        }
+      });
+    }
+    sync() {
+      return databaseSyncSync.call(this.db);
+    }
+    syncUntil(replicationIndex) {
+      return databaseSyncUntilSync.call(this.db, replicationIndex);
+    }
+    prepare(sql) {
+      try {
+        const stmt = databasePrepareSync.call(this.db, sql);
+        return new Statement(stmt);
+      } catch (err) {
+        throw convertError(err);
+      }
+    }
+    transaction(fn) {
+      if (typeof fn !== "function")
+        throw new TypeError("Expected first argument to be a function");
+      const db = this;
+      const wrapTxn = (mode) => {
+        return (...bindParameters) => {
+          db.exec("BEGIN " + mode);
+          try {
+            const result = fn(...bindParameters);
+            db.exec("COMMIT");
+            return result;
+          } catch (err) {
+            db.exec("ROLLBACK");
+            throw err;
+          }
+        };
+      };
+      const properties = {
+        default: { value: wrapTxn("") },
+        deferred: { value: wrapTxn("DEFERRED") },
+        immediate: { value: wrapTxn("IMMEDIATE") },
+        exclusive: { value: wrapTxn("EXCLUSIVE") },
+        database: { value: this, enumerable: true }
+      };
+      Object.defineProperties(properties.default.value, properties);
+      Object.defineProperties(properties.deferred.value, properties);
+      Object.defineProperties(properties.immediate.value, properties);
+      Object.defineProperties(properties.exclusive.value, properties);
+      return properties.default.value;
+    }
+    pragma(source, options) {
+      if (options == null)
+        options = {};
+      if (typeof source !== "string")
+        throw new TypeError("Expected first argument to be a string");
+      if (typeof options !== "object")
+        throw new TypeError("Expected second argument to be an options object");
+      const simple = options["simple"];
+      const stmt = this.prepare(`PRAGMA ${source}`, this, true);
+      return simple ? stmt.pluck().get() : stmt.all();
+    }
+    backup(filename, options) {
+      throw new Error("not implemented");
+    }
+    serialize(options) {
+      throw new Error("not implemented");
+    }
+    function(name, options, fn) {
+      if (options == null)
+        options = {};
+      if (typeof options === "function") {
+        fn = options;
+        options = {};
+      }
+      if (typeof name !== "string")
+        throw new TypeError("Expected first argument to be a string");
+      if (typeof fn !== "function")
+        throw new TypeError("Expected last argument to be a function");
+      if (typeof options !== "object")
+        throw new TypeError("Expected second argument to be an options object");
+      if (!name)
+        throw new TypeError("User-defined function name cannot be an empty string");
+      throw new Error("not implemented");
+    }
+    aggregate(name, options) {
+      if (typeof name !== "string")
+        throw new TypeError("Expected first argument to be a string");
+      if (typeof options !== "object" || options === null)
+        throw new TypeError("Expected second argument to be an options object");
+      if (!name)
+        throw new TypeError("User-defined function name cannot be an empty string");
+      throw new Error("not implemented");
+    }
+    table(name, factory) {
+      if (typeof name !== "string")
+        throw new TypeError("Expected first argument to be a string");
+      if (!name)
+        throw new TypeError("Virtual table module name cannot be an empty string");
+      throw new Error("not implemented");
+    }
+    authorizer(rules) {
+      databaseAuthorizer.call(this.db, rules);
+    }
+    loadExtension(...args) {
+      databaseLoadExtension.call(this.db, ...args);
+    }
+    maxWriteReplicationIndex() {
+      return databaseMaxWriteReplicationIndex.call(this.db);
+    }
+    exec(sql) {
+      try {
+        databaseExecSync.call(this.db, sql);
+      } catch (err) {
+        throw convertError(err);
+      }
+    }
+    interrupt() {
+      databaseInterrupt.call(this.db);
+    }
+    close() {
+      databaseClose.call(this.db);
+      this.open = false;
+    }
+    defaultSafeIntegers(toggle) {
+      databaseDefaultSafeIntegers.call(this.db, toggle ?? true);
+      return this;
+    }
+    unsafeMode(...args) {
+      throw new Error("not implemented");
+    }
+  }
+
+  class Statement {
+    constructor(stmt) {
+      this.stmt = stmt;
+      this.pluckMode = false;
+    }
+    raw(raw) {
+      statementRaw.call(this.stmt, raw ?? true);
+      return this;
+    }
+    pluck(pluckMode) {
+      this.pluckMode = pluckMode ?? true;
+      return this;
+    }
+    get reader() {
+      return statementIsReader.call(this.stmt);
+    }
+    run(...bindParameters) {
+      try {
+        if (bindParameters.length == 1 && typeof bindParameters[0] === "object") {
+          return statementRun.call(this.stmt, bindParameters[0]);
+        } else {
+          return statementRun.call(this.stmt, bindParameters.flat());
+        }
+      } catch (err) {
+        throw convertError(err);
+      }
+    }
+    get(...bindParameters) {
+      try {
+        if (bindParameters.length == 1 && typeof bindParameters[0] === "object") {
+          return statementGet.call(this.stmt, bindParameters[0]);
+        } else {
+          return statementGet.call(this.stmt, bindParameters.flat());
+        }
+      } catch (err) {
+        throw convertError(err);
+      }
+    }
+    iterate(...bindParameters) {
+      var rows = undefined;
+      if (bindParameters.length == 1 && typeof bindParameters[0] === "object") {
+        rows = statementRowsSync.call(this.stmt, bindParameters[0]);
+      } else {
+        rows = statementRowsSync.call(this.stmt, bindParameters.flat());
+      }
+      const iter = {
+        nextRows: Array(100),
+        nextRowIndex: 100,
+        next() {
+          try {
+            if (this.nextRowIndex === 100) {
+              rowsNext.call(rows, this.nextRows);
+              this.nextRowIndex = 0;
+            }
+            const row = this.nextRows[this.nextRowIndex];
+            this.nextRows[this.nextRowIndex] = undefined;
+            if (!row) {
+              return { done: true };
+            }
+            this.nextRowIndex++;
+            return { value: row, done: false };
+          } catch (err) {
+            throw convertError(err);
+          }
+        },
+        [Symbol.iterator]() {
+          return this;
+        }
+      };
+      return iter;
+    }
+    all(...bindParameters) {
+      try {
+        const result = [];
+        for (const row of this.iterate(...bindParameters)) {
+          if (this.pluckMode) {
+            result.push(row[Object.keys(row)[0]]);
+          } else {
+            result.push(row);
+          }
+        }
+        return result;
+      } catch (err) {
+        throw convertError(err);
+      }
+    }
+    interrupt() {
+      statementInterrupt.call(this.stmt);
+    }
+    columns() {
+      return statementColumns.call(this.stmt);
+    }
+    safeIntegers(toggle) {
+      statementSafeIntegers.call(this.stmt, toggle ?? true);
+      return this;
+    }
+  }
+  module.exports = Database;
+  module.exports.Authorization = Authorization;
+  module.exports.SqliteError = SqliteError;
+});
+
+// ../node_modules/@libsql/isomorphic-ws/node.cjs
+var require_node = __commonJS(function(exports, module) {
+  var { WebSocket } = __require("ws");
+  module.exports = { WebSocket };
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/client.js
+var require_client = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Client = undefined;
+
+  class Client {
+    constructor() {
+      this.intMode = "number";
+    }
+    intMode;
+  }
+  exports.Client = Client;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/errors.js
+var require_errors = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.MisuseError = exports.InternalError = exports.ProtocolVersionError = exports.LibsqlUrlParseError = exports.HttpServerError = exports.WebSocketError = exports.WebSocketUnsupportedError = exports.ClosedError = exports.ResponseError = exports.ProtoError = exports.ClientError = undefined;
+
+  class ClientError extends Error {
+    constructor(message) {
+      super(message);
+      this.name = "ClientError";
+    }
+  }
+  exports.ClientError = ClientError;
+
+  class ProtoError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "ProtoError";
+    }
+  }
+  exports.ProtoError = ProtoError;
+
+  class ResponseError extends ClientError {
+    code;
+    proto;
+    constructor(message, protoError) {
+      super(message);
+      this.name = "ResponseError";
+      this.code = protoError.code;
+      this.proto = protoError;
+      this.stack = undefined;
+    }
+  }
+  exports.ResponseError = ResponseError;
+
+  class ClosedError extends ClientError {
+    constructor(message, cause) {
+      if (cause !== undefined) {
+        super(`${message}: ${cause}`);
+        this.cause = cause;
+      } else {
+        super(message);
+      }
+      this.name = "ClosedError";
+    }
+  }
+  exports.ClosedError = ClosedError;
+
+  class WebSocketUnsupportedError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "WebSocketUnsupportedError";
+    }
+  }
+  exports.WebSocketUnsupportedError = WebSocketUnsupportedError;
+
+  class WebSocketError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "WebSocketError";
+    }
+  }
+  exports.WebSocketError = WebSocketError;
+
+  class HttpServerError extends ClientError {
+    status;
+    constructor(message, status) {
+      super(message);
+      this.status = status;
+      this.name = "HttpServerError";
+    }
+  }
+  exports.HttpServerError = HttpServerError;
+
+  class LibsqlUrlParseError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "LibsqlUrlParseError";
+    }
+  }
+  exports.LibsqlUrlParseError = LibsqlUrlParseError;
+
+  class ProtocolVersionError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "ProtocolVersionError";
+    }
+  }
+  exports.ProtocolVersionError = ProtocolVersionError;
+
+  class InternalError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "InternalError";
+    }
+  }
+  exports.InternalError = InternalError;
+
+  class MisuseError extends ClientError {
+    constructor(message) {
+      super(message);
+      this.name = "MisuseError";
+    }
+  }
+  exports.MisuseError = MisuseError;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/encoding/json/decode.js
+var require_decode = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.readJsonObject = exports.arrayObjectsMap = exports.object = exports.array = exports.boolean = exports.number = exports.stringOpt = exports.string = undefined;
+  var errors_js_1 = require_errors();
+  function string(value) {
+    if (typeof value === "string") {
+      return value;
+    }
+    throw typeError(value, "string");
+  }
+  exports.string = string;
+  function stringOpt(value) {
+    if (value === null || value === undefined) {
+      return;
+    } else if (typeof value === "string") {
+      return value;
+    }
+    throw typeError(value, "string or null");
+  }
+  exports.stringOpt = stringOpt;
+  function number(value) {
+    if (typeof value === "number") {
+      return value;
+    }
+    throw typeError(value, "number");
+  }
+  exports.number = number;
+  function boolean(value) {
+    if (typeof value === "boolean") {
+      return value;
+    }
+    throw typeError(value, "boolean");
+  }
+  exports.boolean = boolean;
+  function array(value) {
+    if (Array.isArray(value)) {
+      return value;
+    }
+    throw typeError(value, "array");
+  }
+  exports.array = array;
+  function object(value) {
+    if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+      return value;
+    }
+    throw typeError(value, "object");
+  }
+  exports.object = object;
+  function arrayObjectsMap(value, fun) {
+    return array(value).map((elemValue) => fun(object(elemValue)));
+  }
+  exports.arrayObjectsMap = arrayObjectsMap;
+  function typeError(value, expected) {
+    if (value === undefined) {
+      return new errors_js_1.ProtoError(`Expected ${expected}, but the property was missing`);
+    }
+    let received = typeof value;
+    if (value === null) {
+      received = "null";
+    } else if (Array.isArray(value)) {
+      received = "array";
+    }
+    return new errors_js_1.ProtoError(`Expected ${expected}, received ${received}`);
+  }
+  function readJsonObject(value, fun) {
+    return fun(object(value));
+  }
+  exports.readJsonObject = readJsonObject;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/encoding/json/encode.js
+var require_encode = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.writeJsonObject = exports.ObjectWriter = undefined;
+
+  class ObjectWriter {
+    #output;
+    #isFirst;
+    constructor(output) {
+      this.#output = output;
+      this.#isFirst = false;
+    }
+    begin() {
+      this.#output.push("{");
+      this.#isFirst = true;
+    }
+    end() {
+      this.#output.push("}");
+      this.#isFirst = false;
+    }
+    #key(name) {
+      if (this.#isFirst) {
+        this.#output.push('"');
+        this.#isFirst = false;
+      } else {
+        this.#output.push(',"');
+      }
+      this.#output.push(name);
+      this.#output.push('":');
+    }
+    string(name, value) {
+      this.#key(name);
+      this.#output.push(JSON.stringify(value));
+    }
+    stringRaw(name, value) {
+      this.#key(name);
+      this.#output.push('"');
+      this.#output.push(value);
+      this.#output.push('"');
+    }
+    number(name, value) {
+      this.#key(name);
+      this.#output.push("" + value);
+    }
+    boolean(name, value) {
+      this.#key(name);
+      this.#output.push(value ? "true" : "false");
+    }
+    object(name, value, valueFun) {
+      this.#key(name);
+      this.begin();
+      valueFun(this, value);
+      this.end();
+    }
+    arrayObjects(name, values, valueFun) {
+      this.#key(name);
+      this.#output.push("[");
+      for (let i = 0;i < values.length; ++i) {
+        if (i !== 0) {
+          this.#output.push(",");
+        }
+        this.begin();
+        valueFun(this, values[i]);
+        this.end();
+      }
+      this.#output.push("]");
+    }
+  }
+  exports.ObjectWriter = ObjectWriter;
+  function writeJsonObject(value, fun) {
+    const output = [];
+    const writer = new ObjectWriter(output);
+    writer.begin();
+    fun(writer, value);
+    writer.end();
+    return output.join("");
+  }
+  exports.writeJsonObject = writeJsonObject;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/encoding/protobuf/util.js
+var require_util = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.FIXED_32 = exports.GROUP_END = exports.GROUP_START = exports.LENGTH_DELIMITED = exports.FIXED_64 = exports.VARINT = undefined;
+  exports.VARINT = 0;
+  exports.FIXED_64 = 1;
+  exports.LENGTH_DELIMITED = 2;
+  exports.GROUP_START = 3;
+  exports.GROUP_END = 4;
+  exports.FIXED_32 = 5;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/encoding/protobuf/decode.js
+var require_decode2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.readProtobufMessage = exports.FieldReader = undefined;
+  var errors_js_1 = require_errors();
+  var util_js_1 = require_util();
+
+  class MessageReader {
+    #array;
+    #view;
+    #pos;
+    constructor(array) {
+      this.#array = array;
+      this.#view = new DataView(array.buffer, array.byteOffset, array.byteLength);
+      this.#pos = 0;
+    }
+    varint() {
+      let value = 0;
+      for (let shift = 0;; shift += 7) {
+        const byte = this.#array[this.#pos++];
+        value |= (byte & 127) << shift;
+        if (!(byte & 128)) {
+          break;
+        }
+      }
+      return value;
+    }
+    varintBig() {
+      let value = 0n;
+      for (let shift = 0n;; shift += 7n) {
+        const byte = this.#array[this.#pos++];
+        value |= BigInt(byte & 127) << shift;
+        if (!(byte & 128)) {
+          break;
+        }
+      }
+      return value;
+    }
+    bytes(length) {
+      const array = new Uint8Array(this.#array.buffer, this.#array.byteOffset + this.#pos, length);
+      this.#pos += length;
+      return array;
+    }
+    double() {
+      const value = this.#view.getFloat64(this.#pos, true);
+      this.#pos += 8;
+      return value;
+    }
+    skipVarint() {
+      for (;; ) {
+        const byte = this.#array[this.#pos++];
+        if (!(byte & 128)) {
+          break;
+        }
+      }
+    }
+    skip(count) {
+      this.#pos += count;
+    }
+    eof() {
+      return this.#pos >= this.#array.byteLength;
+    }
+  }
+
+  class FieldReader {
+    #reader;
+    #wireType;
+    constructor(reader) {
+      this.#reader = reader;
+      this.#wireType = -1;
+    }
+    setup(wireType) {
+      this.#wireType = wireType;
+    }
+    #expect(expectedWireType) {
+      if (this.#wireType !== expectedWireType) {
+        throw new errors_js_1.ProtoError(`Expected wire type ${expectedWireType}, got ${this.#wireType}`);
+      }
+      this.#wireType = -1;
+    }
+    bytes() {
+      this.#expect(util_js_1.LENGTH_DELIMITED);
+      const length = this.#reader.varint();
+      return this.#reader.bytes(length);
+    }
+    string() {
+      return new TextDecoder().decode(this.bytes());
+    }
+    message(def) {
+      return readProtobufMessage(this.bytes(), def);
+    }
+    int32() {
+      this.#expect(util_js_1.VARINT);
+      return this.#reader.varint();
+    }
+    uint32() {
+      return this.int32();
+    }
+    bool() {
+      return this.int32() !== 0;
+    }
+    uint64() {
+      this.#expect(util_js_1.VARINT);
+      return this.#reader.varintBig();
+    }
+    sint64() {
+      const value = this.uint64();
+      return value >> 1n ^ -(value & 1n);
+    }
+    double() {
+      this.#expect(util_js_1.FIXED_64);
+      return this.#reader.double();
+    }
+    maybeSkip() {
+      if (this.#wireType < 0) {
+        return;
+      } else if (this.#wireType === util_js_1.VARINT) {
+        this.#reader.skipVarint();
+      } else if (this.#wireType === util_js_1.FIXED_64) {
+        this.#reader.skip(8);
+      } else if (this.#wireType === util_js_1.LENGTH_DELIMITED) {
+        const length = this.#reader.varint();
+        this.#reader.skip(length);
+      } else if (this.#wireType === util_js_1.FIXED_32) {
+        this.#reader.skip(4);
+      } else {
+        throw new errors_js_1.ProtoError(`Unexpected wire type ${this.#wireType}`);
+      }
+      this.#wireType = -1;
+    }
+  }
+  exports.FieldReader = FieldReader;
+  function readProtobufMessage(data, def) {
+    const msgReader = new MessageReader(data);
+    const fieldReader = new FieldReader(msgReader);
+    let value = def.default();
+    while (!msgReader.eof()) {
+      const key = msgReader.varint();
+      const tag = key >> 3;
+      const wireType = key & 7;
+      fieldReader.setup(wireType);
+      const tagFun = def[tag];
+      if (tagFun !== undefined) {
+        const returnedValue = tagFun(fieldReader, value);
+        if (returnedValue !== undefined) {
+          value = returnedValue;
+        }
+      }
+      fieldReader.maybeSkip();
+    }
+    return value;
+  }
+  exports.readProtobufMessage = readProtobufMessage;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/encoding/protobuf/encode.js
+var require_encode2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.writeProtobufMessage = exports.MessageWriter = undefined;
+  var util_js_1 = require_util();
+
+  class MessageWriter {
+    #buf;
+    #array;
+    #view;
+    #pos;
+    constructor() {
+      this.#buf = new ArrayBuffer(256);
+      this.#array = new Uint8Array(this.#buf);
+      this.#view = new DataView(this.#buf);
+      this.#pos = 0;
+    }
+    #ensure(extra) {
+      if (this.#pos + extra <= this.#buf.byteLength) {
+        return;
+      }
+      let newCap = this.#buf.byteLength;
+      while (newCap < this.#pos + extra) {
+        newCap *= 2;
+      }
+      const newBuf = new ArrayBuffer(newCap);
+      const newArray = new Uint8Array(newBuf);
+      const newView = new DataView(newBuf);
+      newArray.set(new Uint8Array(this.#buf, 0, this.#pos));
+      this.#buf = newBuf;
+      this.#array = newArray;
+      this.#view = newView;
+    }
+    #varint(value) {
+      this.#ensure(5);
+      value = 0 | value;
+      do {
+        let byte = value & 127;
+        value >>>= 7;
+        byte |= value ? 128 : 0;
+        this.#array[this.#pos++] = byte;
+      } while (value);
+    }
+    #varintBig(value) {
+      this.#ensure(10);
+      value = value & 0xffffffffffffffffn;
+      do {
+        let byte = Number(value & 0x7fn);
+        value >>= 7n;
+        byte |= value ? 128 : 0;
+        this.#array[this.#pos++] = byte;
+      } while (value);
+    }
+    #tag(tag, wireType) {
+      this.#varint(tag << 3 | wireType);
+    }
+    bytes(tag, value) {
+      this.#tag(tag, util_js_1.LENGTH_DELIMITED);
+      this.#varint(value.byteLength);
+      this.#ensure(value.byteLength);
+      this.#array.set(value, this.#pos);
+      this.#pos += value.byteLength;
+    }
+    string(tag, value) {
+      this.bytes(tag, new TextEncoder().encode(value));
+    }
+    message(tag, value, fun) {
+      const writer = new MessageWriter;
+      fun(writer, value);
+      this.bytes(tag, writer.data());
+    }
+    int32(tag, value) {
+      this.#tag(tag, util_js_1.VARINT);
+      this.#varint(value);
+    }
+    uint32(tag, value) {
+      this.int32(tag, value);
+    }
+    bool(tag, value) {
+      this.int32(tag, value ? 1 : 0);
+    }
+    sint64(tag, value) {
+      this.#tag(tag, util_js_1.VARINT);
+      this.#varintBig(value << 1n ^ value >> 63n);
+    }
+    double(tag, value) {
+      this.#tag(tag, util_js_1.FIXED_64);
+      this.#ensure(8);
+      this.#view.setFloat64(this.#pos, value, true);
+      this.#pos += 8;
+    }
+    data() {
+      return new Uint8Array(this.#buf, 0, this.#pos);
+    }
+  }
+  exports.MessageWriter = MessageWriter;
+  function writeProtobufMessage(value, fun) {
+    const w = new MessageWriter;
+    fun(w, value);
+    return w.data();
+  }
+  exports.writeProtobufMessage = writeProtobufMessage;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/encoding/index.js
+var require_encoding = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.writeProtobufMessage = exports.readProtobufMessage = exports.writeJsonObject = exports.readJsonObject = undefined;
+  var decode_js_1 = require_decode();
+  Object.defineProperty(exports, "readJsonObject", { enumerable: true, get: function() {
+    return decode_js_1.readJsonObject;
+  } });
+  var encode_js_1 = require_encode();
+  Object.defineProperty(exports, "writeJsonObject", { enumerable: true, get: function() {
+    return encode_js_1.writeJsonObject;
+  } });
+  var decode_js_2 = require_decode2();
+  Object.defineProperty(exports, "readProtobufMessage", { enumerable: true, get: function() {
+    return decode_js_2.readProtobufMessage;
+  } });
+  var encode_js_2 = require_encode2();
+  Object.defineProperty(exports, "writeProtobufMessage", { enumerable: true, get: function() {
+    return encode_js_2.writeProtobufMessage;
+  } });
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/id_alloc.js
+var require_id_alloc = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.IdAlloc = undefined;
+  var errors_js_1 = require_errors();
+
+  class IdAlloc {
+    #usedIds;
+    #freeIds;
+    constructor() {
+      this.#usedIds = new Set;
+      this.#freeIds = new Set;
+    }
+    alloc() {
+      for (const freeId of this.#freeIds) {
+        this.#freeIds.delete(freeId);
+        this.#usedIds.add(freeId);
+        if (!this.#usedIds.has(this.#usedIds.size - 1)) {
+          this.#freeIds.add(this.#usedIds.size - 1);
+        }
+        return freeId;
+      }
+      const freeId = this.#usedIds.size;
+      this.#usedIds.add(freeId);
+      return freeId;
+    }
+    free(id) {
+      if (!this.#usedIds.delete(id)) {
+        throw new errors_js_1.InternalError("Freeing an id that is not allocated");
+      }
+      this.#freeIds.delete(this.#usedIds.size);
+      if (id < this.#usedIds.size) {
+        this.#freeIds.add(id);
+      }
+    }
+  }
+  exports.IdAlloc = IdAlloc;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/util.js
+var require_util2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.impossible = undefined;
+  var errors_js_1 = require_errors();
+  function impossible(value, message) {
+    throw new errors_js_1.InternalError(message);
+  }
+  exports.impossible = impossible;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/value.js
+var require_value = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.valueFromProto = exports.valueToProto = undefined;
+  var errors_js_1 = require_errors();
+  var util_js_1 = require_util2();
+  function valueToProto(value) {
+    if (value === null) {
+      return null;
+    } else if (typeof value === "string") {
+      return value;
+    } else if (typeof value === "number") {
+      if (!Number.isFinite(value)) {
+        throw new RangeError("Only finite numbers (not Infinity or NaN) can be passed as arguments");
+      }
+      return value;
+    } else if (typeof value === "bigint") {
+      if (value < minInteger || value > maxInteger) {
+        throw new RangeError("This bigint value is too large to be represented as a 64-bit integer and passed as argument");
+      }
+      return value;
+    } else if (typeof value === "boolean") {
+      return value ? 1n : 0n;
+    } else if (value instanceof ArrayBuffer) {
+      return new Uint8Array(value);
+    } else if (value instanceof Uint8Array) {
+      return value;
+    } else if (value instanceof Date) {
+      return +value.valueOf();
+    } else if (typeof value === "object") {
+      return "" + value.toString();
+    } else {
+      throw new TypeError("Unsupported type of value");
+    }
+  }
+  exports.valueToProto = valueToProto;
+  var minInteger = -9223372036854775808n;
+  var maxInteger = 9223372036854775807n;
+  function valueFromProto(value, intMode) {
+    if (value === null) {
+      return null;
+    } else if (typeof value === "number") {
+      return value;
+    } else if (typeof value === "string") {
+      return value;
+    } else if (typeof value === "bigint") {
+      if (intMode === "number") {
+        const num = Number(value);
+        if (!Number.isSafeInteger(num)) {
+          throw new RangeError("Received integer which is too large to be safely represented as a JavaScript number");
+        }
+        return num;
+      } else if (intMode === "bigint") {
+        return value;
+      } else if (intMode === "string") {
+        return "" + value;
+      } else {
+        throw new errors_js_1.MisuseError("Invalid value for IntMode");
+      }
+    } else if (value instanceof Uint8Array) {
+      return value.slice().buffer;
+    } else if (value === undefined) {
+      throw new errors_js_1.ProtoError("Received unrecognized type of Value");
+    } else {
+      throw (0, util_js_1.impossible)(value, "Impossible type of Value");
+    }
+  }
+  exports.valueFromProto = valueFromProto;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/result.js
+var require_result = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.errorFromProto = exports.valueResultFromProto = exports.rowResultFromProto = exports.rowsResultFromProto = exports.stmtResultFromProto = undefined;
+  var errors_js_1 = require_errors();
+  var value_js_1 = require_value();
+  function stmtResultFromProto(result) {
+    return {
+      affectedRowCount: result.affectedRowCount,
+      lastInsertRowid: result.lastInsertRowid,
+      columnNames: result.cols.map((col) => col.name),
+      columnDecltypes: result.cols.map((col) => col.decltype)
+    };
+  }
+  exports.stmtResultFromProto = stmtResultFromProto;
+  function rowsResultFromProto(result, intMode) {
+    const stmtResult = stmtResultFromProto(result);
+    const rows = result.rows.map((row) => rowFromProto(stmtResult.columnNames, row, intMode));
+    return { ...stmtResult, rows };
+  }
+  exports.rowsResultFromProto = rowsResultFromProto;
+  function rowResultFromProto(result, intMode) {
+    const stmtResult = stmtResultFromProto(result);
+    let row;
+    if (result.rows.length > 0) {
+      row = rowFromProto(stmtResult.columnNames, result.rows[0], intMode);
+    }
+    return { ...stmtResult, row };
+  }
+  exports.rowResultFromProto = rowResultFromProto;
+  function valueResultFromProto(result, intMode) {
+    const stmtResult = stmtResultFromProto(result);
+    let value;
+    if (result.rows.length > 0 && stmtResult.columnNames.length > 0) {
+      value = (0, value_js_1.valueFromProto)(result.rows[0][0], intMode);
+    }
+    return { ...stmtResult, value };
+  }
+  exports.valueResultFromProto = valueResultFromProto;
+  function rowFromProto(colNames, values, intMode) {
+    const row = {};
+    Object.defineProperty(row, "length", { value: values.length });
+    for (let i = 0;i < values.length; ++i) {
+      const value = (0, value_js_1.valueFromProto)(values[i], intMode);
+      Object.defineProperty(row, i, { value });
+      const colName = colNames[i];
+      if (colName !== undefined && !Object.hasOwn(row, colName)) {
+        Object.defineProperty(row, colName, { value, enumerable: true, configurable: true, writable: true });
+      }
+    }
+    return row;
+  }
+  function errorFromProto(error) {
+    return new errors_js_1.ResponseError(error.message, error);
+  }
+  exports.errorFromProto = errorFromProto;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/sql.js
+var require_sql = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.sqlToProto = exports.Sql = undefined;
+  var errors_js_1 = require_errors();
+
+  class Sql {
+    #owner;
+    #sqlId;
+    #closed;
+    constructor(owner, sqlId) {
+      this.#owner = owner;
+      this.#sqlId = sqlId;
+      this.#closed = undefined;
+    }
+    _getSqlId(owner) {
+      if (this.#owner !== owner) {
+        throw new errors_js_1.MisuseError("Attempted to use SQL text opened with other object");
+      } else if (this.#closed !== undefined) {
+        throw new errors_js_1.ClosedError("SQL text is closed", this.#closed);
+      }
+      return this.#sqlId;
+    }
+    close() {
+      this._setClosed(new errors_js_1.ClientError("SQL text was manually closed"));
+    }
+    _setClosed(error) {
+      if (this.#closed === undefined) {
+        this.#closed = error;
+        this.#owner._closeSql(this.#sqlId);
+      }
+    }
+    get closed() {
+      return this.#closed !== undefined;
+    }
+  }
+  exports.Sql = Sql;
+  function sqlToProto(owner, sql) {
+    if (sql instanceof Sql) {
+      return { sqlId: sql._getSqlId(owner) };
+    } else {
+      return { sql: "" + sql };
+    }
+  }
+  exports.sqlToProto = sqlToProto;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/queue.js
+var require_queue = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Queue = undefined;
+
+  class Queue {
+    #pushStack;
+    #shiftStack;
+    constructor() {
+      this.#pushStack = [];
+      this.#shiftStack = [];
+    }
+    get length() {
+      return this.#pushStack.length + this.#shiftStack.length;
+    }
+    push(elem) {
+      this.#pushStack.push(elem);
+    }
+    shift() {
+      if (this.#shiftStack.length === 0 && this.#pushStack.length > 0) {
+        this.#shiftStack = this.#pushStack.reverse();
+        this.#pushStack = [];
+      }
+      return this.#shiftStack.pop();
+    }
+    first() {
+      return this.#shiftStack.length !== 0 ? this.#shiftStack[this.#shiftStack.length - 1] : this.#pushStack[0];
+    }
+  }
+  exports.Queue = Queue;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/stmt.js
+var require_stmt = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.stmtToProto = exports.Stmt = undefined;
+  var sql_js_1 = require_sql();
+  var value_js_1 = require_value();
+
+  class Stmt {
+    sql;
+    _args;
+    _namedArgs;
+    constructor(sql) {
+      this.sql = sql;
+      this._args = [];
+      this._namedArgs = new Map;
+    }
+    bindIndexes(values) {
+      this._args.length = 0;
+      for (const value of values) {
+        this._args.push((0, value_js_1.valueToProto)(value));
+      }
+      return this;
+    }
+    bindIndex(index, value) {
+      if (index !== (index | 0) || index <= 0) {
+        throw new RangeError("Index of a positional argument must be positive integer");
+      }
+      while (this._args.length < index) {
+        this._args.push(null);
+      }
+      this._args[index - 1] = (0, value_js_1.valueToProto)(value);
+      return this;
+    }
+    bindName(name, value) {
+      this._namedArgs.set(name, (0, value_js_1.valueToProto)(value));
+      return this;
+    }
+    unbindAll() {
+      this._args.length = 0;
+      this._namedArgs.clear();
+      return this;
+    }
+  }
+  exports.Stmt = Stmt;
+  function stmtToProto(sqlOwner, stmt, wantRows) {
+    let inSql;
+    let args = [];
+    let namedArgs = [];
+    if (stmt instanceof Stmt) {
+      inSql = stmt.sql;
+      args = stmt._args;
+      for (const [name, value] of stmt._namedArgs.entries()) {
+        namedArgs.push({ name, value });
+      }
+    } else if (Array.isArray(stmt)) {
+      inSql = stmt[0];
+      if (Array.isArray(stmt[1])) {
+        args = stmt[1].map((arg) => (0, value_js_1.valueToProto)(arg));
+      } else {
+        namedArgs = Object.entries(stmt[1]).map(([name, value]) => {
+          return { name, value: (0, value_js_1.valueToProto)(value) };
+        });
+      }
+    } else {
+      inSql = stmt;
+    }
+    const { sql, sqlId } = (0, sql_js_1.sqlToProto)(sqlOwner, inSql);
+    return { sql, sqlId, args, namedArgs, wantRows };
+  }
+  exports.stmtToProto = stmtToProto;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/batch.js
+var require_batch = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.BatchCond = exports.BatchStep = exports.Batch = undefined;
+  var errors_js_1 = require_errors();
+  var result_js_1 = require_result();
+  var stmt_js_1 = require_stmt();
+  var util_js_1 = require_util2();
+
+  class Batch {
+    _stream;
+    #useCursor;
+    _steps;
+    #executed;
+    constructor(stream, useCursor) {
+      this._stream = stream;
+      this.#useCursor = useCursor;
+      this._steps = [];
+      this.#executed = false;
+    }
+    step() {
+      return new BatchStep(this);
+    }
+    execute() {
+      if (this.#executed) {
+        throw new errors_js_1.MisuseError("This batch has already been executed");
+      }
+      this.#executed = true;
+      const batch = {
+        steps: this._steps.map((step) => step.proto)
+      };
+      if (this.#useCursor) {
+        return executeCursor(this._stream, this._steps, batch);
+      } else {
+        return executeRegular(this._stream, this._steps, batch);
+      }
+    }
+  }
+  exports.Batch = Batch;
+  function executeRegular(stream, steps, batch) {
+    return stream._batch(batch).then((result) => {
+      for (let step = 0;step < steps.length; ++step) {
+        const stepResult = result.stepResults.get(step);
+        const stepError = result.stepErrors.get(step);
+        steps[step].callback(stepResult, stepError);
+      }
+    });
+  }
+  async function executeCursor(stream, steps, batch) {
+    const cursor = await stream._openCursor(batch);
+    try {
+      let nextStep = 0;
+      let beginEntry = undefined;
+      let rows = [];
+      for (;; ) {
+        const entry = await cursor.next();
+        if (entry === undefined) {
+          break;
+        }
+        if (entry.type === "step_begin") {
+          if (entry.step < nextStep || entry.step >= steps.length) {
+            throw new errors_js_1.ProtoError("Server produced StepBeginEntry for unexpected step");
+          } else if (beginEntry !== undefined) {
+            throw new errors_js_1.ProtoError("Server produced StepBeginEntry before terminating previous step");
+          }
+          for (let step = nextStep;step < entry.step; ++step) {
+            steps[step].callback(undefined, undefined);
+          }
+          nextStep = entry.step + 1;
+          beginEntry = entry;
+          rows = [];
+        } else if (entry.type === "step_end") {
+          if (beginEntry === undefined) {
+            throw new errors_js_1.ProtoError("Server produced StepEndEntry but no step is active");
+          }
+          const stmtResult = {
+            cols: beginEntry.cols,
+            rows,
+            affectedRowCount: entry.affectedRowCount,
+            lastInsertRowid: entry.lastInsertRowid
+          };
+          steps[beginEntry.step].callback(stmtResult, undefined);
+          beginEntry = undefined;
+          rows = [];
+        } else if (entry.type === "step_error") {
+          if (beginEntry === undefined) {
+            if (entry.step >= steps.length) {
+              throw new errors_js_1.ProtoError("Server produced StepErrorEntry for unexpected step");
+            }
+            for (let step = nextStep;step < entry.step; ++step) {
+              steps[step].callback(undefined, undefined);
+            }
+          } else {
+            if (entry.step !== beginEntry.step) {
+              throw new errors_js_1.ProtoError("Server produced StepErrorEntry for unexpected step");
+            }
+            beginEntry = undefined;
+            rows = [];
+          }
+          steps[entry.step].callback(undefined, entry.error);
+          nextStep = entry.step + 1;
+        } else if (entry.type === "row") {
+          if (beginEntry === undefined) {
+            throw new errors_js_1.ProtoError("Server produced RowEntry but no step is active");
+          }
+          rows.push(entry.row);
+        } else if (entry.type === "error") {
+          throw (0, result_js_1.errorFromProto)(entry.error);
+        } else if (entry.type === "none") {
+          throw new errors_js_1.ProtoError("Server produced unrecognized CursorEntry");
+        } else {
+          throw (0, util_js_1.impossible)(entry, "Impossible CursorEntry");
+        }
+      }
+      if (beginEntry !== undefined) {
+        throw new errors_js_1.ProtoError("Server closed Cursor before terminating active step");
+      }
+      for (let step = nextStep;step < steps.length; ++step) {
+        steps[step].callback(undefined, undefined);
+      }
+    } finally {
+      cursor.close();
+    }
+  }
+
+  class BatchStep {
+    _batch;
+    #conds;
+    _index;
+    constructor(batch) {
+      this._batch = batch;
+      this.#conds = [];
+      this._index = undefined;
+    }
+    condition(cond) {
+      this.#conds.push(cond._proto);
+      return this;
+    }
+    query(stmt) {
+      return this.#add(stmt, true, result_js_1.rowsResultFromProto);
+    }
+    queryRow(stmt) {
+      return this.#add(stmt, true, result_js_1.rowResultFromProto);
+    }
+    queryValue(stmt) {
+      return this.#add(stmt, true, result_js_1.valueResultFromProto);
+    }
+    run(stmt) {
+      return this.#add(stmt, false, result_js_1.stmtResultFromProto);
+    }
+    #add(inStmt, wantRows, fromProto) {
+      if (this._index !== undefined) {
+        throw new errors_js_1.MisuseError("This BatchStep has already been added to the batch");
+      }
+      const stmt = (0, stmt_js_1.stmtToProto)(this._batch._stream._sqlOwner(), inStmt, wantRows);
+      let condition;
+      if (this.#conds.length === 0) {
+        condition = undefined;
+      } else if (this.#conds.length === 1) {
+        condition = this.#conds[0];
+      } else {
+        condition = { type: "and", conds: this.#conds.slice() };
+      }
+      const proto = { stmt, condition };
+      return new Promise((outputCallback, errorCallback) => {
+        const callback = (stepResult, stepError) => {
+          if (stepResult !== undefined && stepError !== undefined) {
+            errorCallback(new errors_js_1.ProtoError("Server returned both result and error"));
+          } else if (stepError !== undefined) {
+            errorCallback((0, result_js_1.errorFromProto)(stepError));
+          } else if (stepResult !== undefined) {
+            outputCallback(fromProto(stepResult, this._batch._stream.intMode));
+          } else {
+            outputCallback(undefined);
+          }
+        };
+        this._index = this._batch._steps.length;
+        this._batch._steps.push({ proto, callback });
+      });
+    }
+  }
+  exports.BatchStep = BatchStep;
+
+  class BatchCond {
+    _batch;
+    _proto;
+    constructor(batch, proto) {
+      this._batch = batch;
+      this._proto = proto;
+    }
+    static ok(step) {
+      return new BatchCond(step._batch, { type: "ok", step: stepIndex(step) });
+    }
+    static error(step) {
+      return new BatchCond(step._batch, { type: "error", step: stepIndex(step) });
+    }
+    static not(cond) {
+      return new BatchCond(cond._batch, { type: "not", cond: cond._proto });
+    }
+    static and(batch, conds) {
+      for (const cond of conds) {
+        checkCondBatch(batch, cond);
+      }
+      return new BatchCond(batch, { type: "and", conds: conds.map((e) => e._proto) });
+    }
+    static or(batch, conds) {
+      for (const cond of conds) {
+        checkCondBatch(batch, cond);
+      }
+      return new BatchCond(batch, { type: "or", conds: conds.map((e) => e._proto) });
+    }
+    static isAutocommit(batch) {
+      batch._stream.client()._ensureVersion(3, "BatchCond.isAutocommit()");
+      return new BatchCond(batch, { type: "is_autocommit" });
+    }
+  }
+  exports.BatchCond = BatchCond;
+  function stepIndex(step) {
+    if (step._index === undefined) {
+      throw new errors_js_1.MisuseError("Cannot add a condition referencing a step that has not been added to the batch");
+    }
+    return step._index;
+  }
+  function checkCondBatch(expectedBatch, cond) {
+    if (cond._batch !== expectedBatch) {
+      throw new errors_js_1.MisuseError("Cannot mix BatchCond objects for different Batch objects");
+    }
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/describe.js
+var require_describe = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.describeResultFromProto = undefined;
+  function describeResultFromProto(result) {
+    return {
+      paramNames: result.params.map((p) => p.name),
+      columns: result.cols,
+      isExplain: result.isExplain,
+      isReadonly: result.isReadonly
+    };
+  }
+  exports.describeResultFromProto = describeResultFromProto;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/stream.js
+var require_stream = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Stream = undefined;
+  var batch_js_1 = require_batch();
+  var describe_js_1 = require_describe();
+  var result_js_1 = require_result();
+  var sql_js_1 = require_sql();
+  var stmt_js_1 = require_stmt();
+
+  class Stream {
+    constructor(intMode) {
+      this.intMode = intMode;
+    }
+    query(stmt) {
+      return this.#execute(stmt, true, result_js_1.rowsResultFromProto);
+    }
+    queryRow(stmt) {
+      return this.#execute(stmt, true, result_js_1.rowResultFromProto);
+    }
+    queryValue(stmt) {
+      return this.#execute(stmt, true, result_js_1.valueResultFromProto);
+    }
+    run(stmt) {
+      return this.#execute(stmt, false, result_js_1.stmtResultFromProto);
+    }
+    #execute(inStmt, wantRows, fromProto) {
+      const stmt = (0, stmt_js_1.stmtToProto)(this._sqlOwner(), inStmt, wantRows);
+      return this._execute(stmt).then((r) => fromProto(r, this.intMode));
+    }
+    batch(useCursor = false) {
+      return new batch_js_1.Batch(this, useCursor);
+    }
+    describe(inSql) {
+      const protoSql = (0, sql_js_1.sqlToProto)(this._sqlOwner(), inSql);
+      return this._describe(protoSql).then(describe_js_1.describeResultFromProto);
+    }
+    sequence(inSql) {
+      const protoSql = (0, sql_js_1.sqlToProto)(this._sqlOwner(), inSql);
+      return this._sequence(protoSql);
+    }
+    intMode;
+  }
+  exports.Stream = Stream;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/cursor.js
+var require_cursor = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Cursor = undefined;
+
+  class Cursor {
+  }
+  exports.Cursor = Cursor;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/cursor.js
+var require_cursor2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.WsCursor = undefined;
+  var errors_js_1 = require_errors();
+  var cursor_js_1 = require_cursor();
+  var queue_js_1 = require_queue();
+  var fetchChunkSize = 1000;
+  var fetchQueueSize = 10;
+
+  class WsCursor extends cursor_js_1.Cursor {
+    #client;
+    #stream;
+    #cursorId;
+    #entryQueue;
+    #fetchQueue;
+    #closed;
+    #done;
+    constructor(client, stream, cursorId) {
+      super();
+      this.#client = client;
+      this.#stream = stream;
+      this.#cursorId = cursorId;
+      this.#entryQueue = new queue_js_1.Queue;
+      this.#fetchQueue = new queue_js_1.Queue;
+      this.#closed = undefined;
+      this.#done = false;
+    }
+    async next() {
+      for (;; ) {
+        if (this.#closed !== undefined) {
+          throw new errors_js_1.ClosedError("Cursor is closed", this.#closed);
+        }
+        while (!this.#done && this.#fetchQueue.length < fetchQueueSize) {
+          this.#fetchQueue.push(this.#fetch());
+        }
+        const entry = this.#entryQueue.shift();
+        if (this.#done || entry !== undefined) {
+          return entry;
+        }
+        await this.#fetchQueue.shift().then((response) => {
+          if (response === undefined) {
+            return;
+          }
+          for (const entry of response.entries) {
+            this.#entryQueue.push(entry);
+          }
+          this.#done ||= response.done;
+        });
+      }
+    }
+    #fetch() {
+      return this.#stream._sendCursorRequest(this, {
+        type: "fetch_cursor",
+        cursorId: this.#cursorId,
+        maxCount: fetchChunkSize
+      }).then((resp) => resp, (error) => {
+        this._setClosed(error);
+        return;
+      });
+    }
+    _setClosed(error) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#closed = error;
+      this.#stream._sendCursorRequest(this, {
+        type: "close_cursor",
+        cursorId: this.#cursorId
+      }).catch(() => {
+        return;
+      });
+      this.#stream._cursorClosed(this);
+    }
+    close() {
+      this._setClosed(new errors_js_1.ClientError("Cursor was manually closed"));
+    }
+    get closed() {
+      return this.#closed !== undefined;
+    }
+  }
+  exports.WsCursor = WsCursor;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/stream.js
+var require_stream2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.WsStream = undefined;
+  var errors_js_1 = require_errors();
+  var queue_js_1 = require_queue();
+  var stream_js_1 = require_stream();
+  var cursor_js_1 = require_cursor2();
+
+  class WsStream extends stream_js_1.Stream {
+    #client;
+    #streamId;
+    #queue;
+    #cursor;
+    #closing;
+    #closed;
+    static open(client) {
+      const streamId = client._streamIdAlloc.alloc();
+      const stream = new WsStream(client, streamId);
+      const responseCallback = () => {
+        return;
+      };
+      const errorCallback = (e) => stream.#setClosed(e);
+      const request = { type: "open_stream", streamId };
+      client._sendRequest(request, { responseCallback, errorCallback });
+      return stream;
+    }
+    constructor(client, streamId) {
+      super(client.intMode);
+      this.#client = client;
+      this.#streamId = streamId;
+      this.#queue = new queue_js_1.Queue;
+      this.#cursor = undefined;
+      this.#closing = false;
+      this.#closed = undefined;
+    }
+    client() {
+      return this.#client;
+    }
+    _sqlOwner() {
+      return this.#client;
+    }
+    _execute(stmt) {
+      return this.#sendStreamRequest({
+        type: "execute",
+        streamId: this.#streamId,
+        stmt
+      }).then((response) => {
+        return response.result;
+      });
+    }
+    _batch(batch) {
+      return this.#sendStreamRequest({
+        type: "batch",
+        streamId: this.#streamId,
+        batch
+      }).then((response) => {
+        return response.result;
+      });
+    }
+    _describe(protoSql) {
+      this.#client._ensureVersion(2, "describe()");
+      return this.#sendStreamRequest({
+        type: "describe",
+        streamId: this.#streamId,
+        sql: protoSql.sql,
+        sqlId: protoSql.sqlId
+      }).then((response) => {
+        return response.result;
+      });
+    }
+    _sequence(protoSql) {
+      this.#client._ensureVersion(2, "sequence()");
+      return this.#sendStreamRequest({
+        type: "sequence",
+        streamId: this.#streamId,
+        sql: protoSql.sql,
+        sqlId: protoSql.sqlId
+      }).then((_response) => {
+        return;
+      });
+    }
+    getAutocommit() {
+      this.#client._ensureVersion(3, "getAutocommit()");
+      return this.#sendStreamRequest({
+        type: "get_autocommit",
+        streamId: this.#streamId
+      }).then((response) => {
+        return response.isAutocommit;
+      });
+    }
+    #sendStreamRequest(request) {
+      return new Promise((responseCallback, errorCallback) => {
+        this.#pushToQueue({ type: "request", request, responseCallback, errorCallback });
+      });
+    }
+    _openCursor(batch) {
+      this.#client._ensureVersion(3, "cursor");
+      return new Promise((cursorCallback, errorCallback) => {
+        this.#pushToQueue({ type: "cursor", batch, cursorCallback, errorCallback });
+      });
+    }
+    _sendCursorRequest(cursor, request) {
+      if (cursor !== this.#cursor) {
+        throw new errors_js_1.InternalError("Cursor not associated with the stream attempted to execute a request");
+      }
+      return new Promise((responseCallback, errorCallback) => {
+        if (this.#closed !== undefined) {
+          errorCallback(new errors_js_1.ClosedError("Stream is closed", this.#closed));
+        } else {
+          this.#client._sendRequest(request, { responseCallback, errorCallback });
+        }
+      });
+    }
+    _cursorClosed(cursor) {
+      if (cursor !== this.#cursor) {
+        throw new errors_js_1.InternalError("Cursor was closed, but it was not associated with the stream");
+      }
+      this.#cursor = undefined;
+      this.#flushQueue();
+    }
+    #pushToQueue(entry) {
+      if (this.#closed !== undefined) {
+        entry.errorCallback(new errors_js_1.ClosedError("Stream is closed", this.#closed));
+      } else if (this.#closing) {
+        entry.errorCallback(new errors_js_1.ClosedError("Stream is closing", undefined));
+      } else {
+        this.#queue.push(entry);
+        this.#flushQueue();
+      }
+    }
+    #flushQueue() {
+      for (;; ) {
+        const entry = this.#queue.first();
+        if (entry === undefined && this.#cursor === undefined && this.#closing) {
+          this.#setClosed(new errors_js_1.ClientError("Stream was gracefully closed"));
+          break;
+        } else if (entry?.type === "request" && this.#cursor === undefined) {
+          const { request, responseCallback, errorCallback } = entry;
+          this.#queue.shift();
+          this.#client._sendRequest(request, { responseCallback, errorCallback });
+        } else if (entry?.type === "cursor" && this.#cursor === undefined) {
+          const { batch, cursorCallback } = entry;
+          this.#queue.shift();
+          const cursorId = this.#client._cursorIdAlloc.alloc();
+          const cursor = new cursor_js_1.WsCursor(this.#client, this, cursorId);
+          const request = {
+            type: "open_cursor",
+            streamId: this.#streamId,
+            cursorId,
+            batch
+          };
+          const responseCallback = () => {
+            return;
+          };
+          const errorCallback = (e) => cursor._setClosed(e);
+          this.#client._sendRequest(request, { responseCallback, errorCallback });
+          this.#cursor = cursor;
+          cursorCallback(cursor);
+        } else {
+          break;
+        }
+      }
+    }
+    #setClosed(error) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#closed = error;
+      if (this.#cursor !== undefined) {
+        this.#cursor._setClosed(error);
+      }
+      for (;; ) {
+        const entry = this.#queue.shift();
+        if (entry !== undefined) {
+          entry.errorCallback(error);
+        } else {
+          break;
+        }
+      }
+      const request = { type: "close_stream", streamId: this.#streamId };
+      const responseCallback = () => this.#client._streamIdAlloc.free(this.#streamId);
+      const errorCallback = () => {
+        return;
+      };
+      this.#client._sendRequest(request, { responseCallback, errorCallback });
+    }
+    close() {
+      this.#setClosed(new errors_js_1.ClientError("Stream was manually closed"));
+    }
+    closeGracefully() {
+      this.#closing = true;
+      this.#flushQueue();
+    }
+    get closed() {
+      return this.#closed !== undefined || this.#closing;
+    }
+  }
+  exports.WsStream = WsStream;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/shared/json_encode.js
+var require_json_encode = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Batch = exports.Stmt = undefined;
+  var js_base64_1 = require_base64();
+  var util_js_1 = require_util2();
+  function Stmt(w, msg) {
+    if (msg.sql !== undefined) {
+      w.string("sql", msg.sql);
+    }
+    if (msg.sqlId !== undefined) {
+      w.number("sql_id", msg.sqlId);
+    }
+    w.arrayObjects("args", msg.args, Value);
+    w.arrayObjects("named_args", msg.namedArgs, NamedArg);
+    w.boolean("want_rows", msg.wantRows);
+  }
+  exports.Stmt = Stmt;
+  function NamedArg(w, msg) {
+    w.string("name", msg.name);
+    w.object("value", msg.value, Value);
+  }
+  function Batch(w, msg) {
+    w.arrayObjects("steps", msg.steps, BatchStep);
+  }
+  exports.Batch = Batch;
+  function BatchStep(w, msg) {
+    if (msg.condition !== undefined) {
+      w.object("condition", msg.condition, BatchCond);
+    }
+    w.object("stmt", msg.stmt, Stmt);
+  }
+  function BatchCond(w, msg) {
+    w.stringRaw("type", msg.type);
+    if (msg.type === "ok" || msg.type === "error") {
+      w.number("step", msg.step);
+    } else if (msg.type === "not") {
+      w.object("cond", msg.cond, BatchCond);
+    } else if (msg.type === "and" || msg.type === "or") {
+      w.arrayObjects("conds", msg.conds, BatchCond);
+    } else if (msg.type === "is_autocommit") {} else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of BatchCond");
+    }
+  }
+  function Value(w, msg) {
+    if (msg === null) {
+      w.stringRaw("type", "null");
+    } else if (typeof msg === "bigint") {
+      w.stringRaw("type", "integer");
+      w.stringRaw("value", "" + msg);
+    } else if (typeof msg === "number") {
+      w.stringRaw("type", "float");
+      w.number("value", msg);
+    } else if (typeof msg === "string") {
+      w.stringRaw("type", "text");
+      w.string("value", msg);
+    } else if (msg instanceof Uint8Array) {
+      w.stringRaw("type", "blob");
+      w.stringRaw("base64", js_base64_1.Base64.fromUint8Array(msg));
+    } else if (msg === undefined) {} else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of Value");
+    }
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/json_encode.js
+var require_json_encode2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ClientMsg = undefined;
+  var json_encode_js_1 = require_json_encode();
+  var util_js_1 = require_util2();
+  function ClientMsg(w, msg) {
+    w.stringRaw("type", msg.type);
+    if (msg.type === "hello") {
+      if (msg.jwt !== undefined) {
+        w.string("jwt", msg.jwt);
+      }
+    } else if (msg.type === "request") {
+      w.number("request_id", msg.requestId);
+      w.object("request", msg.request, Request2);
+    } else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of ClientMsg");
+    }
+  }
+  exports.ClientMsg = ClientMsg;
+  function Request2(w, msg) {
+    w.stringRaw("type", msg.type);
+    if (msg.type === "open_stream") {
+      w.number("stream_id", msg.streamId);
+    } else if (msg.type === "close_stream") {
+      w.number("stream_id", msg.streamId);
+    } else if (msg.type === "execute") {
+      w.number("stream_id", msg.streamId);
+      w.object("stmt", msg.stmt, json_encode_js_1.Stmt);
+    } else if (msg.type === "batch") {
+      w.number("stream_id", msg.streamId);
+      w.object("batch", msg.batch, json_encode_js_1.Batch);
+    } else if (msg.type === "open_cursor") {
+      w.number("stream_id", msg.streamId);
+      w.number("cursor_id", msg.cursorId);
+      w.object("batch", msg.batch, json_encode_js_1.Batch);
+    } else if (msg.type === "close_cursor") {
+      w.number("cursor_id", msg.cursorId);
+    } else if (msg.type === "fetch_cursor") {
+      w.number("cursor_id", msg.cursorId);
+      w.number("max_count", msg.maxCount);
+    } else if (msg.type === "sequence") {
+      w.number("stream_id", msg.streamId);
+      if (msg.sql !== undefined) {
+        w.string("sql", msg.sql);
+      }
+      if (msg.sqlId !== undefined) {
+        w.number("sql_id", msg.sqlId);
+      }
+    } else if (msg.type === "describe") {
+      w.number("stream_id", msg.streamId);
+      if (msg.sql !== undefined) {
+        w.string("sql", msg.sql);
+      }
+      if (msg.sqlId !== undefined) {
+        w.number("sql_id", msg.sqlId);
+      }
+    } else if (msg.type === "store_sql") {
+      w.number("sql_id", msg.sqlId);
+      w.string("sql", msg.sql);
+    } else if (msg.type === "close_sql") {
+      w.number("sql_id", msg.sqlId);
+    } else if (msg.type === "get_autocommit") {
+      w.number("stream_id", msg.streamId);
+    } else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of Request");
+    }
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/shared/protobuf_encode.js
+var require_protobuf_encode = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Batch = exports.Stmt = undefined;
+  var util_js_1 = require_util2();
+  function Stmt(w, msg) {
+    if (msg.sql !== undefined) {
+      w.string(1, msg.sql);
+    }
+    if (msg.sqlId !== undefined) {
+      w.int32(2, msg.sqlId);
+    }
+    for (const arg of msg.args) {
+      w.message(3, arg, Value);
+    }
+    for (const arg of msg.namedArgs) {
+      w.message(4, arg, NamedArg);
+    }
+    w.bool(5, msg.wantRows);
+  }
+  exports.Stmt = Stmt;
+  function NamedArg(w, msg) {
+    w.string(1, msg.name);
+    w.message(2, msg.value, Value);
+  }
+  function Batch(w, msg) {
+    for (const step of msg.steps) {
+      w.message(1, step, BatchStep);
+    }
+  }
+  exports.Batch = Batch;
+  function BatchStep(w, msg) {
+    if (msg.condition !== undefined) {
+      w.message(1, msg.condition, BatchCond);
+    }
+    w.message(2, msg.stmt, Stmt);
+  }
+  function BatchCond(w, msg) {
+    if (msg.type === "ok") {
+      w.uint32(1, msg.step);
+    } else if (msg.type === "error") {
+      w.uint32(2, msg.step);
+    } else if (msg.type === "not") {
+      w.message(3, msg.cond, BatchCond);
+    } else if (msg.type === "and") {
+      w.message(4, msg.conds, BatchCondList);
+    } else if (msg.type === "or") {
+      w.message(5, msg.conds, BatchCondList);
+    } else if (msg.type === "is_autocommit") {
+      w.message(6, undefined, Empty);
+    } else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of BatchCond");
+    }
+  }
+  function BatchCondList(w, msg) {
+    for (const cond of msg) {
+      w.message(1, cond, BatchCond);
+    }
+  }
+  function Value(w, msg) {
+    if (msg === null) {
+      w.message(1, undefined, Empty);
+    } else if (typeof msg === "bigint") {
+      w.sint64(2, msg);
+    } else if (typeof msg === "number") {
+      w.double(3, msg);
+    } else if (typeof msg === "string") {
+      w.string(4, msg);
+    } else if (msg instanceof Uint8Array) {
+      w.bytes(5, msg);
+    } else if (msg === undefined) {} else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of Value");
+    }
+  }
+  function Empty(_w, _msg) {}
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/protobuf_encode.js
+var require_protobuf_encode2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ClientMsg = undefined;
+  var protobuf_encode_js_1 = require_protobuf_encode();
+  var util_js_1 = require_util2();
+  function ClientMsg(w, msg) {
+    if (msg.type === "hello") {
+      w.message(1, msg, HelloMsg);
+    } else if (msg.type === "request") {
+      w.message(2, msg, RequestMsg);
+    } else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of ClientMsg");
+    }
+  }
+  exports.ClientMsg = ClientMsg;
+  function HelloMsg(w, msg) {
+    if (msg.jwt !== undefined) {
+      w.string(1, msg.jwt);
+    }
+  }
+  function RequestMsg(w, msg) {
+    w.int32(1, msg.requestId);
+    const request = msg.request;
+    if (request.type === "open_stream") {
+      w.message(2, request, OpenStreamReq);
+    } else if (request.type === "close_stream") {
+      w.message(3, request, CloseStreamReq);
+    } else if (request.type === "execute") {
+      w.message(4, request, ExecuteReq);
+    } else if (request.type === "batch") {
+      w.message(5, request, BatchReq);
+    } else if (request.type === "open_cursor") {
+      w.message(6, request, OpenCursorReq);
+    } else if (request.type === "close_cursor") {
+      w.message(7, request, CloseCursorReq);
+    } else if (request.type === "fetch_cursor") {
+      w.message(8, request, FetchCursorReq);
+    } else if (request.type === "sequence") {
+      w.message(9, request, SequenceReq);
+    } else if (request.type === "describe") {
+      w.message(10, request, DescribeReq);
+    } else if (request.type === "store_sql") {
+      w.message(11, request, StoreSqlReq);
+    } else if (request.type === "close_sql") {
+      w.message(12, request, CloseSqlReq);
+    } else if (request.type === "get_autocommit") {
+      w.message(13, request, GetAutocommitReq);
+    } else {
+      throw (0, util_js_1.impossible)(request, "Impossible type of Request");
+    }
+  }
+  function OpenStreamReq(w, msg) {
+    w.int32(1, msg.streamId);
+  }
+  function CloseStreamReq(w, msg) {
+    w.int32(1, msg.streamId);
+  }
+  function ExecuteReq(w, msg) {
+    w.int32(1, msg.streamId);
+    w.message(2, msg.stmt, protobuf_encode_js_1.Stmt);
+  }
+  function BatchReq(w, msg) {
+    w.int32(1, msg.streamId);
+    w.message(2, msg.batch, protobuf_encode_js_1.Batch);
+  }
+  function OpenCursorReq(w, msg) {
+    w.int32(1, msg.streamId);
+    w.int32(2, msg.cursorId);
+    w.message(3, msg.batch, protobuf_encode_js_1.Batch);
+  }
+  function CloseCursorReq(w, msg) {
+    w.int32(1, msg.cursorId);
+  }
+  function FetchCursorReq(w, msg) {
+    w.int32(1, msg.cursorId);
+    w.uint32(2, msg.maxCount);
+  }
+  function SequenceReq(w, msg) {
+    w.int32(1, msg.streamId);
+    if (msg.sql !== undefined) {
+      w.string(2, msg.sql);
+    }
+    if (msg.sqlId !== undefined) {
+      w.int32(3, msg.sqlId);
+    }
+  }
+  function DescribeReq(w, msg) {
+    w.int32(1, msg.streamId);
+    if (msg.sql !== undefined) {
+      w.string(2, msg.sql);
+    }
+    if (msg.sqlId !== undefined) {
+      w.int32(3, msg.sqlId);
+    }
+  }
+  function StoreSqlReq(w, msg) {
+    w.int32(1, msg.sqlId);
+    w.string(2, msg.sql);
+  }
+  function CloseSqlReq(w, msg) {
+    w.int32(1, msg.sqlId);
+  }
+  function GetAutocommitReq(w, msg) {
+    w.int32(1, msg.streamId);
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/shared/json_decode.js
+var require_json_decode = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Value = exports.DescribeResult = exports.CursorEntry = exports.BatchResult = exports.StmtResult = exports.Error = undefined;
+  var js_base64_1 = require_base64();
+  var errors_js_1 = require_errors();
+  var d = __importStar(require_decode());
+  function Error2(obj) {
+    const message = d.string(obj["message"]);
+    const code = d.stringOpt(obj["code"]);
+    return { message, code };
+  }
+  exports.Error = Error2;
+  function StmtResult(obj) {
+    const cols = d.arrayObjectsMap(obj["cols"], Col);
+    const rows = d.array(obj["rows"]).map((rowObj) => d.arrayObjectsMap(rowObj, Value));
+    const affectedRowCount = d.number(obj["affected_row_count"]);
+    const lastInsertRowidStr = d.stringOpt(obj["last_insert_rowid"]);
+    const lastInsertRowid = lastInsertRowidStr !== undefined ? BigInt(lastInsertRowidStr) : undefined;
+    return { cols, rows, affectedRowCount, lastInsertRowid };
+  }
+  exports.StmtResult = StmtResult;
+  function Col(obj) {
+    const name = d.stringOpt(obj["name"]);
+    const decltype = d.stringOpt(obj["decltype"]);
+    return { name, decltype };
+  }
+  function BatchResult(obj) {
+    const stepResults = new Map;
+    d.array(obj["step_results"]).forEach((value, i) => {
+      if (value !== null) {
+        stepResults.set(i, StmtResult(d.object(value)));
+      }
+    });
+    const stepErrors = new Map;
+    d.array(obj["step_errors"]).forEach((value, i) => {
+      if (value !== null) {
+        stepErrors.set(i, Error2(d.object(value)));
+      }
+    });
+    return { stepResults, stepErrors };
+  }
+  exports.BatchResult = BatchResult;
+  function CursorEntry(obj) {
+    const type = d.string(obj["type"]);
+    if (type === "step_begin") {
+      const step = d.number(obj["step"]);
+      const cols = d.arrayObjectsMap(obj["cols"], Col);
+      return { type: "step_begin", step, cols };
+    } else if (type === "step_end") {
+      const affectedRowCount = d.number(obj["affected_row_count"]);
+      const lastInsertRowidStr = d.stringOpt(obj["last_insert_rowid"]);
+      const lastInsertRowid = lastInsertRowidStr !== undefined ? BigInt(lastInsertRowidStr) : undefined;
+      return { type: "step_end", affectedRowCount, lastInsertRowid };
+    } else if (type === "step_error") {
+      const step = d.number(obj["step"]);
+      const error = Error2(d.object(obj["error"]));
+      return { type: "step_error", step, error };
+    } else if (type === "row") {
+      const row = d.arrayObjectsMap(obj["row"], Value);
+      return { type: "row", row };
+    } else if (type === "error") {
+      const error = Error2(d.object(obj["error"]));
+      return { type: "error", error };
+    } else {
+      throw new errors_js_1.ProtoError("Unexpected type of CursorEntry");
+    }
+  }
+  exports.CursorEntry = CursorEntry;
+  function DescribeResult(obj) {
+    const params = d.arrayObjectsMap(obj["params"], DescribeParam);
+    const cols = d.arrayObjectsMap(obj["cols"], DescribeCol);
+    const isExplain = d.boolean(obj["is_explain"]);
+    const isReadonly = d.boolean(obj["is_readonly"]);
+    return { params, cols, isExplain, isReadonly };
+  }
+  exports.DescribeResult = DescribeResult;
+  function DescribeParam(obj) {
+    const name = d.stringOpt(obj["name"]);
+    return { name };
+  }
+  function DescribeCol(obj) {
+    const name = d.string(obj["name"]);
+    const decltype = d.stringOpt(obj["decltype"]);
+    return { name, decltype };
+  }
+  function Value(obj) {
+    const type = d.string(obj["type"]);
+    if (type === "null") {
+      return null;
+    } else if (type === "integer") {
+      const value = d.string(obj["value"]);
+      return BigInt(value);
+    } else if (type === "float") {
+      return d.number(obj["value"]);
+    } else if (type === "text") {
+      return d.string(obj["value"]);
+    } else if (type === "blob") {
+      return js_base64_1.Base64.toUint8Array(d.string(obj["base64"]));
+    } else {
+      throw new errors_js_1.ProtoError("Unexpected type of Value");
+    }
+  }
+  exports.Value = Value;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/json_decode.js
+var require_json_decode2 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ServerMsg = undefined;
+  var errors_js_1 = require_errors();
+  var d = __importStar(require_decode());
+  var json_decode_js_1 = require_json_decode();
+  function ServerMsg(obj) {
+    const type = d.string(obj["type"]);
+    if (type === "hello_ok") {
+      return { type: "hello_ok" };
+    } else if (type === "hello_error") {
+      const error = (0, json_decode_js_1.Error)(d.object(obj["error"]));
+      return { type: "hello_error", error };
+    } else if (type === "response_ok") {
+      const requestId = d.number(obj["request_id"]);
+      const response = Response2(d.object(obj["response"]));
+      return { type: "response_ok", requestId, response };
+    } else if (type === "response_error") {
+      const requestId = d.number(obj["request_id"]);
+      const error = (0, json_decode_js_1.Error)(d.object(obj["error"]));
+      return { type: "response_error", requestId, error };
+    } else {
+      throw new errors_js_1.ProtoError("Unexpected type of ServerMsg");
+    }
+  }
+  exports.ServerMsg = ServerMsg;
+  function Response2(obj) {
+    const type = d.string(obj["type"]);
+    if (type === "open_stream") {
+      return { type: "open_stream" };
+    } else if (type === "close_stream") {
+      return { type: "close_stream" };
+    } else if (type === "execute") {
+      const result = (0, json_decode_js_1.StmtResult)(d.object(obj["result"]));
+      return { type: "execute", result };
+    } else if (type === "batch") {
+      const result = (0, json_decode_js_1.BatchResult)(d.object(obj["result"]));
+      return { type: "batch", result };
+    } else if (type === "open_cursor") {
+      return { type: "open_cursor" };
+    } else if (type === "close_cursor") {
+      return { type: "close_cursor" };
+    } else if (type === "fetch_cursor") {
+      const entries = d.arrayObjectsMap(obj["entries"], json_decode_js_1.CursorEntry);
+      const done = d.boolean(obj["done"]);
+      return { type: "fetch_cursor", entries, done };
+    } else if (type === "sequence") {
+      return { type: "sequence" };
+    } else if (type === "describe") {
+      const result = (0, json_decode_js_1.DescribeResult)(d.object(obj["result"]));
+      return { type: "describe", result };
+    } else if (type === "store_sql") {
+      return { type: "store_sql" };
+    } else if (type === "close_sql") {
+      return { type: "close_sql" };
+    } else if (type === "get_autocommit") {
+      const isAutocommit = d.boolean(obj["is_autocommit"]);
+      return { type: "get_autocommit", isAutocommit };
+    } else {
+      throw new errors_js_1.ProtoError("Unexpected type of Response");
+    }
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/shared/protobuf_decode.js
+var require_protobuf_decode = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DescribeResult = exports.CursorEntry = exports.BatchResult = exports.StmtResult = exports.Error = undefined;
+  exports.Error = {
+    default() {
+      return { message: "", code: undefined };
+    },
+    1(r, msg) {
+      msg.message = r.string();
+    },
+    2(r, msg) {
+      msg.code = r.string();
+    }
+  };
+  exports.StmtResult = {
+    default() {
+      return {
+        cols: [],
+        rows: [],
+        affectedRowCount: 0,
+        lastInsertRowid: undefined
+      };
+    },
+    1(r, msg) {
+      msg.cols.push(r.message(Col));
+    },
+    2(r, msg) {
+      msg.rows.push(r.message(Row));
+    },
+    3(r, msg) {
+      msg.affectedRowCount = Number(r.uint64());
+    },
+    4(r, msg) {
+      msg.lastInsertRowid = r.sint64();
+    }
+  };
+  var Col = {
+    default() {
+      return { name: undefined, decltype: undefined };
+    },
+    1(r, msg) {
+      msg.name = r.string();
+    },
+    2(r, msg) {
+      msg.decltype = r.string();
+    }
+  };
+  var Row = {
+    default() {
+      return [];
+    },
+    1(r, msg) {
+      msg.push(r.message(Value));
+    }
+  };
+  exports.BatchResult = {
+    default() {
+      return { stepResults: new Map, stepErrors: new Map };
+    },
+    1(r, msg) {
+      const [key, value] = r.message(BatchResultStepResult);
+      msg.stepResults.set(key, value);
+    },
+    2(r, msg) {
+      const [key, value] = r.message(BatchResultStepError);
+      msg.stepErrors.set(key, value);
+    }
+  };
+  var BatchResultStepResult = {
+    default() {
+      return [0, exports.StmtResult.default()];
+    },
+    1(r, msg) {
+      msg[0] = r.uint32();
+    },
+    2(r, msg) {
+      msg[1] = r.message(exports.StmtResult);
+    }
+  };
+  var BatchResultStepError = {
+    default() {
+      return [0, exports.Error.default()];
+    },
+    1(r, msg) {
+      msg[0] = r.uint32();
+    },
+    2(r, msg) {
+      msg[1] = r.message(exports.Error);
+    }
+  };
+  exports.CursorEntry = {
+    default() {
+      return { type: "none" };
+    },
+    1(r) {
+      return r.message(StepBeginEntry);
+    },
+    2(r) {
+      return r.message(StepEndEntry);
+    },
+    3(r) {
+      return r.message(StepErrorEntry);
+    },
+    4(r) {
+      return { type: "row", row: r.message(Row) };
+    },
+    5(r) {
+      return { type: "error", error: r.message(exports.Error) };
+    }
+  };
+  var StepBeginEntry = {
+    default() {
+      return { type: "step_begin", step: 0, cols: [] };
+    },
+    1(r, msg) {
+      msg.step = r.uint32();
+    },
+    2(r, msg) {
+      msg.cols.push(r.message(Col));
+    }
+  };
+  var StepEndEntry = {
+    default() {
+      return {
+        type: "step_end",
+        affectedRowCount: 0,
+        lastInsertRowid: undefined
+      };
+    },
+    1(r, msg) {
+      msg.affectedRowCount = r.uint32();
+    },
+    2(r, msg) {
+      msg.lastInsertRowid = r.uint64();
+    }
+  };
+  var StepErrorEntry = {
+    default() {
+      return {
+        type: "step_error",
+        step: 0,
+        error: exports.Error.default()
+      };
+    },
+    1(r, msg) {
+      msg.step = r.uint32();
+    },
+    2(r, msg) {
+      msg.error = r.message(exports.Error);
+    }
+  };
+  exports.DescribeResult = {
+    default() {
+      return {
+        params: [],
+        cols: [],
+        isExplain: false,
+        isReadonly: false
+      };
+    },
+    1(r, msg) {
+      msg.params.push(r.message(DescribeParam));
+    },
+    2(r, msg) {
+      msg.cols.push(r.message(DescribeCol));
+    },
+    3(r, msg) {
+      msg.isExplain = r.bool();
+    },
+    4(r, msg) {
+      msg.isReadonly = r.bool();
+    }
+  };
+  var DescribeParam = {
+    default() {
+      return { name: undefined };
+    },
+    1(r, msg) {
+      msg.name = r.string();
+    }
+  };
+  var DescribeCol = {
+    default() {
+      return { name: "", decltype: undefined };
+    },
+    1(r, msg) {
+      msg.name = r.string();
+    },
+    2(r, msg) {
+      msg.decltype = r.string();
+    }
+  };
+  var Value = {
+    default() {
+      return;
+    },
+    1(r) {
+      return null;
+    },
+    2(r) {
+      return r.sint64();
+    },
+    3(r) {
+      return r.double();
+    },
+    4(r) {
+      return r.string();
+    },
+    5(r) {
+      return r.bytes();
+    }
+  };
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/protobuf_decode.js
+var require_protobuf_decode2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ServerMsg = undefined;
+  var protobuf_decode_js_1 = require_protobuf_decode();
+  exports.ServerMsg = {
+    default() {
+      return { type: "none" };
+    },
+    1(r) {
+      return { type: "hello_ok" };
+    },
+    2(r) {
+      return r.message(HelloErrorMsg);
+    },
+    3(r) {
+      return r.message(ResponseOkMsg);
+    },
+    4(r) {
+      return r.message(ResponseErrorMsg);
+    }
+  };
+  var HelloErrorMsg = {
+    default() {
+      return { type: "hello_error", error: protobuf_decode_js_1.Error.default() };
+    },
+    1(r, msg) {
+      msg.error = r.message(protobuf_decode_js_1.Error);
+    }
+  };
+  var ResponseErrorMsg = {
+    default() {
+      return { type: "response_error", requestId: 0, error: protobuf_decode_js_1.Error.default() };
+    },
+    1(r, msg) {
+      msg.requestId = r.int32();
+    },
+    2(r, msg) {
+      msg.error = r.message(protobuf_decode_js_1.Error);
+    }
+  };
+  var ResponseOkMsg = {
+    default() {
+      return {
+        type: "response_ok",
+        requestId: 0,
+        response: { type: "none" }
+      };
+    },
+    1(r, msg) {
+      msg.requestId = r.int32();
+    },
+    2(r, msg) {
+      msg.response = { type: "open_stream" };
+    },
+    3(r, msg) {
+      msg.response = { type: "close_stream" };
+    },
+    4(r, msg) {
+      msg.response = r.message(ExecuteResp);
+    },
+    5(r, msg) {
+      msg.response = r.message(BatchResp);
+    },
+    6(r, msg) {
+      msg.response = { type: "open_cursor" };
+    },
+    7(r, msg) {
+      msg.response = { type: "close_cursor" };
+    },
+    8(r, msg) {
+      msg.response = r.message(FetchCursorResp);
+    },
+    9(r, msg) {
+      msg.response = { type: "sequence" };
+    },
+    10(r, msg) {
+      msg.response = r.message(DescribeResp);
+    },
+    11(r, msg) {
+      msg.response = { type: "store_sql" };
+    },
+    12(r, msg) {
+      msg.response = { type: "close_sql" };
+    },
+    13(r, msg) {
+      msg.response = r.message(GetAutocommitResp);
+    }
+  };
+  var ExecuteResp = {
+    default() {
+      return { type: "execute", result: protobuf_decode_js_1.StmtResult.default() };
+    },
+    1(r, msg) {
+      msg.result = r.message(protobuf_decode_js_1.StmtResult);
+    }
+  };
+  var BatchResp = {
+    default() {
+      return { type: "batch", result: protobuf_decode_js_1.BatchResult.default() };
+    },
+    1(r, msg) {
+      msg.result = r.message(protobuf_decode_js_1.BatchResult);
+    }
+  };
+  var FetchCursorResp = {
+    default() {
+      return { type: "fetch_cursor", entries: [], done: false };
+    },
+    1(r, msg) {
+      msg.entries.push(r.message(protobuf_decode_js_1.CursorEntry));
+    },
+    2(r, msg) {
+      msg.done = r.bool();
+    }
+  };
+  var DescribeResp = {
+    default() {
+      return { type: "describe", result: protobuf_decode_js_1.DescribeResult.default() };
+    },
+    1(r, msg) {
+      msg.result = r.message(protobuf_decode_js_1.DescribeResult);
+    }
+  };
+  var GetAutocommitResp = {
+    default() {
+      return { type: "get_autocommit", isAutocommit: false };
+    },
+    1(r, msg) {
+      msg.isAutocommit = r.bool();
+    }
+  };
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/ws/client.js
+var require_client2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.WsClient = exports.subprotocolsV3 = exports.subprotocolsV2 = undefined;
+  var client_js_1 = require_client();
+  var index_js_1 = require_encoding();
+  var errors_js_1 = require_errors();
+  var id_alloc_js_1 = require_id_alloc();
+  var result_js_1 = require_result();
+  var sql_js_1 = require_sql();
+  var util_js_1 = require_util2();
+  var stream_js_1 = require_stream2();
+  var json_encode_js_1 = require_json_encode2();
+  var protobuf_encode_js_1 = require_protobuf_encode2();
+  var json_decode_js_1 = require_json_decode2();
+  var protobuf_decode_js_1 = require_protobuf_decode2();
+  exports.subprotocolsV2 = new Map([
+    ["hrana2", { version: 2, encoding: "json" }],
+    ["hrana1", { version: 1, encoding: "json" }]
+  ]);
+  exports.subprotocolsV3 = new Map([
+    ["hrana3-protobuf", { version: 3, encoding: "protobuf" }],
+    ["hrana3", { version: 3, encoding: "json" }],
+    ["hrana2", { version: 2, encoding: "json" }],
+    ["hrana1", { version: 1, encoding: "json" }]
+  ]);
+
+  class WsClient extends client_js_1.Client {
+    #socket;
+    #openCallbacks;
+    #opened;
+    #closed;
+    #recvdHello;
+    #subprotocol;
+    #getVersionCalled;
+    #responseMap;
+    #requestIdAlloc;
+    _streamIdAlloc;
+    _cursorIdAlloc;
+    #sqlIdAlloc;
+    constructor(socket, jwt) {
+      super();
+      this.#socket = socket;
+      this.#openCallbacks = [];
+      this.#opened = false;
+      this.#closed = undefined;
+      this.#recvdHello = false;
+      this.#subprotocol = undefined;
+      this.#getVersionCalled = false;
+      this.#responseMap = new Map;
+      this.#requestIdAlloc = new id_alloc_js_1.IdAlloc;
+      this._streamIdAlloc = new id_alloc_js_1.IdAlloc;
+      this._cursorIdAlloc = new id_alloc_js_1.IdAlloc;
+      this.#sqlIdAlloc = new id_alloc_js_1.IdAlloc;
+      this.#socket.binaryType = "arraybuffer";
+      this.#socket.addEventListener("open", () => this.#onSocketOpen());
+      this.#socket.addEventListener("close", (event) => this.#onSocketClose(event));
+      this.#socket.addEventListener("error", (event) => this.#onSocketError(event));
+      this.#socket.addEventListener("message", (event) => this.#onSocketMessage(event));
+      this.#send({ type: "hello", jwt });
+    }
+    #send(msg) {
+      if (this.#closed !== undefined) {
+        throw new errors_js_1.InternalError("Trying to send a message on a closed client");
+      }
+      if (this.#opened) {
+        this.#sendToSocket(msg);
+      } else {
+        const openCallback = () => this.#sendToSocket(msg);
+        const errorCallback = () => {
+          return;
+        };
+        this.#openCallbacks.push({ openCallback, errorCallback });
+      }
+    }
+    #onSocketOpen() {
+      const protocol = this.#socket.protocol;
+      if (protocol === undefined) {
+        this.#setClosed(new errors_js_1.ClientError("The `WebSocket.protocol` property is undefined. This most likely means that the WebSocket " + "implementation provided by the environment is broken. If you are using Miniflare 2, " + "please update to Miniflare 3, which fixes this problem."));
+        return;
+      } else if (protocol === "") {
+        this.#subprotocol = { version: 1, encoding: "json" };
+      } else {
+        this.#subprotocol = exports.subprotocolsV3.get(protocol);
+        if (this.#subprotocol === undefined) {
+          this.#setClosed(new errors_js_1.ProtoError(`Unrecognized WebSocket subprotocol: ${JSON.stringify(protocol)}`));
+          return;
+        }
+      }
+      for (const callbacks of this.#openCallbacks) {
+        callbacks.openCallback();
+      }
+      this.#openCallbacks.length = 0;
+      this.#opened = true;
+    }
+    #sendToSocket(msg) {
+      const encoding = this.#subprotocol.encoding;
+      if (encoding === "json") {
+        const jsonMsg = (0, index_js_1.writeJsonObject)(msg, json_encode_js_1.ClientMsg);
+        this.#socket.send(jsonMsg);
+      } else if (encoding === "protobuf") {
+        const protobufMsg = (0, index_js_1.writeProtobufMessage)(msg, protobuf_encode_js_1.ClientMsg);
+        this.#socket.send(protobufMsg);
+      } else {
+        throw (0, util_js_1.impossible)(encoding, "Impossible encoding");
+      }
+    }
+    getVersion() {
+      return new Promise((versionCallback, errorCallback) => {
+        this.#getVersionCalled = true;
+        if (this.#closed !== undefined) {
+          errorCallback(this.#closed);
+        } else if (!this.#opened) {
+          const openCallback = () => versionCallback(this.#subprotocol.version);
+          this.#openCallbacks.push({ openCallback, errorCallback });
+        } else {
+          versionCallback(this.#subprotocol.version);
+        }
+      });
+    }
+    _ensureVersion(minVersion, feature) {
+      if (this.#subprotocol === undefined || !this.#getVersionCalled) {
+        throw new errors_js_1.ProtocolVersionError(`${feature} is supported only on protocol version ${minVersion} and higher, ` + "but the version supported by the WebSocket server is not yet known. " + "Use Client.getVersion() to wait until the version is available.");
+      } else if (this.#subprotocol.version < minVersion) {
+        throw new errors_js_1.ProtocolVersionError(`${feature} is supported on protocol version ${minVersion} and higher, ` + `but the WebSocket server only supports version ${this.#subprotocol.version}`);
+      }
+    }
+    _sendRequest(request, callbacks) {
+      if (this.#closed !== undefined) {
+        callbacks.errorCallback(new errors_js_1.ClosedError("Client is closed", this.#closed));
+        return;
+      }
+      const requestId = this.#requestIdAlloc.alloc();
+      this.#responseMap.set(requestId, { ...callbacks, type: request.type });
+      this.#send({ type: "request", requestId, request });
+    }
+    #onSocketError(event) {
+      const eventMessage = event.message;
+      const message = eventMessage ?? "WebSocket was closed due to an error";
+      this.#setClosed(new errors_js_1.WebSocketError(message));
+    }
+    #onSocketClose(event) {
+      let message = `WebSocket was closed with code ${event.code}`;
+      if (event.reason) {
+        message += `: ${event.reason}`;
+      }
+      this.#setClosed(new errors_js_1.WebSocketError(message));
+    }
+    #setClosed(error) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#closed = error;
+      for (const callbacks of this.#openCallbacks) {
+        callbacks.errorCallback(error);
+      }
+      this.#openCallbacks.length = 0;
+      for (const [requestId, responseState] of this.#responseMap.entries()) {
+        responseState.errorCallback(error);
+        this.#requestIdAlloc.free(requestId);
+      }
+      this.#responseMap.clear();
+      this.#socket.close();
+    }
+    #onSocketMessage(event) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      try {
+        let msg;
+        const encoding = this.#subprotocol.encoding;
+        if (encoding === "json") {
+          if (typeof event.data !== "string") {
+            this.#socket.close(3003, "Only text messages are accepted with JSON encoding");
+            this.#setClosed(new errors_js_1.ProtoError("Received non-text message from server with JSON encoding"));
+            return;
+          }
+          msg = (0, index_js_1.readJsonObject)(JSON.parse(event.data), json_decode_js_1.ServerMsg);
+        } else if (encoding === "protobuf") {
+          if (!(event.data instanceof ArrayBuffer)) {
+            this.#socket.close(3003, "Only binary messages are accepted with Protobuf encoding");
+            this.#setClosed(new errors_js_1.ProtoError("Received non-binary message from server with Protobuf encoding"));
+            return;
+          }
+          msg = (0, index_js_1.readProtobufMessage)(new Uint8Array(event.data), protobuf_decode_js_1.ServerMsg);
+        } else {
+          throw (0, util_js_1.impossible)(encoding, "Impossible encoding");
+        }
+        this.#handleMsg(msg);
+      } catch (e) {
+        this.#socket.close(3007, "Could not handle message");
+        this.#setClosed(e);
+      }
+    }
+    #handleMsg(msg) {
+      if (msg.type === "none") {
+        throw new errors_js_1.ProtoError("Received an unrecognized ServerMsg");
+      } else if (msg.type === "hello_ok" || msg.type === "hello_error") {
+        if (this.#recvdHello) {
+          throw new errors_js_1.ProtoError("Received a duplicated hello response");
+        }
+        this.#recvdHello = true;
+        if (msg.type === "hello_error") {
+          throw (0, result_js_1.errorFromProto)(msg.error);
+        }
+        return;
+      } else if (!this.#recvdHello) {
+        throw new errors_js_1.ProtoError("Received a non-hello message before a hello response");
+      }
+      if (msg.type === "response_ok") {
+        const requestId = msg.requestId;
+        const responseState = this.#responseMap.get(requestId);
+        this.#responseMap.delete(requestId);
+        if (responseState === undefined) {
+          throw new errors_js_1.ProtoError("Received unexpected OK response");
+        }
+        this.#requestIdAlloc.free(requestId);
+        try {
+          if (responseState.type !== msg.response.type) {
+            console.dir({ responseState, msg });
+            throw new errors_js_1.ProtoError("Received unexpected type of response");
+          }
+          responseState.responseCallback(msg.response);
+        } catch (e) {
+          responseState.errorCallback(e);
+          throw e;
+        }
+      } else if (msg.type === "response_error") {
+        const requestId = msg.requestId;
+        const responseState = this.#responseMap.get(requestId);
+        this.#responseMap.delete(requestId);
+        if (responseState === undefined) {
+          throw new errors_js_1.ProtoError("Received unexpected error response");
+        }
+        this.#requestIdAlloc.free(requestId);
+        responseState.errorCallback((0, result_js_1.errorFromProto)(msg.error));
+      } else {
+        throw (0, util_js_1.impossible)(msg, "Impossible ServerMsg type");
+      }
+    }
+    openStream() {
+      return stream_js_1.WsStream.open(this);
+    }
+    storeSql(sql) {
+      this._ensureVersion(2, "storeSql()");
+      const sqlId = this.#sqlIdAlloc.alloc();
+      const sqlObj = new sql_js_1.Sql(this, sqlId);
+      const responseCallback = () => {
+        return;
+      };
+      const errorCallback = (e) => sqlObj._setClosed(e);
+      const request = { type: "store_sql", sqlId, sql };
+      this._sendRequest(request, { responseCallback, errorCallback });
+      return sqlObj;
+    }
+    _closeSql(sqlId) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      const responseCallback = () => this.#sqlIdAlloc.free(sqlId);
+      const errorCallback = (e) => this.#setClosed(e);
+      const request = { type: "close_sql", sqlId };
+      this._sendRequest(request, { responseCallback, errorCallback });
+    }
+    close() {
+      this.#setClosed(new errors_js_1.ClientError("Client was manually closed"));
+    }
+    get closed() {
+      return this.#closed !== undefined;
+    }
+  }
+  exports.WsClient = WsClient;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/queue_microtask.js
+var require_queue_microtask = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.queueMicrotask = undefined;
+  var _queueMicrotask;
+  if (typeof queueMicrotask !== "undefined") {
+    exports.queueMicrotask = _queueMicrotask = queueMicrotask;
+  } else {
+    const resolved = Promise.resolve();
+    exports.queueMicrotask = _queueMicrotask = (callback) => {
+      resolved.then(callback);
+    };
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/byte_queue.js
+var require_byte_queue = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ByteQueue = undefined;
+
+  class ByteQueue {
+    #array;
+    #shiftPos;
+    #pushPos;
+    constructor(initialCap) {
+      this.#array = new Uint8Array(new ArrayBuffer(initialCap));
+      this.#shiftPos = 0;
+      this.#pushPos = 0;
+    }
+    get length() {
+      return this.#pushPos - this.#shiftPos;
+    }
+    data() {
+      return this.#array.slice(this.#shiftPos, this.#pushPos);
+    }
+    push(chunk) {
+      this.#ensurePush(chunk.byteLength);
+      this.#array.set(chunk, this.#pushPos);
+      this.#pushPos += chunk.byteLength;
+    }
+    #ensurePush(pushLength) {
+      if (this.#pushPos + pushLength <= this.#array.byteLength) {
+        return;
+      }
+      const filledLength = this.#pushPos - this.#shiftPos;
+      if (filledLength + pushLength <= this.#array.byteLength && 2 * this.#pushPos >= this.#array.byteLength) {
+        this.#array.copyWithin(0, this.#shiftPos, this.#pushPos);
+      } else {
+        let newCap = this.#array.byteLength;
+        do {
+          newCap *= 2;
+        } while (filledLength + pushLength > newCap);
+        const newArray = new Uint8Array(new ArrayBuffer(newCap));
+        newArray.set(this.#array.slice(this.#shiftPos, this.#pushPos), 0);
+        this.#array = newArray;
+      }
+      this.#pushPos = filledLength;
+      this.#shiftPos = 0;
+    }
+    shift(length) {
+      this.#shiftPos += length;
+    }
+  }
+  exports.ByteQueue = ByteQueue;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/json_decode.js
+var require_json_decode3 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.CursorRespBody = exports.PipelineRespBody = undefined;
+  var errors_js_1 = require_errors();
+  var d = __importStar(require_decode());
+  var json_decode_js_1 = require_json_decode();
+  function PipelineRespBody(obj) {
+    const baton = d.stringOpt(obj["baton"]);
+    const baseUrl = d.stringOpt(obj["base_url"]);
+    const results = d.arrayObjectsMap(obj["results"], StreamResult);
+    return { baton, baseUrl, results };
+  }
+  exports.PipelineRespBody = PipelineRespBody;
+  function StreamResult(obj) {
+    const type = d.string(obj["type"]);
+    if (type === "ok") {
+      const response = StreamResponse(d.object(obj["response"]));
+      return { type: "ok", response };
+    } else if (type === "error") {
+      const error = (0, json_decode_js_1.Error)(d.object(obj["error"]));
+      return { type: "error", error };
+    } else {
+      throw new errors_js_1.ProtoError("Unexpected type of StreamResult");
+    }
+  }
+  function StreamResponse(obj) {
+    const type = d.string(obj["type"]);
+    if (type === "close") {
+      return { type: "close" };
+    } else if (type === "execute") {
+      const result = (0, json_decode_js_1.StmtResult)(d.object(obj["result"]));
+      return { type: "execute", result };
+    } else if (type === "batch") {
+      const result = (0, json_decode_js_1.BatchResult)(d.object(obj["result"]));
+      return { type: "batch", result };
+    } else if (type === "sequence") {
+      return { type: "sequence" };
+    } else if (type === "describe") {
+      const result = (0, json_decode_js_1.DescribeResult)(d.object(obj["result"]));
+      return { type: "describe", result };
+    } else if (type === "store_sql") {
+      return { type: "store_sql" };
+    } else if (type === "close_sql") {
+      return { type: "close_sql" };
+    } else if (type === "get_autocommit") {
+      const isAutocommit = d.boolean(obj["is_autocommit"]);
+      return { type: "get_autocommit", isAutocommit };
+    } else {
+      throw new errors_js_1.ProtoError("Unexpected type of StreamResponse");
+    }
+  }
+  function CursorRespBody(obj) {
+    const baton = d.stringOpt(obj["baton"]);
+    const baseUrl = d.stringOpt(obj["base_url"]);
+    return { baton, baseUrl };
+  }
+  exports.CursorRespBody = CursorRespBody;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/protobuf_decode.js
+var require_protobuf_decode3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.CursorRespBody = exports.PipelineRespBody = undefined;
+  var protobuf_decode_js_1 = require_protobuf_decode();
+  exports.PipelineRespBody = {
+    default() {
+      return { baton: undefined, baseUrl: undefined, results: [] };
+    },
+    1(r, msg) {
+      msg.baton = r.string();
+    },
+    2(r, msg) {
+      msg.baseUrl = r.string();
+    },
+    3(r, msg) {
+      msg.results.push(r.message(StreamResult));
+    }
+  };
+  var StreamResult = {
+    default() {
+      return { type: "none" };
+    },
+    1(r) {
+      return { type: "ok", response: r.message(StreamResponse) };
+    },
+    2(r) {
+      return { type: "error", error: r.message(protobuf_decode_js_1.Error) };
+    }
+  };
+  var StreamResponse = {
+    default() {
+      return { type: "none" };
+    },
+    1(r) {
+      return { type: "close" };
+    },
+    2(r) {
+      return r.message(ExecuteStreamResp);
+    },
+    3(r) {
+      return r.message(BatchStreamResp);
+    },
+    4(r) {
+      return { type: "sequence" };
+    },
+    5(r) {
+      return r.message(DescribeStreamResp);
+    },
+    6(r) {
+      return { type: "store_sql" };
+    },
+    7(r) {
+      return { type: "close_sql" };
+    },
+    8(r) {
+      return r.message(GetAutocommitStreamResp);
+    }
+  };
+  var ExecuteStreamResp = {
+    default() {
+      return { type: "execute", result: protobuf_decode_js_1.StmtResult.default() };
+    },
+    1(r, msg) {
+      msg.result = r.message(protobuf_decode_js_1.StmtResult);
+    }
+  };
+  var BatchStreamResp = {
+    default() {
+      return { type: "batch", result: protobuf_decode_js_1.BatchResult.default() };
+    },
+    1(r, msg) {
+      msg.result = r.message(protobuf_decode_js_1.BatchResult);
+    }
+  };
+  var DescribeStreamResp = {
+    default() {
+      return { type: "describe", result: protobuf_decode_js_1.DescribeResult.default() };
+    },
+    1(r, msg) {
+      msg.result = r.message(protobuf_decode_js_1.DescribeResult);
+    }
+  };
+  var GetAutocommitStreamResp = {
+    default() {
+      return { type: "get_autocommit", isAutocommit: false };
+    },
+    1(r, msg) {
+      msg.isAutocommit = r.bool();
+    }
+  };
+  exports.CursorRespBody = {
+    default() {
+      return { baton: undefined, baseUrl: undefined };
+    },
+    1(r, msg) {
+      msg.baton = r.string();
+    },
+    2(r, msg) {
+      msg.baseUrl = r.string();
+    }
+  };
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/cursor.js
+var require_cursor3 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.HttpCursor = undefined;
+  var byte_queue_js_1 = require_byte_queue();
+  var cursor_js_1 = require_cursor();
+  var jsond = __importStar(require_decode());
+  var protobufd = __importStar(require_decode2());
+  var errors_js_1 = require_errors();
+  var util_js_1 = require_util2();
+  var json_decode_js_1 = require_json_decode3();
+  var protobuf_decode_js_1 = require_protobuf_decode3();
+  var json_decode_js_2 = require_json_decode();
+  var protobuf_decode_js_2 = require_protobuf_decode();
+
+  class HttpCursor extends cursor_js_1.Cursor {
+    #stream;
+    #encoding;
+    #reader;
+    #queue;
+    #closed;
+    #done;
+    constructor(stream, encoding) {
+      super();
+      this.#stream = stream;
+      this.#encoding = encoding;
+      this.#reader = undefined;
+      this.#queue = new byte_queue_js_1.ByteQueue(16 * 1024);
+      this.#closed = undefined;
+      this.#done = false;
+    }
+    async open(response) {
+      if (response.body === null) {
+        throw new errors_js_1.ProtoError("No response body for cursor request");
+      }
+      this.#reader = response.body[Symbol.asyncIterator]();
+      const respBody = await this.#nextItem(json_decode_js_1.CursorRespBody, protobuf_decode_js_1.CursorRespBody);
+      if (respBody === undefined) {
+        throw new errors_js_1.ProtoError("Empty response to cursor request");
+      }
+      return respBody;
+    }
+    next() {
+      return this.#nextItem(json_decode_js_2.CursorEntry, protobuf_decode_js_2.CursorEntry);
+    }
+    close() {
+      this._setClosed(new errors_js_1.ClientError("Cursor was manually closed"));
+    }
+    _setClosed(error) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#closed = error;
+      this.#stream._cursorClosed(this);
+      if (this.#reader !== undefined) {
+        this.#reader.return();
+      }
+    }
+    get closed() {
+      return this.#closed !== undefined;
+    }
+    async#nextItem(jsonFun, protobufDef) {
+      for (;; ) {
+        if (this.#done) {
+          return;
+        } else if (this.#closed !== undefined) {
+          throw new errors_js_1.ClosedError("Cursor is closed", this.#closed);
+        }
+        if (this.#encoding === "json") {
+          const jsonData = this.#parseItemJson();
+          if (jsonData !== undefined) {
+            const jsonText = new TextDecoder().decode(jsonData);
+            const jsonValue = JSON.parse(jsonText);
+            return jsond.readJsonObject(jsonValue, jsonFun);
+          }
+        } else if (this.#encoding === "protobuf") {
+          const protobufData = this.#parseItemProtobuf();
+          if (protobufData !== undefined) {
+            return protobufd.readProtobufMessage(protobufData, protobufDef);
+          }
+        } else {
+          throw (0, util_js_1.impossible)(this.#encoding, "Impossible encoding");
+        }
+        if (this.#reader === undefined) {
+          throw new errors_js_1.InternalError("Attempted to read from HTTP cursor before it was opened");
+        }
+        const { value, done } = await this.#reader.next();
+        if (done && this.#queue.length === 0) {
+          this.#done = true;
+        } else if (done) {
+          throw new errors_js_1.ProtoError("Unexpected end of cursor stream");
+        } else {
+          this.#queue.push(value);
+        }
+      }
+    }
+    #parseItemJson() {
+      const data = this.#queue.data();
+      const newlineByte = 10;
+      const newlinePos = data.indexOf(newlineByte);
+      if (newlinePos < 0) {
+        return;
+      }
+      const jsonData = data.slice(0, newlinePos);
+      this.#queue.shift(newlinePos + 1);
+      return jsonData;
+    }
+    #parseItemProtobuf() {
+      const data = this.#queue.data();
+      let varintValue = 0;
+      let varintLength = 0;
+      for (;; ) {
+        if (varintLength >= data.byteLength) {
+          return;
+        }
+        const byte = data[varintLength];
+        varintValue |= (byte & 127) << 7 * varintLength;
+        varintLength += 1;
+        if (!(byte & 128)) {
+          break;
+        }
+      }
+      if (data.byteLength < varintLength + varintValue) {
+        return;
+      }
+      const protobufData = data.slice(varintLength, varintLength + varintValue);
+      this.#queue.shift(varintLength + varintValue);
+      return protobufData;
+    }
+  }
+  exports.HttpCursor = HttpCursor;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/json_encode.js
+var require_json_encode3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.CursorReqBody = exports.PipelineReqBody = undefined;
+  var json_encode_js_1 = require_json_encode();
+  var util_js_1 = require_util2();
+  function PipelineReqBody(w, msg) {
+    if (msg.baton !== undefined) {
+      w.string("baton", msg.baton);
+    }
+    w.arrayObjects("requests", msg.requests, StreamRequest);
+  }
+  exports.PipelineReqBody = PipelineReqBody;
+  function StreamRequest(w, msg) {
+    w.stringRaw("type", msg.type);
+    if (msg.type === "close") {} else if (msg.type === "execute") {
+      w.object("stmt", msg.stmt, json_encode_js_1.Stmt);
+    } else if (msg.type === "batch") {
+      w.object("batch", msg.batch, json_encode_js_1.Batch);
+    } else if (msg.type === "sequence") {
+      if (msg.sql !== undefined) {
+        w.string("sql", msg.sql);
+      }
+      if (msg.sqlId !== undefined) {
+        w.number("sql_id", msg.sqlId);
+      }
+    } else if (msg.type === "describe") {
+      if (msg.sql !== undefined) {
+        w.string("sql", msg.sql);
+      }
+      if (msg.sqlId !== undefined) {
+        w.number("sql_id", msg.sqlId);
+      }
+    } else if (msg.type === "store_sql") {
+      w.number("sql_id", msg.sqlId);
+      w.string("sql", msg.sql);
+    } else if (msg.type === "close_sql") {
+      w.number("sql_id", msg.sqlId);
+    } else if (msg.type === "get_autocommit") {} else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of StreamRequest");
+    }
+  }
+  function CursorReqBody(w, msg) {
+    if (msg.baton !== undefined) {
+      w.string("baton", msg.baton);
+    }
+    w.object("batch", msg.batch, json_encode_js_1.Batch);
+  }
+  exports.CursorReqBody = CursorReqBody;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/protobuf_encode.js
+var require_protobuf_encode3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.CursorReqBody = exports.PipelineReqBody = undefined;
+  var protobuf_encode_js_1 = require_protobuf_encode();
+  var util_js_1 = require_util2();
+  function PipelineReqBody(w, msg) {
+    if (msg.baton !== undefined) {
+      w.string(1, msg.baton);
+    }
+    for (const req of msg.requests) {
+      w.message(2, req, StreamRequest);
+    }
+  }
+  exports.PipelineReqBody = PipelineReqBody;
+  function StreamRequest(w, msg) {
+    if (msg.type === "close") {
+      w.message(1, msg, CloseStreamReq);
+    } else if (msg.type === "execute") {
+      w.message(2, msg, ExecuteStreamReq);
+    } else if (msg.type === "batch") {
+      w.message(3, msg, BatchStreamReq);
+    } else if (msg.type === "sequence") {
+      w.message(4, msg, SequenceStreamReq);
+    } else if (msg.type === "describe") {
+      w.message(5, msg, DescribeStreamReq);
+    } else if (msg.type === "store_sql") {
+      w.message(6, msg, StoreSqlStreamReq);
+    } else if (msg.type === "close_sql") {
+      w.message(7, msg, CloseSqlStreamReq);
+    } else if (msg.type === "get_autocommit") {
+      w.message(8, msg, GetAutocommitStreamReq);
+    } else {
+      throw (0, util_js_1.impossible)(msg, "Impossible type of StreamRequest");
+    }
+  }
+  function CloseStreamReq(_w, _msg) {}
+  function ExecuteStreamReq(w, msg) {
+    w.message(1, msg.stmt, protobuf_encode_js_1.Stmt);
+  }
+  function BatchStreamReq(w, msg) {
+    w.message(1, msg.batch, protobuf_encode_js_1.Batch);
+  }
+  function SequenceStreamReq(w, msg) {
+    if (msg.sql !== undefined) {
+      w.string(1, msg.sql);
+    }
+    if (msg.sqlId !== undefined) {
+      w.int32(2, msg.sqlId);
+    }
+  }
+  function DescribeStreamReq(w, msg) {
+    if (msg.sql !== undefined) {
+      w.string(1, msg.sql);
+    }
+    if (msg.sqlId !== undefined) {
+      w.int32(2, msg.sqlId);
+    }
+  }
+  function StoreSqlStreamReq(w, msg) {
+    w.int32(1, msg.sqlId);
+    w.string(2, msg.sql);
+  }
+  function CloseSqlStreamReq(w, msg) {
+    w.int32(1, msg.sqlId);
+  }
+  function GetAutocommitStreamReq(_w, _msg) {}
+  function CursorReqBody(w, msg) {
+    if (msg.baton !== undefined) {
+      w.string(1, msg.baton);
+    }
+    w.message(2, msg.batch, protobuf_encode_js_1.Batch);
+  }
+  exports.CursorReqBody = CursorReqBody;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/stream.js
+var require_stream3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.HttpStream = undefined;
+  var errors_js_1 = require_errors();
+  var index_js_1 = require_encoding();
+  var id_alloc_js_1 = require_id_alloc();
+  var queue_js_1 = require_queue();
+  var queue_microtask_js_1 = require_queue_microtask();
+  var result_js_1 = require_result();
+  var sql_js_1 = require_sql();
+  var stream_js_1 = require_stream();
+  var util_js_1 = require_util2();
+  var cursor_js_1 = require_cursor3();
+  var json_encode_js_1 = require_json_encode3();
+  var protobuf_encode_js_1 = require_protobuf_encode3();
+  var json_encode_js_2 = require_json_encode3();
+  var protobuf_encode_js_2 = require_protobuf_encode3();
+  var json_decode_js_1 = require_json_decode3();
+  var protobuf_decode_js_1 = require_protobuf_decode3();
+
+  class HttpStream extends stream_js_1.Stream {
+    #client;
+    #baseUrl;
+    #jwt;
+    #fetch;
+    #remoteEncryptionKey;
+    #baton;
+    #queue;
+    #flushing;
+    #cursor;
+    #closing;
+    #closeQueued;
+    #closed;
+    #sqlIdAlloc;
+    constructor(client, baseUrl, jwt, customFetch, remoteEncryptionKey) {
+      super(client.intMode);
+      this.#client = client;
+      this.#baseUrl = baseUrl.toString();
+      this.#jwt = jwt;
+      this.#fetch = customFetch;
+      this.#remoteEncryptionKey = remoteEncryptionKey;
+      this.#baton = undefined;
+      this.#queue = new queue_js_1.Queue;
+      this.#flushing = false;
+      this.#closing = false;
+      this.#closeQueued = false;
+      this.#closed = undefined;
+      this.#sqlIdAlloc = new id_alloc_js_1.IdAlloc;
+    }
+    client() {
+      return this.#client;
+    }
+    _sqlOwner() {
+      return this;
+    }
+    storeSql(sql) {
+      const sqlId = this.#sqlIdAlloc.alloc();
+      this.#sendStreamRequest({ type: "store_sql", sqlId, sql }).then(() => {
+        return;
+      }, (error) => this._setClosed(error));
+      return new sql_js_1.Sql(this, sqlId);
+    }
+    _closeSql(sqlId) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#sendStreamRequest({ type: "close_sql", sqlId }).then(() => this.#sqlIdAlloc.free(sqlId), (error) => this._setClosed(error));
+    }
+    _execute(stmt) {
+      return this.#sendStreamRequest({ type: "execute", stmt }).then((response) => {
+        return response.result;
+      });
+    }
+    _batch(batch) {
+      return this.#sendStreamRequest({ type: "batch", batch }).then((response) => {
+        return response.result;
+      });
+    }
+    _describe(protoSql) {
+      return this.#sendStreamRequest({
+        type: "describe",
+        sql: protoSql.sql,
+        sqlId: protoSql.sqlId
+      }).then((response) => {
+        return response.result;
+      });
+    }
+    _sequence(protoSql) {
+      return this.#sendStreamRequest({
+        type: "sequence",
+        sql: protoSql.sql,
+        sqlId: protoSql.sqlId
+      }).then((_response) => {
+        return;
+      });
+    }
+    getAutocommit() {
+      this.#client._ensureVersion(3, "getAutocommit()");
+      return this.#sendStreamRequest({
+        type: "get_autocommit"
+      }).then((response) => {
+        return response.isAutocommit;
+      });
+    }
+    #sendStreamRequest(request) {
+      return new Promise((responseCallback, errorCallback) => {
+        this.#pushToQueue({ type: "pipeline", request, responseCallback, errorCallback });
+      });
+    }
+    _openCursor(batch) {
+      return new Promise((cursorCallback, errorCallback) => {
+        this.#pushToQueue({ type: "cursor", batch, cursorCallback, errorCallback });
+      });
+    }
+    _cursorClosed(cursor) {
+      if (cursor !== this.#cursor) {
+        throw new errors_js_1.InternalError("Cursor was closed, but it was not associated with the stream");
+      }
+      this.#cursor = undefined;
+      (0, queue_microtask_js_1.queueMicrotask)(() => this.#flushQueue());
+    }
+    close() {
+      this._setClosed(new errors_js_1.ClientError("Stream was manually closed"));
+    }
+    closeGracefully() {
+      this.#closing = true;
+      (0, queue_microtask_js_1.queueMicrotask)(() => this.#flushQueue());
+    }
+    get closed() {
+      return this.#closed !== undefined || this.#closing;
+    }
+    _setClosed(error) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#closed = error;
+      if (this.#cursor !== undefined) {
+        this.#cursor._setClosed(error);
+      }
+      this.#client._streamClosed(this);
+      for (;; ) {
+        const entry = this.#queue.shift();
+        if (entry !== undefined) {
+          entry.errorCallback(error);
+        } else {
+          break;
+        }
+      }
+      if ((this.#baton !== undefined || this.#flushing) && !this.#closeQueued) {
+        this.#queue.push({
+          type: "pipeline",
+          request: { type: "close" },
+          responseCallback: () => {
+            return;
+          },
+          errorCallback: () => {
+            return;
+          }
+        });
+        this.#closeQueued = true;
+        (0, queue_microtask_js_1.queueMicrotask)(() => this.#flushQueue());
+      }
+    }
+    #pushToQueue(entry) {
+      if (this.#closed !== undefined) {
+        throw new errors_js_1.ClosedError("Stream is closed", this.#closed);
+      } else if (this.#closing) {
+        throw new errors_js_1.ClosedError("Stream is closing", undefined);
+      } else {
+        this.#queue.push(entry);
+        (0, queue_microtask_js_1.queueMicrotask)(() => this.#flushQueue());
+      }
+    }
+    #flushQueue() {
+      if (this.#flushing || this.#cursor !== undefined) {
+        return;
+      }
+      if (this.#closing && this.#queue.length === 0) {
+        this._setClosed(new errors_js_1.ClientError("Stream was gracefully closed"));
+        return;
+      }
+      const endpoint = this.#client._endpoint;
+      if (endpoint === undefined) {
+        this.#client._endpointPromise.then(() => this.#flushQueue(), (error) => this._setClosed(error));
+        return;
+      }
+      const firstEntry = this.#queue.shift();
+      if (firstEntry === undefined) {
+        return;
+      } else if (firstEntry.type === "pipeline") {
+        const pipeline = [firstEntry];
+        for (;; ) {
+          const entry = this.#queue.first();
+          if (entry !== undefined && entry.type === "pipeline") {
+            pipeline.push(entry);
+            this.#queue.shift();
+          } else if (entry === undefined && this.#closing && !this.#closeQueued) {
+            pipeline.push({
+              type: "pipeline",
+              request: { type: "close" },
+              responseCallback: () => {
+                return;
+              },
+              errorCallback: () => {
+                return;
+              }
+            });
+            this.#closeQueued = true;
+            break;
+          } else {
+            break;
+          }
+        }
+        this.#flushPipeline(endpoint, pipeline);
+      } else if (firstEntry.type === "cursor") {
+        this.#flushCursor(endpoint, firstEntry);
+      } else {
+        throw (0, util_js_1.impossible)(firstEntry, "Impossible type of QueueEntry");
+      }
+    }
+    #flushPipeline(endpoint, pipeline) {
+      this.#flush(() => this.#createPipelineRequest(pipeline, endpoint), (resp) => decodePipelineResponse(resp, endpoint.encoding), (respBody) => respBody.baton, (respBody) => respBody.baseUrl, (respBody) => handlePipelineResponse(pipeline, respBody), (error) => pipeline.forEach((entry) => entry.errorCallback(error)));
+    }
+    #flushCursor(endpoint, entry) {
+      const cursor = new cursor_js_1.HttpCursor(this, endpoint.encoding);
+      this.#cursor = cursor;
+      this.#flush(() => this.#createCursorRequest(entry, endpoint), (resp) => cursor.open(resp), (respBody) => respBody.baton, (respBody) => respBody.baseUrl, (_respBody) => entry.cursorCallback(cursor), (error) => entry.errorCallback(error));
+    }
+    #flush(createRequest, decodeResponse, getBaton, getBaseUrl, handleResponse, handleError) {
+      let promise;
+      try {
+        const request = createRequest();
+        const fetch = this.#fetch;
+        promise = fetch(request);
+      } catch (error) {
+        promise = Promise.reject(error);
+      }
+      this.#flushing = true;
+      promise.then((resp) => {
+        if (!resp.ok) {
+          return errorFromResponse(resp).then((error) => {
+            throw error;
+          });
+        }
+        return decodeResponse(resp);
+      }).then((r) => {
+        this.#baton = getBaton(r);
+        this.#baseUrl = getBaseUrl(r) ?? this.#baseUrl;
+        handleResponse(r);
+      }).catch((error) => {
+        this._setClosed(error);
+        handleError(error);
+      }).finally(() => {
+        this.#flushing = false;
+        this.#flushQueue();
+      });
+    }
+    #createPipelineRequest(pipeline, endpoint) {
+      return this.#createRequest(new URL(endpoint.pipelinePath, this.#baseUrl), {
+        baton: this.#baton,
+        requests: pipeline.map((entry) => entry.request)
+      }, endpoint.encoding, json_encode_js_1.PipelineReqBody, protobuf_encode_js_1.PipelineReqBody);
+    }
+    #createCursorRequest(entry, endpoint) {
+      if (endpoint.cursorPath === undefined) {
+        throw new errors_js_1.ProtocolVersionError("Cursors are supported only on protocol version 3 and higher, " + `but the HTTP server only supports version ${endpoint.version}.`);
+      }
+      return this.#createRequest(new URL(endpoint.cursorPath, this.#baseUrl), {
+        baton: this.#baton,
+        batch: entry.batch
+      }, endpoint.encoding, json_encode_js_2.CursorReqBody, protobuf_encode_js_2.CursorReqBody);
+    }
+    #createRequest(url, reqBody, encoding, jsonFun, protobufFun) {
+      let bodyData;
+      let contentType;
+      if (encoding === "json") {
+        bodyData = (0, index_js_1.writeJsonObject)(reqBody, jsonFun);
+        contentType = "application/json";
+      } else if (encoding === "protobuf") {
+        bodyData = (0, index_js_1.writeProtobufMessage)(reqBody, protobufFun);
+        contentType = "application/x-protobuf";
+      } else {
+        throw (0, util_js_1.impossible)(encoding, "Impossible encoding");
+      }
+      const headers = new Headers;
+      headers.set("content-type", contentType);
+      if (this.#jwt !== undefined) {
+        headers.set("authorization", `Bearer ${this.#jwt}`);
+      }
+      if (this.#remoteEncryptionKey !== undefined) {
+        headers.set("x-turso-encryption-key", this.#remoteEncryptionKey);
+      }
+      return new Request(url.toString(), { method: "POST", headers, body: bodyData });
+    }
+  }
+  exports.HttpStream = HttpStream;
+  function handlePipelineResponse(pipeline, respBody) {
+    if (respBody.results.length !== pipeline.length) {
+      throw new errors_js_1.ProtoError("Server returned unexpected number of pipeline results");
+    }
+    for (let i = 0;i < pipeline.length; ++i) {
+      const result = respBody.results[i];
+      const entry = pipeline[i];
+      if (result.type === "ok") {
+        if (result.response.type !== entry.request.type) {
+          throw new errors_js_1.ProtoError("Received unexpected type of response");
+        }
+        entry.responseCallback(result.response);
+      } else if (result.type === "error") {
+        entry.errorCallback((0, result_js_1.errorFromProto)(result.error));
+      } else if (result.type === "none") {
+        throw new errors_js_1.ProtoError("Received unrecognized type of StreamResult");
+      } else {
+        throw (0, util_js_1.impossible)(result, "Received impossible type of StreamResult");
+      }
+    }
+  }
+  async function decodePipelineResponse(resp, encoding) {
+    if (encoding === "json") {
+      const respJson = await resp.json();
+      return (0, index_js_1.readJsonObject)(respJson, json_decode_js_1.PipelineRespBody);
+    }
+    if (encoding === "protobuf") {
+      const respData = await resp.arrayBuffer();
+      return (0, index_js_1.readProtobufMessage)(new Uint8Array(respData), protobuf_decode_js_1.PipelineRespBody);
+    }
+    await resp.body?.cancel();
+    throw (0, util_js_1.impossible)(encoding, "Impossible encoding");
+  }
+  async function errorFromResponse(resp) {
+    const respType = resp.headers.get("content-type") ?? "text/plain";
+    let message = `Server returned HTTP status ${resp.status}`;
+    if (respType === "application/json") {
+      const respBody = await resp.json();
+      if ("message" in respBody) {
+        return (0, result_js_1.errorFromProto)(respBody);
+      }
+      return new errors_js_1.HttpServerError(message, resp.status);
+    }
+    if (respType === "text/plain") {
+      const respBody = (await resp.text()).trim();
+      if (respBody !== "") {
+        message += `: ${respBody}`;
+      }
+      return new errors_js_1.HttpServerError(message, resp.status);
+    }
+    await resp.body?.cancel();
+    return new errors_js_1.HttpServerError(message, resp.status);
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/http/client.js
+var require_client3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.HttpClient = exports.checkEndpoints = undefined;
+  var client_js_1 = require_client();
+  var errors_js_1 = require_errors();
+  var stream_js_1 = require_stream3();
+  exports.checkEndpoints = [
+    {
+      versionPath: "v3-protobuf",
+      pipelinePath: "v3-protobuf/pipeline",
+      cursorPath: "v3-protobuf/cursor",
+      version: 3,
+      encoding: "protobuf"
+    }
+  ];
+  var fallbackEndpoint = {
+    versionPath: "v2",
+    pipelinePath: "v2/pipeline",
+    cursorPath: undefined,
+    version: 2,
+    encoding: "json"
+  };
+
+  class HttpClient extends client_js_1.Client {
+    #url;
+    #jwt;
+    #fetch;
+    #remoteEncryptionKey;
+    #closed;
+    #streams;
+    _endpointPromise;
+    _endpoint;
+    constructor(url, jwt, customFetch, remoteEncryptionKey, protocolVersion = 2) {
+      super();
+      this.#url = url;
+      this.#jwt = jwt;
+      this.#fetch = customFetch ?? globalThis.fetch;
+      this.#remoteEncryptionKey = remoteEncryptionKey;
+      this.#closed = undefined;
+      this.#streams = new Set;
+      if (protocolVersion == 3) {
+        this._endpointPromise = findEndpoint(this.#fetch, this.#url);
+        this._endpointPromise.then((endpoint) => this._endpoint = endpoint, (error) => this.#setClosed(error));
+      } else {
+        this._endpointPromise = Promise.resolve(fallbackEndpoint);
+        this._endpointPromise.then((endpoint) => this._endpoint = endpoint, (error) => this.#setClosed(error));
+      }
+    }
+    async getVersion() {
+      if (this._endpoint !== undefined) {
+        return this._endpoint.version;
+      }
+      return (await this._endpointPromise).version;
+    }
+    _ensureVersion(minVersion, feature) {
+      if (minVersion <= fallbackEndpoint.version) {
+        return;
+      } else if (this._endpoint === undefined) {
+        throw new errors_js_1.ProtocolVersionError(`${feature} is supported only on protocol version ${minVersion} and higher, ` + "but the version supported by the HTTP server is not yet known. " + "Use Client.getVersion() to wait until the version is available.");
+      } else if (this._endpoint.version < minVersion) {
+        throw new errors_js_1.ProtocolVersionError(`${feature} is supported only on protocol version ${minVersion} and higher, ` + `but the HTTP server only supports version ${this._endpoint.version}.`);
+      }
+    }
+    openStream() {
+      if (this.#closed !== undefined) {
+        throw new errors_js_1.ClosedError("Client is closed", this.#closed);
+      }
+      const stream = new stream_js_1.HttpStream(this, this.#url, this.#jwt, this.#fetch, this.#remoteEncryptionKey);
+      this.#streams.add(stream);
+      return stream;
+    }
+    _streamClosed(stream) {
+      this.#streams.delete(stream);
+    }
+    close() {
+      this.#setClosed(new errors_js_1.ClientError("Client was manually closed"));
+    }
+    get closed() {
+      return this.#closed !== undefined;
+    }
+    #setClosed(error) {
+      if (this.#closed !== undefined) {
+        return;
+      }
+      this.#closed = error;
+      for (const stream of Array.from(this.#streams)) {
+        stream._setClosed(new errors_js_1.ClosedError("Client was closed", error));
+      }
+    }
+  }
+  exports.HttpClient = HttpClient;
+  async function findEndpoint(customFetch, clientUrl) {
+    const fetch = customFetch;
+    for (const endpoint of exports.checkEndpoints) {
+      const url = new URL(endpoint.versionPath, clientUrl);
+      const request = new Request(url.toString(), { method: "GET" });
+      const response = await fetch(request);
+      await response.arrayBuffer();
+      if (response.ok) {
+        return endpoint;
+      }
+    }
+    return fallbackEndpoint;
+  }
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/libsql_url.js
+var require_libsql_url = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.parseLibsqlUrl = undefined;
+  var errors_js_1 = require_errors();
+  function parseLibsqlUrl(urlStr) {
+    const url = new URL(urlStr);
+    let authToken = undefined;
+    let tls = undefined;
+    for (const [key, value] of url.searchParams.entries()) {
+      if (key === "authToken") {
+        authToken = value;
+      } else if (key === "tls") {
+        if (value === "0") {
+          tls = false;
+        } else if (value === "1") {
+          tls = true;
+        } else {
+          throw new errors_js_1.LibsqlUrlParseError(`Unknown value for the "tls" query argument: ${JSON.stringify(value)}`);
+        }
+      } else {
+        throw new errors_js_1.LibsqlUrlParseError(`Unknown URL query argument ${JSON.stringify(key)}`);
+      }
+    }
+    let hranaWsScheme;
+    let hranaHttpScheme;
+    if ((url.protocol === "http:" || url.protocol === "ws:") && tls === true) {
+      throw new errors_js_1.LibsqlUrlParseError(`A ${JSON.stringify(url.protocol)} URL cannot opt into TLS using ?tls=1`);
+    } else if ((url.protocol === "https:" || url.protocol === "wss:") && tls === false) {
+      throw new errors_js_1.LibsqlUrlParseError(`A ${JSON.stringify(url.protocol)} URL cannot opt out of TLS using ?tls=0`);
+    }
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      hranaHttpScheme = url.protocol;
+    } else if (url.protocol === "ws:" || url.protocol === "wss:") {
+      hranaWsScheme = url.protocol;
+    } else if (url.protocol === "libsql:") {
+      if (tls === false) {
+        if (!url.port) {
+          throw new errors_js_1.LibsqlUrlParseError(`A "libsql:" URL with ?tls=0 must specify an explicit port`);
+        }
+        hranaHttpScheme = "http:";
+        hranaWsScheme = "ws:";
+      } else {
+        hranaHttpScheme = "https:";
+        hranaWsScheme = "wss:";
+      }
+    } else {
+      throw new errors_js_1.LibsqlUrlParseError(`This client does not support ${JSON.stringify(url.protocol)} URLs. ` + 'Please use a "libsql:", "ws:", "wss:", "http:" or "https:" URL instead.');
+    }
+    if (url.username || url.password) {
+      throw new errors_js_1.LibsqlUrlParseError("This client does not support HTTP Basic authentication with a username and password. " + 'You can authenticate using a token passed in the "authToken" URL query parameter.');
+    }
+    if (url.hash) {
+      throw new errors_js_1.LibsqlUrlParseError("URL fragments are not supported");
+    }
+    let hranaPath = url.pathname;
+    if (hranaPath === "/") {
+      hranaPath = "";
+    }
+    const hranaWsUrl = hranaWsScheme !== undefined ? `${hranaWsScheme}//${url.host}${hranaPath}` : undefined;
+    const hranaHttpUrl = hranaHttpScheme !== undefined ? `${hranaHttpScheme}//${url.host}${hranaPath}` : undefined;
+    return { hranaWsUrl, hranaHttpUrl, authToken };
+  }
+  exports.parseLibsqlUrl = parseLibsqlUrl;
+});
+
+// ../node_modules/@libsql/hrana-client/lib-cjs/index.js
+var require_lib_cjs = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.openHttp = exports.openWs = exports.WsStream = exports.WsClient = exports.HttpStream = exports.HttpClient = exports.Stream = exports.Stmt = exports.Sql = exports.parseLibsqlUrl = exports.BatchCond = exports.BatchStep = exports.Batch = exports.Client = exports.WebSocket = undefined;
+  var isomorphic_ws_1 = require_node();
+  var client_js_1 = require_client2();
+  var errors_js_1 = require_errors();
+  var client_js_2 = require_client3();
+  var client_js_3 = require_client2();
+  var isomorphic_ws_2 = require_node();
+  Object.defineProperty(exports, "WebSocket", { enumerable: true, get: function() {
+    return isomorphic_ws_2.WebSocket;
+  } });
+  var client_js_4 = require_client();
+  Object.defineProperty(exports, "Client", { enumerable: true, get: function() {
+    return client_js_4.Client;
+  } });
+  __exportStar(require_errors(), exports);
+  var batch_js_1 = require_batch();
+  Object.defineProperty(exports, "Batch", { enumerable: true, get: function() {
+    return batch_js_1.Batch;
+  } });
+  Object.defineProperty(exports, "BatchStep", { enumerable: true, get: function() {
+    return batch_js_1.BatchStep;
+  } });
+  Object.defineProperty(exports, "BatchCond", { enumerable: true, get: function() {
+    return batch_js_1.BatchCond;
+  } });
+  var libsql_url_js_1 = require_libsql_url();
+  Object.defineProperty(exports, "parseLibsqlUrl", { enumerable: true, get: function() {
+    return libsql_url_js_1.parseLibsqlUrl;
+  } });
+  var sql_js_1 = require_sql();
+  Object.defineProperty(exports, "Sql", { enumerable: true, get: function() {
+    return sql_js_1.Sql;
+  } });
+  var stmt_js_1 = require_stmt();
+  Object.defineProperty(exports, "Stmt", { enumerable: true, get: function() {
+    return stmt_js_1.Stmt;
+  } });
+  var stream_js_1 = require_stream();
+  Object.defineProperty(exports, "Stream", { enumerable: true, get: function() {
+    return stream_js_1.Stream;
+  } });
+  var client_js_5 = require_client3();
+  Object.defineProperty(exports, "HttpClient", { enumerable: true, get: function() {
+    return client_js_5.HttpClient;
+  } });
+  var stream_js_2 = require_stream3();
+  Object.defineProperty(exports, "HttpStream", { enumerable: true, get: function() {
+    return stream_js_2.HttpStream;
+  } });
+  var client_js_6 = require_client2();
+  Object.defineProperty(exports, "WsClient", { enumerable: true, get: function() {
+    return client_js_6.WsClient;
+  } });
+  var stream_js_3 = require_stream2();
+  Object.defineProperty(exports, "WsStream", { enumerable: true, get: function() {
+    return stream_js_3.WsStream;
+  } });
+  function openWs(url, jwt, protocolVersion = 2) {
+    if (typeof isomorphic_ws_1.WebSocket === "undefined") {
+      throw new errors_js_1.WebSocketUnsupportedError("WebSockets are not supported in this environment");
+    }
+    var subprotocols = undefined;
+    if (protocolVersion == 3) {
+      subprotocols = Array.from(client_js_1.subprotocolsV3.keys());
+    } else {
+      subprotocols = Array.from(client_js_1.subprotocolsV2.keys());
+    }
+    const socket = new isomorphic_ws_1.WebSocket(url, subprotocols);
+    return new client_js_3.WsClient(socket, jwt);
+  }
+  exports.openWs = openWs;
+  function openHttp(url, jwt, customFetch, remoteEncryptionKey, protocolVersion = 2) {
+    return new client_js_2.HttpClient(url instanceof URL ? url : new URL(url), jwt, customFetch, remoteEncryptionKey, protocolVersion);
+  }
+  exports.openHttp = openHttp;
+});
+
+// ../node_modules/promise-limit/index.js
+var require_promise_limit = __commonJS(function(exports, module) {
+  function limiter(count) {
+    var outstanding = 0;
+    var jobs = [];
+    function remove() {
+      outstanding--;
+      if (outstanding < count) {
+        dequeue();
+      }
+    }
+    function dequeue() {
+      var job = jobs.shift();
+      semaphore.queue = jobs.length;
+      if (job) {
+        run(job.fn).then(job.resolve).catch(job.reject);
+      }
+    }
+    function queue(fn) {
+      return new Promise(function(resolve, reject) {
+        jobs.push({ fn, resolve, reject });
+        semaphore.queue = jobs.length;
+      });
+    }
+    function run(fn) {
+      outstanding++;
+      try {
+        return Promise.resolve(fn()).then(function(result) {
+          remove();
+          return result;
+        }, function(error) {
+          remove();
+          throw error;
+        });
+      } catch (err) {
+        remove();
+        return Promise.reject(err);
+      }
+    }
+    var semaphore = function(fn) {
+      if (outstanding >= count) {
+        return queue(fn);
+      } else {
+        return run(fn);
+      }
+    };
+    return semaphore;
+  }
+  function map(items, mapper) {
+    var failed = false;
+    var limit = this;
+    return Promise.all(items.map(function() {
+      var args = arguments;
+      return limit(function() {
+        if (!failed) {
+          return mapper.apply(undefined, args).catch(function(e) {
+            failed = true;
+            throw e;
+          });
+        }
+      });
+    }));
+  }
+  function addExtras(fn) {
+    fn.queue = 0;
+    fn.map = map;
+    return fn;
+  }
+  module.exports = function(count) {
+    if (count) {
+      return addExtras(limiter(count));
+    } else {
+      return addExtras(function(fn) {
+        return fn();
+      });
+    }
+  };
+});
+
+// ../node_modules/@libsql/core/lib-cjs/api.js
+var require_api = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.LibsqlBatchError = exports.LibsqlError = undefined;
+
+  class LibsqlError extends Error {
+    code;
+    extendedCode;
+    rawCode;
+    constructor(message, code, extendedCode, rawCode, cause) {
+      if (code !== undefined) {
+        message = `${code}: ${message}`;
+      }
+      super(message, { cause });
+      this.code = code;
+      this.extendedCode = extendedCode;
+      this.rawCode = rawCode;
+      this.name = "LibsqlError";
+    }
+  }
+  exports.LibsqlError = LibsqlError;
+
+  class LibsqlBatchError extends LibsqlError {
+    statementIndex;
+    constructor(message, statementIndex, code, extendedCode, rawCode, cause) {
+      super(message, code, extendedCode, rawCode, cause);
+      this.statementIndex = statementIndex;
+      this.name = "LibsqlBatchError";
+    }
+  }
+  exports.LibsqlBatchError = LibsqlBatchError;
+});
+
+// ../node_modules/@libsql/core/lib-cjs/uri.js
+var require_uri = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.encodeBaseUrl = exports.parseUri = undefined;
+  var api_js_1 = require_api();
+  function parseUri(text) {
+    const match = URI_RE.exec(text);
+    if (match === null) {
+      throw new api_js_1.LibsqlError(`The URL '${text}' is not in a valid format`, "URL_INVALID");
+    }
+    const groups = match.groups;
+    const scheme = groups["scheme"];
+    const authority = groups["authority"] !== undefined ? parseAuthority(groups["authority"]) : undefined;
+    const path = percentDecode(groups["path"]);
+    const query = groups["query"] !== undefined ? parseQuery(groups["query"]) : undefined;
+    const fragment = groups["fragment"] !== undefined ? percentDecode(groups["fragment"]) : undefined;
+    return { scheme, authority, path, query, fragment };
+  }
+  exports.parseUri = parseUri;
+  var URI_RE = (() => {
+    const SCHEME = "(?<scheme>[A-Za-z][A-Za-z.+-]*)";
+    const AUTHORITY = "(?<authority>[^/?#]*)";
+    const PATH = "(?<path>[^?#]*)";
+    const QUERY = "(?<query>[^#]*)";
+    const FRAGMENT = "(?<fragment>.*)";
+    return new RegExp(`^${SCHEME}:(//${AUTHORITY})?${PATH}(\\?${QUERY})?(#${FRAGMENT})?$`, "su");
+  })();
+  function parseAuthority(text) {
+    const match = AUTHORITY_RE.exec(text);
+    if (match === null) {
+      throw new api_js_1.LibsqlError("The authority part of the URL is not in a valid format", "URL_INVALID");
+    }
+    const groups = match.groups;
+    const host = percentDecode(groups["host_br"] ?? groups["host"]);
+    const port = groups["port"] ? parseInt(groups["port"], 10) : undefined;
+    const userinfo = groups["username"] !== undefined ? {
+      username: percentDecode(groups["username"]),
+      password: groups["password"] !== undefined ? percentDecode(groups["password"]) : undefined
+    } : undefined;
+    return { host, port, userinfo };
+  }
+  var AUTHORITY_RE = (() => {
+    return new RegExp(`^((?<username>[^:]*)(:(?<password>.*))?@)?((?<host>[^:\\[\\]]*)|(\\[(?<host_br>[^\\[\\]]*)\\]))(:(?<port>[0-9]*))?$`, "su");
+  })();
+  function parseQuery(text) {
+    const sequences = text.split("&");
+    const pairs = [];
+    for (const sequence of sequences) {
+      if (sequence === "") {
+        continue;
+      }
+      let key;
+      let value;
+      const splitIdx = sequence.indexOf("=");
+      if (splitIdx < 0) {
+        key = sequence;
+        value = "";
+      } else {
+        key = sequence.substring(0, splitIdx);
+        value = sequence.substring(splitIdx + 1);
+      }
+      pairs.push({
+        key: percentDecode(key.replaceAll("+", " ")),
+        value: percentDecode(value.replaceAll("+", " "))
+      });
+    }
+    return { pairs };
+  }
+  function percentDecode(text) {
+    try {
+      return decodeURIComponent(text);
+    } catch (e) {
+      if (e instanceof URIError) {
+        throw new api_js_1.LibsqlError(`URL component has invalid percent encoding: ${e}`, "URL_INVALID", undefined, undefined, e);
+      }
+      throw e;
+    }
+  }
+  function encodeBaseUrl(scheme, authority, path) {
+    if (authority === undefined) {
+      throw new api_js_1.LibsqlError(`URL with scheme ${JSON.stringify(scheme + ":")} requires authority (the "//" part)`, "URL_INVALID");
+    }
+    const schemeText = `${scheme}:`;
+    const hostText = encodeHost(authority.host);
+    const portText = encodePort(authority.port);
+    const userinfoText = encodeUserinfo(authority.userinfo);
+    const authorityText = `//${userinfoText}${hostText}${portText}`;
+    let pathText = path.split("/").map(encodeURIComponent).join("/");
+    if (pathText !== "" && !pathText.startsWith("/")) {
+      pathText = "/" + pathText;
+    }
+    return new URL(`${schemeText}${authorityText}${pathText}`);
+  }
+  exports.encodeBaseUrl = encodeBaseUrl;
+  function encodeHost(host) {
+    return host.includes(":") ? `[${encodeURI(host)}]` : encodeURI(host);
+  }
+  function encodePort(port) {
+    return port !== undefined ? `:${port}` : "";
+  }
+  function encodeUserinfo(userinfo) {
+    if (userinfo === undefined) {
+      return "";
+    }
+    const usernameText = encodeURIComponent(userinfo.username);
+    const passwordText = userinfo.password !== undefined ? `:${encodeURIComponent(userinfo.password)}` : "";
+    return `${usernameText}${passwordText}@`;
+  }
+});
+
+// ../node_modules/@libsql/core/lib-cjs/util.js
+var require_util3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ResultSetImpl = exports.transactionModeToBegin = exports.supportedUrlLink = undefined;
+  var js_base64_1 = require_base64();
+  exports.supportedUrlLink = "https://github.com/libsql/libsql-client-ts#supported-urls";
+  function transactionModeToBegin(mode) {
+    if (mode === "write") {
+      return "BEGIN IMMEDIATE";
+    } else if (mode === "read") {
+      return "BEGIN TRANSACTION READONLY";
+    } else if (mode === "deferred") {
+      return "BEGIN DEFERRED";
+    } else {
+      throw RangeError('Unknown transaction mode, supported values are "write", "read" and "deferred"');
+    }
+  }
+  exports.transactionModeToBegin = transactionModeToBegin;
+
+  class ResultSetImpl {
+    columns;
+    columnTypes;
+    rows;
+    rowsAffected;
+    lastInsertRowid;
+    constructor(columns, columnTypes, rows, rowsAffected, lastInsertRowid) {
+      this.columns = columns;
+      this.columnTypes = columnTypes;
+      this.rows = rows;
+      this.rowsAffected = rowsAffected;
+      this.lastInsertRowid = lastInsertRowid;
+    }
+    toJSON() {
+      return {
+        columns: this.columns,
+        columnTypes: this.columnTypes,
+        rows: this.rows.map(rowToJson),
+        rowsAffected: this.rowsAffected,
+        lastInsertRowid: this.lastInsertRowid !== undefined ? "" + this.lastInsertRowid : null
+      };
+    }
+  }
+  exports.ResultSetImpl = ResultSetImpl;
+  function rowToJson(row) {
+    return Array.prototype.map.call(row, valueToJson);
+  }
+  function valueToJson(value) {
+    if (typeof value === "bigint") {
+      return "" + value;
+    } else if (value instanceof ArrayBuffer) {
+      return js_base64_1.Base64.fromUint8Array(new Uint8Array(value));
+    } else {
+      return value;
+    }
+  }
+});
+
+// ../node_modules/@libsql/core/lib-cjs/config.js
+var require_config = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.expandConfig = exports.isInMemoryConfig = undefined;
+  var api_js_1 = require_api();
+  var uri_js_1 = require_uri();
+  var util_js_1 = require_util3();
+  var inMemoryMode = ":memory:";
+  function isInMemoryConfig(config) {
+    return config.scheme === "file" && (config.path === ":memory:" || config.path.startsWith(":memory:?"));
+  }
+  exports.isInMemoryConfig = isInMemoryConfig;
+  function expandConfig(config, preferHttp) {
+    if (typeof config !== "object") {
+      throw new TypeError(`Expected client configuration as object, got ${typeof config}`);
+    }
+    let { url, authToken, tls, intMode, concurrency } = config;
+    concurrency = Math.max(0, concurrency || 20);
+    intMode ??= "number";
+    let connectionQueryParams = [];
+    if (url === inMemoryMode) {
+      url = "file::memory:";
+    }
+    const uri = (0, uri_js_1.parseUri)(url);
+    const originalUriScheme = uri.scheme.toLowerCase();
+    const isInMemoryMode = originalUriScheme === "file" && uri.path === inMemoryMode && uri.authority === undefined;
+    let queryParamsDef;
+    if (isInMemoryMode) {
+      queryParamsDef = {
+        cache: {
+          values: ["shared", "private"],
+          update: (key, value) => connectionQueryParams.push(`${key}=${value}`)
+        }
+      };
+    } else {
+      queryParamsDef = {
+        tls: {
+          values: ["0", "1"],
+          update: (_, value) => tls = value === "1"
+        },
+        authToken: {
+          update: (_, value) => authToken = value
+        }
+      };
+    }
+    for (const { key, value } of uri.query?.pairs ?? []) {
+      if (!Object.hasOwn(queryParamsDef, key)) {
+        throw new api_js_1.LibsqlError(`Unsupported URL query parameter ${JSON.stringify(key)}`, "URL_PARAM_NOT_SUPPORTED");
+      }
+      const queryParamDef = queryParamsDef[key];
+      if (queryParamDef.values !== undefined && !queryParamDef.values.includes(value)) {
+        throw new api_js_1.LibsqlError(`Unknown value for the "${key}" query argument: ${JSON.stringify(value)}. Supported values are: [${queryParamDef.values.map((x) => '"' + x + '"').join(", ")}]`, "URL_INVALID");
+      }
+      if (queryParamDef.update !== undefined) {
+        queryParamDef?.update(key, value);
+      }
+    }
+    const connectionQueryParamsString = connectionQueryParams.length === 0 ? "" : `?${connectionQueryParams.join("&")}`;
+    const path = uri.path + connectionQueryParamsString;
+    let scheme;
+    if (originalUriScheme === "libsql") {
+      if (tls === false) {
+        if (uri.authority?.port === undefined) {
+          throw new api_js_1.LibsqlError('A "libsql:" URL with ?tls=0 must specify an explicit port', "URL_INVALID");
+        }
+        scheme = preferHttp ? "http" : "ws";
+      } else {
+        scheme = preferHttp ? "https" : "wss";
+      }
+    } else {
+      scheme = originalUriScheme;
+    }
+    if (scheme === "http" || scheme === "ws") {
+      tls ??= false;
+    } else {
+      tls ??= true;
+    }
+    if (scheme !== "http" && scheme !== "ws" && scheme !== "https" && scheme !== "wss" && scheme !== "file") {
+      throw new api_js_1.LibsqlError('The client supports only "libsql:", "wss:", "ws:", "https:", "http:" and "file:" URLs, ' + `got ${JSON.stringify(uri.scheme + ":")}. ` + `For more information, please read ${util_js_1.supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+    }
+    if (intMode !== "number" && intMode !== "bigint" && intMode !== "string") {
+      throw new TypeError(`Invalid value for intMode, expected "number", "bigint" or "string", got ${JSON.stringify(intMode)}`);
+    }
+    if (uri.fragment !== undefined) {
+      throw new api_js_1.LibsqlError(`URL fragments are not supported: ${JSON.stringify("#" + uri.fragment)}`, "URL_INVALID");
+    }
+    if (isInMemoryMode) {
+      return {
+        scheme: "file",
+        tls: false,
+        path,
+        intMode,
+        concurrency,
+        syncUrl: config.syncUrl,
+        syncInterval: config.syncInterval,
+        readYourWrites: config.readYourWrites,
+        offline: config.offline,
+        fetch: config.fetch,
+        timeout: config.timeout,
+        authToken: undefined,
+        encryptionKey: undefined,
+        remoteEncryptionKey: undefined,
+        authority: undefined
+      };
+    }
+    return {
+      scheme,
+      tls,
+      authority: uri.authority,
+      path,
+      authToken,
+      intMode,
+      concurrency,
+      encryptionKey: config.encryptionKey,
+      remoteEncryptionKey: config.remoteEncryptionKey,
+      syncUrl: config.syncUrl,
+      syncInterval: config.syncInterval,
+      readYourWrites: config.readYourWrites,
+      offline: config.offline,
+      fetch: config.fetch,
+      timeout: config.timeout
+    };
+  }
+  exports.expandConfig = expandConfig;
+});
+
+// ../node_modules/@libsql/client/lib-cjs/sqlite3.js
+var require_sqlite3 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.Sqlite3Transaction = exports.Sqlite3Client = exports.ConnectionPool = exports._createClient = exports.createClient = undefined;
+  var libsql_1 = __importDefault(require_libsql());
+  var node_buffer_1 = __require("buffer");
+  var api_1 = require_api();
+  var config_1 = require_config();
+  var util_1 = require_util3();
+  __exportStar(require_api(), exports);
+  function createClient(config) {
+    return _createClient((0, config_1.expandConfig)(config, true));
+  }
+  exports.createClient = createClient;
+  function _createClient(config) {
+    if (config.scheme !== "file") {
+      throw new api_1.LibsqlError(`URL scheme ${JSON.stringify(config.scheme + ":")} is not supported by the local sqlite3 client. ` + `For more information, please read ${util_1.supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+    }
+    const authority = config.authority;
+    if (authority !== undefined) {
+      const host = authority.host.toLowerCase();
+      if (host !== "" && host !== "localhost") {
+        throw new api_1.LibsqlError(`Invalid host in file URL: ${JSON.stringify(authority.host)}. ` + 'A "file:" URL with an absolute path should start with one slash ("file:/absolute/path.db") ' + 'or with three slashes ("file:///absolute/path.db"). ' + `For more information, please read ${util_1.supportedUrlLink}`, "URL_INVALID");
+      }
+      if (authority.port !== undefined) {
+        throw new api_1.LibsqlError("File URL cannot have a port", "URL_INVALID");
+      }
+      if (authority.userinfo !== undefined) {
+        throw new api_1.LibsqlError("File URL cannot have username and password", "URL_INVALID");
+      }
+    }
+    let isInMemory = (0, config_1.isInMemoryConfig)(config);
+    if (isInMemory && config.syncUrl) {
+      throw new api_1.LibsqlError(`Embedded replica must use file for local db but URI with in-memory mode were provided instead: ${config.path}`, "URL_INVALID");
+    }
+    let path = config.path;
+    if (isInMemory) {
+      path = `${config.scheme}:${config.path}`;
+    }
+    const maxConnections = isInMemory || config.syncUrl ? 1 : Math.max(1, config.concurrency);
+    const options = {
+      authToken: config.authToken,
+      encryptionKey: config.encryptionKey,
+      remoteEncryptionKey: config.remoteEncryptionKey,
+      syncUrl: config.syncUrl,
+      syncPeriod: config.syncInterval,
+      readYourWrites: config.readYourWrites,
+      offline: config.offline,
+      timeout: config.timeout
+    };
+    const pool = new ConnectionPool(path, options, maxConnections);
+    const db = pool.acquireSync();
+    try {
+      executeStmt(db, "SELECT 1 AS checkThatTheDatabaseCanBeOpened", config.intMode);
+    } catch (e) {
+      pool.close();
+      throw e;
+    }
+    pool.release(db);
+    return new Sqlite3Client(pool, config.intMode);
+  }
+  exports._createClient = _createClient;
+
+  class ConnectionPool {
+    #path;
+    #options;
+    #maxConnections;
+    #idle;
+    #borrowed;
+    #heldByTransaction;
+    #waiters;
+    #closed;
+    constructor(path, options, maxConnections) {
+      this.#path = path;
+      this.#options = options;
+      this.#maxConnections = maxConnections;
+      this.#idle = [];
+      this.#borrowed = new Set;
+      this.#heldByTransaction = new Set;
+      this.#waiters = [];
+      this.#closed = false;
+    }
+    acquire(forTransaction = false) {
+      if (!this.#closed && this.#atLimit()) {
+        if (this.#heldByTransaction.size >= this.#maxConnections) {
+          return Promise.reject(new api_1.LibsqlError(this.#maxConnections === 1 ? "This client has a single connection, which an open transaction is holding. " + "In-memory databases and embedded replicas cannot have more than one. " + "Commit or roll back the transaction before using the client again." : `All ${this.#maxConnections} of this client's connections are held by open transactions. ` + "Commit or roll back one before using the client again, or raise `concurrency`.", "TRANSACTION_ACTIVE"));
+        }
+        return new Promise((resolve, reject) => this.#waiters.push({
+          resolve: (db) => {
+            if (forTransaction) {
+              this.#heldByTransaction.add(db);
+            }
+            resolve(db);
+          },
+          reject
+        }));
+      }
+      try {
+        return Promise.resolve(this.acquireSync(forTransaction));
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    }
+    acquireSync(forTransaction = false) {
+      this.#checkNotClosed();
+      const idle = this.#idle.pop();
+      const db = idle ?? new libsql_1.default(this.#path, this.#options);
+      this.#borrowed.add(db);
+      if (forTransaction) {
+        this.#heldByTransaction.add(db);
+      }
+      return db;
+    }
+    release(db) {
+      this.#borrowed.delete(db);
+      this.#heldByTransaction.delete(db);
+      if (db.open && db.inTransaction) {
+        try {
+          db.prepare("ROLLBACK").run();
+        } catch {
+          closeQuietly(db);
+          return;
+        }
+      }
+      if (this.#closed || !db.open) {
+        closeQuietly(db);
+        return;
+      }
+      const waiter = this.#waiters.shift();
+      if (waiter !== undefined) {
+        this.#borrowed.add(db);
+        waiter.resolve(db);
+      } else {
+        this.#idle.push(db);
+      }
+    }
+    close() {
+      this.#closed = true;
+      for (const db of this.#idle) {
+        closeQuietly(db);
+      }
+      this.#idle = [];
+      for (const db of this.#borrowed) {
+        closeQuietly(db);
+      }
+      this.#borrowed.clear();
+      this.#heldByTransaction.clear();
+      const waiters = this.#waiters;
+      this.#waiters = [];
+      for (const waiter of waiters) {
+        waiter.reject(new api_1.LibsqlError("The client is closed", "CLIENT_CLOSED"));
+      }
+    }
+    reopen() {
+      this.close();
+      this.#closed = false;
+    }
+    #atLimit() {
+      return this.#idle.length === 0 && this.#borrowed.size >= this.#maxConnections;
+    }
+    #checkNotClosed() {
+      if (this.#closed) {
+        throw new api_1.LibsqlError("The client is closed", "CLIENT_CLOSED");
+      }
+    }
+  }
+  exports.ConnectionPool = ConnectionPool;
+  function closeQuietly(db) {
+    try {
+      if (db.open) {
+        db.close();
+      }
+    } catch {}
+  }
+
+  class Sqlite3Client {
+    #pool;
+    #intMode;
+    closed;
+    protocol;
+    constructor(pool, intMode) {
+      this.#pool = pool;
+      this.#intMode = intMode;
+      this.closed = false;
+      this.protocol = "file";
+    }
+    async execute(stmtOrSql, args) {
+      let stmt;
+      if (typeof stmtOrSql === "string") {
+        stmt = {
+          sql: stmtOrSql,
+          args: args || []
+        };
+      } else {
+        stmt = stmtOrSql;
+      }
+      this.#checkNotClosed();
+      const db = await this.#pool.acquire();
+      try {
+        this.#checkUsable(db);
+        return executeStmt(db, stmt, this.#intMode);
+      } finally {
+        this.#pool.release(db);
+      }
+    }
+    async batch(stmts, mode = "deferred") {
+      this.#checkNotClosed();
+      const db = await this.#pool.acquire();
+      try {
+        this.#checkUsable(db);
+        executeStmt(db, (0, util_1.transactionModeToBegin)(mode), this.#intMode);
+        const resultSets = [];
+        for (let i = 0;i < stmts.length; i++) {
+          try {
+            if (!db.inTransaction) {
+              throw new api_1.LibsqlBatchError("The transaction has been rolled back", i, "TRANSACTION_CLOSED");
+            }
+            const stmt = stmts[i];
+            const normalizedStmt = Array.isArray(stmt) ? { sql: stmt[0], args: stmt[1] || [] } : stmt;
+            resultSets.push(executeStmt(db, normalizedStmt, this.#intMode));
+          } catch (e) {
+            if (e instanceof api_1.LibsqlBatchError) {
+              throw e;
+            }
+            if (e instanceof api_1.LibsqlError) {
+              throw new api_1.LibsqlBatchError(e.message, i, e.code, e.extendedCode, e.rawCode, e.cause instanceof Error ? e.cause : undefined);
+            }
+            throw e;
+          }
+        }
+        executeStmt(db, "COMMIT", this.#intMode);
+        return resultSets;
+      } finally {
+        this.#pool.release(db);
+      }
+    }
+    async migrate(stmts) {
+      this.#checkNotClosed();
+      const db = await this.#pool.acquire();
+      try {
+        this.#checkUsable(db);
+        executeStmt(db, "PRAGMA foreign_keys=off", this.#intMode);
+        executeStmt(db, (0, util_1.transactionModeToBegin)("deferred"), this.#intMode);
+        const resultSets = [];
+        for (let i = 0;i < stmts.length; i++) {
+          try {
+            if (!db.inTransaction) {
+              throw new api_1.LibsqlBatchError("The transaction has been rolled back", i, "TRANSACTION_CLOSED");
+            }
+            resultSets.push(executeStmt(db, stmts[i], this.#intMode));
+          } catch (e) {
+            if (e instanceof api_1.LibsqlBatchError) {
+              throw e;
+            }
+            if (e instanceof api_1.LibsqlError) {
+              throw new api_1.LibsqlBatchError(e.message, i, e.code, e.extendedCode, e.rawCode, e.cause instanceof Error ? e.cause : undefined);
+            }
+            throw e;
+          }
+        }
+        executeStmt(db, "COMMIT", this.#intMode);
+        return resultSets;
+      } finally {
+        if (db.inTransaction) {
+          executeStmt(db, "ROLLBACK", this.#intMode);
+        }
+        executeStmt(db, "PRAGMA foreign_keys=on", this.#intMode);
+        this.#pool.release(db);
+      }
+    }
+    async transaction(mode = "write") {
+      this.#checkNotClosed();
+      const db = await this.#pool.acquire(true);
+      try {
+        this.#checkUsable(db);
+        executeStmt(db, (0, util_1.transactionModeToBegin)(mode), this.#intMode);
+      } catch (e) {
+        this.#pool.release(db);
+        throw e;
+      }
+      return new Sqlite3Transaction(db, this.#intMode, (used) => this.#pool.release(used));
+    }
+    async executeMultiple(sql) {
+      this.#checkNotClosed();
+      const db = await this.#pool.acquire();
+      try {
+        this.#checkUsable(db);
+        return executeMultiple(db, sql);
+      } finally {
+        this.#pool.release(db);
+      }
+    }
+    async sync() {
+      this.#checkNotClosed();
+      const db = await this.#pool.acquire();
+      try {
+        this.#checkUsable(db);
+        const rep = await db.sync();
+        return {
+          frames_synced: rep.frames_synced,
+          frame_no: rep.frame_no
+        };
+      } finally {
+        this.#pool.release(db);
+      }
+    }
+    async reconnect() {
+      this.#pool.reopen();
+      this.closed = false;
+    }
+    close() {
+      this.closed = true;
+      this.#pool.close();
+    }
+    #checkNotClosed() {
+      if (this.closed) {
+        throw new api_1.LibsqlError("The client is closed", "CLIENT_CLOSED");
+      }
+    }
+    #checkUsable(db) {
+      this.#checkNotClosed();
+      if (!db.open) {
+        throw new api_1.LibsqlError("The connection was closed while this operation was in flight", "CLIENT_CLOSED");
+      }
+    }
+  }
+  exports.Sqlite3Client = Sqlite3Client;
+
+  class Sqlite3Transaction {
+    #database;
+    #intMode;
+    #release;
+    constructor(database, intMode, release) {
+      this.#database = database;
+      this.#intMode = intMode;
+      this.#release = release;
+    }
+    #settle() {
+      const db = this.#database;
+      if (db === null) {
+        return;
+      }
+      this.#database = null;
+      this.#release(db);
+    }
+    #getDatabase() {
+      this.#checkNotClosed();
+      return this.#database;
+    }
+    async execute(stmtOrSql, args) {
+      let stmt;
+      if (typeof stmtOrSql === "string") {
+        stmt = {
+          sql: stmtOrSql,
+          args: args || []
+        };
+      } else {
+        stmt = stmtOrSql;
+      }
+      return executeStmt(this.#getDatabase(), stmt, this.#intMode);
+    }
+    async batch(stmts) {
+      const resultSets = [];
+      for (let i = 0;i < stmts.length; i++) {
+        try {
+          const db = this.#getDatabase();
+          const stmt = stmts[i];
+          const normalizedStmt = Array.isArray(stmt) ? { sql: stmt[0], args: stmt[1] || [] } : stmt;
+          resultSets.push(executeStmt(db, normalizedStmt, this.#intMode));
+        } catch (e) {
+          if (e instanceof api_1.LibsqlBatchError) {
+            throw e;
+          }
+          if (e instanceof api_1.LibsqlError) {
+            throw new api_1.LibsqlBatchError(e.message, i, e.code, e.extendedCode, e.rawCode, e.cause instanceof Error ? e.cause : undefined);
+          }
+          throw e;
+        }
+      }
+      return resultSets;
+    }
+    async executeMultiple(sql) {
+      return executeMultiple(this.#getDatabase(), sql);
+    }
+    async rollback() {
+      const db = this.#database;
+      if (db === null || !db.open) {
+        this.#settle();
+        return;
+      }
+      try {
+        this.#checkNotClosed();
+        executeStmt(db, "ROLLBACK", this.#intMode);
+      } finally {
+        this.#settle();
+      }
+    }
+    async commit() {
+      try {
+        executeStmt(this.#getDatabase(), "COMMIT", this.#intMode);
+      } finally {
+        this.#settle();
+      }
+    }
+    close() {
+      const db = this.#database;
+      if (db === null) {
+        return;
+      }
+      try {
+        if (db.open && db.inTransaction) {
+          executeStmt(db, "ROLLBACK", this.#intMode);
+        }
+      } finally {
+        this.#settle();
+      }
+    }
+    get closed() {
+      const db = this.#database;
+      if (db === null || !db.open) {
+        return true;
+      }
+      return !db.inTransaction;
+    }
+    #checkNotClosed() {
+      if (this.closed) {
+        throw new api_1.LibsqlError("The transaction is closed", "TRANSACTION_CLOSED");
+      }
+    }
+  }
+  exports.Sqlite3Transaction = Sqlite3Transaction;
+  function executeStmt(db, stmt, intMode) {
+    let sql;
+    let args;
+    if (typeof stmt === "string") {
+      sql = stmt;
+      args = [];
+    } else {
+      sql = stmt.sql;
+      if (Array.isArray(stmt.args)) {
+        args = stmt.args.map((value) => valueToSql(value, intMode));
+      } else {
+        args = {};
+        for (const name in stmt.args) {
+          const argName = name[0] === "@" || name[0] === "$" || name[0] === ":" ? name.substring(1) : name;
+          args[argName] = valueToSql(stmt.args[name], intMode);
+        }
+      }
+    }
+    try {
+      const sqlStmt = db.prepare(sql);
+      sqlStmt.safeIntegers(true);
+      let returnsData = true;
+      try {
+        sqlStmt.raw(true);
+      } catch {
+        returnsData = false;
+      }
+      if (returnsData) {
+        const columns = Array.from(sqlStmt.columns().map((col) => col.name));
+        const columnTypes = Array.from(sqlStmt.columns().map((col) => col.type ?? ""));
+        const rows = sqlStmt.all(args).map((sqlRow) => {
+          return rowFromSql(sqlRow, columns, intMode);
+        });
+        const rowsAffected = 0;
+        const lastInsertRowid = undefined;
+        return new util_1.ResultSetImpl(columns, columnTypes, rows, rowsAffected, lastInsertRowid);
+      } else {
+        const info = sqlStmt.run(args);
+        const rowsAffected = info.changes;
+        const lastInsertRowid = BigInt(info.lastInsertRowid);
+        return new util_1.ResultSetImpl([], [], [], rowsAffected, lastInsertRowid);
+      }
+    } catch (e) {
+      throw mapSqliteError(e);
+    }
+  }
+  function rowFromSql(sqlRow, columns, intMode) {
+    const row = {};
+    Object.defineProperty(row, "length", { value: sqlRow.length });
+    for (let i = 0;i < sqlRow.length; ++i) {
+      const value = valueFromSql(sqlRow[i], intMode);
+      Object.defineProperty(row, i, { value });
+      const column = columns[i];
+      if (!Object.hasOwn(row, column)) {
+        Object.defineProperty(row, column, {
+          value,
+          enumerable: true,
+          configurable: true,
+          writable: true
+        });
+      }
+    }
+    return row;
+  }
+  function valueFromSql(sqlValue, intMode) {
+    if (typeof sqlValue === "bigint") {
+      if (intMode === "number") {
+        if (sqlValue < minSafeBigint || sqlValue > maxSafeBigint) {
+          throw new RangeError("Received integer which cannot be safely represented as a JavaScript number");
+        }
+        return Number(sqlValue);
+      } else if (intMode === "bigint") {
+        return sqlValue;
+      } else if (intMode === "string") {
+        return "" + sqlValue;
+      } else {
+        throw new Error("Invalid value for IntMode");
+      }
+    } else if (sqlValue instanceof node_buffer_1.Buffer) {
+      return sqlValue.buffer;
+    }
+    return sqlValue;
+  }
+  var minSafeBigint = -9007199254740991n;
+  var maxSafeBigint = 9007199254740991n;
+  function valueToSql(value, intMode) {
+    if (typeof value === "number") {
+      if (!Number.isFinite(value)) {
+        throw new RangeError("Only finite numbers (not Infinity or NaN) can be passed as arguments");
+      }
+      return value;
+    } else if (typeof value === "bigint") {
+      if (value < minInteger || value > maxInteger) {
+        throw new RangeError("bigint is too large to be represented as a 64-bit integer and passed as argument");
+      }
+      return value;
+    } else if (typeof value === "boolean") {
+      switch (intMode) {
+        case "bigint":
+          return value ? 1n : 0n;
+        case "string":
+          return value ? "1" : "0";
+        default:
+          return value ? 1 : 0;
+      }
+    } else if (value instanceof ArrayBuffer) {
+      return node_buffer_1.Buffer.from(value);
+    } else if (value instanceof Date) {
+      return value.valueOf();
+    } else if (value === undefined) {
+      throw new TypeError("undefined cannot be passed as argument to the database");
+    } else {
+      return value;
+    }
+  }
+  var minInteger = -9223372036854775808n;
+  var maxInteger = 9223372036854775807n;
+  function executeMultiple(db, sql) {
+    try {
+      db.exec(sql);
+    } catch (e) {
+      throw mapSqliteError(e);
+    }
+  }
+  function mapSqliteError(e) {
+    if (e instanceof libsql_1.default.SqliteError) {
+      const extendedCode = e.code;
+      const code = mapToBaseCode(e.rawCode);
+      return new api_1.LibsqlError(e.message, code, extendedCode, e.rawCode, e);
+    }
+    return e;
+  }
+  function mapToBaseCode(rawCode) {
+    if (rawCode === undefined) {
+      return "SQLITE_UNKNOWN";
+    }
+    const baseCode = rawCode & 255;
+    return sqliteErrorCodes[baseCode] ?? `SQLITE_UNKNOWN_${baseCode.toString()}`;
+  }
+  var sqliteErrorCodes = {
+    1: "SQLITE_ERROR",
+    2: "SQLITE_INTERNAL",
+    3: "SQLITE_PERM",
+    4: "SQLITE_ABORT",
+    5: "SQLITE_BUSY",
+    6: "SQLITE_LOCKED",
+    7: "SQLITE_NOMEM",
+    8: "SQLITE_READONLY",
+    9: "SQLITE_INTERRUPT",
+    10: "SQLITE_IOERR",
+    11: "SQLITE_CORRUPT",
+    12: "SQLITE_NOTFOUND",
+    13: "SQLITE_FULL",
+    14: "SQLITE_CANTOPEN",
+    15: "SQLITE_PROTOCOL",
+    16: "SQLITE_EMPTY",
+    17: "SQLITE_SCHEMA",
+    18: "SQLITE_TOOBIG",
+    19: "SQLITE_CONSTRAINT",
+    20: "SQLITE_MISMATCH",
+    21: "SQLITE_MISUSE",
+    22: "SQLITE_NOLFS",
+    23: "SQLITE_AUTH",
+    24: "SQLITE_FORMAT",
+    25: "SQLITE_RANGE",
+    26: "SQLITE_NOTADB",
+    27: "SQLITE_NOTICE",
+    28: "SQLITE_WARNING"
+  };
+});
+
+// ../node_modules/@libsql/client/lib-cjs/hrana.js
+var require_hrana = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.mapHranaError = exports.resultSetFromHrana = exports.stmtToHrana = exports.executeHranaBatch = exports.HranaTransaction = undefined;
+  var hrana = __importStar(require_lib_cjs());
+  var api_1 = require_api();
+  var util_1 = require_util3();
+
+  class HranaTransaction {
+    #mode;
+    #version;
+    #started;
+    constructor(mode, version) {
+      this.#mode = mode;
+      this.#version = version;
+      this.#started = undefined;
+    }
+    execute(stmt) {
+      return this.batch([stmt]).then((results) => results[0]);
+    }
+    async batch(stmts) {
+      const stream = this._getStream();
+      if (stream.closed) {
+        throw new api_1.LibsqlError("Cannot execute statements because the transaction is closed", "TRANSACTION_CLOSED");
+      }
+      try {
+        const hranaStmts = stmts.map(stmtToHrana);
+        let rowsPromises;
+        if (this.#started === undefined) {
+          this._getSqlCache().apply(hranaStmts);
+          const batch = stream.batch(this.#version >= 3);
+          const beginStep = batch.step();
+          const beginPromise = beginStep.run((0, util_1.transactionModeToBegin)(this.#mode));
+          let lastStep = beginStep;
+          rowsPromises = hranaStmts.map((hranaStmt) => {
+            const stmtStep = batch.step().condition(hrana.BatchCond.ok(lastStep));
+            if (this.#version >= 3) {
+              stmtStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+            }
+            const rowsPromise = stmtStep.query(hranaStmt);
+            rowsPromise.catch(() => {
+              return;
+            });
+            lastStep = stmtStep;
+            return rowsPromise;
+          });
+          this.#started = batch.execute().then(() => beginPromise).then(() => {
+            return;
+          });
+          try {
+            await this.#started;
+          } catch (e) {
+            this.close();
+            throw e;
+          }
+        } else {
+          if (this.#version < 3) {
+            await this.#started;
+          }
+          this._getSqlCache().apply(hranaStmts);
+          const batch = stream.batch(this.#version >= 3);
+          let lastStep = undefined;
+          rowsPromises = hranaStmts.map((hranaStmt) => {
+            const stmtStep = batch.step();
+            if (lastStep !== undefined) {
+              stmtStep.condition(hrana.BatchCond.ok(lastStep));
+            }
+            if (this.#version >= 3) {
+              stmtStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+            }
+            const rowsPromise = stmtStep.query(hranaStmt);
+            rowsPromise.catch(() => {
+              return;
+            });
+            lastStep = stmtStep;
+            return rowsPromise;
+          });
+          await batch.execute();
+        }
+        const resultSets = [];
+        for (let i = 0;i < rowsPromises.length; i++) {
+          try {
+            const rows = await rowsPromises[i];
+            if (rows === undefined) {
+              throw new api_1.LibsqlBatchError("Statement in a transaction was not executed, " + "probably because the transaction has been rolled back", i, "TRANSACTION_CLOSED");
+            }
+            resultSets.push(resultSetFromHrana(rows));
+          } catch (e) {
+            if (e instanceof api_1.LibsqlBatchError) {
+              throw e;
+            }
+            const mappedError = mapHranaError(e);
+            if (mappedError instanceof api_1.LibsqlError) {
+              throw new api_1.LibsqlBatchError(mappedError.message, i, mappedError.code, mappedError.extendedCode, mappedError.rawCode, mappedError.cause instanceof Error ? mappedError.cause : undefined);
+            }
+            throw mappedError;
+          }
+        }
+        return resultSets;
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    }
+    async executeMultiple(sql) {
+      const stream = this._getStream();
+      if (stream.closed) {
+        throw new api_1.LibsqlError("Cannot execute statements because the transaction is closed", "TRANSACTION_CLOSED");
+      }
+      try {
+        if (this.#started === undefined) {
+          this.#started = stream.run((0, util_1.transactionModeToBegin)(this.#mode)).then(() => {
+            return;
+          });
+          try {
+            await this.#started;
+          } catch (e) {
+            this.close();
+            throw e;
+          }
+        } else {
+          await this.#started;
+        }
+        await stream.sequence(sql);
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    }
+    async rollback() {
+      try {
+        const stream = this._getStream();
+        if (stream.closed) {
+          return;
+        }
+        if (this.#started !== undefined) {} else {
+          return;
+        }
+        const promise = stream.run("ROLLBACK").catch((e) => {
+          throw mapHranaError(e);
+        });
+        stream.closeGracefully();
+        await promise;
+      } catch (e) {
+        throw mapHranaError(e);
+      } finally {
+        this.close();
+      }
+    }
+    async commit() {
+      try {
+        const stream = this._getStream();
+        if (stream.closed) {
+          throw new api_1.LibsqlError("Cannot commit the transaction because it is already closed", "TRANSACTION_CLOSED");
+        }
+        if (this.#started !== undefined) {
+          await this.#started;
+        } else {
+          return;
+        }
+        const promise = stream.run("COMMIT").catch((e) => {
+          throw mapHranaError(e);
+        });
+        stream.closeGracefully();
+        await promise;
+      } catch (e) {
+        throw mapHranaError(e);
+      } finally {
+        this.close();
+      }
+    }
+  }
+  exports.HranaTransaction = HranaTransaction;
+  async function executeHranaBatch(mode, version, batch, hranaStmts, disableForeignKeys = false) {
+    if (disableForeignKeys) {
+      batch.step().run("PRAGMA foreign_keys=off");
+    }
+    const beginStep = batch.step();
+    const beginPromise = beginStep.run((0, util_1.transactionModeToBegin)(mode));
+    let lastStep = beginStep;
+    const stmtPromises = hranaStmts.map((hranaStmt) => {
+      const stmtStep = batch.step().condition(hrana.BatchCond.ok(lastStep));
+      if (version >= 3) {
+        stmtStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+      }
+      const stmtPromise = stmtStep.query(hranaStmt);
+      lastStep = stmtStep;
+      return stmtPromise;
+    });
+    const commitStep = batch.step().condition(hrana.BatchCond.ok(lastStep));
+    if (version >= 3) {
+      commitStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+    }
+    const commitPromise = commitStep.run("COMMIT");
+    const rollbackStep = batch.step().condition(hrana.BatchCond.not(hrana.BatchCond.ok(commitStep)));
+    rollbackStep.run("ROLLBACK").catch((_) => {
+      return;
+    });
+    if (disableForeignKeys) {
+      batch.step().run("PRAGMA foreign_keys=on");
+    }
+    await batch.execute();
+    const resultSets = [];
+    await beginPromise;
+    for (let i = 0;i < stmtPromises.length; i++) {
+      try {
+        const hranaRows = await stmtPromises[i];
+        if (hranaRows === undefined) {
+          throw new api_1.LibsqlBatchError("Statement in a batch was not executed, probably because the transaction has been rolled back", i, "TRANSACTION_CLOSED");
+        }
+        resultSets.push(resultSetFromHrana(hranaRows));
+      } catch (e) {
+        if (e instanceof api_1.LibsqlBatchError) {
+          throw e;
+        }
+        const mappedError = mapHranaError(e);
+        if (mappedError instanceof api_1.LibsqlError) {
+          throw new api_1.LibsqlBatchError(mappedError.message, i, mappedError.code, mappedError.extendedCode, mappedError.rawCode, mappedError.cause instanceof Error ? mappedError.cause : undefined);
+        }
+        throw mappedError;
+      }
+    }
+    await commitPromise;
+    return resultSets;
+  }
+  exports.executeHranaBatch = executeHranaBatch;
+  function stmtToHrana(stmt) {
+    let sql;
+    let args;
+    if (Array.isArray(stmt)) {
+      [sql, args] = stmt;
+    } else if (typeof stmt === "string") {
+      sql = stmt;
+    } else {
+      sql = stmt.sql;
+      args = stmt.args;
+    }
+    const hranaStmt = new hrana.Stmt(sql);
+    if (args) {
+      if (Array.isArray(args)) {
+        hranaStmt.bindIndexes(args);
+      } else {
+        for (const [key, value] of Object.entries(args)) {
+          hranaStmt.bindName(key, value);
+        }
+      }
+    }
+    return hranaStmt;
+  }
+  exports.stmtToHrana = stmtToHrana;
+  function resultSetFromHrana(hranaRows) {
+    const columns = hranaRows.columnNames.map((c) => c ?? "");
+    const columnTypes = hranaRows.columnDecltypes.map((c) => c ?? "");
+    const rows = hranaRows.rows;
+    const rowsAffected = hranaRows.affectedRowCount;
+    const lastInsertRowid = hranaRows.lastInsertRowid !== undefined ? hranaRows.lastInsertRowid : undefined;
+    return new util_1.ResultSetImpl(columns, columnTypes, rows, rowsAffected, lastInsertRowid);
+  }
+  exports.resultSetFromHrana = resultSetFromHrana;
+  function mapHranaError(e) {
+    if (e instanceof hrana.ClientError) {
+      const code = mapHranaErrorCode(e);
+      return new api_1.LibsqlError(e.message, code, undefined, undefined, e);
+    }
+    return e;
+  }
+  exports.mapHranaError = mapHranaError;
+  function mapHranaErrorCode(e) {
+    if (e instanceof hrana.ResponseError && e.code !== undefined) {
+      return e.code;
+    } else if (e instanceof hrana.ProtoError) {
+      return "HRANA_PROTO_ERROR";
+    } else if (e instanceof hrana.ClosedError) {
+      return e.cause instanceof hrana.ClientError ? mapHranaErrorCode(e.cause) : "HRANA_CLOSED_ERROR";
+    } else if (e instanceof hrana.WebSocketError) {
+      return "HRANA_WEBSOCKET_ERROR";
+    } else if (e instanceof hrana.HttpServerError) {
+      return "SERVER_ERROR";
+    } else if (e instanceof hrana.ProtocolVersionError) {
+      return "PROTOCOL_VERSION_ERROR";
+    } else if (e instanceof hrana.InternalError) {
+      return "INTERNAL_ERROR";
+    } else {
+      return "UNKNOWN";
+    }
+  }
+});
+
+// ../node_modules/@libsql/client/lib-cjs/sql_cache.js
+var require_sql_cache = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SqlCache = undefined;
+
+  class SqlCache {
+    #owner;
+    #sqls;
+    capacity;
+    constructor(owner, capacity) {
+      this.#owner = owner;
+      this.#sqls = new Lru;
+      this.capacity = capacity;
+    }
+    apply(hranaStmts) {
+      if (this.capacity <= 0) {
+        return;
+      }
+      const usedSqlObjs = new Set;
+      for (const hranaStmt of hranaStmts) {
+        if (typeof hranaStmt.sql !== "string") {
+          continue;
+        }
+        const sqlText = hranaStmt.sql;
+        if (sqlText.length >= 5000) {
+          continue;
+        }
+        let sqlObj = this.#sqls.get(sqlText);
+        if (sqlObj === undefined) {
+          while (this.#sqls.size + 1 > this.capacity) {
+            const [evictSqlText, evictSqlObj] = this.#sqls.peekLru();
+            if (usedSqlObjs.has(evictSqlObj)) {
+              break;
+            }
+            evictSqlObj.close();
+            this.#sqls.delete(evictSqlText);
+          }
+          if (this.#sqls.size + 1 <= this.capacity) {
+            sqlObj = this.#owner.storeSql(sqlText);
+            this.#sqls.set(sqlText, sqlObj);
+          }
+        }
+        if (sqlObj !== undefined) {
+          hranaStmt.sql = sqlObj;
+          usedSqlObjs.add(sqlObj);
+        }
+      }
+    }
+  }
+  exports.SqlCache = SqlCache;
+
+  class Lru {
+    #cache;
+    constructor() {
+      this.#cache = new Map;
+    }
+    get(key) {
+      const value = this.#cache.get(key);
+      if (value !== undefined) {
+        this.#cache.delete(key);
+        this.#cache.set(key, value);
+      }
+      return value;
+    }
+    set(key, value) {
+      this.#cache.set(key, value);
+    }
+    peekLru() {
+      for (const entry of this.#cache.entries()) {
+        return entry;
+      }
+      return;
+    }
+    delete(key) {
+      this.#cache.delete(key);
+    }
+    get size() {
+      return this.#cache.size;
+    }
+  }
+});
+
+// ../node_modules/@libsql/client/lib-cjs/ws.js
+var require_ws = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.WsTransaction = exports.WsClient = exports._createClient = exports.createClient = undefined;
+  var hrana = __importStar(require_lib_cjs());
+  var api_1 = require_api();
+  var config_1 = require_config();
+  var hrana_js_1 = require_hrana();
+  var sql_cache_js_1 = require_sql_cache();
+  var uri_1 = require_uri();
+  var util_1 = require_util3();
+  var promise_limit_1 = __importDefault(require_promise_limit());
+  __exportStar(require_api(), exports);
+  function createClient(config) {
+    return _createClient((0, config_1.expandConfig)(config, false));
+  }
+  exports.createClient = createClient;
+  function _createClient(config) {
+    if (config.scheme !== "wss" && config.scheme !== "ws") {
+      throw new api_1.LibsqlError('The WebSocket client supports only "libsql:", "wss:" and "ws:" URLs, ' + `got ${JSON.stringify(config.scheme + ":")}. For more information, please read ${util_1.supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+    }
+    if (config.encryptionKey !== undefined) {
+      throw new api_1.LibsqlError("Encryption key is not supported by the remote client.", "ENCRYPTION_KEY_NOT_SUPPORTED");
+    }
+    if (config.scheme === "ws" && config.tls) {
+      throw new api_1.LibsqlError(`A "ws:" URL cannot opt into TLS by using ?tls=1`, "URL_INVALID");
+    } else if (config.scheme === "wss" && !config.tls) {
+      throw new api_1.LibsqlError(`A "wss:" URL cannot opt out of TLS by using ?tls=0`, "URL_INVALID");
+    }
+    const url = (0, uri_1.encodeBaseUrl)(config.scheme, config.authority, config.path);
+    let client;
+    try {
+      client = hrana.openWs(url, config.authToken);
+    } catch (e) {
+      if (e instanceof hrana.WebSocketUnsupportedError) {
+        const suggestedScheme = config.scheme === "wss" ? "https" : "http";
+        const suggestedUrl = (0, uri_1.encodeBaseUrl)(suggestedScheme, config.authority, config.path);
+        throw new api_1.LibsqlError("This environment does not support WebSockets, please switch to the HTTP client by using " + `a "${suggestedScheme}:" URL (${JSON.stringify(suggestedUrl)}). ` + `For more information, please read ${util_1.supportedUrlLink}`, "WEBSOCKETS_NOT_SUPPORTED");
+      }
+      throw (0, hrana_js_1.mapHranaError)(e);
+    }
+    return new WsClient(client, url, config.authToken, config.intMode, config.concurrency);
+  }
+  exports._createClient = _createClient;
+  var maxConnAgeMillis = 60 * 1000;
+  var sqlCacheCapacity = 100;
+
+  class WsClient {
+    #url;
+    #authToken;
+    #intMode;
+    #connState;
+    #futureConnState;
+    closed;
+    protocol;
+    #isSchemaDatabase;
+    #promiseLimitFunction;
+    constructor(client, url, authToken, intMode, concurrency) {
+      this.#url = url;
+      this.#authToken = authToken;
+      this.#intMode = intMode;
+      this.#connState = this.#openConn(client);
+      this.#futureConnState = undefined;
+      this.closed = false;
+      this.protocol = "ws";
+      this.#promiseLimitFunction = (0, promise_limit_1.default)(concurrency);
+    }
+    async limit(fn) {
+      return this.#promiseLimitFunction(fn);
+    }
+    async execute(stmtOrSql, args) {
+      let stmt;
+      if (typeof stmtOrSql === "string") {
+        stmt = {
+          sql: stmtOrSql,
+          args: args || []
+        };
+      } else {
+        stmt = stmtOrSql;
+      }
+      return this.limit(async () => {
+        const streamState = await this.#openStream();
+        try {
+          const hranaStmt = (0, hrana_js_1.stmtToHrana)(stmt);
+          streamState.conn.sqlCache.apply([hranaStmt]);
+          const hranaRowsPromise = streamState.stream.query(hranaStmt);
+          streamState.stream.closeGracefully();
+          const hranaRowsResult = await hranaRowsPromise;
+          return (0, hrana_js_1.resultSetFromHrana)(hranaRowsResult);
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        } finally {
+          this._closeStream(streamState);
+        }
+      });
+    }
+    async batch(stmts, mode = "deferred") {
+      return this.limit(async () => {
+        const streamState = await this.#openStream();
+        try {
+          const normalizedStmts = stmts.map((stmt) => {
+            if (Array.isArray(stmt)) {
+              return {
+                sql: stmt[0],
+                args: stmt[1] || []
+              };
+            }
+            return stmt;
+          });
+          const hranaStmts = normalizedStmts.map(hrana_js_1.stmtToHrana);
+          const version = await streamState.conn.client.getVersion();
+          streamState.conn.sqlCache.apply(hranaStmts);
+          const batch = streamState.stream.batch(version >= 3);
+          const resultsPromise = (0, hrana_js_1.executeHranaBatch)(mode, version, batch, hranaStmts);
+          const results = await resultsPromise;
+          return results;
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        } finally {
+          this._closeStream(streamState);
+        }
+      });
+    }
+    async migrate(stmts) {
+      return this.limit(async () => {
+        const streamState = await this.#openStream();
+        try {
+          const hranaStmts = stmts.map(hrana_js_1.stmtToHrana);
+          const version = await streamState.conn.client.getVersion();
+          const batch = streamState.stream.batch(version >= 3);
+          const resultsPromise = (0, hrana_js_1.executeHranaBatch)("deferred", version, batch, hranaStmts, true);
+          const results = await resultsPromise;
+          return results;
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        } finally {
+          this._closeStream(streamState);
+        }
+      });
+    }
+    async transaction(mode = "write") {
+      return this.limit(async () => {
+        const streamState = await this.#openStream();
+        try {
+          const version = await streamState.conn.client.getVersion();
+          return new WsTransaction(this, streamState, mode, version);
+        } catch (e) {
+          this._closeStream(streamState);
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      });
+    }
+    async executeMultiple(sql) {
+      return this.limit(async () => {
+        const streamState = await this.#openStream();
+        try {
+          const promise = streamState.stream.sequence(sql);
+          streamState.stream.closeGracefully();
+          await promise;
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        } finally {
+          this._closeStream(streamState);
+        }
+      });
+    }
+    sync() {
+      throw new api_1.LibsqlError("sync not supported in ws mode", "SYNC_NOT_SUPPORTED");
+    }
+    async#openStream() {
+      if (this.closed) {
+        throw new api_1.LibsqlError("The client is closed", "CLIENT_CLOSED");
+      }
+      const now = new Date;
+      const ageMillis = now.valueOf() - this.#connState.openTime.valueOf();
+      if (ageMillis > maxConnAgeMillis && this.#futureConnState === undefined) {
+        const futureConnState = this.#openConn();
+        this.#futureConnState = futureConnState;
+        futureConnState.client.getVersion().then((_version) => {
+          if (this.#connState !== futureConnState) {
+            if (this.#connState.streamStates.size === 0) {
+              this.#connState.client.close();
+            }
+          }
+          this.#connState = futureConnState;
+          this.#futureConnState = undefined;
+        }, (_e) => {
+          this.#futureConnState = undefined;
+        });
+      }
+      if (this.#connState.client.closed) {
+        try {
+          if (this.#futureConnState !== undefined) {
+            this.#connState = this.#futureConnState;
+          } else {
+            this.#connState = this.#openConn();
+          }
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      }
+      const connState = this.#connState;
+      try {
+        if (connState.useSqlCache === undefined) {
+          connState.useSqlCache = await connState.client.getVersion() >= 2;
+          if (connState.useSqlCache) {
+            connState.sqlCache.capacity = sqlCacheCapacity;
+          }
+        }
+        const stream = connState.client.openStream();
+        stream.intMode = this.#intMode;
+        const streamState = { conn: connState, stream };
+        connState.streamStates.add(streamState);
+        return streamState;
+      } catch (e) {
+        throw (0, hrana_js_1.mapHranaError)(e);
+      }
+    }
+    #openConn(client) {
+      try {
+        client ??= hrana.openWs(this.#url, this.#authToken);
+        return {
+          client,
+          useSqlCache: undefined,
+          sqlCache: new sql_cache_js_1.SqlCache(client, 0),
+          openTime: new Date,
+          streamStates: new Set
+        };
+      } catch (e) {
+        throw (0, hrana_js_1.mapHranaError)(e);
+      }
+    }
+    async reconnect() {
+      try {
+        for (const st of Array.from(this.#connState.streamStates)) {
+          try {
+            st.stream.close();
+          } catch {}
+        }
+        this.#connState.client.close();
+      } catch {}
+      if (this.#futureConnState) {
+        try {
+          this.#futureConnState.client.close();
+        } catch {}
+        this.#futureConnState = undefined;
+      }
+      const next = this.#openConn();
+      const version = await next.client.getVersion();
+      next.useSqlCache = version >= 2;
+      if (next.useSqlCache) {
+        next.sqlCache.capacity = sqlCacheCapacity;
+      }
+      this.#connState = next;
+      this.closed = false;
+    }
+    _closeStream(streamState) {
+      streamState.stream.close();
+      const connState = streamState.conn;
+      connState.streamStates.delete(streamState);
+      if (connState.streamStates.size === 0 && connState !== this.#connState) {
+        connState.client.close();
+      }
+    }
+    close() {
+      this.#connState.client.close();
+      this.closed = true;
+      if (this.#futureConnState) {
+        try {
+          this.#futureConnState.client.close();
+        } catch {}
+        this.#futureConnState = undefined;
+      }
+      this.closed = true;
+    }
+  }
+  exports.WsClient = WsClient;
+
+  class WsTransaction extends hrana_js_1.HranaTransaction {
+    #client;
+    #streamState;
+    constructor(client, state, mode, version) {
+      super(mode, version);
+      this.#client = client;
+      this.#streamState = state;
+    }
+    _getStream() {
+      return this.#streamState.stream;
+    }
+    _getSqlCache() {
+      return this.#streamState.conn.sqlCache;
+    }
+    close() {
+      this.#client._closeStream(this.#streamState);
+    }
+    get closed() {
+      return this.#streamState.stream.closed;
+    }
+  }
+  exports.WsTransaction = WsTransaction;
+});
+
+// ../node_modules/@libsql/client/lib-cjs/http.js
+var require_http = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+  } : function(o, v) {
+    o["default"] = v;
+  });
+  var __importStar = exports && exports.__importStar || function(mod) {
+    if (mod && mod.__esModule)
+      return mod;
+    var result = {};
+    if (mod != null) {
+      for (var k in mod)
+        if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+          __createBinding(result, mod, k);
+    }
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.HttpTransaction = exports.HttpClient = exports._createClient = exports.createClient = undefined;
+  var hrana = __importStar(require_lib_cjs());
+  var api_1 = require_api();
+  var config_1 = require_config();
+  var hrana_js_1 = require_hrana();
+  var sql_cache_js_1 = require_sql_cache();
+  var uri_1 = require_uri();
+  var util_1 = require_util3();
+  var promise_limit_1 = __importDefault(require_promise_limit());
+  __exportStar(require_api(), exports);
+  function createClient(config) {
+    return _createClient((0, config_1.expandConfig)(config, true));
+  }
+  exports.createClient = createClient;
+  function _createClient(config) {
+    if (config.scheme !== "https" && config.scheme !== "http") {
+      throw new api_1.LibsqlError('The HTTP client supports only "libsql:", "https:" and "http:" URLs, ' + `got ${JSON.stringify(config.scheme + ":")}. For more information, please read ${util_1.supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+    }
+    if (config.encryptionKey !== undefined) {
+      throw new api_1.LibsqlError("Encryption key is not supported by the remote client.", "ENCRYPTION_KEY_NOT_SUPPORTED");
+    }
+    if (config.scheme === "http" && config.tls) {
+      throw new api_1.LibsqlError(`A "http:" URL cannot opt into TLS by using ?tls=1`, "URL_INVALID");
+    } else if (config.scheme === "https" && !config.tls) {
+      throw new api_1.LibsqlError(`A "https:" URL cannot opt out of TLS by using ?tls=0`, "URL_INVALID");
+    }
+    const url = (0, uri_1.encodeBaseUrl)(config.scheme, config.authority, config.path);
+    return new HttpClient(url, config.authToken, config.intMode, config.fetch, config.concurrency, config.remoteEncryptionKey);
+  }
+  exports._createClient = _createClient;
+  var sqlCacheCapacity = 30;
+
+  class HttpClient {
+    #client;
+    protocol;
+    #url;
+    #intMode;
+    #customFetch;
+    #concurrency;
+    #authToken;
+    #remoteEncryptionKey;
+    #promiseLimitFunction;
+    constructor(url, authToken, intMode, customFetch, concurrency, remoteEncryptionKey) {
+      this.#url = url;
+      this.#authToken = authToken;
+      this.#intMode = intMode;
+      this.#customFetch = customFetch;
+      this.#concurrency = concurrency;
+      this.#remoteEncryptionKey = remoteEncryptionKey;
+      this.#client = hrana.openHttp(this.#url, this.#authToken, this.#customFetch, remoteEncryptionKey);
+      this.#client.intMode = this.#intMode;
+      this.protocol = "http";
+      this.#promiseLimitFunction = (0, promise_limit_1.default)(this.#concurrency);
+    }
+    async limit(fn) {
+      return this.#promiseLimitFunction(fn);
+    }
+    async execute(stmtOrSql, args) {
+      let stmt;
+      if (typeof stmtOrSql === "string") {
+        stmt = {
+          sql: stmtOrSql,
+          args: args || []
+        };
+      } else {
+        stmt = stmtOrSql;
+      }
+      return this.limit(async () => {
+        try {
+          const hranaStmt = (0, hrana_js_1.stmtToHrana)(stmt);
+          let rowsPromise;
+          const stream = this.#client.openStream();
+          try {
+            rowsPromise = stream.query(hranaStmt);
+          } finally {
+            stream.closeGracefully();
+          }
+          const rowsResult = await rowsPromise;
+          return (0, hrana_js_1.resultSetFromHrana)(rowsResult);
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      });
+    }
+    async batch(stmts, mode = "deferred") {
+      return this.limit(async () => {
+        try {
+          const normalizedStmts = stmts.map((stmt) => {
+            if (Array.isArray(stmt)) {
+              return {
+                sql: stmt[0],
+                args: stmt[1] || []
+              };
+            }
+            return stmt;
+          });
+          const hranaStmts = normalizedStmts.map(hrana_js_1.stmtToHrana);
+          const version = await this.#client.getVersion();
+          let resultsPromise;
+          const stream = this.#client.openStream();
+          try {
+            const sqlCache = new sql_cache_js_1.SqlCache(stream, sqlCacheCapacity);
+            sqlCache.apply(hranaStmts);
+            const batch = stream.batch(false);
+            resultsPromise = (0, hrana_js_1.executeHranaBatch)(mode, version, batch, hranaStmts);
+          } finally {
+            stream.closeGracefully();
+          }
+          const results = await resultsPromise;
+          return results;
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      });
+    }
+    async migrate(stmts) {
+      return this.limit(async () => {
+        try {
+          const hranaStmts = stmts.map(hrana_js_1.stmtToHrana);
+          const version = await this.#client.getVersion();
+          let resultsPromise;
+          const stream = this.#client.openStream();
+          try {
+            const batch = stream.batch(false);
+            resultsPromise = (0, hrana_js_1.executeHranaBatch)("deferred", version, batch, hranaStmts, true);
+          } finally {
+            stream.closeGracefully();
+          }
+          const results = await resultsPromise;
+          return results;
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      });
+    }
+    async transaction(mode = "write") {
+      return this.limit(async () => {
+        try {
+          const version = await this.#client.getVersion();
+          return new HttpTransaction(this.#client.openStream(), mode, version);
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      });
+    }
+    async executeMultiple(sql) {
+      return this.limit(async () => {
+        try {
+          let promise;
+          const stream = this.#client.openStream();
+          try {
+            promise = stream.sequence(sql);
+          } finally {
+            stream.closeGracefully();
+          }
+          await promise;
+        } catch (e) {
+          throw (0, hrana_js_1.mapHranaError)(e);
+        }
+      });
+    }
+    sync() {
+      throw new api_1.LibsqlError("sync not supported in http mode", "SYNC_NOT_SUPPORTED");
+    }
+    close() {
+      this.#client.close();
+    }
+    async reconnect() {
+      try {
+        if (!this.closed) {
+          this.#client.close();
+        }
+      } finally {
+        this.#client = hrana.openHttp(this.#url, this.#authToken, this.#customFetch, this.#remoteEncryptionKey);
+        this.#client.intMode = this.#intMode;
+      }
+    }
+    get closed() {
+      return this.#client.closed;
+    }
+  }
+  exports.HttpClient = HttpClient;
+
+  class HttpTransaction extends hrana_js_1.HranaTransaction {
+    #stream;
+    #sqlCache;
+    constructor(stream, mode, version) {
+      super(mode, version);
+      this.#stream = stream;
+      this.#sqlCache = new sql_cache_js_1.SqlCache(stream, sqlCacheCapacity);
+    }
+    _getStream() {
+      return this.#stream;
+    }
+    _getSqlCache() {
+      return this.#sqlCache;
+    }
+    close() {
+      this.#stream.close();
+    }
+    get closed() {
+      return this.#stream.closed;
+    }
+  }
+  exports.HttpTransaction = HttpTransaction;
+});
+
+// ../node_modules/@libsql/client/lib-cjs/node.js
+var require_node2 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() {
+        return m[k];
+      } };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === undefined)
+      k2 = k;
+    o[k2] = m[k];
+  });
+  var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createClient = undefined;
+  var config_1 = require_config();
+  var sqlite3_js_1 = require_sqlite3();
+  var ws_js_1 = require_ws();
+  var http_js_1 = require_http();
+  __exportStar(require_api(), exports);
+  function createClient(config) {
+    return _createClient((0, config_1.expandConfig)(config, true));
+  }
+  exports.createClient = createClient;
+  function _createClient(config) {
+    if (config.scheme === "wss" || config.scheme === "ws") {
+      return (0, ws_js_1._createClient)(config);
+    } else if (config.scheme === "https" || config.scheme === "http") {
+      return (0, http_js_1._createClient)(config);
+    } else {
+      return (0, sqlite3_js_1._createClient)(config);
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/entity.cjs
+var require_entity = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var entity_exports = {};
+  __export(entity_exports, {
+    entityKind: () => entityKind,
+    hasOwnEntityKind: () => hasOwnEntityKind,
+    is: () => is
+  });
+  module.exports = __toCommonJS(entity_exports);
+  var entityKind = Symbol.for("drizzle:entityKind");
+  var hasOwnEntityKind = Symbol.for("drizzle:hasOwnEntityKind");
+  function is(value, type) {
+    if (!value || typeof value !== "object") {
+      return false;
+    }
+    if (value instanceof type) {
+      return true;
+    }
+    if (!Object.prototype.hasOwnProperty.call(type, entityKind)) {
+      throw new Error(`Class "${type.name ?? "<unknown>"}" doesn't look like a Drizzle entity. If this is incorrect and the class is provided by Drizzle, please report this as a bug.`);
+    }
+    let cls = Object.getPrototypeOf(value).constructor;
+    if (cls) {
+      while (cls) {
+        if (entityKind in cls && cls[entityKind] === type[entityKind]) {
+          return true;
+        }
+        cls = Object.getPrototypeOf(cls);
+      }
+    }
+    return false;
+  }
+});
+
+// ../node_modules/drizzle-orm/logger.cjs
+var require_logger = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var logger_exports = {};
+  __export(logger_exports, {
+    ConsoleLogWriter: () => ConsoleLogWriter,
+    DefaultLogger: () => DefaultLogger,
+    NoopLogger: () => NoopLogger
+  });
+  module.exports = __toCommonJS(logger_exports);
+  var import_entity = require_entity();
+
+  class ConsoleLogWriter {
+    static [import_entity.entityKind] = "ConsoleLogWriter";
+    write(message) {
+      console.log(message);
+    }
+  }
+
+  class DefaultLogger {
+    static [import_entity.entityKind] = "DefaultLogger";
+    writer;
+    constructor(config) {
+      this.writer = config?.writer ?? new ConsoleLogWriter;
+    }
+    logQuery(query, params) {
+      const stringifiedParams = params.map((p) => {
+        try {
+          return JSON.stringify(p);
+        } catch {
+          return String(p);
+        }
+      });
+      const paramsStr = stringifiedParams.length ? ` -- params: [${stringifiedParams.join(", ")}]` : "";
+      this.writer.write(`Query: ${query}${paramsStr}`);
+    }
+  }
+
+  class NoopLogger {
+    static [import_entity.entityKind] = "NoopLogger";
+    logQuery() {}
+  }
+});
+
+// ../node_modules/drizzle-orm/table.utils.cjs
+var require_table_utils = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var table_utils_exports = {};
+  __export(table_utils_exports, {
+    TableName: () => TableName
+  });
+  module.exports = __toCommonJS(table_utils_exports);
+  var TableName = Symbol.for("drizzle:Name");
+});
+
+// ../node_modules/drizzle-orm/table.cjs
+var require_table = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var table_exports = {};
+  __export(table_exports, {
+    BaseName: () => BaseName,
+    Columns: () => Columns,
+    ExtraConfigBuilder: () => ExtraConfigBuilder,
+    ExtraConfigColumns: () => ExtraConfigColumns,
+    IsAlias: () => IsAlias,
+    OriginalName: () => OriginalName,
+    Schema: () => Schema,
+    Table: () => Table,
+    getTableName: () => getTableName,
+    getTableUniqueName: () => getTableUniqueName,
+    isTable: () => isTable
+  });
+  module.exports = __toCommonJS(table_exports);
+  var import_entity = require_entity();
+  var import_table_utils = require_table_utils();
+  var Schema = Symbol.for("drizzle:Schema");
+  var Columns = Symbol.for("drizzle:Columns");
+  var ExtraConfigColumns = Symbol.for("drizzle:ExtraConfigColumns");
+  var OriginalName = Symbol.for("drizzle:OriginalName");
+  var BaseName = Symbol.for("drizzle:BaseName");
+  var IsAlias = Symbol.for("drizzle:IsAlias");
+  var ExtraConfigBuilder = Symbol.for("drizzle:ExtraConfigBuilder");
+  var IsDrizzleTable = Symbol.for("drizzle:IsDrizzleTable");
+
+  class Table {
+    static [import_entity.entityKind] = "Table";
+    static Symbol = {
+      Name: import_table_utils.TableName,
+      Schema,
+      OriginalName,
+      Columns,
+      ExtraConfigColumns,
+      BaseName,
+      IsAlias,
+      ExtraConfigBuilder
+    };
+    [import_table_utils.TableName];
+    [OriginalName];
+    [Schema];
+    [Columns];
+    [ExtraConfigColumns];
+    [BaseName];
+    [IsAlias] = false;
+    [IsDrizzleTable] = true;
+    [ExtraConfigBuilder] = undefined;
+    constructor(name, schema, baseName) {
+      this[import_table_utils.TableName] = this[OriginalName] = name;
+      this[Schema] = schema;
+      this[BaseName] = baseName;
+    }
+  }
+  function isTable(table) {
+    return typeof table === "object" && table !== null && IsDrizzleTable in table;
+  }
+  function getTableName(table) {
+    return table[import_table_utils.TableName];
+  }
+  function getTableUniqueName(table) {
+    return `${table[Schema] ?? "public"}.${table[import_table_utils.TableName]}`;
+  }
+});
+
+// ../node_modules/drizzle-orm/column.cjs
+var require_column = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var column_exports = {};
+  __export(column_exports, {
+    Column: () => Column
+  });
+  module.exports = __toCommonJS(column_exports);
+  var import_entity = require_entity();
+
+  class Column {
+    constructor(table, config) {
+      this.table = table;
+      this.config = config;
+      this.name = config.name;
+      this.keyAsName = config.keyAsName;
+      this.notNull = config.notNull;
+      this.default = config.default;
+      this.defaultFn = config.defaultFn;
+      this.onUpdateFn = config.onUpdateFn;
+      this.hasDefault = config.hasDefault;
+      this.primary = config.primaryKey;
+      this.isUnique = config.isUnique;
+      this.uniqueName = config.uniqueName;
+      this.uniqueType = config.uniqueType;
+      this.dataType = config.dataType;
+      this.columnType = config.columnType;
+      this.generated = config.generated;
+      this.generatedIdentity = config.generatedIdentity;
+    }
+    static [import_entity.entityKind] = "Column";
+    name;
+    keyAsName;
+    primary;
+    notNull;
+    default;
+    defaultFn;
+    onUpdateFn;
+    hasDefault;
+    isUnique;
+    uniqueName;
+    uniqueType;
+    dataType;
+    columnType;
+    enumValues = undefined;
+    generated = undefined;
+    generatedIdentity = undefined;
+    config;
+    mapFromDriverValue(value) {
+      return value;
+    }
+    mapToDriverValue(value) {
+      return value;
+    }
+    shouldDisableInsert() {
+      return this.config.generated !== undefined && this.config.generated.type !== "byDefault";
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/column-builder.cjs
+var require_column_builder = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var column_builder_exports = {};
+  __export(column_builder_exports, {
+    ColumnBuilder: () => ColumnBuilder
+  });
+  module.exports = __toCommonJS(column_builder_exports);
+  var import_entity = require_entity();
+
+  class ColumnBuilder {
+    static [import_entity.entityKind] = "ColumnBuilder";
+    config;
+    constructor(name, dataType, columnType) {
+      this.config = {
+        name,
+        keyAsName: name === "",
+        notNull: false,
+        default: undefined,
+        hasDefault: false,
+        primaryKey: false,
+        isUnique: false,
+        uniqueName: undefined,
+        uniqueType: undefined,
+        dataType,
+        columnType,
+        generated: undefined
+      };
+    }
+    $type() {
+      return this;
+    }
+    notNull() {
+      this.config.notNull = true;
+      return this;
+    }
+    default(value) {
+      this.config.default = value;
+      this.config.hasDefault = true;
+      return this;
+    }
+    $defaultFn(fn) {
+      this.config.defaultFn = fn;
+      this.config.hasDefault = true;
+      return this;
+    }
+    $default = this.$defaultFn;
+    $onUpdateFn(fn) {
+      this.config.onUpdateFn = fn;
+      this.config.hasDefault = true;
+      return this;
+    }
+    $onUpdate = this.$onUpdateFn;
+    primaryKey() {
+      this.config.primaryKey = true;
+      this.config.notNull = true;
+      return this;
+    }
+    setName(name) {
+      if (this.config.name !== "")
+        return;
+      this.config.name = name;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/foreign-keys.cjs
+var require_foreign_keys = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var foreign_keys_exports = {};
+  __export(foreign_keys_exports, {
+    ForeignKey: () => ForeignKey,
+    ForeignKeyBuilder: () => ForeignKeyBuilder,
+    foreignKey: () => foreignKey
+  });
+  module.exports = __toCommonJS(foreign_keys_exports);
+  var import_entity = require_entity();
+  var import_table_utils = require_table_utils();
+
+  class ForeignKeyBuilder {
+    static [import_entity.entityKind] = "PgForeignKeyBuilder";
+    reference;
+    _onUpdate = "no action";
+    _onDelete = "no action";
+    constructor(config, actions) {
+      this.reference = () => {
+        const { name, columns, foreignColumns } = config();
+        return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
+      };
+      if (actions) {
+        this._onUpdate = actions.onUpdate;
+        this._onDelete = actions.onDelete;
+      }
+    }
+    onUpdate(action) {
+      this._onUpdate = action === undefined ? "no action" : action;
+      return this;
+    }
+    onDelete(action) {
+      this._onDelete = action === undefined ? "no action" : action;
+      return this;
+    }
+    build(table) {
+      return new ForeignKey(table, this);
+    }
+  }
+
+  class ForeignKey {
+    constructor(table, builder) {
+      this.table = table;
+      this.reference = builder.reference;
+      this.onUpdate = builder._onUpdate;
+      this.onDelete = builder._onDelete;
+    }
+    static [import_entity.entityKind] = "PgForeignKey";
+    reference;
+    onUpdate;
+    onDelete;
+    getName() {
+      const { name, columns, foreignColumns } = this.reference();
+      const columnNames = columns.map((column) => column.name);
+      const foreignColumnNames = foreignColumns.map((column) => column.name);
+      const chunks = [
+        this.table[import_table_utils.TableName],
+        ...columnNames,
+        foreignColumns[0].table[import_table_utils.TableName],
+        ...foreignColumnNames
+      ];
+      return name ?? `${chunks.join("_")}_fk`;
+    }
+  }
+  function foreignKey(config) {
+    function mappedConfig() {
+      const { name, columns, foreignColumns } = config;
+      return {
+        name,
+        columns,
+        foreignColumns
+      };
+    }
+    return new ForeignKeyBuilder(mappedConfig);
+  }
+});
+
+// ../node_modules/drizzle-orm/tracing-utils.cjs
+var require_tracing_utils = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var tracing_utils_exports = {};
+  __export(tracing_utils_exports, {
+    iife: () => iife
+  });
+  module.exports = __toCommonJS(tracing_utils_exports);
+  function iife(fn, ...args) {
+    return fn(...args);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/unique-constraint.cjs
+var require_unique_constraint = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var unique_constraint_exports = {};
+  __export(unique_constraint_exports, {
+    UniqueConstraint: () => UniqueConstraint,
+    UniqueConstraintBuilder: () => UniqueConstraintBuilder,
+    UniqueOnConstraintBuilder: () => UniqueOnConstraintBuilder,
+    unique: () => unique,
+    uniqueKeyName: () => uniqueKeyName
+  });
+  module.exports = __toCommonJS(unique_constraint_exports);
+  var import_entity = require_entity();
+  var import_table_utils = require_table_utils();
+  function unique(name) {
+    return new UniqueOnConstraintBuilder(name);
+  }
+  function uniqueKeyName(table, columns) {
+    return `${table[import_table_utils.TableName]}_${columns.join("_")}_unique`;
+  }
+
+  class UniqueConstraintBuilder {
+    constructor(columns, name) {
+      this.name = name;
+      this.columns = columns;
+    }
+    static [import_entity.entityKind] = "PgUniqueConstraintBuilder";
+    columns;
+    nullsNotDistinctConfig = false;
+    nullsNotDistinct() {
+      this.nullsNotDistinctConfig = true;
+      return this;
+    }
+    build(table) {
+      return new UniqueConstraint(table, this.columns, this.nullsNotDistinctConfig, this.name);
+    }
+  }
+
+  class UniqueOnConstraintBuilder {
+    static [import_entity.entityKind] = "PgUniqueOnConstraintBuilder";
+    name;
+    constructor(name) {
+      this.name = name;
+    }
+    on(...columns) {
+      return new UniqueConstraintBuilder(columns, this.name);
+    }
+  }
+
+  class UniqueConstraint {
+    constructor(table, columns, nullsNotDistinct, name) {
+      this.table = table;
+      this.columns = columns;
+      this.name = name ?? uniqueKeyName(this.table, this.columns.map((column) => column.name));
+      this.nullsNotDistinct = nullsNotDistinct;
+    }
+    static [import_entity.entityKind] = "PgUniqueConstraint";
+    columns;
+    name;
+    nullsNotDistinct = false;
+    getName() {
+      return this.name;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/utils/array.cjs
+var require_array = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var array_exports = {};
+  __export(array_exports, {
+    makePgArray: () => makePgArray,
+    parsePgArray: () => parsePgArray,
+    parsePgNestedArray: () => parsePgNestedArray
+  });
+  module.exports = __toCommonJS(array_exports);
+  function parsePgArrayValue(arrayString, startFrom, inQuotes) {
+    for (let i = startFrom;i < arrayString.length; i++) {
+      const char = arrayString[i];
+      if (char === "\\") {
+        i++;
+        continue;
+      }
+      if (char === '"') {
+        return [arrayString.slice(startFrom, i).replace(/\\/g, ""), i + 1];
+      }
+      if (inQuotes) {
+        continue;
+      }
+      if (char === "," || char === "}") {
+        return [arrayString.slice(startFrom, i).replace(/\\/g, ""), i];
+      }
+    }
+    return [arrayString.slice(startFrom).replace(/\\/g, ""), arrayString.length];
+  }
+  function parsePgNestedArray(arrayString, startFrom = 0) {
+    const result = [];
+    let i = startFrom;
+    let lastCharIsComma = false;
+    while (i < arrayString.length) {
+      const char = arrayString[i];
+      if (char === ",") {
+        if (lastCharIsComma || i === startFrom) {
+          result.push("");
+        }
+        lastCharIsComma = true;
+        i++;
+        continue;
+      }
+      lastCharIsComma = false;
+      if (char === "\\") {
+        i += 2;
+        continue;
+      }
+      if (char === '"') {
+        const [value2, startFrom2] = parsePgArrayValue(arrayString, i + 1, true);
+        result.push(value2);
+        i = startFrom2;
+        continue;
+      }
+      if (char === "}") {
+        return [result, i + 1];
+      }
+      if (char === "{") {
+        const [value2, startFrom2] = parsePgNestedArray(arrayString, i + 1);
+        result.push(value2);
+        i = startFrom2;
+        continue;
+      }
+      const [value, newStartFrom] = parsePgArrayValue(arrayString, i, false);
+      result.push(value);
+      i = newStartFrom;
+    }
+    return [result, i];
+  }
+  function parsePgArray(arrayString) {
+    const [result] = parsePgNestedArray(arrayString, 1);
+    return result;
+  }
+  function makePgArray(array) {
+    return `{${array.map((item) => {
+      if (Array.isArray(item)) {
+        return makePgArray(item);
+      }
+      if (typeof item === "string") {
+        return `"${item.replace(/\\/g, "\\\\").replace(/"/g, "\\\"")}"`;
+      }
+      return `${item}`;
+    }).join(",")}}`;
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/common.cjs
+var require_common = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var common_exports = {};
+  __export(common_exports, {
+    ExtraConfigColumn: () => ExtraConfigColumn,
+    IndexedColumn: () => IndexedColumn,
+    PgArray: () => PgArray,
+    PgArrayBuilder: () => PgArrayBuilder,
+    PgColumn: () => PgColumn,
+    PgColumnBuilder: () => PgColumnBuilder
+  });
+  module.exports = __toCommonJS(common_exports);
+  var import_column_builder = require_column_builder();
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_foreign_keys = require_foreign_keys();
+  var import_tracing_utils = require_tracing_utils();
+  var import_unique_constraint = require_unique_constraint();
+  var import_array = require_array();
+
+  class PgColumnBuilder extends import_column_builder.ColumnBuilder {
+    foreignKeyConfigs = [];
+    static [import_entity.entityKind] = "PgColumnBuilder";
+    array(size) {
+      return new PgArrayBuilder(this.config.name, this, size);
+    }
+    references(ref, actions = {}) {
+      this.foreignKeyConfigs.push({ ref, actions });
+      return this;
+    }
+    unique(name, config) {
+      this.config.isUnique = true;
+      this.config.uniqueName = name;
+      this.config.uniqueType = config?.nulls;
+      return this;
+    }
+    generatedAlwaysAs(as) {
+      this.config.generated = {
+        as,
+        type: "always",
+        mode: "stored"
+      };
+      return this;
+    }
+    buildForeignKeys(column, table) {
+      return this.foreignKeyConfigs.map(({ ref, actions }) => {
+        return (0, import_tracing_utils.iife)((ref2, actions2) => {
+          const builder = new import_foreign_keys.ForeignKeyBuilder(() => {
+            const foreignColumn = ref2();
+            return { columns: [column], foreignColumns: [foreignColumn] };
+          });
+          if (actions2.onUpdate) {
+            builder.onUpdate(actions2.onUpdate);
+          }
+          if (actions2.onDelete) {
+            builder.onDelete(actions2.onDelete);
+          }
+          return builder.build(table);
+        }, ref, actions);
+      });
+    }
+    buildExtraConfigColumn(table) {
+      return new ExtraConfigColumn(table, this.config);
+    }
+  }
+
+  class PgColumn extends import_column.Column {
+    constructor(table, config) {
+      if (!config.uniqueName) {
+        config.uniqueName = (0, import_unique_constraint.uniqueKeyName)(table, [config.name]);
+      }
+      super(table, config);
+      this.table = table;
+    }
+    static [import_entity.entityKind] = "PgColumn";
+  }
+
+  class ExtraConfigColumn extends PgColumn {
+    static [import_entity.entityKind] = "ExtraConfigColumn";
+    getSQLType() {
+      return this.getSQLType();
+    }
+    indexConfig = {
+      order: this.config.order ?? "asc",
+      nulls: this.config.nulls ?? "last",
+      opClass: this.config.opClass
+    };
+    defaultConfig = {
+      order: "asc",
+      nulls: "last",
+      opClass: undefined
+    };
+    asc() {
+      this.indexConfig.order = "asc";
+      return this;
+    }
+    desc() {
+      this.indexConfig.order = "desc";
+      return this;
+    }
+    nullsFirst() {
+      this.indexConfig.nulls = "first";
+      return this;
+    }
+    nullsLast() {
+      this.indexConfig.nulls = "last";
+      return this;
+    }
+    op(opClass) {
+      this.indexConfig.opClass = opClass;
+      return this;
+    }
+  }
+
+  class IndexedColumn {
+    static [import_entity.entityKind] = "IndexedColumn";
+    constructor(name, keyAsName, type, indexConfig) {
+      this.name = name;
+      this.keyAsName = keyAsName;
+      this.type = type;
+      this.indexConfig = indexConfig;
+    }
+    name;
+    keyAsName;
+    type;
+    indexConfig;
+  }
+
+  class PgArrayBuilder extends PgColumnBuilder {
+    static [import_entity.entityKind] = "PgArrayBuilder";
+    constructor(name, baseBuilder, size) {
+      super(name, "array", "PgArray");
+      this.config.baseBuilder = baseBuilder;
+      this.config.size = size;
+    }
+    build(table) {
+      const baseColumn = this.config.baseBuilder.build(table);
+      return new PgArray(table, this.config, baseColumn);
+    }
+  }
+
+  class PgArray extends PgColumn {
+    constructor(table, config, baseColumn, range) {
+      super(table, config);
+      this.baseColumn = baseColumn;
+      this.range = range;
+      this.size = config.size;
+    }
+    size;
+    static [import_entity.entityKind] = "PgArray";
+    getSQLType() {
+      return `${this.baseColumn.getSQLType()}[${typeof this.size === "number" ? this.size : ""}]`;
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        value = (0, import_array.parsePgArray)(value);
+      }
+      return value.map((v) => this.baseColumn.mapFromDriverValue(v));
+    }
+    mapToDriverValue(value, isNestedArray = false) {
+      const a = value.map((v) => v === null ? null : (0, import_entity.is)(this.baseColumn, PgArray) ? this.baseColumn.mapToDriverValue(v, true) : this.baseColumn.mapToDriverValue(v));
+      if (isNestedArray)
+        return a;
+      return (0, import_array.makePgArray)(a);
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/enum.cjs
+var require_enum = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var enum_exports = {};
+  __export(enum_exports, {
+    PgEnumColumn: () => PgEnumColumn,
+    PgEnumColumnBuilder: () => PgEnumColumnBuilder,
+    PgEnumObjectColumn: () => PgEnumObjectColumn,
+    PgEnumObjectColumnBuilder: () => PgEnumObjectColumnBuilder,
+    isPgEnum: () => isPgEnum,
+    pgEnum: () => pgEnum,
+    pgEnumObjectWithSchema: () => pgEnumObjectWithSchema,
+    pgEnumWithSchema: () => pgEnumWithSchema
+  });
+  module.exports = __toCommonJS(enum_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgEnumObjectColumnBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgEnumObjectColumnBuilder";
+    constructor(name, enumInstance) {
+      super(name, "string", "PgEnumObjectColumn");
+      this.config.enum = enumInstance;
+    }
+    build(table) {
+      return new PgEnumObjectColumn(table, this.config);
+    }
+  }
+
+  class PgEnumObjectColumn extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgEnumObjectColumn";
+    enum;
+    enumValues = this.config.enum.enumValues;
+    constructor(table, config) {
+      super(table, config);
+      this.enum = config.enum;
+    }
+    getSQLType() {
+      return this.enum.enumName;
+    }
+  }
+  var isPgEnumSym = Symbol.for("drizzle:isPgEnum");
+  function isPgEnum(obj) {
+    return !!obj && typeof obj === "function" && isPgEnumSym in obj && obj[isPgEnumSym] === true;
+  }
+
+  class PgEnumColumnBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgEnumColumnBuilder";
+    constructor(name, enumInstance) {
+      super(name, "string", "PgEnumColumn");
+      this.config.enum = enumInstance;
+    }
+    build(table) {
+      return new PgEnumColumn(table, this.config);
+    }
+  }
+
+  class PgEnumColumn extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgEnumColumn";
+    enum = this.config.enum;
+    enumValues = this.config.enum.enumValues;
+    constructor(table, config) {
+      super(table, config);
+      this.enum = config.enum;
+    }
+    getSQLType() {
+      return this.enum.enumName;
+    }
+  }
+  function pgEnum(enumName, input) {
+    return Array.isArray(input) ? pgEnumWithSchema(enumName, [...input], undefined) : pgEnumObjectWithSchema(enumName, input, undefined);
+  }
+  function pgEnumWithSchema(enumName, values, schema) {
+    const enumInstance = Object.assign((name) => new PgEnumColumnBuilder(name ?? "", enumInstance), {
+      enumName,
+      enumValues: values,
+      schema,
+      [isPgEnumSym]: true
+    });
+    return enumInstance;
+  }
+  function pgEnumObjectWithSchema(enumName, values, schema) {
+    const enumInstance = Object.assign((name) => new PgEnumObjectColumnBuilder(name ?? "", enumInstance), {
+      enumName,
+      enumValues: Object.values(values),
+      schema,
+      [isPgEnumSym]: true
+    });
+    return enumInstance;
+  }
+});
+
+// ../node_modules/drizzle-orm/subquery.cjs
+var require_subquery = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var subquery_exports = {};
+  __export(subquery_exports, {
+    Subquery: () => Subquery,
+    WithSubquery: () => WithSubquery
+  });
+  module.exports = __toCommonJS(subquery_exports);
+  var import_entity = require_entity();
+
+  class Subquery {
+    static [import_entity.entityKind] = "Subquery";
+    constructor(sql, fields, alias, isWith = false, usedTables = []) {
+      this._ = {
+        brand: "Subquery",
+        sql,
+        selectedFields: fields,
+        alias,
+        isWith,
+        usedTables
+      };
+    }
+  }
+
+  class WithSubquery extends Subquery {
+    static [import_entity.entityKind] = "WithSubquery";
+  }
+});
+
+// ../node_modules/drizzle-orm/version.cjs
+var require_version = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var version_exports = {};
+  __export(version_exports, {
+    compatibilityVersion: () => compatibilityVersion,
+    npmVersion: () => version
+  });
+  module.exports = __toCommonJS(version_exports);
+  var version = "0.45.2";
+  var compatibilityVersion = 10;
+});
+
+// ../node_modules/drizzle-orm/tracing.cjs
+var require_tracing = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var tracing_exports = {};
+  __export(tracing_exports, {
+    tracer: () => tracer
+  });
+  module.exports = __toCommonJS(tracing_exports);
+  var import_tracing_utils = require_tracing_utils();
+  var import_version = require_version();
+  var otel;
+  var rawTracer;
+  var tracer = {
+    startActiveSpan(name, fn) {
+      if (!otel) {
+        return fn();
+      }
+      if (!rawTracer) {
+        rawTracer = otel.trace.getTracer("drizzle-orm", import_version.npmVersion);
+      }
+      return (0, import_tracing_utils.iife)((otel2, rawTracer2) => rawTracer2.startActiveSpan(name, (span) => {
+        try {
+          return fn(span);
+        } catch (e) {
+          span.setStatus({
+            code: otel2.SpanStatusCode.ERROR,
+            message: e instanceof Error ? e.message : "Unknown error"
+          });
+          throw e;
+        } finally {
+          span.end();
+        }
+      }), otel, rawTracer);
+    }
+  };
+});
+
+// ../node_modules/drizzle-orm/view-common.cjs
+var require_view_common = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var view_common_exports = {};
+  __export(view_common_exports, {
+    ViewBaseConfig: () => ViewBaseConfig
+  });
+  module.exports = __toCommonJS(view_common_exports);
+  var ViewBaseConfig = Symbol.for("drizzle:ViewBaseConfig");
+});
+
+// ../node_modules/drizzle-orm/sql/sql.cjs
+var require_sql2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name2 in all)
+      __defProp(target, name2, { get: all[name2], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var sql_exports = {};
+  __export(sql_exports, {
+    FakePrimitiveParam: () => FakePrimitiveParam,
+    Name: () => Name,
+    Param: () => Param,
+    Placeholder: () => Placeholder,
+    SQL: () => SQL,
+    StringChunk: () => StringChunk,
+    View: () => View,
+    fillPlaceholders: () => fillPlaceholders,
+    getViewName: () => getViewName,
+    isDriverValueEncoder: () => isDriverValueEncoder,
+    isSQLWrapper: () => isSQLWrapper,
+    isView: () => isView,
+    name: () => name,
+    noopDecoder: () => noopDecoder,
+    noopEncoder: () => noopEncoder,
+    noopMapper: () => noopMapper,
+    param: () => param,
+    placeholder: () => placeholder,
+    sql: () => sql
+  });
+  module.exports = __toCommonJS(sql_exports);
+  var import_entity = require_entity();
+  var import_enum = require_enum();
+  var import_subquery = require_subquery();
+  var import_tracing = require_tracing();
+  var import_view_common = require_view_common();
+  var import_column = require_column();
+  var import_table = require_table();
+
+  class FakePrimitiveParam {
+    static [import_entity.entityKind] = "FakePrimitiveParam";
+  }
+  function isSQLWrapper(value) {
+    return value !== null && value !== undefined && typeof value.getSQL === "function";
+  }
+  function mergeQueries(queries) {
+    const result = { sql: "", params: [] };
+    for (const query of queries) {
+      result.sql += query.sql;
+      result.params.push(...query.params);
+      if (query.typings?.length) {
+        if (!result.typings) {
+          result.typings = [];
+        }
+        result.typings.push(...query.typings);
+      }
+    }
+    return result;
+  }
+
+  class StringChunk {
+    static [import_entity.entityKind] = "StringChunk";
+    value;
+    constructor(value) {
+      this.value = Array.isArray(value) ? value : [value];
+    }
+    getSQL() {
+      return new SQL([this]);
+    }
+  }
+
+  class SQL {
+    constructor(queryChunks) {
+      this.queryChunks = queryChunks;
+      for (const chunk of queryChunks) {
+        if ((0, import_entity.is)(chunk, import_table.Table)) {
+          const schemaName = chunk[import_table.Table.Symbol.Schema];
+          this.usedTables.push(schemaName === undefined ? chunk[import_table.Table.Symbol.Name] : schemaName + "." + chunk[import_table.Table.Symbol.Name]);
+        }
+      }
+    }
+    static [import_entity.entityKind] = "SQL";
+    decoder = noopDecoder;
+    shouldInlineParams = false;
+    usedTables = [];
+    append(query) {
+      this.queryChunks.push(...query.queryChunks);
+      return this;
+    }
+    toQuery(config) {
+      return import_tracing.tracer.startActiveSpan("drizzle.buildSQL", (span) => {
+        const query = this.buildQueryFromSourceParams(this.queryChunks, config);
+        span?.setAttributes({
+          "drizzle.query.text": query.sql,
+          "drizzle.query.params": JSON.stringify(query.params)
+        });
+        return query;
+      });
+    }
+    buildQueryFromSourceParams(chunks, _config) {
+      const config = Object.assign({}, _config, {
+        inlineParams: _config.inlineParams || this.shouldInlineParams,
+        paramStartIndex: _config.paramStartIndex || { value: 0 }
+      });
+      const {
+        casing,
+        escapeName,
+        escapeParam,
+        prepareTyping,
+        inlineParams,
+        paramStartIndex
+      } = config;
+      return mergeQueries(chunks.map((chunk) => {
+        if ((0, import_entity.is)(chunk, StringChunk)) {
+          return { sql: chunk.value.join(""), params: [] };
+        }
+        if ((0, import_entity.is)(chunk, Name)) {
+          return { sql: escapeName(chunk.value), params: [] };
+        }
+        if (chunk === undefined) {
+          return { sql: "", params: [] };
+        }
+        if (Array.isArray(chunk)) {
+          const result = [new StringChunk("(")];
+          for (const [i, p] of chunk.entries()) {
+            result.push(p);
+            if (i < chunk.length - 1) {
+              result.push(new StringChunk(", "));
+            }
+          }
+          result.push(new StringChunk(")"));
+          return this.buildQueryFromSourceParams(result, config);
+        }
+        if ((0, import_entity.is)(chunk, SQL)) {
+          return this.buildQueryFromSourceParams(chunk.queryChunks, {
+            ...config,
+            inlineParams: inlineParams || chunk.shouldInlineParams
+          });
+        }
+        if ((0, import_entity.is)(chunk, import_table.Table)) {
+          const schemaName = chunk[import_table.Table.Symbol.Schema];
+          const tableName = chunk[import_table.Table.Symbol.Name];
+          return {
+            sql: schemaName === undefined || chunk[import_table.IsAlias] ? escapeName(tableName) : escapeName(schemaName) + "." + escapeName(tableName),
+            params: []
+          };
+        }
+        if ((0, import_entity.is)(chunk, import_column.Column)) {
+          const columnName = casing.getColumnCasing(chunk);
+          if (_config.invokeSource === "indexes") {
+            return { sql: escapeName(columnName), params: [] };
+          }
+          const schemaName = chunk.table[import_table.Table.Symbol.Schema];
+          return {
+            sql: chunk.table[import_table.IsAlias] || schemaName === undefined ? escapeName(chunk.table[import_table.Table.Symbol.Name]) + "." + escapeName(columnName) : escapeName(schemaName) + "." + escapeName(chunk.table[import_table.Table.Symbol.Name]) + "." + escapeName(columnName),
+            params: []
+          };
+        }
+        if ((0, import_entity.is)(chunk, View)) {
+          const schemaName = chunk[import_view_common.ViewBaseConfig].schema;
+          const viewName = chunk[import_view_common.ViewBaseConfig].name;
+          return {
+            sql: schemaName === undefined || chunk[import_view_common.ViewBaseConfig].isAlias ? escapeName(viewName) : escapeName(schemaName) + "." + escapeName(viewName),
+            params: []
+          };
+        }
+        if ((0, import_entity.is)(chunk, Param)) {
+          if ((0, import_entity.is)(chunk.value, Placeholder)) {
+            return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
+          }
+          const mappedValue = chunk.value === null ? null : chunk.encoder.mapToDriverValue(chunk.value);
+          if ((0, import_entity.is)(mappedValue, SQL)) {
+            return this.buildQueryFromSourceParams([mappedValue], config);
+          }
+          if (inlineParams) {
+            return { sql: this.mapInlineParam(mappedValue, config), params: [] };
+          }
+          let typings = ["none"];
+          if (prepareTyping) {
+            typings = [prepareTyping(chunk.encoder)];
+          }
+          return { sql: escapeParam(paramStartIndex.value++, mappedValue), params: [mappedValue], typings };
+        }
+        if ((0, import_entity.is)(chunk, Placeholder)) {
+          return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
+        }
+        if ((0, import_entity.is)(chunk, SQL.Aliased) && chunk.fieldAlias !== undefined) {
+          return { sql: escapeName(chunk.fieldAlias), params: [] };
+        }
+        if ((0, import_entity.is)(chunk, import_subquery.Subquery)) {
+          if (chunk._.isWith) {
+            return { sql: escapeName(chunk._.alias), params: [] };
+          }
+          return this.buildQueryFromSourceParams([
+            new StringChunk("("),
+            chunk._.sql,
+            new StringChunk(") "),
+            new Name(chunk._.alias)
+          ], config);
+        }
+        if ((0, import_enum.isPgEnum)(chunk)) {
+          if (chunk.schema) {
+            return { sql: escapeName(chunk.schema) + "." + escapeName(chunk.enumName), params: [] };
+          }
+          return { sql: escapeName(chunk.enumName), params: [] };
+        }
+        if (isSQLWrapper(chunk)) {
+          if (chunk.shouldOmitSQLParens?.()) {
+            return this.buildQueryFromSourceParams([chunk.getSQL()], config);
+          }
+          return this.buildQueryFromSourceParams([
+            new StringChunk("("),
+            chunk.getSQL(),
+            new StringChunk(")")
+          ], config);
+        }
+        if (inlineParams) {
+          return { sql: this.mapInlineParam(chunk, config), params: [] };
+        }
+        return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
+      }));
+    }
+    mapInlineParam(chunk, { escapeString }) {
+      if (chunk === null) {
+        return "null";
+      }
+      if (typeof chunk === "number" || typeof chunk === "boolean") {
+        return chunk.toString();
+      }
+      if (typeof chunk === "string") {
+        return escapeString(chunk);
+      }
+      if (typeof chunk === "object") {
+        const mappedValueAsString = chunk.toString();
+        if (mappedValueAsString === "[object Object]") {
+          return escapeString(JSON.stringify(chunk));
+        }
+        return escapeString(mappedValueAsString);
+      }
+      throw new Error("Unexpected param value: " + chunk);
+    }
+    getSQL() {
+      return this;
+    }
+    as(alias) {
+      if (alias === undefined) {
+        return this;
+      }
+      return new SQL.Aliased(this, alias);
+    }
+    mapWith(decoder) {
+      this.decoder = typeof decoder === "function" ? { mapFromDriverValue: decoder } : decoder;
+      return this;
+    }
+    inlineParams() {
+      this.shouldInlineParams = true;
+      return this;
+    }
+    if(condition) {
+      return condition ? this : undefined;
+    }
+  }
+
+  class Name {
+    constructor(value) {
+      this.value = value;
+    }
+    static [import_entity.entityKind] = "Name";
+    brand;
+    getSQL() {
+      return new SQL([this]);
+    }
+  }
+  function name(value) {
+    return new Name(value);
+  }
+  function isDriverValueEncoder(value) {
+    return typeof value === "object" && value !== null && "mapToDriverValue" in value && typeof value.mapToDriverValue === "function";
+  }
+  var noopDecoder = {
+    mapFromDriverValue: (value) => value
+  };
+  var noopEncoder = {
+    mapToDriverValue: (value) => value
+  };
+  var noopMapper = {
+    ...noopDecoder,
+    ...noopEncoder
+  };
+
+  class Param {
+    constructor(value, encoder = noopEncoder) {
+      this.value = value;
+      this.encoder = encoder;
+    }
+    static [import_entity.entityKind] = "Param";
+    brand;
+    getSQL() {
+      return new SQL([this]);
+    }
+  }
+  function param(value, encoder) {
+    return new Param(value, encoder);
+  }
+  function sql(strings, ...params) {
+    const queryChunks = [];
+    if (params.length > 0 || strings.length > 0 && strings[0] !== "") {
+      queryChunks.push(new StringChunk(strings[0]));
+    }
+    for (const [paramIndex, param2] of params.entries()) {
+      queryChunks.push(param2, new StringChunk(strings[paramIndex + 1]));
+    }
+    return new SQL(queryChunks);
+  }
+  ((sql2) => {
+    function empty() {
+      return new SQL([]);
+    }
+    sql2.empty = empty;
+    function fromList(list) {
+      return new SQL(list);
+    }
+    sql2.fromList = fromList;
+    function raw(str) {
+      return new SQL([new StringChunk(str)]);
+    }
+    sql2.raw = raw;
+    function join(chunks, separator) {
+      const result = [];
+      for (const [i, chunk] of chunks.entries()) {
+        if (i > 0 && separator !== undefined) {
+          result.push(separator);
+        }
+        result.push(chunk);
+      }
+      return new SQL(result);
+    }
+    sql2.join = join;
+    function identifier(value) {
+      return new Name(value);
+    }
+    sql2.identifier = identifier;
+    function placeholder2(name2) {
+      return new Placeholder(name2);
+    }
+    sql2.placeholder = placeholder2;
+    function param2(value, encoder) {
+      return new Param(value, encoder);
+    }
+    sql2.param = param2;
+  })(sql || (sql = {}));
+  ((SQL2) => {
+
+    class Aliased {
+      constructor(sql2, fieldAlias) {
+        this.sql = sql2;
+        this.fieldAlias = fieldAlias;
+      }
+      static [import_entity.entityKind] = "SQL.Aliased";
+      isSelectionField = false;
+      getSQL() {
+        return this.sql;
+      }
+      clone() {
+        return new Aliased(this.sql, this.fieldAlias);
+      }
+    }
+    SQL2.Aliased = Aliased;
+  })(SQL || (SQL = {}));
+
+  class Placeholder {
+    constructor(name2) {
+      this.name = name2;
+    }
+    static [import_entity.entityKind] = "Placeholder";
+    getSQL() {
+      return new SQL([this]);
+    }
+  }
+  function placeholder(name2) {
+    return new Placeholder(name2);
+  }
+  function fillPlaceholders(params, values) {
+    return params.map((p) => {
+      if ((0, import_entity.is)(p, Placeholder)) {
+        if (!(p.name in values)) {
+          throw new Error(`No value for placeholder "${p.name}" was provided`);
+        }
+        return values[p.name];
+      }
+      if ((0, import_entity.is)(p, Param) && (0, import_entity.is)(p.value, Placeholder)) {
+        if (!(p.value.name in values)) {
+          throw new Error(`No value for placeholder "${p.value.name}" was provided`);
+        }
+        return p.encoder.mapToDriverValue(values[p.value.name]);
+      }
+      return p;
+    });
+  }
+  var IsDrizzleView = Symbol.for("drizzle:IsDrizzleView");
+
+  class View {
+    static [import_entity.entityKind] = "View";
+    [import_view_common.ViewBaseConfig];
+    [IsDrizzleView] = true;
+    constructor({ name: name2, schema, selectedFields, query }) {
+      this[import_view_common.ViewBaseConfig] = {
+        name: name2,
+        originalName: name2,
+        schema,
+        selectedFields,
+        query,
+        isExisting: !query,
+        isAlias: false
+      };
+    }
+    getSQL() {
+      return new SQL([this]);
+    }
+  }
+  function isView(view) {
+    return typeof view === "object" && view !== null && IsDrizzleView in view;
+  }
+  function getViewName(view) {
+    return view[import_view_common.ViewBaseConfig].name;
+  }
+  import_column.Column.prototype.getSQL = function() {
+    return new SQL([this]);
+  };
+  import_table.Table.prototype.getSQL = function() {
+    return new SQL([this]);
+  };
+  import_subquery.Subquery.prototype.getSQL = function() {
+    return new SQL([this]);
+  };
+});
+
+// ../node_modules/drizzle-orm/utils.cjs
+var require_utils = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var utils_exports = {};
+  __export(utils_exports, {
+    applyMixins: () => applyMixins,
+    getColumnNameAndConfig: () => getColumnNameAndConfig,
+    getTableColumns: () => getTableColumns,
+    getTableLikeName: () => getTableLikeName,
+    getViewSelectedFields: () => getViewSelectedFields,
+    haveSameKeys: () => haveSameKeys,
+    isConfig: () => isConfig,
+    mapResultRow: () => mapResultRow,
+    mapUpdateSet: () => mapUpdateSet,
+    orderSelectedFields: () => orderSelectedFields,
+    textDecoder: () => textDecoder
+  });
+  module.exports = __toCommonJS(utils_exports);
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_subquery = require_subquery();
+  var import_table = require_table();
+  var import_view_common = require_view_common();
+  function mapResultRow(columns, row, joinsNotNullableMap) {
+    const nullifyMap = {};
+    const result = columns.reduce((result2, { path, field }, columnIndex) => {
+      let decoder;
+      if ((0, import_entity.is)(field, import_column.Column)) {
+        decoder = field;
+      } else if ((0, import_entity.is)(field, import_sql.SQL)) {
+        decoder = field.decoder;
+      } else if ((0, import_entity.is)(field, import_subquery.Subquery)) {
+        decoder = field._.sql.decoder;
+      } else {
+        decoder = field.sql.decoder;
+      }
+      let node = result2;
+      for (const [pathChunkIndex, pathChunk] of path.entries()) {
+        if (pathChunkIndex < path.length - 1) {
+          if (!(pathChunk in node)) {
+            node[pathChunk] = {};
+          }
+          node = node[pathChunk];
+        } else {
+          const rawValue = row[columnIndex];
+          const value = node[pathChunk] = rawValue === null ? null : decoder.mapFromDriverValue(rawValue);
+          if (joinsNotNullableMap && (0, import_entity.is)(field, import_column.Column) && path.length === 2) {
+            const objectName = path[0];
+            if (!(objectName in nullifyMap)) {
+              nullifyMap[objectName] = value === null ? (0, import_table.getTableName)(field.table) : false;
+            } else if (typeof nullifyMap[objectName] === "string" && nullifyMap[objectName] !== (0, import_table.getTableName)(field.table)) {
+              nullifyMap[objectName] = false;
+            }
+          }
+        }
+      }
+      return result2;
+    }, {});
+    if (joinsNotNullableMap && Object.keys(nullifyMap).length > 0) {
+      for (const [objectName, tableName] of Object.entries(nullifyMap)) {
+        if (typeof tableName === "string" && !joinsNotNullableMap[tableName]) {
+          result[objectName] = null;
+        }
+      }
+    }
+    return result;
+  }
+  function orderSelectedFields(fields, pathPrefix) {
+    return Object.entries(fields).reduce((result, [name, field]) => {
+      if (typeof name !== "string") {
+        return result;
+      }
+      const newPath = pathPrefix ? [...pathPrefix, name] : [name];
+      if ((0, import_entity.is)(field, import_column.Column) || (0, import_entity.is)(field, import_sql.SQL) || (0, import_entity.is)(field, import_sql.SQL.Aliased) || (0, import_entity.is)(field, import_subquery.Subquery)) {
+        result.push({ path: newPath, field });
+      } else if ((0, import_entity.is)(field, import_table.Table)) {
+        result.push(...orderSelectedFields(field[import_table.Table.Symbol.Columns], newPath));
+      } else {
+        result.push(...orderSelectedFields(field, newPath));
+      }
+      return result;
+    }, []);
+  }
+  function haveSameKeys(left, right) {
+    const leftKeys = Object.keys(left);
+    const rightKeys = Object.keys(right);
+    if (leftKeys.length !== rightKeys.length) {
+      return false;
+    }
+    for (const [index, key] of leftKeys.entries()) {
+      if (key !== rightKeys[index]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function mapUpdateSet(table, values) {
+    const entries = Object.entries(values).filter(([, value]) => value !== undefined).map(([key, value]) => {
+      if ((0, import_entity.is)(value, import_sql.SQL) || (0, import_entity.is)(value, import_column.Column)) {
+        return [key, value];
+      } else {
+        return [key, new import_sql.Param(value, table[import_table.Table.Symbol.Columns][key])];
+      }
+    });
+    if (entries.length === 0) {
+      throw new Error("No values to set");
+    }
+    return Object.fromEntries(entries);
+  }
+  function applyMixins(baseClass, extendedClasses) {
+    for (const extendedClass of extendedClasses) {
+      for (const name of Object.getOwnPropertyNames(extendedClass.prototype)) {
+        if (name === "constructor")
+          continue;
+        Object.defineProperty(baseClass.prototype, name, Object.getOwnPropertyDescriptor(extendedClass.prototype, name) || /* @__PURE__ */ Object.create(null));
+      }
+    }
+  }
+  function getTableColumns(table) {
+    return table[import_table.Table.Symbol.Columns];
+  }
+  function getViewSelectedFields(view) {
+    return view[import_view_common.ViewBaseConfig].selectedFields;
+  }
+  function getTableLikeName(table) {
+    return (0, import_entity.is)(table, import_subquery.Subquery) ? table._.alias : (0, import_entity.is)(table, import_sql.View) ? table[import_view_common.ViewBaseConfig].name : (0, import_entity.is)(table, import_sql.SQL) ? undefined : table[import_table.Table.Symbol.IsAlias] ? table[import_table.Table.Symbol.Name] : table[import_table.Table.Symbol.BaseName];
+  }
+  function getColumnNameAndConfig(a, b) {
+    return {
+      name: typeof a === "string" && a.length > 0 ? a : "",
+      config: typeof a === "object" ? a : b
+    };
+  }
+  function isConfig(data) {
+    if (typeof data !== "object" || data === null)
+      return false;
+    if (data.constructor.name !== "Object")
+      return false;
+    if ("logger" in data) {
+      const type = typeof data["logger"];
+      if (type !== "boolean" && (type !== "object" || typeof data["logger"]["logQuery"] !== "function") && type !== "undefined")
+        return false;
+      return true;
+    }
+    if ("schema" in data) {
+      const type = typeof data["schema"];
+      if (type !== "object" && type !== "undefined")
+        return false;
+      return true;
+    }
+    if ("casing" in data) {
+      const type = typeof data["casing"];
+      if (type !== "string" && type !== "undefined")
+        return false;
+      return true;
+    }
+    if ("mode" in data) {
+      if (data["mode"] !== "default" || data["mode"] !== "planetscale" || data["mode"] !== undefined)
+        return false;
+      return true;
+    }
+    if ("connection" in data) {
+      const type = typeof data["connection"];
+      if (type !== "string" && type !== "object" && type !== "undefined")
+        return false;
+      return true;
+    }
+    if ("client" in data) {
+      const type = typeof data["client"];
+      if (type !== "object" && type !== "function" && type !== "undefined")
+        return false;
+      return true;
+    }
+    if (Object.keys(data).length === 0)
+      return true;
+    return false;
+  }
+  var textDecoder = typeof TextDecoder === "undefined" ? null : new TextDecoder;
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/int.common.cjs
+var require_int_common = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var int_common_exports = {};
+  __export(int_common_exports, {
+    PgIntColumnBaseBuilder: () => PgIntColumnBaseBuilder
+  });
+  module.exports = __toCommonJS(int_common_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgIntColumnBaseBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgIntColumnBaseBuilder";
+    generatedAlwaysAsIdentity(sequence) {
+      if (sequence) {
+        const { name, ...options } = sequence;
+        this.config.generatedIdentity = {
+          type: "always",
+          sequenceName: name,
+          sequenceOptions: options
+        };
+      } else {
+        this.config.generatedIdentity = {
+          type: "always"
+        };
+      }
+      this.config.hasDefault = true;
+      this.config.notNull = true;
+      return this;
+    }
+    generatedByDefaultAsIdentity(sequence) {
+      if (sequence) {
+        const { name, ...options } = sequence;
+        this.config.generatedIdentity = {
+          type: "byDefault",
+          sequenceName: name,
+          sequenceOptions: options
+        };
+      } else {
+        this.config.generatedIdentity = {
+          type: "byDefault"
+        };
+      }
+      this.config.hasDefault = true;
+      this.config.notNull = true;
+      return this;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/bigint.cjs
+var require_bigint = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var bigint_exports = {};
+  __export(bigint_exports, {
+    PgBigInt53: () => PgBigInt53,
+    PgBigInt53Builder: () => PgBigInt53Builder,
+    PgBigInt64: () => PgBigInt64,
+    PgBigInt64Builder: () => PgBigInt64Builder,
+    bigint: () => bigint
+  });
+  module.exports = __toCommonJS(bigint_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+  var import_int_common = require_int_common();
+
+  class PgBigInt53Builder extends import_int_common.PgIntColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgBigInt53Builder";
+    constructor(name) {
+      super(name, "number", "PgBigInt53");
+    }
+    build(table) {
+      return new PgBigInt53(table, this.config);
+    }
+  }
+
+  class PgBigInt53 extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgBigInt53";
+    getSQLType() {
+      return "bigint";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "number") {
+        return value;
+      }
+      return Number(value);
+    }
+  }
+
+  class PgBigInt64Builder extends import_int_common.PgIntColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgBigInt64Builder";
+    constructor(name) {
+      super(name, "bigint", "PgBigInt64");
+    }
+    build(table) {
+      return new PgBigInt64(table, this.config);
+    }
+  }
+
+  class PgBigInt64 extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgBigInt64";
+    getSQLType() {
+      return "bigint";
+    }
+    mapFromDriverValue(value) {
+      return BigInt(value);
+    }
+  }
+  function bigint(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config.mode === "number") {
+      return new PgBigInt53Builder(name);
+    }
+    return new PgBigInt64Builder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/bigserial.cjs
+var require_bigserial = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var bigserial_exports = {};
+  __export(bigserial_exports, {
+    PgBigSerial53: () => PgBigSerial53,
+    PgBigSerial53Builder: () => PgBigSerial53Builder,
+    PgBigSerial64: () => PgBigSerial64,
+    PgBigSerial64Builder: () => PgBigSerial64Builder,
+    bigserial: () => bigserial
+  });
+  module.exports = __toCommonJS(bigserial_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgBigSerial53Builder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgBigSerial53Builder";
+    constructor(name) {
+      super(name, "number", "PgBigSerial53");
+      this.config.hasDefault = true;
+      this.config.notNull = true;
+    }
+    build(table) {
+      return new PgBigSerial53(table, this.config);
+    }
+  }
+
+  class PgBigSerial53 extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgBigSerial53";
+    getSQLType() {
+      return "bigserial";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "number") {
+        return value;
+      }
+      return Number(value);
+    }
+  }
+
+  class PgBigSerial64Builder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgBigSerial64Builder";
+    constructor(name) {
+      super(name, "bigint", "PgBigSerial64");
+      this.config.hasDefault = true;
+    }
+    build(table) {
+      return new PgBigSerial64(table, this.config);
+    }
+  }
+
+  class PgBigSerial64 extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgBigSerial64";
+    getSQLType() {
+      return "bigserial";
+    }
+    mapFromDriverValue(value) {
+      return BigInt(value);
+    }
+  }
+  function bigserial(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config.mode === "number") {
+      return new PgBigSerial53Builder(name);
+    }
+    return new PgBigSerial64Builder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/boolean.cjs
+var require_boolean = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var boolean_exports = {};
+  __export(boolean_exports, {
+    PgBoolean: () => PgBoolean,
+    PgBooleanBuilder: () => PgBooleanBuilder,
+    boolean: () => boolean
+  });
+  module.exports = __toCommonJS(boolean_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgBooleanBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgBooleanBuilder";
+    constructor(name) {
+      super(name, "boolean", "PgBoolean");
+    }
+    build(table) {
+      return new PgBoolean(table, this.config);
+    }
+  }
+
+  class PgBoolean extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgBoolean";
+    getSQLType() {
+      return "boolean";
+    }
+  }
+  function boolean(name) {
+    return new PgBooleanBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/char.cjs
+var require_char = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var char_exports = {};
+  __export(char_exports, {
+    PgChar: () => PgChar,
+    PgCharBuilder: () => PgCharBuilder,
+    char: () => char
+  });
+  module.exports = __toCommonJS(char_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgCharBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgCharBuilder";
+    constructor(name, config) {
+      super(name, "string", "PgChar");
+      this.config.length = config.length;
+      this.config.enumValues = config.enum;
+    }
+    build(table) {
+      return new PgChar(table, this.config);
+    }
+  }
+
+  class PgChar extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgChar";
+    length = this.config.length;
+    enumValues = this.config.enumValues;
+    getSQLType() {
+      return this.length === undefined ? `char` : `char(${this.length})`;
+    }
+  }
+  function char(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgCharBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/cidr.cjs
+var require_cidr = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var cidr_exports = {};
+  __export(cidr_exports, {
+    PgCidr: () => PgCidr,
+    PgCidrBuilder: () => PgCidrBuilder,
+    cidr: () => cidr
+  });
+  module.exports = __toCommonJS(cidr_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgCidrBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgCidrBuilder";
+    constructor(name) {
+      super(name, "string", "PgCidr");
+    }
+    build(table) {
+      return new PgCidr(table, this.config);
+    }
+  }
+
+  class PgCidr extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgCidr";
+    getSQLType() {
+      return "cidr";
+    }
+  }
+  function cidr(name) {
+    return new PgCidrBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/custom.cjs
+var require_custom = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var custom_exports = {};
+  __export(custom_exports, {
+    PgCustomColumn: () => PgCustomColumn,
+    PgCustomColumnBuilder: () => PgCustomColumnBuilder,
+    customType: () => customType
+  });
+  module.exports = __toCommonJS(custom_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgCustomColumnBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgCustomColumnBuilder";
+    constructor(name, fieldConfig, customTypeParams) {
+      super(name, "custom", "PgCustomColumn");
+      this.config.fieldConfig = fieldConfig;
+      this.config.customTypeParams = customTypeParams;
+    }
+    build(table) {
+      return new PgCustomColumn(table, this.config);
+    }
+  }
+
+  class PgCustomColumn extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgCustomColumn";
+    sqlName;
+    mapTo;
+    mapFrom;
+    constructor(table, config) {
+      super(table, config);
+      this.sqlName = config.customTypeParams.dataType(config.fieldConfig);
+      this.mapTo = config.customTypeParams.toDriver;
+      this.mapFrom = config.customTypeParams.fromDriver;
+    }
+    getSQLType() {
+      return this.sqlName;
+    }
+    mapFromDriverValue(value) {
+      return typeof this.mapFrom === "function" ? this.mapFrom(value) : value;
+    }
+    mapToDriverValue(value) {
+      return typeof this.mapTo === "function" ? this.mapTo(value) : value;
+    }
+  }
+  function customType(customTypeParams) {
+    return (a, b) => {
+      const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+      return new PgCustomColumnBuilder(name, config, customTypeParams);
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/date.common.cjs
+var require_date_common = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var date_common_exports = {};
+  __export(date_common_exports, {
+    PgDateColumnBaseBuilder: () => PgDateColumnBaseBuilder
+  });
+  module.exports = __toCommonJS(date_common_exports);
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_common = require_common();
+
+  class PgDateColumnBaseBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgDateColumnBaseBuilder";
+    defaultNow() {
+      return this.default(import_sql.sql`now()`);
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/date.cjs
+var require_date = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var date_exports = {};
+  __export(date_exports, {
+    PgDate: () => PgDate,
+    PgDateBuilder: () => PgDateBuilder,
+    PgDateString: () => PgDateString,
+    PgDateStringBuilder: () => PgDateStringBuilder,
+    date: () => date
+  });
+  module.exports = __toCommonJS(date_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+  var import_date_common = require_date_common();
+
+  class PgDateBuilder extends import_date_common.PgDateColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgDateBuilder";
+    constructor(name) {
+      super(name, "date", "PgDate");
+    }
+    build(table) {
+      return new PgDate(table, this.config);
+    }
+  }
+
+  class PgDate extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgDate";
+    getSQLType() {
+      return "date";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string")
+        return new Date(value);
+      return value;
+    }
+    mapToDriverValue(value) {
+      return value.toISOString();
+    }
+  }
+
+  class PgDateStringBuilder extends import_date_common.PgDateColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgDateStringBuilder";
+    constructor(name) {
+      super(name, "string", "PgDateString");
+    }
+    build(table) {
+      return new PgDateString(table, this.config);
+    }
+  }
+
+  class PgDateString extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgDateString";
+    getSQLType() {
+      return "date";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string")
+        return value;
+      return value.toISOString().slice(0, -14);
+    }
+  }
+  function date(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config?.mode === "date") {
+      return new PgDateBuilder(name);
+    }
+    return new PgDateStringBuilder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/double-precision.cjs
+var require_double_precision = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var double_precision_exports = {};
+  __export(double_precision_exports, {
+    PgDoublePrecision: () => PgDoublePrecision,
+    PgDoublePrecisionBuilder: () => PgDoublePrecisionBuilder,
+    doublePrecision: () => doublePrecision
+  });
+  module.exports = __toCommonJS(double_precision_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgDoublePrecisionBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgDoublePrecisionBuilder";
+    constructor(name) {
+      super(name, "number", "PgDoublePrecision");
+    }
+    build(table) {
+      return new PgDoublePrecision(table, this.config);
+    }
+  }
+
+  class PgDoublePrecision extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgDoublePrecision";
+    getSQLType() {
+      return "double precision";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        return Number.parseFloat(value);
+      }
+      return value;
+    }
+  }
+  function doublePrecision(name) {
+    return new PgDoublePrecisionBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/inet.cjs
+var require_inet = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var inet_exports = {};
+  __export(inet_exports, {
+    PgInet: () => PgInet,
+    PgInetBuilder: () => PgInetBuilder,
+    inet: () => inet
+  });
+  module.exports = __toCommonJS(inet_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgInetBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgInetBuilder";
+    constructor(name) {
+      super(name, "string", "PgInet");
+    }
+    build(table) {
+      return new PgInet(table, this.config);
+    }
+  }
+
+  class PgInet extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgInet";
+    getSQLType() {
+      return "inet";
+    }
+  }
+  function inet(name) {
+    return new PgInetBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/integer.cjs
+var require_integer = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var integer_exports = {};
+  __export(integer_exports, {
+    PgInteger: () => PgInteger,
+    PgIntegerBuilder: () => PgIntegerBuilder,
+    integer: () => integer
+  });
+  module.exports = __toCommonJS(integer_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+  var import_int_common = require_int_common();
+
+  class PgIntegerBuilder extends import_int_common.PgIntColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgIntegerBuilder";
+    constructor(name) {
+      super(name, "number", "PgInteger");
+    }
+    build(table) {
+      return new PgInteger(table, this.config);
+    }
+  }
+
+  class PgInteger extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgInteger";
+    getSQLType() {
+      return "integer";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        return Number.parseInt(value);
+      }
+      return value;
+    }
+  }
+  function integer(name) {
+    return new PgIntegerBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/interval.cjs
+var require_interval = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var interval_exports = {};
+  __export(interval_exports, {
+    PgInterval: () => PgInterval,
+    PgIntervalBuilder: () => PgIntervalBuilder,
+    interval: () => interval
+  });
+  module.exports = __toCommonJS(interval_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgIntervalBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgIntervalBuilder";
+    constructor(name, intervalConfig) {
+      super(name, "string", "PgInterval");
+      this.config.intervalConfig = intervalConfig;
+    }
+    build(table) {
+      return new PgInterval(table, this.config);
+    }
+  }
+
+  class PgInterval extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgInterval";
+    fields = this.config.intervalConfig.fields;
+    precision = this.config.intervalConfig.precision;
+    getSQLType() {
+      const fields = this.fields ? ` ${this.fields}` : "";
+      const precision = this.precision ? `(${this.precision})` : "";
+      return `interval${fields}${precision}`;
+    }
+  }
+  function interval(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgIntervalBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/json.cjs
+var require_json = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var json_exports = {};
+  __export(json_exports, {
+    PgJson: () => PgJson,
+    PgJsonBuilder: () => PgJsonBuilder,
+    json: () => json
+  });
+  module.exports = __toCommonJS(json_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgJsonBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgJsonBuilder";
+    constructor(name) {
+      super(name, "json", "PgJson");
+    }
+    build(table) {
+      return new PgJson(table, this.config);
+    }
+  }
+
+  class PgJson extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgJson";
+    constructor(table, config) {
+      super(table, config);
+    }
+    getSQLType() {
+      return "json";
+    }
+    mapToDriverValue(value) {
+      return JSON.stringify(value);
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        try {
+          return JSON.parse(value);
+        } catch {
+          return value;
+        }
+      }
+      return value;
+    }
+  }
+  function json(name) {
+    return new PgJsonBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/jsonb.cjs
+var require_jsonb = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var jsonb_exports = {};
+  __export(jsonb_exports, {
+    PgJsonb: () => PgJsonb,
+    PgJsonbBuilder: () => PgJsonbBuilder,
+    jsonb: () => jsonb
+  });
+  module.exports = __toCommonJS(jsonb_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgJsonbBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgJsonbBuilder";
+    constructor(name) {
+      super(name, "json", "PgJsonb");
+    }
+    build(table) {
+      return new PgJsonb(table, this.config);
+    }
+  }
+
+  class PgJsonb extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgJsonb";
+    constructor(table, config) {
+      super(table, config);
+    }
+    getSQLType() {
+      return "jsonb";
+    }
+    mapToDriverValue(value) {
+      return JSON.stringify(value);
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        try {
+          return JSON.parse(value);
+        } catch {
+          return value;
+        }
+      }
+      return value;
+    }
+  }
+  function jsonb(name) {
+    return new PgJsonbBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/line.cjs
+var require_line = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var line_exports = {};
+  __export(line_exports, {
+    PgLineABC: () => PgLineABC,
+    PgLineABCBuilder: () => PgLineABCBuilder,
+    PgLineBuilder: () => PgLineBuilder,
+    PgLineTuple: () => PgLineTuple,
+    line: () => line
+  });
+  module.exports = __toCommonJS(line_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgLineBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgLineBuilder";
+    constructor(name) {
+      super(name, "array", "PgLine");
+    }
+    build(table) {
+      return new PgLineTuple(table, this.config);
+    }
+  }
+
+  class PgLineTuple extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgLine";
+    getSQLType() {
+      return "line";
+    }
+    mapFromDriverValue(value) {
+      const [a, b, c] = value.slice(1, -1).split(",");
+      return [Number.parseFloat(a), Number.parseFloat(b), Number.parseFloat(c)];
+    }
+    mapToDriverValue(value) {
+      return `{${value[0]},${value[1]},${value[2]}}`;
+    }
+  }
+
+  class PgLineABCBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgLineABCBuilder";
+    constructor(name) {
+      super(name, "json", "PgLineABC");
+    }
+    build(table) {
+      return new PgLineABC(table, this.config);
+    }
+  }
+
+  class PgLineABC extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgLineABC";
+    getSQLType() {
+      return "line";
+    }
+    mapFromDriverValue(value) {
+      const [a, b, c] = value.slice(1, -1).split(",");
+      return { a: Number.parseFloat(a), b: Number.parseFloat(b), c: Number.parseFloat(c) };
+    }
+    mapToDriverValue(value) {
+      return `{${value.a},${value.b},${value.c}}`;
+    }
+  }
+  function line(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (!config?.mode || config.mode === "tuple") {
+      return new PgLineBuilder(name);
+    }
+    return new PgLineABCBuilder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/macaddr.cjs
+var require_macaddr = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var macaddr_exports = {};
+  __export(macaddr_exports, {
+    PgMacaddr: () => PgMacaddr,
+    PgMacaddrBuilder: () => PgMacaddrBuilder,
+    macaddr: () => macaddr
+  });
+  module.exports = __toCommonJS(macaddr_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgMacaddrBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgMacaddrBuilder";
+    constructor(name) {
+      super(name, "string", "PgMacaddr");
+    }
+    build(table) {
+      return new PgMacaddr(table, this.config);
+    }
+  }
+
+  class PgMacaddr extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgMacaddr";
+    getSQLType() {
+      return "macaddr";
+    }
+  }
+  function macaddr(name) {
+    return new PgMacaddrBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/macaddr8.cjs
+var require_macaddr8 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var macaddr8_exports = {};
+  __export(macaddr8_exports, {
+    PgMacaddr8: () => PgMacaddr8,
+    PgMacaddr8Builder: () => PgMacaddr8Builder,
+    macaddr8: () => macaddr8
+  });
+  module.exports = __toCommonJS(macaddr8_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgMacaddr8Builder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgMacaddr8Builder";
+    constructor(name) {
+      super(name, "string", "PgMacaddr8");
+    }
+    build(table) {
+      return new PgMacaddr8(table, this.config);
+    }
+  }
+
+  class PgMacaddr8 extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgMacaddr8";
+    getSQLType() {
+      return "macaddr8";
+    }
+  }
+  function macaddr8(name) {
+    return new PgMacaddr8Builder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/numeric.cjs
+var require_numeric = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var numeric_exports = {};
+  __export(numeric_exports, {
+    PgNumeric: () => PgNumeric,
+    PgNumericBigInt: () => PgNumericBigInt,
+    PgNumericBigIntBuilder: () => PgNumericBigIntBuilder,
+    PgNumericBuilder: () => PgNumericBuilder,
+    PgNumericNumber: () => PgNumericNumber,
+    PgNumericNumberBuilder: () => PgNumericNumberBuilder,
+    decimal: () => decimal,
+    numeric: () => numeric
+  });
+  module.exports = __toCommonJS(numeric_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgNumericBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgNumericBuilder";
+    constructor(name, precision, scale) {
+      super(name, "string", "PgNumeric");
+      this.config.precision = precision;
+      this.config.scale = scale;
+    }
+    build(table) {
+      return new PgNumeric(table, this.config);
+    }
+  }
+
+  class PgNumeric extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgNumeric";
+    precision;
+    scale;
+    constructor(table, config) {
+      super(table, config);
+      this.precision = config.precision;
+      this.scale = config.scale;
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string")
+        return value;
+      return String(value);
+    }
+    getSQLType() {
+      if (this.precision !== undefined && this.scale !== undefined) {
+        return `numeric(${this.precision}, ${this.scale})`;
+      } else if (this.precision === undefined) {
+        return "numeric";
+      } else {
+        return `numeric(${this.precision})`;
+      }
+    }
+  }
+
+  class PgNumericNumberBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgNumericNumberBuilder";
+    constructor(name, precision, scale) {
+      super(name, "number", "PgNumericNumber");
+      this.config.precision = precision;
+      this.config.scale = scale;
+    }
+    build(table) {
+      return new PgNumericNumber(table, this.config);
+    }
+  }
+
+  class PgNumericNumber extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgNumericNumber";
+    precision;
+    scale;
+    constructor(table, config) {
+      super(table, config);
+      this.precision = config.precision;
+      this.scale = config.scale;
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "number")
+        return value;
+      return Number(value);
+    }
+    mapToDriverValue = String;
+    getSQLType() {
+      if (this.precision !== undefined && this.scale !== undefined) {
+        return `numeric(${this.precision}, ${this.scale})`;
+      } else if (this.precision === undefined) {
+        return "numeric";
+      } else {
+        return `numeric(${this.precision})`;
+      }
+    }
+  }
+
+  class PgNumericBigIntBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgNumericBigIntBuilder";
+    constructor(name, precision, scale) {
+      super(name, "bigint", "PgNumericBigInt");
+      this.config.precision = precision;
+      this.config.scale = scale;
+    }
+    build(table) {
+      return new PgNumericBigInt(table, this.config);
+    }
+  }
+
+  class PgNumericBigInt extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgNumericBigInt";
+    precision;
+    scale;
+    constructor(table, config) {
+      super(table, config);
+      this.precision = config.precision;
+      this.scale = config.scale;
+    }
+    mapFromDriverValue = BigInt;
+    mapToDriverValue = String;
+    getSQLType() {
+      if (this.precision !== undefined && this.scale !== undefined) {
+        return `numeric(${this.precision}, ${this.scale})`;
+      } else if (this.precision === undefined) {
+        return "numeric";
+      } else {
+        return `numeric(${this.precision})`;
+      }
+    }
+  }
+  function numeric(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    const mode = config?.mode;
+    return mode === "number" ? new PgNumericNumberBuilder(name, config?.precision, config?.scale) : mode === "bigint" ? new PgNumericBigIntBuilder(name, config?.precision, config?.scale) : new PgNumericBuilder(name, config?.precision, config?.scale);
+  }
+  var decimal = numeric;
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/point.cjs
+var require_point = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var point_exports = {};
+  __export(point_exports, {
+    PgPointObject: () => PgPointObject,
+    PgPointObjectBuilder: () => PgPointObjectBuilder,
+    PgPointTuple: () => PgPointTuple,
+    PgPointTupleBuilder: () => PgPointTupleBuilder,
+    point: () => point
+  });
+  module.exports = __toCommonJS(point_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgPointTupleBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgPointTupleBuilder";
+    constructor(name) {
+      super(name, "array", "PgPointTuple");
+    }
+    build(table) {
+      return new PgPointTuple(table, this.config);
+    }
+  }
+
+  class PgPointTuple extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgPointTuple";
+    getSQLType() {
+      return "point";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        const [x, y] = value.slice(1, -1).split(",");
+        return [Number.parseFloat(x), Number.parseFloat(y)];
+      }
+      return [value.x, value.y];
+    }
+    mapToDriverValue(value) {
+      return `(${value[0]},${value[1]})`;
+    }
+  }
+
+  class PgPointObjectBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgPointObjectBuilder";
+    constructor(name) {
+      super(name, "json", "PgPointObject");
+    }
+    build(table) {
+      return new PgPointObject(table, this.config);
+    }
+  }
+
+  class PgPointObject extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgPointObject";
+    getSQLType() {
+      return "point";
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string") {
+        const [x, y] = value.slice(1, -1).split(",");
+        return { x: Number.parseFloat(x), y: Number.parseFloat(y) };
+      }
+      return value;
+    }
+    mapToDriverValue(value) {
+      return `(${value.x},${value.y})`;
+    }
+  }
+  function point(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (!config?.mode || config.mode === "tuple") {
+      return new PgPointTupleBuilder(name);
+    }
+    return new PgPointObjectBuilder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/postgis_extension/utils.cjs
+var require_utils2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var utils_exports = {};
+  __export(utils_exports, {
+    parseEWKB: () => parseEWKB
+  });
+  module.exports = __toCommonJS(utils_exports);
+  function hexToBytes(hex) {
+    const bytes = [];
+    for (let c = 0;c < hex.length; c += 2) {
+      bytes.push(Number.parseInt(hex.slice(c, c + 2), 16));
+    }
+    return new Uint8Array(bytes);
+  }
+  function bytesToFloat64(bytes, offset) {
+    const buffer = new ArrayBuffer(8);
+    const view = new DataView(buffer);
+    for (let i = 0;i < 8; i++) {
+      view.setUint8(i, bytes[offset + i]);
+    }
+    return view.getFloat64(0, true);
+  }
+  function parseEWKB(hex) {
+    const bytes = hexToBytes(hex);
+    let offset = 0;
+    const byteOrder = bytes[offset];
+    offset += 1;
+    const view = new DataView(bytes.buffer);
+    const geomType = view.getUint32(offset, byteOrder === 1);
+    offset += 4;
+    let _srid;
+    if (geomType & 536870912) {
+      _srid = view.getUint32(offset, byteOrder === 1);
+      offset += 4;
+    }
+    if ((geomType & 65535) === 1) {
+      const x = bytesToFloat64(bytes, offset);
+      offset += 8;
+      const y = bytesToFloat64(bytes, offset);
+      offset += 8;
+      return [x, y];
+    }
+    throw new Error("Unsupported geometry type");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/postgis_extension/geometry.cjs
+var require_geometry = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var geometry_exports = {};
+  __export(geometry_exports, {
+    PgGeometry: () => PgGeometry,
+    PgGeometryBuilder: () => PgGeometryBuilder,
+    PgGeometryObject: () => PgGeometryObject,
+    PgGeometryObjectBuilder: () => PgGeometryObjectBuilder,
+    geometry: () => geometry
+  });
+  module.exports = __toCommonJS(geometry_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+  var import_utils2 = require_utils2();
+
+  class PgGeometryBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgGeometryBuilder";
+    constructor(name) {
+      super(name, "array", "PgGeometry");
+    }
+    build(table) {
+      return new PgGeometry(table, this.config);
+    }
+  }
+
+  class PgGeometry extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgGeometry";
+    getSQLType() {
+      return "geometry(point)";
+    }
+    mapFromDriverValue(value) {
+      return (0, import_utils2.parseEWKB)(value);
+    }
+    mapToDriverValue(value) {
+      return `point(${value[0]} ${value[1]})`;
+    }
+  }
+
+  class PgGeometryObjectBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgGeometryObjectBuilder";
+    constructor(name) {
+      super(name, "json", "PgGeometryObject");
+    }
+    build(table) {
+      return new PgGeometryObject(table, this.config);
+    }
+  }
+
+  class PgGeometryObject extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgGeometryObject";
+    getSQLType() {
+      return "geometry(point)";
+    }
+    mapFromDriverValue(value) {
+      const parsed = (0, import_utils2.parseEWKB)(value);
+      return { x: parsed[0], y: parsed[1] };
+    }
+    mapToDriverValue(value) {
+      return `point(${value.x} ${value.y})`;
+    }
+  }
+  function geometry(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (!config?.mode || config.mode === "tuple") {
+      return new PgGeometryBuilder(name);
+    }
+    return new PgGeometryObjectBuilder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/real.cjs
+var require_real = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var real_exports = {};
+  __export(real_exports, {
+    PgReal: () => PgReal,
+    PgRealBuilder: () => PgRealBuilder,
+    real: () => real
+  });
+  module.exports = __toCommonJS(real_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgRealBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgRealBuilder";
+    constructor(name, length) {
+      super(name, "number", "PgReal");
+      this.config.length = length;
+    }
+    build(table) {
+      return new PgReal(table, this.config);
+    }
+  }
+
+  class PgReal extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgReal";
+    constructor(table, config) {
+      super(table, config);
+    }
+    getSQLType() {
+      return "real";
+    }
+    mapFromDriverValue = (value) => {
+      if (typeof value === "string") {
+        return Number.parseFloat(value);
+      }
+      return value;
+    };
+  }
+  function real(name) {
+    return new PgRealBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/serial.cjs
+var require_serial = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var serial_exports = {};
+  __export(serial_exports, {
+    PgSerial: () => PgSerial,
+    PgSerialBuilder: () => PgSerialBuilder,
+    serial: () => serial
+  });
+  module.exports = __toCommonJS(serial_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgSerialBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgSerialBuilder";
+    constructor(name) {
+      super(name, "number", "PgSerial");
+      this.config.hasDefault = true;
+      this.config.notNull = true;
+    }
+    build(table) {
+      return new PgSerial(table, this.config);
+    }
+  }
+
+  class PgSerial extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgSerial";
+    getSQLType() {
+      return "serial";
+    }
+  }
+  function serial(name) {
+    return new PgSerialBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/smallint.cjs
+var require_smallint = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var smallint_exports = {};
+  __export(smallint_exports, {
+    PgSmallInt: () => PgSmallInt,
+    PgSmallIntBuilder: () => PgSmallIntBuilder,
+    smallint: () => smallint
+  });
+  module.exports = __toCommonJS(smallint_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+  var import_int_common = require_int_common();
+
+  class PgSmallIntBuilder extends import_int_common.PgIntColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgSmallIntBuilder";
+    constructor(name) {
+      super(name, "number", "PgSmallInt");
+    }
+    build(table) {
+      return new PgSmallInt(table, this.config);
+    }
+  }
+
+  class PgSmallInt extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgSmallInt";
+    getSQLType() {
+      return "smallint";
+    }
+    mapFromDriverValue = (value) => {
+      if (typeof value === "string") {
+        return Number(value);
+      }
+      return value;
+    };
+  }
+  function smallint(name) {
+    return new PgSmallIntBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/smallserial.cjs
+var require_smallserial = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var smallserial_exports = {};
+  __export(smallserial_exports, {
+    PgSmallSerial: () => PgSmallSerial,
+    PgSmallSerialBuilder: () => PgSmallSerialBuilder,
+    smallserial: () => smallserial
+  });
+  module.exports = __toCommonJS(smallserial_exports);
+  var import_entity = require_entity();
+  var import_common = require_common();
+
+  class PgSmallSerialBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgSmallSerialBuilder";
+    constructor(name) {
+      super(name, "number", "PgSmallSerial");
+      this.config.hasDefault = true;
+      this.config.notNull = true;
+    }
+    build(table) {
+      return new PgSmallSerial(table, this.config);
+    }
+  }
+
+  class PgSmallSerial extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgSmallSerial";
+    getSQLType() {
+      return "smallserial";
+    }
+  }
+  function smallserial(name) {
+    return new PgSmallSerialBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/text.cjs
+var require_text = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var text_exports = {};
+  __export(text_exports, {
+    PgText: () => PgText,
+    PgTextBuilder: () => PgTextBuilder,
+    text: () => text
+  });
+  module.exports = __toCommonJS(text_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgTextBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgTextBuilder";
+    constructor(name, config) {
+      super(name, "string", "PgText");
+      this.config.enumValues = config.enum;
+    }
+    build(table) {
+      return new PgText(table, this.config);
+    }
+  }
+
+  class PgText extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgText";
+    enumValues = this.config.enumValues;
+    getSQLType() {
+      return "text";
+    }
+  }
+  function text(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgTextBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/time.cjs
+var require_time = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var time_exports = {};
+  __export(time_exports, {
+    PgTime: () => PgTime,
+    PgTimeBuilder: () => PgTimeBuilder,
+    time: () => time
+  });
+  module.exports = __toCommonJS(time_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+  var import_date_common = require_date_common();
+
+  class PgTimeBuilder extends import_date_common.PgDateColumnBaseBuilder {
+    constructor(name, withTimezone, precision) {
+      super(name, "string", "PgTime");
+      this.withTimezone = withTimezone;
+      this.precision = precision;
+      this.config.withTimezone = withTimezone;
+      this.config.precision = precision;
+    }
+    static [import_entity.entityKind] = "PgTimeBuilder";
+    build(table) {
+      return new PgTime(table, this.config);
+    }
+  }
+
+  class PgTime extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgTime";
+    withTimezone;
+    precision;
+    constructor(table, config) {
+      super(table, config);
+      this.withTimezone = config.withTimezone;
+      this.precision = config.precision;
+    }
+    getSQLType() {
+      const precision = this.precision === undefined ? "" : `(${this.precision})`;
+      return `time${precision}${this.withTimezone ? " with time zone" : ""}`;
+    }
+  }
+  function time(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgTimeBuilder(name, config.withTimezone ?? false, config.precision);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/timestamp.cjs
+var require_timestamp = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var timestamp_exports = {};
+  __export(timestamp_exports, {
+    PgTimestamp: () => PgTimestamp,
+    PgTimestampBuilder: () => PgTimestampBuilder,
+    PgTimestampString: () => PgTimestampString,
+    PgTimestampStringBuilder: () => PgTimestampStringBuilder,
+    timestamp: () => timestamp
+  });
+  module.exports = __toCommonJS(timestamp_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+  var import_date_common = require_date_common();
+
+  class PgTimestampBuilder extends import_date_common.PgDateColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgTimestampBuilder";
+    constructor(name, withTimezone, precision) {
+      super(name, "date", "PgTimestamp");
+      this.config.withTimezone = withTimezone;
+      this.config.precision = precision;
+    }
+    build(table) {
+      return new PgTimestamp(table, this.config);
+    }
+  }
+
+  class PgTimestamp extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgTimestamp";
+    withTimezone;
+    precision;
+    constructor(table, config) {
+      super(table, config);
+      this.withTimezone = config.withTimezone;
+      this.precision = config.precision;
+    }
+    getSQLType() {
+      const precision = this.precision === undefined ? "" : ` (${this.precision})`;
+      return `timestamp${precision}${this.withTimezone ? " with time zone" : ""}`;
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string")
+        return new Date(this.withTimezone ? value : value + "+0000");
+      return value;
+    }
+    mapToDriverValue = (value) => {
+      return value.toISOString();
+    };
+  }
+
+  class PgTimestampStringBuilder extends import_date_common.PgDateColumnBaseBuilder {
+    static [import_entity.entityKind] = "PgTimestampStringBuilder";
+    constructor(name, withTimezone, precision) {
+      super(name, "string", "PgTimestampString");
+      this.config.withTimezone = withTimezone;
+      this.config.precision = precision;
+    }
+    build(table) {
+      return new PgTimestampString(table, this.config);
+    }
+  }
+
+  class PgTimestampString extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgTimestampString";
+    withTimezone;
+    precision;
+    constructor(table, config) {
+      super(table, config);
+      this.withTimezone = config.withTimezone;
+      this.precision = config.precision;
+    }
+    getSQLType() {
+      const precision = this.precision === undefined ? "" : `(${this.precision})`;
+      return `timestamp${precision}${this.withTimezone ? " with time zone" : ""}`;
+    }
+    mapFromDriverValue(value) {
+      if (typeof value === "string")
+        return value;
+      const shortened = value.toISOString().slice(0, -1).replace("T", " ");
+      if (this.withTimezone) {
+        const offset = value.getTimezoneOffset();
+        const sign = offset <= 0 ? "+" : "-";
+        return `${shortened}${sign}${Math.floor(Math.abs(offset) / 60).toString().padStart(2, "0")}`;
+      }
+      return shortened;
+    }
+  }
+  function timestamp(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config?.mode === "string") {
+      return new PgTimestampStringBuilder(name, config.withTimezone ?? false, config.precision);
+    }
+    return new PgTimestampBuilder(name, config?.withTimezone ?? false, config?.precision);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/uuid.cjs
+var require_uuid = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var uuid_exports = {};
+  __export(uuid_exports, {
+    PgUUID: () => PgUUID,
+    PgUUIDBuilder: () => PgUUIDBuilder,
+    uuid: () => uuid
+  });
+  module.exports = __toCommonJS(uuid_exports);
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_common = require_common();
+
+  class PgUUIDBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgUUIDBuilder";
+    constructor(name) {
+      super(name, "string", "PgUUID");
+    }
+    defaultRandom() {
+      return this.default(import_sql.sql`gen_random_uuid()`);
+    }
+    build(table) {
+      return new PgUUID(table, this.config);
+    }
+  }
+
+  class PgUUID extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgUUID";
+    getSQLType() {
+      return "uuid";
+    }
+  }
+  function uuid(name) {
+    return new PgUUIDBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/varchar.cjs
+var require_varchar = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var varchar_exports = {};
+  __export(varchar_exports, {
+    PgVarchar: () => PgVarchar,
+    PgVarcharBuilder: () => PgVarcharBuilder,
+    varchar: () => varchar
+  });
+  module.exports = __toCommonJS(varchar_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgVarcharBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgVarcharBuilder";
+    constructor(name, config) {
+      super(name, "string", "PgVarchar");
+      this.config.length = config.length;
+      this.config.enumValues = config.enum;
+    }
+    build(table) {
+      return new PgVarchar(table, this.config);
+    }
+  }
+
+  class PgVarchar extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgVarchar";
+    length = this.config.length;
+    enumValues = this.config.enumValues;
+    getSQLType() {
+      return this.length === undefined ? `varchar` : `varchar(${this.length})`;
+    }
+  }
+  function varchar(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgVarcharBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/vector_extension/bit.cjs
+var require_bit = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var bit_exports = {};
+  __export(bit_exports, {
+    PgBinaryVector: () => PgBinaryVector,
+    PgBinaryVectorBuilder: () => PgBinaryVectorBuilder,
+    bit: () => bit
+  });
+  module.exports = __toCommonJS(bit_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgBinaryVectorBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgBinaryVectorBuilder";
+    constructor(name, config) {
+      super(name, "string", "PgBinaryVector");
+      this.config.dimensions = config.dimensions;
+    }
+    build(table) {
+      return new PgBinaryVector(table, this.config);
+    }
+  }
+
+  class PgBinaryVector extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgBinaryVector";
+    dimensions = this.config.dimensions;
+    getSQLType() {
+      return `bit(${this.dimensions})`;
+    }
+  }
+  function bit(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgBinaryVectorBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/vector_extension/halfvec.cjs
+var require_halfvec = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var halfvec_exports = {};
+  __export(halfvec_exports, {
+    PgHalfVector: () => PgHalfVector,
+    PgHalfVectorBuilder: () => PgHalfVectorBuilder,
+    halfvec: () => halfvec
+  });
+  module.exports = __toCommonJS(halfvec_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgHalfVectorBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgHalfVectorBuilder";
+    constructor(name, config) {
+      super(name, "array", "PgHalfVector");
+      this.config.dimensions = config.dimensions;
+    }
+    build(table) {
+      return new PgHalfVector(table, this.config);
+    }
+  }
+
+  class PgHalfVector extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgHalfVector";
+    dimensions = this.config.dimensions;
+    getSQLType() {
+      return `halfvec(${this.dimensions})`;
+    }
+    mapToDriverValue(value) {
+      return JSON.stringify(value);
+    }
+    mapFromDriverValue(value) {
+      return value.slice(1, -1).split(",").map((v) => Number.parseFloat(v));
+    }
+  }
+  function halfvec(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgHalfVectorBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/vector_extension/sparsevec.cjs
+var require_sparsevec = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var sparsevec_exports = {};
+  __export(sparsevec_exports, {
+    PgSparseVector: () => PgSparseVector,
+    PgSparseVectorBuilder: () => PgSparseVectorBuilder,
+    sparsevec: () => sparsevec
+  });
+  module.exports = __toCommonJS(sparsevec_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgSparseVectorBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgSparseVectorBuilder";
+    constructor(name, config) {
+      super(name, "string", "PgSparseVector");
+      this.config.dimensions = config.dimensions;
+    }
+    build(table) {
+      return new PgSparseVector(table, this.config);
+    }
+  }
+
+  class PgSparseVector extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgSparseVector";
+    dimensions = this.config.dimensions;
+    getSQLType() {
+      return `sparsevec(${this.dimensions})`;
+    }
+  }
+  function sparsevec(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgSparseVectorBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/vector_extension/vector.cjs
+var require_vector = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var vector_exports = {};
+  __export(vector_exports, {
+    PgVector: () => PgVector,
+    PgVectorBuilder: () => PgVectorBuilder,
+    vector: () => vector
+  });
+  module.exports = __toCommonJS(vector_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common();
+
+  class PgVectorBuilder extends import_common.PgColumnBuilder {
+    static [import_entity.entityKind] = "PgVectorBuilder";
+    constructor(name, config) {
+      super(name, "array", "PgVector");
+      this.config.dimensions = config.dimensions;
+    }
+    build(table) {
+      return new PgVector(table, this.config);
+    }
+  }
+
+  class PgVector extends import_common.PgColumn {
+    static [import_entity.entityKind] = "PgVector";
+    dimensions = this.config.dimensions;
+    getSQLType() {
+      return `vector(${this.dimensions})`;
+    }
+    mapToDriverValue(value) {
+      return JSON.stringify(value);
+    }
+    mapFromDriverValue(value) {
+      return value.slice(1, -1).split(",").map((v) => Number.parseFloat(v));
+    }
+  }
+  function vector(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    return new PgVectorBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/columns/all.cjs
+var require_all = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var all_exports = {};
+  __export(all_exports, {
+    getPgColumnBuilders: () => getPgColumnBuilders
+  });
+  module.exports = __toCommonJS(all_exports);
+  var import_bigint = require_bigint();
+  var import_bigserial = require_bigserial();
+  var import_boolean = require_boolean();
+  var import_char = require_char();
+  var import_cidr = require_cidr();
+  var import_custom = require_custom();
+  var import_date = require_date();
+  var import_double_precision = require_double_precision();
+  var import_inet = require_inet();
+  var import_integer = require_integer();
+  var import_interval = require_interval();
+  var import_json = require_json();
+  var import_jsonb = require_jsonb();
+  var import_line = require_line();
+  var import_macaddr = require_macaddr();
+  var import_macaddr8 = require_macaddr8();
+  var import_numeric = require_numeric();
+  var import_point = require_point();
+  var import_geometry = require_geometry();
+  var import_real = require_real();
+  var import_serial = require_serial();
+  var import_smallint = require_smallint();
+  var import_smallserial = require_smallserial();
+  var import_text = require_text();
+  var import_time = require_time();
+  var import_timestamp = require_timestamp();
+  var import_uuid = require_uuid();
+  var import_varchar = require_varchar();
+  var import_bit = require_bit();
+  var import_halfvec = require_halfvec();
+  var import_sparsevec = require_sparsevec();
+  var import_vector = require_vector();
+  function getPgColumnBuilders() {
+    return {
+      bigint: import_bigint.bigint,
+      bigserial: import_bigserial.bigserial,
+      boolean: import_boolean.boolean,
+      char: import_char.char,
+      cidr: import_cidr.cidr,
+      customType: import_custom.customType,
+      date: import_date.date,
+      doublePrecision: import_double_precision.doublePrecision,
+      inet: import_inet.inet,
+      integer: import_integer.integer,
+      interval: import_interval.interval,
+      json: import_json.json,
+      jsonb: import_jsonb.jsonb,
+      line: import_line.line,
+      macaddr: import_macaddr.macaddr,
+      macaddr8: import_macaddr8.macaddr8,
+      numeric: import_numeric.numeric,
+      point: import_point.point,
+      geometry: import_geometry.geometry,
+      real: import_real.real,
+      serial: import_serial.serial,
+      smallint: import_smallint.smallint,
+      smallserial: import_smallserial.smallserial,
+      text: import_text.text,
+      time: import_time.time,
+      timestamp: import_timestamp.timestamp,
+      uuid: import_uuid.uuid,
+      varchar: import_varchar.varchar,
+      bit: import_bit.bit,
+      halfvec: import_halfvec.halfvec,
+      sparsevec: import_sparsevec.sparsevec,
+      vector: import_vector.vector
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/table.cjs
+var require_table2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var table_exports = {};
+  __export(table_exports, {
+    EnableRLS: () => EnableRLS,
+    InlineForeignKeys: () => InlineForeignKeys,
+    PgTable: () => PgTable,
+    pgTable: () => pgTable,
+    pgTableCreator: () => pgTableCreator,
+    pgTableWithSchema: () => pgTableWithSchema
+  });
+  module.exports = __toCommonJS(table_exports);
+  var import_entity = require_entity();
+  var import_table = require_table();
+  var import_all = require_all();
+  var InlineForeignKeys = Symbol.for("drizzle:PgInlineForeignKeys");
+  var EnableRLS = Symbol.for("drizzle:EnableRLS");
+
+  class PgTable extends import_table.Table {
+    static [import_entity.entityKind] = "PgTable";
+    static Symbol = Object.assign({}, import_table.Table.Symbol, {
+      InlineForeignKeys,
+      EnableRLS
+    });
+    [InlineForeignKeys] = [];
+    [EnableRLS] = false;
+    [import_table.Table.Symbol.ExtraConfigBuilder] = undefined;
+    [import_table.Table.Symbol.ExtraConfigColumns] = {};
+  }
+  function pgTableWithSchema(name, columns, extraConfig, schema, baseName = name) {
+    const rawTable = new PgTable(name, schema, baseName);
+    const parsedColumns = typeof columns === "function" ? columns((0, import_all.getPgColumnBuilders)()) : columns;
+    const builtColumns = Object.fromEntries(Object.entries(parsedColumns).map(([name2, colBuilderBase]) => {
+      const colBuilder = colBuilderBase;
+      colBuilder.setName(name2);
+      const column = colBuilder.build(rawTable);
+      rawTable[InlineForeignKeys].push(...colBuilder.buildForeignKeys(column, rawTable));
+      return [name2, column];
+    }));
+    const builtColumnsForExtraConfig = Object.fromEntries(Object.entries(parsedColumns).map(([name2, colBuilderBase]) => {
+      const colBuilder = colBuilderBase;
+      colBuilder.setName(name2);
+      const column = colBuilder.buildExtraConfigColumn(rawTable);
+      return [name2, column];
+    }));
+    const table = Object.assign(rawTable, builtColumns);
+    table[import_table.Table.Symbol.Columns] = builtColumns;
+    table[import_table.Table.Symbol.ExtraConfigColumns] = builtColumnsForExtraConfig;
+    if (extraConfig) {
+      table[PgTable.Symbol.ExtraConfigBuilder] = extraConfig;
+    }
+    return Object.assign(table, {
+      enableRLS: () => {
+        table[PgTable.Symbol.EnableRLS] = true;
+        return table;
+      }
+    });
+  }
+  var pgTable = (name, columns, extraConfig) => {
+    return pgTableWithSchema(name, columns, extraConfig, undefined);
+  };
+  function pgTableCreator(customizeTableName) {
+    return (name, columns, extraConfig) => {
+      return pgTableWithSchema(customizeTableName(name), columns, extraConfig, undefined, name);
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/pg-core/primary-keys.cjs
+var require_primary_keys = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var primary_keys_exports = {};
+  __export(primary_keys_exports, {
+    PrimaryKey: () => PrimaryKey,
+    PrimaryKeyBuilder: () => PrimaryKeyBuilder,
+    primaryKey: () => primaryKey
+  });
+  module.exports = __toCommonJS(primary_keys_exports);
+  var import_entity = require_entity();
+  var import_table = require_table2();
+  function primaryKey(...config) {
+    if (config[0].columns) {
+      return new PrimaryKeyBuilder(config[0].columns, config[0].name);
+    }
+    return new PrimaryKeyBuilder(config);
+  }
+
+  class PrimaryKeyBuilder {
+    static [import_entity.entityKind] = "PgPrimaryKeyBuilder";
+    columns;
+    name;
+    constructor(columns, name) {
+      this.columns = columns;
+      this.name = name;
+    }
+    build(table) {
+      return new PrimaryKey(table, this.columns, this.name);
+    }
+  }
+
+  class PrimaryKey {
+    constructor(table, columns, name) {
+      this.table = table;
+      this.columns = columns;
+      this.name = name;
+    }
+    static [import_entity.entityKind] = "PgPrimaryKey";
+    columns;
+    name;
+    getName() {
+      return this.name ?? `${this.table[import_table.PgTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sql/expressions/conditions.cjs
+var require_conditions = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var conditions_exports = {};
+  __export(conditions_exports, {
+    and: () => and,
+    arrayContained: () => arrayContained,
+    arrayContains: () => arrayContains,
+    arrayOverlaps: () => arrayOverlaps,
+    between: () => between,
+    bindIfParam: () => bindIfParam,
+    eq: () => eq,
+    exists: () => exists,
+    gt: () => gt,
+    gte: () => gte,
+    ilike: () => ilike,
+    inArray: () => inArray,
+    isNotNull: () => isNotNull,
+    isNull: () => isNull,
+    like: () => like,
+    lt: () => lt,
+    lte: () => lte,
+    ne: () => ne,
+    not: () => not,
+    notBetween: () => notBetween,
+    notExists: () => notExists,
+    notIlike: () => notIlike,
+    notInArray: () => notInArray,
+    notLike: () => notLike,
+    or: () => or
+  });
+  module.exports = __toCommonJS(conditions_exports);
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_table = require_table();
+  var import_sql = require_sql2();
+  function bindIfParam(value, column) {
+    if ((0, import_sql.isDriverValueEncoder)(column) && !(0, import_sql.isSQLWrapper)(value) && !(0, import_entity.is)(value, import_sql.Param) && !(0, import_entity.is)(value, import_sql.Placeholder) && !(0, import_entity.is)(value, import_column.Column) && !(0, import_entity.is)(value, import_table.Table) && !(0, import_entity.is)(value, import_sql.View)) {
+      return new import_sql.Param(value, column);
+    }
+    return value;
+  }
+  var eq = (left, right) => {
+    return import_sql.sql`${left} = ${bindIfParam(right, left)}`;
+  };
+  var ne = (left, right) => {
+    return import_sql.sql`${left} <> ${bindIfParam(right, left)}`;
+  };
+  function and(...unfilteredConditions) {
+    const conditions = unfilteredConditions.filter((c) => c !== undefined);
+    if (conditions.length === 0) {
+      return;
+    }
+    if (conditions.length === 1) {
+      return new import_sql.SQL(conditions);
+    }
+    return new import_sql.SQL([
+      new import_sql.StringChunk("("),
+      import_sql.sql.join(conditions, new import_sql.StringChunk(" and ")),
+      new import_sql.StringChunk(")")
+    ]);
+  }
+  function or(...unfilteredConditions) {
+    const conditions = unfilteredConditions.filter((c) => c !== undefined);
+    if (conditions.length === 0) {
+      return;
+    }
+    if (conditions.length === 1) {
+      return new import_sql.SQL(conditions);
+    }
+    return new import_sql.SQL([
+      new import_sql.StringChunk("("),
+      import_sql.sql.join(conditions, new import_sql.StringChunk(" or ")),
+      new import_sql.StringChunk(")")
+    ]);
+  }
+  function not(condition) {
+    return import_sql.sql`not ${condition}`;
+  }
+  var gt = (left, right) => {
+    return import_sql.sql`${left} > ${bindIfParam(right, left)}`;
+  };
+  var gte = (left, right) => {
+    return import_sql.sql`${left} >= ${bindIfParam(right, left)}`;
+  };
+  var lt = (left, right) => {
+    return import_sql.sql`${left} < ${bindIfParam(right, left)}`;
+  };
+  var lte = (left, right) => {
+    return import_sql.sql`${left} <= ${bindIfParam(right, left)}`;
+  };
+  function inArray(column, values) {
+    if (Array.isArray(values)) {
+      if (values.length === 0) {
+        return import_sql.sql`false`;
+      }
+      return import_sql.sql`${column} in ${values.map((v) => bindIfParam(v, column))}`;
+    }
+    return import_sql.sql`${column} in ${bindIfParam(values, column)}`;
+  }
+  function notInArray(column, values) {
+    if (Array.isArray(values)) {
+      if (values.length === 0) {
+        return import_sql.sql`true`;
+      }
+      return import_sql.sql`${column} not in ${values.map((v) => bindIfParam(v, column))}`;
+    }
+    return import_sql.sql`${column} not in ${bindIfParam(values, column)}`;
+  }
+  function isNull(value) {
+    return import_sql.sql`${value} is null`;
+  }
+  function isNotNull(value) {
+    return import_sql.sql`${value} is not null`;
+  }
+  function exists(subquery) {
+    return import_sql.sql`exists ${subquery}`;
+  }
+  function notExists(subquery) {
+    return import_sql.sql`not exists ${subquery}`;
+  }
+  function between(column, min, max) {
+    return import_sql.sql`${column} between ${bindIfParam(min, column)} and ${bindIfParam(max, column)}`;
+  }
+  function notBetween(column, min, max) {
+    return import_sql.sql`${column} not between ${bindIfParam(min, column)} and ${bindIfParam(max, column)}`;
+  }
+  function like(column, value) {
+    return import_sql.sql`${column} like ${value}`;
+  }
+  function notLike(column, value) {
+    return import_sql.sql`${column} not like ${value}`;
+  }
+  function ilike(column, value) {
+    return import_sql.sql`${column} ilike ${value}`;
+  }
+  function notIlike(column, value) {
+    return import_sql.sql`${column} not ilike ${value}`;
+  }
+  function arrayContains(column, values) {
+    if (Array.isArray(values)) {
+      if (values.length === 0) {
+        throw new Error("arrayContains requires at least one value");
+      }
+      const array = import_sql.sql`${bindIfParam(values, column)}`;
+      return import_sql.sql`${column} @> ${array}`;
+    }
+    return import_sql.sql`${column} @> ${bindIfParam(values, column)}`;
+  }
+  function arrayContained(column, values) {
+    if (Array.isArray(values)) {
+      if (values.length === 0) {
+        throw new Error("arrayContained requires at least one value");
+      }
+      const array = import_sql.sql`${bindIfParam(values, column)}`;
+      return import_sql.sql`${column} <@ ${array}`;
+    }
+    return import_sql.sql`${column} <@ ${bindIfParam(values, column)}`;
+  }
+  function arrayOverlaps(column, values) {
+    if (Array.isArray(values)) {
+      if (values.length === 0) {
+        throw new Error("arrayOverlaps requires at least one value");
+      }
+      const array = import_sql.sql`${bindIfParam(values, column)}`;
+      return import_sql.sql`${column} && ${array}`;
+    }
+    return import_sql.sql`${column} && ${bindIfParam(values, column)}`;
+  }
+});
+
+// ../node_modules/drizzle-orm/sql/expressions/select.cjs
+var require_select = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc2) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc2 = __getOwnPropDesc(from, key)) || desc2.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var select_exports = {};
+  __export(select_exports, {
+    asc: () => asc,
+    desc: () => desc
+  });
+  module.exports = __toCommonJS(select_exports);
+  var import_sql = require_sql2();
+  function asc(column) {
+    return import_sql.sql`${column} asc`;
+  }
+  function desc(column) {
+    return import_sql.sql`${column} desc`;
+  }
+});
+
+// ../node_modules/drizzle-orm/sql/expressions/index.cjs
+var require_expressions = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var expressions_exports = {};
+  module.exports = __toCommonJS(expressions_exports);
+  __reExport(expressions_exports, require_conditions(), module.exports);
+  __reExport(expressions_exports, require_select(), module.exports);
+});
+
+// ../node_modules/drizzle-orm/relations.cjs
+var require_relations = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc2) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc2 = __getOwnPropDesc(from, key)) || desc2.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var relations_exports = {};
+  __export(relations_exports, {
+    Many: () => Many,
+    One: () => One,
+    Relation: () => Relation,
+    Relations: () => Relations,
+    createMany: () => createMany,
+    createOne: () => createOne,
+    createTableRelationsHelpers: () => createTableRelationsHelpers,
+    extractTablesRelationalConfig: () => extractTablesRelationalConfig,
+    getOperators: () => getOperators,
+    getOrderByOperators: () => getOrderByOperators,
+    mapRelationalRow: () => mapRelationalRow,
+    normalizeRelation: () => normalizeRelation,
+    relations: () => relations
+  });
+  module.exports = __toCommonJS(relations_exports);
+  var import_table = require_table();
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_primary_keys = require_primary_keys();
+  var import_expressions = require_expressions();
+  var import_sql = require_sql2();
+
+  class Relation {
+    constructor(sourceTable, referencedTable, relationName) {
+      this.sourceTable = sourceTable;
+      this.referencedTable = referencedTable;
+      this.relationName = relationName;
+      this.referencedTableName = referencedTable[import_table.Table.Symbol.Name];
+    }
+    static [import_entity.entityKind] = "Relation";
+    referencedTableName;
+    fieldName;
+  }
+
+  class Relations {
+    constructor(table, config) {
+      this.table = table;
+      this.config = config;
+    }
+    static [import_entity.entityKind] = "Relations";
+  }
+
+  class One extends Relation {
+    constructor(sourceTable, referencedTable, config, isNullable) {
+      super(sourceTable, referencedTable, config?.relationName);
+      this.config = config;
+      this.isNullable = isNullable;
+    }
+    static [import_entity.entityKind] = "One";
+    withFieldName(fieldName) {
+      const relation = new One(this.sourceTable, this.referencedTable, this.config, this.isNullable);
+      relation.fieldName = fieldName;
+      return relation;
+    }
+  }
+
+  class Many extends Relation {
+    constructor(sourceTable, referencedTable, config) {
+      super(sourceTable, referencedTable, config?.relationName);
+      this.config = config;
+    }
+    static [import_entity.entityKind] = "Many";
+    withFieldName(fieldName) {
+      const relation = new Many(this.sourceTable, this.referencedTable, this.config);
+      relation.fieldName = fieldName;
+      return relation;
+    }
+  }
+  function getOperators() {
+    return {
+      and: import_expressions.and,
+      between: import_expressions.between,
+      eq: import_expressions.eq,
+      exists: import_expressions.exists,
+      gt: import_expressions.gt,
+      gte: import_expressions.gte,
+      ilike: import_expressions.ilike,
+      inArray: import_expressions.inArray,
+      isNull: import_expressions.isNull,
+      isNotNull: import_expressions.isNotNull,
+      like: import_expressions.like,
+      lt: import_expressions.lt,
+      lte: import_expressions.lte,
+      ne: import_expressions.ne,
+      not: import_expressions.not,
+      notBetween: import_expressions.notBetween,
+      notExists: import_expressions.notExists,
+      notLike: import_expressions.notLike,
+      notIlike: import_expressions.notIlike,
+      notInArray: import_expressions.notInArray,
+      or: import_expressions.or,
+      sql: import_sql.sql
+    };
+  }
+  function getOrderByOperators() {
+    return {
+      sql: import_sql.sql,
+      asc: import_expressions.asc,
+      desc: import_expressions.desc
+    };
+  }
+  function extractTablesRelationalConfig(schema, configHelpers) {
+    if (Object.keys(schema).length === 1 && "default" in schema && !(0, import_entity.is)(schema["default"], import_table.Table)) {
+      schema = schema["default"];
+    }
+    const tableNamesMap = {};
+    const relationsBuffer = {};
+    const tablesConfig = {};
+    for (const [key, value] of Object.entries(schema)) {
+      if ((0, import_entity.is)(value, import_table.Table)) {
+        const dbName = (0, import_table.getTableUniqueName)(value);
+        const bufferedRelations = relationsBuffer[dbName];
+        tableNamesMap[dbName] = key;
+        tablesConfig[key] = {
+          tsName: key,
+          dbName: value[import_table.Table.Symbol.Name],
+          schema: value[import_table.Table.Symbol.Schema],
+          columns: value[import_table.Table.Symbol.Columns],
+          relations: bufferedRelations?.relations ?? {},
+          primaryKey: bufferedRelations?.primaryKey ?? []
+        };
+        for (const column of Object.values(value[import_table.Table.Symbol.Columns])) {
+          if (column.primary) {
+            tablesConfig[key].primaryKey.push(column);
+          }
+        }
+        const extraConfig = value[import_table.Table.Symbol.ExtraConfigBuilder]?.(value[import_table.Table.Symbol.ExtraConfigColumns]);
+        if (extraConfig) {
+          for (const configEntry of Object.values(extraConfig)) {
+            if ((0, import_entity.is)(configEntry, import_primary_keys.PrimaryKeyBuilder)) {
+              tablesConfig[key].primaryKey.push(...configEntry.columns);
+            }
+          }
+        }
+      } else if ((0, import_entity.is)(value, Relations)) {
+        const dbName = (0, import_table.getTableUniqueName)(value.table);
+        const tableName = tableNamesMap[dbName];
+        const relations2 = value.config(configHelpers(value.table));
+        let primaryKey;
+        for (const [relationName, relation] of Object.entries(relations2)) {
+          if (tableName) {
+            const tableConfig = tablesConfig[tableName];
+            tableConfig.relations[relationName] = relation;
+            if (primaryKey) {
+              tableConfig.primaryKey.push(...primaryKey);
+            }
+          } else {
+            if (!(dbName in relationsBuffer)) {
+              relationsBuffer[dbName] = {
+                relations: {},
+                primaryKey
+              };
+            }
+            relationsBuffer[dbName].relations[relationName] = relation;
+          }
+        }
+      }
+    }
+    return { tables: tablesConfig, tableNamesMap };
+  }
+  function relations(table, relations2) {
+    return new Relations(table, (helpers) => Object.fromEntries(Object.entries(relations2(helpers)).map(([key, value]) => [
+      key,
+      value.withFieldName(key)
+    ])));
+  }
+  function createOne(sourceTable) {
+    return function one(table, config) {
+      return new One(sourceTable, table, config, config?.fields.reduce((res, f) => res && f.notNull, true) ?? false);
+    };
+  }
+  function createMany(sourceTable) {
+    return function many(referencedTable, config) {
+      return new Many(sourceTable, referencedTable, config);
+    };
+  }
+  function normalizeRelation(schema, tableNamesMap, relation) {
+    if ((0, import_entity.is)(relation, One) && relation.config) {
+      return {
+        fields: relation.config.fields,
+        references: relation.config.references
+      };
+    }
+    const referencedTableTsName = tableNamesMap[(0, import_table.getTableUniqueName)(relation.referencedTable)];
+    if (!referencedTableTsName) {
+      throw new Error(`Table "${relation.referencedTable[import_table.Table.Symbol.Name]}" not found in schema`);
+    }
+    const referencedTableConfig = schema[referencedTableTsName];
+    if (!referencedTableConfig) {
+      throw new Error(`Table "${referencedTableTsName}" not found in schema`);
+    }
+    const sourceTable = relation.sourceTable;
+    const sourceTableTsName = tableNamesMap[(0, import_table.getTableUniqueName)(sourceTable)];
+    if (!sourceTableTsName) {
+      throw new Error(`Table "${sourceTable[import_table.Table.Symbol.Name]}" not found in schema`);
+    }
+    const reverseRelations = [];
+    for (const referencedTableRelation of Object.values(referencedTableConfig.relations)) {
+      if (relation.relationName && relation !== referencedTableRelation && referencedTableRelation.relationName === relation.relationName || !relation.relationName && referencedTableRelation.referencedTable === relation.sourceTable) {
+        reverseRelations.push(referencedTableRelation);
+      }
+    }
+    if (reverseRelations.length > 1) {
+      throw relation.relationName ? new Error(`There are multiple relations with name "${relation.relationName}" in table "${referencedTableTsName}"`) : new Error(`There are multiple relations between "${referencedTableTsName}" and "${relation.sourceTable[import_table.Table.Symbol.Name]}". Please specify relation name`);
+    }
+    if (reverseRelations[0] && (0, import_entity.is)(reverseRelations[0], One) && reverseRelations[0].config) {
+      return {
+        fields: reverseRelations[0].config.references,
+        references: reverseRelations[0].config.fields
+      };
+    }
+    throw new Error(`There is not enough information to infer relation "${sourceTableTsName}.${relation.fieldName}"`);
+  }
+  function createTableRelationsHelpers(sourceTable) {
+    return {
+      one: createOne(sourceTable),
+      many: createMany(sourceTable)
+    };
+  }
+  function mapRelationalRow(tablesConfig, tableConfig, row, buildQueryResultSelection, mapColumnValue = (value) => value) {
+    const result = {};
+    for (const [
+      selectionItemIndex,
+      selectionItem
+    ] of buildQueryResultSelection.entries()) {
+      if (selectionItem.isJson) {
+        const relation = tableConfig.relations[selectionItem.tsKey];
+        const rawSubRows = row[selectionItemIndex];
+        const subRows = typeof rawSubRows === "string" ? JSON.parse(rawSubRows) : rawSubRows;
+        result[selectionItem.tsKey] = (0, import_entity.is)(relation, One) ? subRows && mapRelationalRow(tablesConfig, tablesConfig[selectionItem.relationTableTsKey], subRows, selectionItem.selection, mapColumnValue) : subRows.map((subRow) => mapRelationalRow(tablesConfig, tablesConfig[selectionItem.relationTableTsKey], subRow, selectionItem.selection, mapColumnValue));
+      } else {
+        const value = mapColumnValue(row[selectionItemIndex]);
+        const field = selectionItem.field;
+        let decoder;
+        if ((0, import_entity.is)(field, import_column.Column)) {
+          decoder = field;
+        } else if ((0, import_entity.is)(field, import_sql.SQL)) {
+          decoder = field.decoder;
+        } else {
+          decoder = field.sql.decoder;
+        }
+        result[selectionItem.tsKey] = value === null ? null : decoder.mapFromDriverValue(value);
+      }
+    }
+    return result;
+  }
+});
+
+// ../node_modules/drizzle-orm/alias.cjs
+var require_alias = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var alias_exports = {};
+  __export(alias_exports, {
+    ColumnAliasProxyHandler: () => ColumnAliasProxyHandler,
+    RelationTableAliasProxyHandler: () => RelationTableAliasProxyHandler,
+    TableAliasProxyHandler: () => TableAliasProxyHandler,
+    aliasedRelation: () => aliasedRelation,
+    aliasedTable: () => aliasedTable,
+    aliasedTableColumn: () => aliasedTableColumn,
+    mapColumnsInAliasedSQLToAlias: () => mapColumnsInAliasedSQLToAlias,
+    mapColumnsInSQLToAlias: () => mapColumnsInSQLToAlias
+  });
+  module.exports = __toCommonJS(alias_exports);
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_table = require_table();
+  var import_view_common = require_view_common();
+
+  class ColumnAliasProxyHandler {
+    constructor(table) {
+      this.table = table;
+    }
+    static [import_entity.entityKind] = "ColumnAliasProxyHandler";
+    get(columnObj, prop) {
+      if (prop === "table") {
+        return this.table;
+      }
+      return columnObj[prop];
+    }
+  }
+
+  class TableAliasProxyHandler {
+    constructor(alias, replaceOriginalName) {
+      this.alias = alias;
+      this.replaceOriginalName = replaceOriginalName;
+    }
+    static [import_entity.entityKind] = "TableAliasProxyHandler";
+    get(target, prop) {
+      if (prop === import_table.Table.Symbol.IsAlias) {
+        return true;
+      }
+      if (prop === import_table.Table.Symbol.Name) {
+        return this.alias;
+      }
+      if (this.replaceOriginalName && prop === import_table.Table.Symbol.OriginalName) {
+        return this.alias;
+      }
+      if (prop === import_view_common.ViewBaseConfig) {
+        return {
+          ...target[import_view_common.ViewBaseConfig],
+          name: this.alias,
+          isAlias: true
+        };
+      }
+      if (prop === import_table.Table.Symbol.Columns) {
+        const columns = target[import_table.Table.Symbol.Columns];
+        if (!columns) {
+          return columns;
+        }
+        const proxiedColumns = {};
+        Object.keys(columns).map((key) => {
+          proxiedColumns[key] = new Proxy(columns[key], new ColumnAliasProxyHandler(new Proxy(target, this)));
+        });
+        return proxiedColumns;
+      }
+      const value = target[prop];
+      if ((0, import_entity.is)(value, import_column.Column)) {
+        return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(target, this)));
+      }
+      return value;
+    }
+  }
+
+  class RelationTableAliasProxyHandler {
+    constructor(alias) {
+      this.alias = alias;
+    }
+    static [import_entity.entityKind] = "RelationTableAliasProxyHandler";
+    get(target, prop) {
+      if (prop === "sourceTable") {
+        return aliasedTable(target.sourceTable, this.alias);
+      }
+      return target[prop];
+    }
+  }
+  function aliasedTable(table, tableAlias) {
+    return new Proxy(table, new TableAliasProxyHandler(tableAlias, false));
+  }
+  function aliasedRelation(relation, tableAlias) {
+    return new Proxy(relation, new RelationTableAliasProxyHandler(tableAlias));
+  }
+  function aliasedTableColumn(column, tableAlias) {
+    return new Proxy(column, new ColumnAliasProxyHandler(new Proxy(column.table, new TableAliasProxyHandler(tableAlias, false))));
+  }
+  function mapColumnsInAliasedSQLToAlias(query, alias) {
+    return new import_sql.SQL.Aliased(mapColumnsInSQLToAlias(query.sql, alias), query.fieldAlias);
+  }
+  function mapColumnsInSQLToAlias(query, alias) {
+    return import_sql.sql.join(query.queryChunks.map((c) => {
+      if ((0, import_entity.is)(c, import_column.Column)) {
+        return aliasedTableColumn(c, alias);
+      }
+      if ((0, import_entity.is)(c, import_sql.SQL)) {
+        return mapColumnsInSQLToAlias(c, alias);
+      }
+      if ((0, import_entity.is)(c, import_sql.SQL.Aliased)) {
+        return mapColumnsInAliasedSQLToAlias(c, alias);
+      }
+      return c;
+    }));
+  }
+});
+
+// ../node_modules/drizzle-orm/selection-proxy.cjs
+var require_selection_proxy = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var selection_proxy_exports = {};
+  __export(selection_proxy_exports, {
+    SelectionProxyHandler: () => SelectionProxyHandler
+  });
+  module.exports = __toCommonJS(selection_proxy_exports);
+  var import_alias = require_alias();
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_subquery = require_subquery();
+  var import_view_common = require_view_common();
+
+  class SelectionProxyHandler {
+    static [import_entity.entityKind] = "SelectionProxyHandler";
+    config;
+    constructor(config) {
+      this.config = { ...config };
+    }
+    get(subquery, prop) {
+      if (prop === "_") {
+        return {
+          ...subquery["_"],
+          selectedFields: new Proxy(subquery._.selectedFields, this)
+        };
+      }
+      if (prop === import_view_common.ViewBaseConfig) {
+        return {
+          ...subquery[import_view_common.ViewBaseConfig],
+          selectedFields: new Proxy(subquery[import_view_common.ViewBaseConfig].selectedFields, this)
+        };
+      }
+      if (typeof prop === "symbol") {
+        return subquery[prop];
+      }
+      const columns = (0, import_entity.is)(subquery, import_subquery.Subquery) ? subquery._.selectedFields : (0, import_entity.is)(subquery, import_sql.View) ? subquery[import_view_common.ViewBaseConfig].selectedFields : subquery;
+      const value = columns[prop];
+      if ((0, import_entity.is)(value, import_sql.SQL.Aliased)) {
+        if (this.config.sqlAliasedBehavior === "sql" && !value.isSelectionField) {
+          return value.sql;
+        }
+        const newValue = value.clone();
+        newValue.isSelectionField = true;
+        return newValue;
+      }
+      if ((0, import_entity.is)(value, import_sql.SQL)) {
+        if (this.config.sqlBehavior === "sql") {
+          return value;
+        }
+        throw new Error(`You tried to reference "${prop}" field from a subquery, which is a raw SQL field, but it doesn't have an alias declared. Please add an alias to the field using ".as('alias')" method.`);
+      }
+      if ((0, import_entity.is)(value, import_column.Column)) {
+        if (this.config.alias) {
+          return new Proxy(value, new import_alias.ColumnAliasProxyHandler(new Proxy(value.table, new import_alias.TableAliasProxyHandler(this.config.alias, this.config.replaceOriginalName ?? false))));
+        }
+        return value;
+      }
+      if (typeof value !== "object" || value === null) {
+        return value;
+      }
+      return new Proxy(value, new SelectionProxyHandler(this.config));
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/query-promise.cjs
+var require_query_promise = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var query_promise_exports = {};
+  __export(query_promise_exports, {
+    QueryPromise: () => QueryPromise
+  });
+  module.exports = __toCommonJS(query_promise_exports);
+  var import_entity = require_entity();
+
+  class QueryPromise {
+    static [import_entity.entityKind] = "QueryPromise";
+    [Symbol.toStringTag] = "QueryPromise";
+    catch(onRejected) {
+      return this.then(undefined, onRejected);
+    }
+    finally(onFinally) {
+      return this.then((value) => {
+        onFinally?.();
+        return value;
+      }, (reason) => {
+        onFinally?.();
+        throw reason;
+      });
+    }
+    then(onFulfilled, onRejected) {
+      return this.execute().then(onFulfilled, onRejected);
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/foreign-keys.cjs
+var require_foreign_keys2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var foreign_keys_exports = {};
+  __export(foreign_keys_exports, {
+    ForeignKey: () => ForeignKey,
+    ForeignKeyBuilder: () => ForeignKeyBuilder,
+    foreignKey: () => foreignKey
+  });
+  module.exports = __toCommonJS(foreign_keys_exports);
+  var import_entity = require_entity();
+  var import_table_utils = require_table_utils();
+
+  class ForeignKeyBuilder {
+    static [import_entity.entityKind] = "SQLiteForeignKeyBuilder";
+    reference;
+    _onUpdate;
+    _onDelete;
+    constructor(config, actions) {
+      this.reference = () => {
+        const { name, columns, foreignColumns } = config();
+        return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
+      };
+      if (actions) {
+        this._onUpdate = actions.onUpdate;
+        this._onDelete = actions.onDelete;
+      }
+    }
+    onUpdate(action) {
+      this._onUpdate = action;
+      return this;
+    }
+    onDelete(action) {
+      this._onDelete = action;
+      return this;
+    }
+    build(table) {
+      return new ForeignKey(table, this);
+    }
+  }
+
+  class ForeignKey {
+    constructor(table, builder) {
+      this.table = table;
+      this.reference = builder.reference;
+      this.onUpdate = builder._onUpdate;
+      this.onDelete = builder._onDelete;
+    }
+    static [import_entity.entityKind] = "SQLiteForeignKey";
+    reference;
+    onUpdate;
+    onDelete;
+    getName() {
+      const { name, columns, foreignColumns } = this.reference();
+      const columnNames = columns.map((column) => column.name);
+      const foreignColumnNames = foreignColumns.map((column) => column.name);
+      const chunks = [
+        this.table[import_table_utils.TableName],
+        ...columnNames,
+        foreignColumns[0].table[import_table_utils.TableName],
+        ...foreignColumnNames
+      ];
+      return name ?? `${chunks.join("_")}_fk`;
+    }
+  }
+  function foreignKey(config) {
+    function mappedConfig() {
+      if (typeof config === "function") {
+        const { name, columns, foreignColumns } = config();
+        return {
+          name,
+          columns,
+          foreignColumns
+        };
+      }
+      return config;
+    }
+    return new ForeignKeyBuilder(mappedConfig);
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/unique-constraint.cjs
+var require_unique_constraint2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var unique_constraint_exports = {};
+  __export(unique_constraint_exports, {
+    UniqueConstraint: () => UniqueConstraint,
+    UniqueConstraintBuilder: () => UniqueConstraintBuilder,
+    UniqueOnConstraintBuilder: () => UniqueOnConstraintBuilder,
+    unique: () => unique,
+    uniqueKeyName: () => uniqueKeyName
+  });
+  module.exports = __toCommonJS(unique_constraint_exports);
+  var import_entity = require_entity();
+  var import_table_utils = require_table_utils();
+  function uniqueKeyName(table, columns) {
+    return `${table[import_table_utils.TableName]}_${columns.join("_")}_unique`;
+  }
+  function unique(name) {
+    return new UniqueOnConstraintBuilder(name);
+  }
+
+  class UniqueConstraintBuilder {
+    constructor(columns, name) {
+      this.name = name;
+      this.columns = columns;
+    }
+    static [import_entity.entityKind] = "SQLiteUniqueConstraintBuilder";
+    columns;
+    build(table) {
+      return new UniqueConstraint(table, this.columns, this.name);
+    }
+  }
+
+  class UniqueOnConstraintBuilder {
+    static [import_entity.entityKind] = "SQLiteUniqueOnConstraintBuilder";
+    name;
+    constructor(name) {
+      this.name = name;
+    }
+    on(...columns) {
+      return new UniqueConstraintBuilder(columns, this.name);
+    }
+  }
+
+  class UniqueConstraint {
+    constructor(table, columns, name) {
+      this.table = table;
+      this.columns = columns;
+      this.name = name ?? uniqueKeyName(this.table, this.columns.map((column) => column.name));
+    }
+    static [import_entity.entityKind] = "SQLiteUniqueConstraint";
+    columns;
+    name;
+    getName() {
+      return this.name;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/common.cjs
+var require_common2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var common_exports = {};
+  __export(common_exports, {
+    SQLiteColumn: () => SQLiteColumn,
+    SQLiteColumnBuilder: () => SQLiteColumnBuilder
+  });
+  module.exports = __toCommonJS(common_exports);
+  var import_column_builder = require_column_builder();
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_foreign_keys = require_foreign_keys2();
+  var import_unique_constraint = require_unique_constraint2();
+
+  class SQLiteColumnBuilder extends import_column_builder.ColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteColumnBuilder";
+    foreignKeyConfigs = [];
+    references(ref, actions = {}) {
+      this.foreignKeyConfigs.push({ ref, actions });
+      return this;
+    }
+    unique(name) {
+      this.config.isUnique = true;
+      this.config.uniqueName = name;
+      return this;
+    }
+    generatedAlwaysAs(as, config) {
+      this.config.generated = {
+        as,
+        type: "always",
+        mode: config?.mode ?? "virtual"
+      };
+      return this;
+    }
+    buildForeignKeys(column, table) {
+      return this.foreignKeyConfigs.map(({ ref, actions }) => {
+        return ((ref2, actions2) => {
+          const builder = new import_foreign_keys.ForeignKeyBuilder(() => {
+            const foreignColumn = ref2();
+            return { columns: [column], foreignColumns: [foreignColumn] };
+          });
+          if (actions2.onUpdate) {
+            builder.onUpdate(actions2.onUpdate);
+          }
+          if (actions2.onDelete) {
+            builder.onDelete(actions2.onDelete);
+          }
+          return builder.build(table);
+        })(ref, actions);
+      });
+    }
+  }
+
+  class SQLiteColumn extends import_column.Column {
+    constructor(table, config) {
+      if (!config.uniqueName) {
+        config.uniqueName = (0, import_unique_constraint.uniqueKeyName)(table, [config.name]);
+      }
+      super(table, config);
+      this.table = table;
+    }
+    static [import_entity.entityKind] = "SQLiteColumn";
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/blob.cjs
+var require_blob = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var blob_exports = {};
+  __export(blob_exports, {
+    SQLiteBigInt: () => SQLiteBigInt,
+    SQLiteBigIntBuilder: () => SQLiteBigIntBuilder,
+    SQLiteBlobBuffer: () => SQLiteBlobBuffer,
+    SQLiteBlobBufferBuilder: () => SQLiteBlobBufferBuilder,
+    SQLiteBlobJson: () => SQLiteBlobJson,
+    SQLiteBlobJsonBuilder: () => SQLiteBlobJsonBuilder,
+    blob: () => blob
+  });
+  module.exports = __toCommonJS(blob_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common2();
+
+  class SQLiteBigIntBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteBigIntBuilder";
+    constructor(name) {
+      super(name, "bigint", "SQLiteBigInt");
+    }
+    build(table) {
+      return new SQLiteBigInt(table, this.config);
+    }
+  }
+
+  class SQLiteBigInt extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteBigInt";
+    getSQLType() {
+      return "blob";
+    }
+    mapFromDriverValue(value) {
+      if (typeof Buffer !== "undefined" && Buffer.from) {
+        const buf = Buffer.isBuffer(value) ? value : value instanceof ArrayBuffer ? Buffer.from(value) : value.buffer ? Buffer.from(value.buffer, value.byteOffset, value.byteLength) : Buffer.from(value);
+        return BigInt(buf.toString("utf8"));
+      }
+      return BigInt(import_utils.textDecoder.decode(value));
+    }
+    mapToDriverValue(value) {
+      return Buffer.from(value.toString());
+    }
+  }
+
+  class SQLiteBlobJsonBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteBlobJsonBuilder";
+    constructor(name) {
+      super(name, "json", "SQLiteBlobJson");
+    }
+    build(table) {
+      return new SQLiteBlobJson(table, this.config);
+    }
+  }
+
+  class SQLiteBlobJson extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteBlobJson";
+    getSQLType() {
+      return "blob";
+    }
+    mapFromDriverValue(value) {
+      if (typeof Buffer !== "undefined" && Buffer.from) {
+        const buf = Buffer.isBuffer(value) ? value : value instanceof ArrayBuffer ? Buffer.from(value) : value.buffer ? Buffer.from(value.buffer, value.byteOffset, value.byteLength) : Buffer.from(value);
+        return JSON.parse(buf.toString("utf8"));
+      }
+      return JSON.parse(import_utils.textDecoder.decode(value));
+    }
+    mapToDriverValue(value) {
+      return Buffer.from(JSON.stringify(value));
+    }
+  }
+
+  class SQLiteBlobBufferBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteBlobBufferBuilder";
+    constructor(name) {
+      super(name, "buffer", "SQLiteBlobBuffer");
+    }
+    build(table) {
+      return new SQLiteBlobBuffer(table, this.config);
+    }
+  }
+
+  class SQLiteBlobBuffer extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteBlobBuffer";
+    mapFromDriverValue(value) {
+      if (Buffer.isBuffer(value)) {
+        return value;
+      }
+      return Buffer.from(value);
+    }
+    getSQLType() {
+      return "blob";
+    }
+  }
+  function blob(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config?.mode === "json") {
+      return new SQLiteBlobJsonBuilder(name);
+    }
+    if (config?.mode === "bigint") {
+      return new SQLiteBigIntBuilder(name);
+    }
+    return new SQLiteBlobBufferBuilder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/custom.cjs
+var require_custom2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var custom_exports = {};
+  __export(custom_exports, {
+    SQLiteCustomColumn: () => SQLiteCustomColumn,
+    SQLiteCustomColumnBuilder: () => SQLiteCustomColumnBuilder,
+    customType: () => customType
+  });
+  module.exports = __toCommonJS(custom_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common2();
+
+  class SQLiteCustomColumnBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteCustomColumnBuilder";
+    constructor(name, fieldConfig, customTypeParams) {
+      super(name, "custom", "SQLiteCustomColumn");
+      this.config.fieldConfig = fieldConfig;
+      this.config.customTypeParams = customTypeParams;
+    }
+    build(table) {
+      return new SQLiteCustomColumn(table, this.config);
+    }
+  }
+
+  class SQLiteCustomColumn extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteCustomColumn";
+    sqlName;
+    mapTo;
+    mapFrom;
+    constructor(table, config) {
+      super(table, config);
+      this.sqlName = config.customTypeParams.dataType(config.fieldConfig);
+      this.mapTo = config.customTypeParams.toDriver;
+      this.mapFrom = config.customTypeParams.fromDriver;
+    }
+    getSQLType() {
+      return this.sqlName;
+    }
+    mapFromDriverValue(value) {
+      return typeof this.mapFrom === "function" ? this.mapFrom(value) : value;
+    }
+    mapToDriverValue(value) {
+      return typeof this.mapTo === "function" ? this.mapTo(value) : value;
+    }
+  }
+  function customType(customTypeParams) {
+    return (a, b) => {
+      const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+      return new SQLiteCustomColumnBuilder(name, config, customTypeParams);
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/integer.cjs
+var require_integer2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var integer_exports = {};
+  __export(integer_exports, {
+    SQLiteBaseInteger: () => SQLiteBaseInteger,
+    SQLiteBaseIntegerBuilder: () => SQLiteBaseIntegerBuilder,
+    SQLiteBoolean: () => SQLiteBoolean,
+    SQLiteBooleanBuilder: () => SQLiteBooleanBuilder,
+    SQLiteInteger: () => SQLiteInteger,
+    SQLiteIntegerBuilder: () => SQLiteIntegerBuilder,
+    SQLiteTimestamp: () => SQLiteTimestamp,
+    SQLiteTimestampBuilder: () => SQLiteTimestampBuilder,
+    int: () => int,
+    integer: () => integer
+  });
+  module.exports = __toCommonJS(integer_exports);
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_utils = require_utils();
+  var import_common = require_common2();
+
+  class SQLiteBaseIntegerBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteBaseIntegerBuilder";
+    constructor(name, dataType, columnType) {
+      super(name, dataType, columnType);
+      this.config.autoIncrement = false;
+    }
+    primaryKey(config) {
+      if (config?.autoIncrement) {
+        this.config.autoIncrement = true;
+      }
+      this.config.hasDefault = true;
+      return super.primaryKey();
+    }
+  }
+
+  class SQLiteBaseInteger extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteBaseInteger";
+    autoIncrement = this.config.autoIncrement;
+    getSQLType() {
+      return "integer";
+    }
+  }
+
+  class SQLiteIntegerBuilder extends SQLiteBaseIntegerBuilder {
+    static [import_entity.entityKind] = "SQLiteIntegerBuilder";
+    constructor(name) {
+      super(name, "number", "SQLiteInteger");
+    }
+    build(table) {
+      return new SQLiteInteger(table, this.config);
+    }
+  }
+
+  class SQLiteInteger extends SQLiteBaseInteger {
+    static [import_entity.entityKind] = "SQLiteInteger";
+  }
+
+  class SQLiteTimestampBuilder extends SQLiteBaseIntegerBuilder {
+    static [import_entity.entityKind] = "SQLiteTimestampBuilder";
+    constructor(name, mode) {
+      super(name, "date", "SQLiteTimestamp");
+      this.config.mode = mode;
+    }
+    defaultNow() {
+      return this.default(import_sql.sql`(cast((julianday('now') - 2440587.5)*86400000 as integer))`);
+    }
+    build(table) {
+      return new SQLiteTimestamp(table, this.config);
+    }
+  }
+
+  class SQLiteTimestamp extends SQLiteBaseInteger {
+    static [import_entity.entityKind] = "SQLiteTimestamp";
+    mode = this.config.mode;
+    mapFromDriverValue(value) {
+      if (this.config.mode === "timestamp") {
+        return new Date(value * 1000);
+      }
+      return new Date(value);
+    }
+    mapToDriverValue(value) {
+      const unix = value.getTime();
+      if (this.config.mode === "timestamp") {
+        return Math.floor(unix / 1000);
+      }
+      return unix;
+    }
+  }
+
+  class SQLiteBooleanBuilder extends SQLiteBaseIntegerBuilder {
+    static [import_entity.entityKind] = "SQLiteBooleanBuilder";
+    constructor(name, mode) {
+      super(name, "boolean", "SQLiteBoolean");
+      this.config.mode = mode;
+    }
+    build(table) {
+      return new SQLiteBoolean(table, this.config);
+    }
+  }
+
+  class SQLiteBoolean extends SQLiteBaseInteger {
+    static [import_entity.entityKind] = "SQLiteBoolean";
+    mode = this.config.mode;
+    mapFromDriverValue(value) {
+      return Number(value) === 1;
+    }
+    mapToDriverValue(value) {
+      return value ? 1 : 0;
+    }
+  }
+  function integer(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config?.mode === "timestamp" || config?.mode === "timestamp_ms") {
+      return new SQLiteTimestampBuilder(name, config.mode);
+    }
+    if (config?.mode === "boolean") {
+      return new SQLiteBooleanBuilder(name, config.mode);
+    }
+    return new SQLiteIntegerBuilder(name);
+  }
+  var int = integer;
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/numeric.cjs
+var require_numeric2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var numeric_exports = {};
+  __export(numeric_exports, {
+    SQLiteNumeric: () => SQLiteNumeric,
+    SQLiteNumericBigInt: () => SQLiteNumericBigInt,
+    SQLiteNumericBigIntBuilder: () => SQLiteNumericBigIntBuilder,
+    SQLiteNumericBuilder: () => SQLiteNumericBuilder,
+    SQLiteNumericNumber: () => SQLiteNumericNumber,
+    SQLiteNumericNumberBuilder: () => SQLiteNumericNumberBuilder,
+    numeric: () => numeric
+  });
+  module.exports = __toCommonJS(numeric_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common2();
+
+  class SQLiteNumericBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteNumericBuilder";
+    constructor(name) {
+      super(name, "string", "SQLiteNumeric");
+    }
+    build(table) {
+      return new SQLiteNumeric(table, this.config);
+    }
+  }
+
+  class SQLiteNumeric extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteNumeric";
+    mapFromDriverValue(value) {
+      if (typeof value === "string")
+        return value;
+      return String(value);
+    }
+    getSQLType() {
+      return "numeric";
+    }
+  }
+
+  class SQLiteNumericNumberBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteNumericNumberBuilder";
+    constructor(name) {
+      super(name, "number", "SQLiteNumericNumber");
+    }
+    build(table) {
+      return new SQLiteNumericNumber(table, this.config);
+    }
+  }
+
+  class SQLiteNumericNumber extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteNumericNumber";
+    mapFromDriverValue(value) {
+      if (typeof value === "number")
+        return value;
+      return Number(value);
+    }
+    mapToDriverValue = String;
+    getSQLType() {
+      return "numeric";
+    }
+  }
+
+  class SQLiteNumericBigIntBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteNumericBigIntBuilder";
+    constructor(name) {
+      super(name, "bigint", "SQLiteNumericBigInt");
+    }
+    build(table) {
+      return new SQLiteNumericBigInt(table, this.config);
+    }
+  }
+
+  class SQLiteNumericBigInt extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteNumericBigInt";
+    mapFromDriverValue = BigInt;
+    mapToDriverValue = String;
+    getSQLType() {
+      return "numeric";
+    }
+  }
+  function numeric(a, b) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    const mode = config?.mode;
+    return mode === "number" ? new SQLiteNumericNumberBuilder(name) : mode === "bigint" ? new SQLiteNumericBigIntBuilder(name) : new SQLiteNumericBuilder(name);
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/real.cjs
+var require_real2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var real_exports = {};
+  __export(real_exports, {
+    SQLiteReal: () => SQLiteReal,
+    SQLiteRealBuilder: () => SQLiteRealBuilder,
+    real: () => real
+  });
+  module.exports = __toCommonJS(real_exports);
+  var import_entity = require_entity();
+  var import_common = require_common2();
+
+  class SQLiteRealBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteRealBuilder";
+    constructor(name) {
+      super(name, "number", "SQLiteReal");
+    }
+    build(table) {
+      return new SQLiteReal(table, this.config);
+    }
+  }
+
+  class SQLiteReal extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteReal";
+    getSQLType() {
+      return "real";
+    }
+  }
+  function real(name) {
+    return new SQLiteRealBuilder(name ?? "");
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/text.cjs
+var require_text2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var text_exports = {};
+  __export(text_exports, {
+    SQLiteText: () => SQLiteText,
+    SQLiteTextBuilder: () => SQLiteTextBuilder,
+    SQLiteTextJson: () => SQLiteTextJson,
+    SQLiteTextJsonBuilder: () => SQLiteTextJsonBuilder,
+    text: () => text
+  });
+  module.exports = __toCommonJS(text_exports);
+  var import_entity = require_entity();
+  var import_utils = require_utils();
+  var import_common = require_common2();
+
+  class SQLiteTextBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteTextBuilder";
+    constructor(name, config) {
+      super(name, "string", "SQLiteText");
+      this.config.enumValues = config.enum;
+      this.config.length = config.length;
+    }
+    build(table) {
+      return new SQLiteText(table, this.config);
+    }
+  }
+
+  class SQLiteText extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteText";
+    enumValues = this.config.enumValues;
+    length = this.config.length;
+    constructor(table, config) {
+      super(table, config);
+    }
+    getSQLType() {
+      return `text${this.config.length ? `(${this.config.length})` : ""}`;
+    }
+  }
+
+  class SQLiteTextJsonBuilder extends import_common.SQLiteColumnBuilder {
+    static [import_entity.entityKind] = "SQLiteTextJsonBuilder";
+    constructor(name) {
+      super(name, "json", "SQLiteTextJson");
+    }
+    build(table) {
+      return new SQLiteTextJson(table, this.config);
+    }
+  }
+
+  class SQLiteTextJson extends import_common.SQLiteColumn {
+    static [import_entity.entityKind] = "SQLiteTextJson";
+    getSQLType() {
+      return "text";
+    }
+    mapFromDriverValue(value) {
+      return JSON.parse(value);
+    }
+    mapToDriverValue(value) {
+      return JSON.stringify(value);
+    }
+  }
+  function text(a, b = {}) {
+    const { name, config } = (0, import_utils.getColumnNameAndConfig)(a, b);
+    if (config.mode === "json") {
+      return new SQLiteTextJsonBuilder(name);
+    }
+    return new SQLiteTextBuilder(name, config);
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/all.cjs
+var require_all2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var all_exports = {};
+  __export(all_exports, {
+    getSQLiteColumnBuilders: () => getSQLiteColumnBuilders
+  });
+  module.exports = __toCommonJS(all_exports);
+  var import_blob = require_blob();
+  var import_custom = require_custom2();
+  var import_integer = require_integer2();
+  var import_numeric = require_numeric2();
+  var import_real = require_real2();
+  var import_text = require_text2();
+  function getSQLiteColumnBuilders() {
+    return {
+      blob: import_blob.blob,
+      customType: import_custom.customType,
+      integer: import_integer.integer,
+      numeric: import_numeric.numeric,
+      real: import_real.real,
+      text: import_text.text
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/table.cjs
+var require_table3 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var table_exports = {};
+  __export(table_exports, {
+    InlineForeignKeys: () => InlineForeignKeys,
+    SQLiteTable: () => SQLiteTable,
+    sqliteTable: () => sqliteTable,
+    sqliteTableCreator: () => sqliteTableCreator
+  });
+  module.exports = __toCommonJS(table_exports);
+  var import_entity = require_entity();
+  var import_table = require_table();
+  var import_all = require_all2();
+  var InlineForeignKeys = Symbol.for("drizzle:SQLiteInlineForeignKeys");
+
+  class SQLiteTable extends import_table.Table {
+    static [import_entity.entityKind] = "SQLiteTable";
+    static Symbol = Object.assign({}, import_table.Table.Symbol, {
+      InlineForeignKeys
+    });
+    [import_table.Table.Symbol.Columns];
+    [InlineForeignKeys] = [];
+    [import_table.Table.Symbol.ExtraConfigBuilder] = undefined;
+  }
+  function sqliteTableBase(name, columns, extraConfig, schema, baseName = name) {
+    const rawTable = new SQLiteTable(name, schema, baseName);
+    const parsedColumns = typeof columns === "function" ? columns((0, import_all.getSQLiteColumnBuilders)()) : columns;
+    const builtColumns = Object.fromEntries(Object.entries(parsedColumns).map(([name2, colBuilderBase]) => {
+      const colBuilder = colBuilderBase;
+      colBuilder.setName(name2);
+      const column = colBuilder.build(rawTable);
+      rawTable[InlineForeignKeys].push(...colBuilder.buildForeignKeys(column, rawTable));
+      return [name2, column];
+    }));
+    const table = Object.assign(rawTable, builtColumns);
+    table[import_table.Table.Symbol.Columns] = builtColumns;
+    table[import_table.Table.Symbol.ExtraConfigColumns] = builtColumns;
+    if (extraConfig) {
+      table[SQLiteTable.Symbol.ExtraConfigBuilder] = extraConfig;
+    }
+    return table;
+  }
+  var sqliteTable = (name, columns, extraConfig) => {
+    return sqliteTableBase(name, columns, extraConfig);
+  };
+  function sqliteTableCreator(customizeTableName) {
+    return (name, columns, extraConfig) => {
+      return sqliteTableBase(customizeTableName(name), columns, extraConfig, undefined, name);
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/checks.cjs
+var require_checks = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var checks_exports = {};
+  __export(checks_exports, {
+    Check: () => Check,
+    CheckBuilder: () => CheckBuilder,
+    check: () => check
+  });
+  module.exports = __toCommonJS(checks_exports);
+  var import_entity = require_entity();
+
+  class CheckBuilder {
+    constructor(name, value) {
+      this.name = name;
+      this.value = value;
+    }
+    static [import_entity.entityKind] = "SQLiteCheckBuilder";
+    brand;
+    build(table) {
+      return new Check(table, this);
+    }
+  }
+
+  class Check {
+    constructor(table, builder) {
+      this.table = table;
+      this.name = builder.name;
+      this.value = builder.value;
+    }
+    static [import_entity.entityKind] = "SQLiteCheck";
+    name;
+    value;
+  }
+  function check(name, value) {
+    return new CheckBuilder(name, value);
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/indexes.cjs
+var require_indexes = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var indexes_exports = {};
+  __export(indexes_exports, {
+    Index: () => Index,
+    IndexBuilder: () => IndexBuilder,
+    IndexBuilderOn: () => IndexBuilderOn,
+    index: () => index,
+    uniqueIndex: () => uniqueIndex
+  });
+  module.exports = __toCommonJS(indexes_exports);
+  var import_entity = require_entity();
+
+  class IndexBuilderOn {
+    constructor(name, unique) {
+      this.name = name;
+      this.unique = unique;
+    }
+    static [import_entity.entityKind] = "SQLiteIndexBuilderOn";
+    on(...columns) {
+      return new IndexBuilder(this.name, columns, this.unique);
+    }
+  }
+
+  class IndexBuilder {
+    static [import_entity.entityKind] = "SQLiteIndexBuilder";
+    config;
+    constructor(name, columns, unique) {
+      this.config = {
+        name,
+        columns,
+        unique,
+        where: undefined
+      };
+    }
+    where(condition) {
+      this.config.where = condition;
+      return this;
+    }
+    build(table) {
+      return new Index(this.config, table);
+    }
+  }
+
+  class Index {
+    static [import_entity.entityKind] = "SQLiteIndex";
+    config;
+    constructor(config, table) {
+      this.config = { ...config, table };
+    }
+  }
+  function index(name) {
+    return new IndexBuilderOn(name, false);
+  }
+  function uniqueIndex(name) {
+    return new IndexBuilderOn(name, true);
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/primary-keys.cjs
+var require_primary_keys2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var primary_keys_exports = {};
+  __export(primary_keys_exports, {
+    PrimaryKey: () => PrimaryKey,
+    PrimaryKeyBuilder: () => PrimaryKeyBuilder,
+    primaryKey: () => primaryKey
+  });
+  module.exports = __toCommonJS(primary_keys_exports);
+  var import_entity = require_entity();
+  var import_table = require_table3();
+  function primaryKey(...config) {
+    if (config[0].columns) {
+      return new PrimaryKeyBuilder(config[0].columns, config[0].name);
+    }
+    return new PrimaryKeyBuilder(config);
+  }
+
+  class PrimaryKeyBuilder {
+    static [import_entity.entityKind] = "SQLitePrimaryKeyBuilder";
+    columns;
+    name;
+    constructor(columns, name) {
+      this.columns = columns;
+      this.name = name;
+    }
+    build(table) {
+      return new PrimaryKey(table, this.columns, this.name);
+    }
+  }
+
+  class PrimaryKey {
+    constructor(table, columns, name) {
+      this.table = table;
+      this.columns = columns;
+      this.name = name;
+    }
+    static [import_entity.entityKind] = "SQLitePrimaryKey";
+    columns;
+    name;
+    getName() {
+      return this.name ?? `${this.table[import_table.SQLiteTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/utils.cjs
+var require_utils3 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var utils_exports = {};
+  __export(utils_exports, {
+    extractUsedTable: () => extractUsedTable,
+    getTableConfig: () => getTableConfig,
+    getViewConfig: () => getViewConfig
+  });
+  module.exports = __toCommonJS(utils_exports);
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  var import_subquery = require_subquery();
+  var import_table = require_table();
+  var import_view_common = require_view_common();
+  var import_checks = require_checks();
+  var import_foreign_keys = require_foreign_keys2();
+  var import_indexes = require_indexes();
+  var import_primary_keys = require_primary_keys2();
+  var import_table2 = require_table3();
+  var import_unique_constraint = require_unique_constraint2();
+  function getTableConfig(table) {
+    const columns = Object.values(table[import_table2.SQLiteTable.Symbol.Columns]);
+    const indexes = [];
+    const checks = [];
+    const primaryKeys = [];
+    const uniqueConstraints = [];
+    const foreignKeys = Object.values(table[import_table2.SQLiteTable.Symbol.InlineForeignKeys]);
+    const name = table[import_table.Table.Symbol.Name];
+    const extraConfigBuilder = table[import_table2.SQLiteTable.Symbol.ExtraConfigBuilder];
+    if (extraConfigBuilder !== undefined) {
+      const extraConfig = extraConfigBuilder(table[import_table2.SQLiteTable.Symbol.Columns]);
+      const extraValues = Array.isArray(extraConfig) ? extraConfig.flat(1) : Object.values(extraConfig);
+      for (const builder of Object.values(extraValues)) {
+        if ((0, import_entity.is)(builder, import_indexes.IndexBuilder)) {
+          indexes.push(builder.build(table));
+        } else if ((0, import_entity.is)(builder, import_checks.CheckBuilder)) {
+          checks.push(builder.build(table));
+        } else if ((0, import_entity.is)(builder, import_unique_constraint.UniqueConstraintBuilder)) {
+          uniqueConstraints.push(builder.build(table));
+        } else if ((0, import_entity.is)(builder, import_primary_keys.PrimaryKeyBuilder)) {
+          primaryKeys.push(builder.build(table));
+        } else if ((0, import_entity.is)(builder, import_foreign_keys.ForeignKeyBuilder)) {
+          foreignKeys.push(builder.build(table));
+        }
+      }
+    }
+    return {
+      columns,
+      indexes,
+      foreignKeys,
+      checks,
+      primaryKeys,
+      uniqueConstraints,
+      name
+    };
+  }
+  function extractUsedTable(table) {
+    if ((0, import_entity.is)(table, import_table2.SQLiteTable)) {
+      return [`${table[import_table.Table.Symbol.BaseName]}`];
+    }
+    if ((0, import_entity.is)(table, import_subquery.Subquery)) {
+      return table._.usedTables ?? [];
+    }
+    if ((0, import_entity.is)(table, import_sql.SQL)) {
+      return table.usedTables ?? [];
+    }
+    return [];
+  }
+  function getViewConfig(view) {
+    return {
+      ...view[import_view_common.ViewBaseConfig]
+    };
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/delete.cjs
+var require_delete = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var delete_exports = {};
+  __export(delete_exports, {
+    SQLiteDeleteBase: () => SQLiteDeleteBase
+  });
+  module.exports = __toCommonJS(delete_exports);
+  var import_entity = require_entity();
+  var import_query_promise = require_query_promise();
+  var import_selection_proxy = require_selection_proxy();
+  var import_table = require_table3();
+  var import_table2 = require_table();
+  var import_utils = require_utils();
+  var import_utils2 = require_utils3();
+
+  class SQLiteDeleteBase extends import_query_promise.QueryPromise {
+    constructor(table, session, dialect, withList) {
+      super();
+      this.table = table;
+      this.session = session;
+      this.dialect = dialect;
+      this.config = { table, withList };
+    }
+    static [import_entity.entityKind] = "SQLiteDelete";
+    config;
+    where(where) {
+      this.config.where = where;
+      return this;
+    }
+    orderBy(...columns) {
+      if (typeof columns[0] === "function") {
+        const orderBy = columns[0](new Proxy(this.config.table[import_table2.Table.Symbol.Columns], new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+        const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+        this.config.orderBy = orderByArray;
+      } else {
+        const orderByArray = columns;
+        this.config.orderBy = orderByArray;
+      }
+      return this;
+    }
+    limit(limit) {
+      this.config.limit = limit;
+      return this;
+    }
+    returning(fields = this.table[import_table.SQLiteTable.Symbol.Columns]) {
+      this.config.returning = (0, import_utils.orderSelectedFields)(fields);
+      return this;
+    }
+    getSQL() {
+      return this.dialect.buildDeleteQuery(this.config);
+    }
+    toSQL() {
+      const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+      return rest;
+    }
+    _prepare(isOneTimeQuery = true) {
+      return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
+        type: "delete",
+        tables: (0, import_utils2.extractUsedTable)(this.config.table)
+      });
+    }
+    prepare() {
+      return this._prepare(false);
+    }
+    run = (placeholderValues) => {
+      return this._prepare().run(placeholderValues);
+    };
+    all = (placeholderValues) => {
+      return this._prepare().all(placeholderValues);
+    };
+    get = (placeholderValues) => {
+      return this._prepare().get(placeholderValues);
+    };
+    values = (placeholderValues) => {
+      return this._prepare().values(placeholderValues);
+    };
+    async execute(placeholderValues) {
+      return this._prepare().execute(placeholderValues);
+    }
+    $dynamic() {
+      return this;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/casing.cjs
+var require_casing = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var casing_exports = {};
+  __export(casing_exports, {
+    CasingCache: () => CasingCache,
+    toCamelCase: () => toCamelCase,
+    toSnakeCase: () => toSnakeCase
+  });
+  module.exports = __toCommonJS(casing_exports);
+  var import_entity = require_entity();
+  var import_table = require_table();
+  function toSnakeCase(input) {
+    const words = input.replace(/['\u2019]/g, "").match(/[\da-z]+|[A-Z]+(?![a-z])|[A-Z][\da-z]+/g) ?? [];
+    return words.map((word) => word.toLowerCase()).join("_");
+  }
+  function toCamelCase(input) {
+    const words = input.replace(/['\u2019]/g, "").match(/[\da-z]+|[A-Z]+(?![a-z])|[A-Z][\da-z]+/g) ?? [];
+    return words.reduce((acc, word, i) => {
+      const formattedWord = i === 0 ? word.toLowerCase() : `${word[0].toUpperCase()}${word.slice(1)}`;
+      return acc + formattedWord;
+    }, "");
+  }
+  function noopCase(input) {
+    return input;
+  }
+
+  class CasingCache {
+    static [import_entity.entityKind] = "CasingCache";
+    cache = {};
+    cachedTables = {};
+    convert;
+    constructor(casing) {
+      this.convert = casing === "snake_case" ? toSnakeCase : casing === "camelCase" ? toCamelCase : noopCase;
+    }
+    getColumnCasing(column) {
+      if (!column.keyAsName)
+        return column.name;
+      const schema = column.table[import_table.Table.Symbol.Schema] ?? "public";
+      const tableName = column.table[import_table.Table.Symbol.OriginalName];
+      const key = `${schema}.${tableName}.${column.name}`;
+      if (!this.cache[key]) {
+        this.cacheTable(column.table);
+      }
+      return this.cache[key];
+    }
+    cacheTable(table) {
+      const schema = table[import_table.Table.Symbol.Schema] ?? "public";
+      const tableName = table[import_table.Table.Symbol.OriginalName];
+      const tableKey = `${schema}.${tableName}`;
+      if (!this.cachedTables[tableKey]) {
+        for (const column of Object.values(table[import_table.Table.Symbol.Columns])) {
+          const columnKey = `${tableKey}.${column.name}`;
+          this.cache[columnKey] = this.convert(column.name);
+        }
+        this.cachedTables[tableKey] = true;
+      }
+    }
+    clearCache() {
+      this.cache = {};
+      this.cachedTables = {};
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/errors.cjs
+var require_errors2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var errors_exports = {};
+  __export(errors_exports, {
+    DrizzleError: () => DrizzleError,
+    DrizzleQueryError: () => DrizzleQueryError,
+    TransactionRollbackError: () => TransactionRollbackError
+  });
+  module.exports = __toCommonJS(errors_exports);
+  var import_entity = require_entity();
+
+  class DrizzleError extends Error {
+    static [import_entity.entityKind] = "DrizzleError";
+    constructor({ message, cause }) {
+      super(message);
+      this.name = "DrizzleError";
+      this.cause = cause;
+    }
+  }
+
+  class DrizzleQueryError extends Error {
+    constructor(query, params, cause) {
+      super(`Failed query: ${query}
+params: ${params}`);
+      this.query = query;
+      this.params = params;
+      this.cause = cause;
+      Error.captureStackTrace(this, DrizzleQueryError);
+      if (cause)
+        this.cause = cause;
+    }
+  }
+
+  class TransactionRollbackError extends DrizzleError {
+    static [import_entity.entityKind] = "TransactionRollbackError";
+    constructor() {
+      super({ message: "Rollback" });
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sql/functions/aggregate.cjs
+var require_aggregate = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var aggregate_exports = {};
+  __export(aggregate_exports, {
+    avg: () => avg,
+    avgDistinct: () => avgDistinct,
+    count: () => count,
+    countDistinct: () => countDistinct,
+    max: () => max,
+    min: () => min,
+    sum: () => sum,
+    sumDistinct: () => sumDistinct
+  });
+  module.exports = __toCommonJS(aggregate_exports);
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+  function count(expression) {
+    return import_sql.sql`count(${expression || import_sql.sql.raw("*")})`.mapWith(Number);
+  }
+  function countDistinct(expression) {
+    return import_sql.sql`count(distinct ${expression})`.mapWith(Number);
+  }
+  function avg(expression) {
+    return import_sql.sql`avg(${expression})`.mapWith(String);
+  }
+  function avgDistinct(expression) {
+    return import_sql.sql`avg(distinct ${expression})`.mapWith(String);
+  }
+  function sum(expression) {
+    return import_sql.sql`sum(${expression})`.mapWith(String);
+  }
+  function sumDistinct(expression) {
+    return import_sql.sql`sum(distinct ${expression})`.mapWith(String);
+  }
+  function max(expression) {
+    return import_sql.sql`max(${expression})`.mapWith((0, import_entity.is)(expression, import_column.Column) ? expression : String);
+  }
+  function min(expression) {
+    return import_sql.sql`min(${expression})`.mapWith((0, import_entity.is)(expression, import_column.Column) ? expression : String);
+  }
+});
+
+// ../node_modules/drizzle-orm/sql/functions/vector.cjs
+var require_vector2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var vector_exports = {};
+  __export(vector_exports, {
+    cosineDistance: () => cosineDistance,
+    hammingDistance: () => hammingDistance,
+    innerProduct: () => innerProduct,
+    jaccardDistance: () => jaccardDistance,
+    l1Distance: () => l1Distance,
+    l2Distance: () => l2Distance
+  });
+  module.exports = __toCommonJS(vector_exports);
+  var import_sql = require_sql2();
+  function toSql(value) {
+    return JSON.stringify(value);
+  }
+  function l2Distance(column, value) {
+    if (Array.isArray(value)) {
+      return import_sql.sql`${column} <-> ${toSql(value)}`;
+    }
+    return import_sql.sql`${column} <-> ${value}`;
+  }
+  function l1Distance(column, value) {
+    if (Array.isArray(value)) {
+      return import_sql.sql`${column} <+> ${toSql(value)}`;
+    }
+    return import_sql.sql`${column} <+> ${value}`;
+  }
+  function innerProduct(column, value) {
+    if (Array.isArray(value)) {
+      return import_sql.sql`${column} <#> ${toSql(value)}`;
+    }
+    return import_sql.sql`${column} <#> ${value}`;
+  }
+  function cosineDistance(column, value) {
+    if (Array.isArray(value)) {
+      return import_sql.sql`${column} <=> ${toSql(value)}`;
+    }
+    return import_sql.sql`${column} <=> ${value}`;
+  }
+  function hammingDistance(column, value) {
+    if (Array.isArray(value)) {
+      return import_sql.sql`${column} <~> ${toSql(value)}`;
+    }
+    return import_sql.sql`${column} <~> ${value}`;
+  }
+  function jaccardDistance(column, value) {
+    if (Array.isArray(value)) {
+      return import_sql.sql`${column} <%> ${toSql(value)}`;
+    }
+    return import_sql.sql`${column} <%> ${value}`;
+  }
+});
+
+// ../node_modules/drizzle-orm/sql/functions/index.cjs
+var require_functions = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var functions_exports = {};
+  module.exports = __toCommonJS(functions_exports);
+  __reExport(functions_exports, require_aggregate(), module.exports);
+  __reExport(functions_exports, require_vector2(), module.exports);
+});
+
+// ../node_modules/drizzle-orm/sql/index.cjs
+var require_sql3 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var sql_exports = {};
+  module.exports = __toCommonJS(sql_exports);
+  __reExport(sql_exports, require_expressions(), module.exports);
+  __reExport(sql_exports, require_functions(), module.exports);
+  __reExport(sql_exports, require_sql2(), module.exports);
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/index.cjs
+var require_columns = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var columns_exports = {};
+  module.exports = __toCommonJS(columns_exports);
+  __reExport(columns_exports, require_blob(), module.exports);
+  __reExport(columns_exports, require_common2(), module.exports);
+  __reExport(columns_exports, require_custom2(), module.exports);
+  __reExport(columns_exports, require_integer2(), module.exports);
+  __reExport(columns_exports, require_numeric2(), module.exports);
+  __reExport(columns_exports, require_real2(), module.exports);
+  __reExport(columns_exports, require_text2(), module.exports);
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/view-base.cjs
+var require_view_base = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var view_base_exports = {};
+  __export(view_base_exports, {
+    SQLiteViewBase: () => SQLiteViewBase
+  });
+  module.exports = __toCommonJS(view_base_exports);
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+
+  class SQLiteViewBase extends import_sql.View {
+    static [import_entity.entityKind] = "SQLiteViewBase";
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/dialect.cjs
+var require_dialect = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var dialect_exports = {};
+  __export(dialect_exports, {
+    SQLiteAsyncDialect: () => SQLiteAsyncDialect,
+    SQLiteDialect: () => SQLiteDialect,
+    SQLiteSyncDialect: () => SQLiteSyncDialect
+  });
+  module.exports = __toCommonJS(dialect_exports);
+  var import_alias = require_alias();
+  var import_casing = require_casing();
+  var import_column = require_column();
+  var import_entity = require_entity();
+  var import_errors = require_errors2();
+  var import_relations = require_relations();
+  var import_sql = require_sql3();
+  var import_sql2 = require_sql2();
+  var import_columns = require_columns();
+  var import_table = require_table3();
+  var import_subquery = require_subquery();
+  var import_table2 = require_table();
+  var import_utils = require_utils();
+  var import_view_common = require_view_common();
+  var import_view_base = require_view_base();
+
+  class SQLiteDialect {
+    static [import_entity.entityKind] = "SQLiteDialect";
+    casing;
+    constructor(config) {
+      this.casing = new import_casing.CasingCache(config?.casing);
+    }
+    escapeName(name) {
+      return `"${name.replace(/"/g, '""')}"`;
+    }
+    escapeParam(_num) {
+      return "?";
+    }
+    escapeString(str) {
+      return `'${str.replace(/'/g, "''")}'`;
+    }
+    buildWithCTE(queries) {
+      if (!queries?.length)
+        return;
+      const withSqlChunks = [import_sql2.sql`with `];
+      for (const [i, w] of queries.entries()) {
+        withSqlChunks.push(import_sql2.sql`${import_sql2.sql.identifier(w._.alias)} as (${w._.sql})`);
+        if (i < queries.length - 1) {
+          withSqlChunks.push(import_sql2.sql`, `);
+        }
+      }
+      withSqlChunks.push(import_sql2.sql` `);
+      return import_sql2.sql.join(withSqlChunks);
+    }
+    buildDeleteQuery({
+      table,
+      where,
+      returning,
+      withList,
+      limit,
+      orderBy
+    }) {
+      const withSql = this.buildWithCTE(withList);
+      const returningSql = returning ? import_sql2.sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
+      const whereSql = where ? import_sql2.sql` where ${where}` : undefined;
+      const orderBySql = this.buildOrderBy(orderBy);
+      const limitSql = this.buildLimit(limit);
+      return import_sql2.sql`${withSql}delete from ${table}${whereSql}${returningSql}${orderBySql}${limitSql}`;
+    }
+    buildUpdateSet(table, set) {
+      const tableColumns = table[import_table2.Table.Symbol.Columns];
+      const columnNames = Object.keys(tableColumns).filter((colName) => set[colName] !== undefined || tableColumns[colName]?.onUpdateFn !== undefined);
+      const setSize = columnNames.length;
+      return import_sql2.sql.join(columnNames.flatMap((colName, i) => {
+        const col = tableColumns[colName];
+        const onUpdateFnResult = col.onUpdateFn?.();
+        const value = set[colName] ?? ((0, import_entity.is)(onUpdateFnResult, import_sql2.SQL) ? onUpdateFnResult : import_sql2.sql.param(onUpdateFnResult, col));
+        const res = import_sql2.sql`${import_sql2.sql.identifier(this.casing.getColumnCasing(col))} = ${value}`;
+        if (i < setSize - 1) {
+          return [res, import_sql2.sql.raw(", ")];
+        }
+        return [res];
+      }));
+    }
+    buildUpdateQuery({
+      table,
+      set,
+      where,
+      returning,
+      withList,
+      joins,
+      from,
+      limit,
+      orderBy
+    }) {
+      const withSql = this.buildWithCTE(withList);
+      const setSql = this.buildUpdateSet(table, set);
+      const fromSql = from && import_sql2.sql.join([import_sql2.sql.raw(" from "), this.buildFromTable(from)]);
+      const joinsSql = this.buildJoins(joins);
+      const returningSql = returning ? import_sql2.sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
+      const whereSql = where ? import_sql2.sql` where ${where}` : undefined;
+      const orderBySql = this.buildOrderBy(orderBy);
+      const limitSql = this.buildLimit(limit);
+      return import_sql2.sql`${withSql}update ${table} set ${setSql}${fromSql}${joinsSql}${whereSql}${returningSql}${orderBySql}${limitSql}`;
+    }
+    buildSelection(fields, { isSingleTable = false } = {}) {
+      const columnsLen = fields.length;
+      const chunks = fields.flatMap(({ field }, i) => {
+        const chunk = [];
+        if ((0, import_entity.is)(field, import_sql2.SQL.Aliased) && field.isSelectionField) {
+          chunk.push(import_sql2.sql.identifier(field.fieldAlias));
+        } else if ((0, import_entity.is)(field, import_sql2.SQL.Aliased) || (0, import_entity.is)(field, import_sql2.SQL)) {
+          const query = (0, import_entity.is)(field, import_sql2.SQL.Aliased) ? field.sql : field;
+          if (isSingleTable) {
+            chunk.push(new import_sql2.SQL(query.queryChunks.map((c) => {
+              if ((0, import_entity.is)(c, import_column.Column)) {
+                return import_sql2.sql.identifier(this.casing.getColumnCasing(c));
+              }
+              return c;
+            })));
+          } else {
+            chunk.push(query);
+          }
+          if ((0, import_entity.is)(field, import_sql2.SQL.Aliased)) {
+            chunk.push(import_sql2.sql` as ${import_sql2.sql.identifier(field.fieldAlias)}`);
+          }
+        } else if ((0, import_entity.is)(field, import_column.Column)) {
+          const tableName = field.table[import_table2.Table.Symbol.Name];
+          if (field.columnType === "SQLiteNumericBigInt") {
+            if (isSingleTable) {
+              chunk.push(import_sql2.sql`cast(${import_sql2.sql.identifier(this.casing.getColumnCasing(field))} as text)`);
+            } else {
+              chunk.push(import_sql2.sql`cast(${import_sql2.sql.identifier(tableName)}.${import_sql2.sql.identifier(this.casing.getColumnCasing(field))} as text)`);
+            }
+          } else {
+            if (isSingleTable) {
+              chunk.push(import_sql2.sql.identifier(this.casing.getColumnCasing(field)));
+            } else {
+              chunk.push(import_sql2.sql`${import_sql2.sql.identifier(tableName)}.${import_sql2.sql.identifier(this.casing.getColumnCasing(field))}`);
+            }
+          }
+        } else if ((0, import_entity.is)(field, import_subquery.Subquery)) {
+          const entries = Object.entries(field._.selectedFields);
+          if (entries.length === 1) {
+            const entry = entries[0][1];
+            const fieldDecoder = (0, import_entity.is)(entry, import_sql2.SQL) ? entry.decoder : (0, import_entity.is)(entry, import_column.Column) ? { mapFromDriverValue: (v) => entry.mapFromDriverValue(v) } : entry.sql.decoder;
+            if (fieldDecoder)
+              field._.sql.decoder = fieldDecoder;
+          }
+          chunk.push(field);
+        }
+        if (i < columnsLen - 1) {
+          chunk.push(import_sql2.sql`, `);
+        }
+        return chunk;
+      });
+      return import_sql2.sql.join(chunks);
+    }
+    buildJoins(joins) {
+      if (!joins || joins.length === 0) {
+        return;
+      }
+      const joinsArray = [];
+      if (joins) {
+        for (const [index, joinMeta] of joins.entries()) {
+          if (index === 0) {
+            joinsArray.push(import_sql2.sql` `);
+          }
+          const table = joinMeta.table;
+          const onSql = joinMeta.on ? import_sql2.sql` on ${joinMeta.on}` : undefined;
+          if ((0, import_entity.is)(table, import_table.SQLiteTable)) {
+            const tableName = table[import_table.SQLiteTable.Symbol.Name];
+            const tableSchema = table[import_table.SQLiteTable.Symbol.Schema];
+            const origTableName = table[import_table.SQLiteTable.Symbol.OriginalName];
+            const alias = tableName === origTableName ? undefined : joinMeta.alias;
+            joinsArray.push(import_sql2.sql`${import_sql2.sql.raw(joinMeta.joinType)} join ${tableSchema ? import_sql2.sql`${import_sql2.sql.identifier(tableSchema)}.` : undefined}${import_sql2.sql.identifier(origTableName)}${alias && import_sql2.sql` ${import_sql2.sql.identifier(alias)}`}${onSql}`);
+          } else {
+            joinsArray.push(import_sql2.sql`${import_sql2.sql.raw(joinMeta.joinType)} join ${table}${onSql}`);
+          }
+          if (index < joins.length - 1) {
+            joinsArray.push(import_sql2.sql` `);
+          }
+        }
+      }
+      return import_sql2.sql.join(joinsArray);
+    }
+    buildLimit(limit) {
+      return typeof limit === "object" || typeof limit === "number" && limit >= 0 ? import_sql2.sql` limit ${limit}` : undefined;
+    }
+    buildOrderBy(orderBy) {
+      const orderByList = [];
+      if (orderBy) {
+        for (const [index, orderByValue] of orderBy.entries()) {
+          orderByList.push(orderByValue);
+          if (index < orderBy.length - 1) {
+            orderByList.push(import_sql2.sql`, `);
+          }
+        }
+      }
+      return orderByList.length > 0 ? import_sql2.sql` order by ${import_sql2.sql.join(orderByList)}` : undefined;
+    }
+    buildFromTable(table) {
+      if ((0, import_entity.is)(table, import_table2.Table) && table[import_table2.Table.Symbol.IsAlias]) {
+        return import_sql2.sql`${import_sql2.sql`${import_sql2.sql.identifier(table[import_table2.Table.Symbol.Schema] ?? "")}.`.if(table[import_table2.Table.Symbol.Schema])}${import_sql2.sql.identifier(table[import_table2.Table.Symbol.OriginalName])} ${import_sql2.sql.identifier(table[import_table2.Table.Symbol.Name])}`;
+      }
+      return table;
+    }
+    buildSelectQuery({
+      withList,
+      fields,
+      fieldsFlat,
+      where,
+      having,
+      table,
+      joins,
+      orderBy,
+      groupBy,
+      limit,
+      offset,
+      distinct,
+      setOperators
+    }) {
+      const fieldsList = fieldsFlat ?? (0, import_utils.orderSelectedFields)(fields);
+      for (const f of fieldsList) {
+        if ((0, import_entity.is)(f.field, import_column.Column) && (0, import_table2.getTableName)(f.field.table) !== ((0, import_entity.is)(table, import_subquery.Subquery) ? table._.alias : (0, import_entity.is)(table, import_view_base.SQLiteViewBase) ? table[import_view_common.ViewBaseConfig].name : (0, import_entity.is)(table, import_sql2.SQL) ? undefined : (0, import_table2.getTableName)(table)) && !((table2) => joins?.some(({ alias }) => alias === (table2[import_table2.Table.Symbol.IsAlias] ? (0, import_table2.getTableName)(table2) : table2[import_table2.Table.Symbol.BaseName])))(f.field.table)) {
+          const tableName = (0, import_table2.getTableName)(f.field.table);
+          throw new Error(`Your "${f.path.join("->")}" field references a column "${tableName}"."${f.field.name}", but the table "${tableName}" is not part of the query! Did you forget to join it?`);
+        }
+      }
+      const isSingleTable = !joins || joins.length === 0;
+      const withSql = this.buildWithCTE(withList);
+      const distinctSql = distinct ? import_sql2.sql` distinct` : undefined;
+      const selection = this.buildSelection(fieldsList, { isSingleTable });
+      const tableSql = this.buildFromTable(table);
+      const joinsSql = this.buildJoins(joins);
+      const whereSql = where ? import_sql2.sql` where ${where}` : undefined;
+      const havingSql = having ? import_sql2.sql` having ${having}` : undefined;
+      const groupByList = [];
+      if (groupBy) {
+        for (const [index, groupByValue] of groupBy.entries()) {
+          groupByList.push(groupByValue);
+          if (index < groupBy.length - 1) {
+            groupByList.push(import_sql2.sql`, `);
+          }
+        }
+      }
+      const groupBySql = groupByList.length > 0 ? import_sql2.sql` group by ${import_sql2.sql.join(groupByList)}` : undefined;
+      const orderBySql = this.buildOrderBy(orderBy);
+      const limitSql = this.buildLimit(limit);
+      const offsetSql = offset ? import_sql2.sql` offset ${offset}` : undefined;
+      const finalQuery = import_sql2.sql`${withSql}select${distinctSql} ${selection} from ${tableSql}${joinsSql}${whereSql}${groupBySql}${havingSql}${orderBySql}${limitSql}${offsetSql}`;
+      if (setOperators.length > 0) {
+        return this.buildSetOperations(finalQuery, setOperators);
+      }
+      return finalQuery;
+    }
+    buildSetOperations(leftSelect, setOperators) {
+      const [setOperator, ...rest] = setOperators;
+      if (!setOperator) {
+        throw new Error("Cannot pass undefined values to any set operator");
+      }
+      if (rest.length === 0) {
+        return this.buildSetOperationQuery({ leftSelect, setOperator });
+      }
+      return this.buildSetOperations(this.buildSetOperationQuery({ leftSelect, setOperator }), rest);
+    }
+    buildSetOperationQuery({
+      leftSelect,
+      setOperator: { type, isAll, rightSelect, limit, orderBy, offset }
+    }) {
+      const leftChunk = import_sql2.sql`${leftSelect.getSQL()} `;
+      const rightChunk = import_sql2.sql`${rightSelect.getSQL()}`;
+      let orderBySql;
+      if (orderBy && orderBy.length > 0) {
+        const orderByValues = [];
+        for (const singleOrderBy of orderBy) {
+          if ((0, import_entity.is)(singleOrderBy, import_columns.SQLiteColumn)) {
+            orderByValues.push(import_sql2.sql.identifier(singleOrderBy.name));
+          } else if ((0, import_entity.is)(singleOrderBy, import_sql2.SQL)) {
+            for (let i = 0;i < singleOrderBy.queryChunks.length; i++) {
+              const chunk = singleOrderBy.queryChunks[i];
+              if ((0, import_entity.is)(chunk, import_columns.SQLiteColumn)) {
+                singleOrderBy.queryChunks[i] = import_sql2.sql.identifier(this.casing.getColumnCasing(chunk));
+              }
+            }
+            orderByValues.push(import_sql2.sql`${singleOrderBy}`);
+          } else {
+            orderByValues.push(import_sql2.sql`${singleOrderBy}`);
+          }
+        }
+        orderBySql = import_sql2.sql` order by ${import_sql2.sql.join(orderByValues, import_sql2.sql`, `)}`;
+      }
+      const limitSql = typeof limit === "object" || typeof limit === "number" && limit >= 0 ? import_sql2.sql` limit ${limit}` : undefined;
+      const operatorChunk = import_sql2.sql.raw(`${type} ${isAll ? "all " : ""}`);
+      const offsetSql = offset ? import_sql2.sql` offset ${offset}` : undefined;
+      return import_sql2.sql`${leftChunk}${operatorChunk}${rightChunk}${orderBySql}${limitSql}${offsetSql}`;
+    }
+    buildInsertQuery({
+      table,
+      values: valuesOrSelect,
+      onConflict,
+      returning,
+      withList,
+      select
+    }) {
+      const valuesSqlList = [];
+      const columns = table[import_table2.Table.Symbol.Columns];
+      const colEntries = Object.entries(columns).filter(([_, col]) => !col.shouldDisableInsert());
+      const insertOrder = colEntries.map(([, column]) => import_sql2.sql.identifier(this.casing.getColumnCasing(column)));
+      if (select) {
+        const select2 = valuesOrSelect;
+        if ((0, import_entity.is)(select2, import_sql2.SQL)) {
+          valuesSqlList.push(select2);
+        } else {
+          valuesSqlList.push(select2.getSQL());
+        }
+      } else {
+        const values = valuesOrSelect;
+        valuesSqlList.push(import_sql2.sql.raw("values "));
+        for (const [valueIndex, value] of values.entries()) {
+          const valueList = [];
+          for (const [fieldName, col] of colEntries) {
+            const colValue = value[fieldName];
+            if (colValue === undefined || (0, import_entity.is)(colValue, import_sql2.Param) && colValue.value === undefined) {
+              let defaultValue;
+              if (col.default !== null && col.default !== undefined) {
+                defaultValue = (0, import_entity.is)(col.default, import_sql2.SQL) ? col.default : import_sql2.sql.param(col.default, col);
+              } else if (col.defaultFn !== undefined) {
+                const defaultFnResult = col.defaultFn();
+                defaultValue = (0, import_entity.is)(defaultFnResult, import_sql2.SQL) ? defaultFnResult : import_sql2.sql.param(defaultFnResult, col);
+              } else if (!col.default && col.onUpdateFn !== undefined) {
+                const onUpdateFnResult = col.onUpdateFn();
+                defaultValue = (0, import_entity.is)(onUpdateFnResult, import_sql2.SQL) ? onUpdateFnResult : import_sql2.sql.param(onUpdateFnResult, col);
+              } else {
+                defaultValue = import_sql2.sql`null`;
+              }
+              valueList.push(defaultValue);
+            } else {
+              valueList.push(colValue);
+            }
+          }
+          valuesSqlList.push(valueList);
+          if (valueIndex < values.length - 1) {
+            valuesSqlList.push(import_sql2.sql`, `);
+          }
+        }
+      }
+      const withSql = this.buildWithCTE(withList);
+      const valuesSql = import_sql2.sql.join(valuesSqlList);
+      const returningSql = returning ? import_sql2.sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
+      const onConflictSql = onConflict?.length ? import_sql2.sql.join(onConflict) : undefined;
+      return import_sql2.sql`${withSql}insert into ${table} ${insertOrder} ${valuesSql}${onConflictSql}${returningSql}`;
+    }
+    sqlToQuery(sql2, invokeSource) {
+      return sql2.toQuery({
+        casing: this.casing,
+        escapeName: this.escapeName,
+        escapeParam: this.escapeParam,
+        escapeString: this.escapeString,
+        invokeSource
+      });
+    }
+    buildRelationalQuery({
+      fullSchema,
+      schema,
+      tableNamesMap,
+      table,
+      tableConfig,
+      queryConfig: config,
+      tableAlias,
+      nestedQueryRelation,
+      joinOn
+    }) {
+      let selection = [];
+      let limit, offset, orderBy = [], where;
+      const joins = [];
+      if (config === true) {
+        const selectionEntries = Object.entries(tableConfig.columns);
+        selection = selectionEntries.map(([key, value]) => ({
+          dbKey: value.name,
+          tsKey: key,
+          field: (0, import_alias.aliasedTableColumn)(value, tableAlias),
+          relationTableTsKey: undefined,
+          isJson: false,
+          selection: []
+        }));
+      } else {
+        const aliasedColumns = Object.fromEntries(Object.entries(tableConfig.columns).map(([key, value]) => [
+          key,
+          (0, import_alias.aliasedTableColumn)(value, tableAlias)
+        ]));
+        if (config.where) {
+          const whereSql = typeof config.where === "function" ? config.where(aliasedColumns, (0, import_relations.getOperators)()) : config.where;
+          where = whereSql && (0, import_alias.mapColumnsInSQLToAlias)(whereSql, tableAlias);
+        }
+        const fieldsSelection = [];
+        let selectedColumns = [];
+        if (config.columns) {
+          let isIncludeMode = false;
+          for (const [field, value] of Object.entries(config.columns)) {
+            if (value === undefined) {
+              continue;
+            }
+            if (field in tableConfig.columns) {
+              if (!isIncludeMode && value === true) {
+                isIncludeMode = true;
+              }
+              selectedColumns.push(field);
+            }
+          }
+          if (selectedColumns.length > 0) {
+            selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
+          }
+        } else {
+          selectedColumns = Object.keys(tableConfig.columns);
+        }
+        for (const field of selectedColumns) {
+          const column = tableConfig.columns[field];
+          fieldsSelection.push({ tsKey: field, value: column });
+        }
+        let selectedRelations = [];
+        if (config.with) {
+          selectedRelations = Object.entries(config.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({
+            tsKey,
+            queryConfig,
+            relation: tableConfig.relations[tsKey]
+          }));
+        }
+        let extras;
+        if (config.extras) {
+          extras = typeof config.extras === "function" ? config.extras(aliasedColumns, { sql: import_sql2.sql }) : config.extras;
+          for (const [tsKey, value] of Object.entries(extras)) {
+            fieldsSelection.push({
+              tsKey,
+              value: (0, import_alias.mapColumnsInAliasedSQLToAlias)(value, tableAlias)
+            });
+          }
+        }
+        for (const { tsKey, value } of fieldsSelection) {
+          selection.push({
+            dbKey: (0, import_entity.is)(value, import_sql2.SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
+            tsKey,
+            field: (0, import_entity.is)(value, import_column.Column) ? (0, import_alias.aliasedTableColumn)(value, tableAlias) : value,
+            relationTableTsKey: undefined,
+            isJson: false,
+            selection: []
+          });
+        }
+        let orderByOrig = typeof config.orderBy === "function" ? config.orderBy(aliasedColumns, (0, import_relations.getOrderByOperators)()) : config.orderBy ?? [];
+        if (!Array.isArray(orderByOrig)) {
+          orderByOrig = [orderByOrig];
+        }
+        orderBy = orderByOrig.map((orderByValue) => {
+          if ((0, import_entity.is)(orderByValue, import_column.Column)) {
+            return (0, import_alias.aliasedTableColumn)(orderByValue, tableAlias);
+          }
+          return (0, import_alias.mapColumnsInSQLToAlias)(orderByValue, tableAlias);
+        });
+        limit = config.limit;
+        offset = config.offset;
+        for (const {
+          tsKey: selectedRelationTsKey,
+          queryConfig: selectedRelationConfigValue,
+          relation
+        } of selectedRelations) {
+          const normalizedRelation = (0, import_relations.normalizeRelation)(schema, tableNamesMap, relation);
+          const relationTableName = (0, import_table2.getTableUniqueName)(relation.referencedTable);
+          const relationTableTsName = tableNamesMap[relationTableName];
+          const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
+          const joinOn2 = (0, import_sql.and)(...normalizedRelation.fields.map((field2, i) => (0, import_sql.eq)((0, import_alias.aliasedTableColumn)(normalizedRelation.references[i], relationTableAlias), (0, import_alias.aliasedTableColumn)(field2, tableAlias))));
+          const builtRelation = this.buildRelationalQuery({
+            fullSchema,
+            schema,
+            tableNamesMap,
+            table: fullSchema[relationTableTsName],
+            tableConfig: schema[relationTableTsName],
+            queryConfig: (0, import_entity.is)(relation, import_relations.One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
+            tableAlias: relationTableAlias,
+            joinOn: joinOn2,
+            nestedQueryRelation: relation
+          });
+          const field = import_sql2.sql`(${builtRelation.sql})`.as(selectedRelationTsKey);
+          selection.push({
+            dbKey: selectedRelationTsKey,
+            tsKey: selectedRelationTsKey,
+            field,
+            relationTableTsKey: relationTableTsName,
+            isJson: true,
+            selection: builtRelation.selection
+          });
+        }
+      }
+      if (selection.length === 0) {
+        throw new import_errors.DrizzleError({
+          message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}"). You need to have at least one item in "columns", "with" or "extras". If you need to select all columns, omit the "columns" key or set it to undefined.`
+        });
+      }
+      let result;
+      where = (0, import_sql.and)(joinOn, where);
+      if (nestedQueryRelation) {
+        let field = import_sql2.sql`json_array(${import_sql2.sql.join(selection.map(({ field: field2 }) => (0, import_entity.is)(field2, import_columns.SQLiteColumn) ? import_sql2.sql.identifier(this.casing.getColumnCasing(field2)) : (0, import_entity.is)(field2, import_sql2.SQL.Aliased) ? field2.sql : field2), import_sql2.sql`, `)})`;
+        if ((0, import_entity.is)(nestedQueryRelation, import_relations.Many)) {
+          field = import_sql2.sql`coalesce(json_group_array(${field}), json_array())`;
+        }
+        const nestedSelection = [
+          {
+            dbKey: "data",
+            tsKey: "data",
+            field: field.as("data"),
+            isJson: true,
+            relationTableTsKey: tableConfig.tsName,
+            selection
+          }
+        ];
+        const needsSubquery = limit !== undefined || offset !== undefined || orderBy.length > 0;
+        if (needsSubquery) {
+          result = this.buildSelectQuery({
+            table: (0, import_alias.aliasedTable)(table, tableAlias),
+            fields: {},
+            fieldsFlat: [
+              {
+                path: [],
+                field: import_sql2.sql.raw("*")
+              }
+            ],
+            where,
+            limit,
+            offset,
+            orderBy,
+            setOperators: []
+          });
+          where = undefined;
+          limit = undefined;
+          offset = undefined;
+          orderBy = undefined;
+        } else {
+          result = (0, import_alias.aliasedTable)(table, tableAlias);
+        }
+        result = this.buildSelectQuery({
+          table: (0, import_entity.is)(result, import_table.SQLiteTable) ? result : new import_subquery.Subquery(result, {}, tableAlias),
+          fields: {},
+          fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
+            path: [],
+            field: (0, import_entity.is)(field2, import_column.Column) ? (0, import_alias.aliasedTableColumn)(field2, tableAlias) : field2
+          })),
+          joins,
+          where,
+          limit,
+          offset,
+          orderBy,
+          setOperators: []
+        });
+      } else {
+        result = this.buildSelectQuery({
+          table: (0, import_alias.aliasedTable)(table, tableAlias),
+          fields: {},
+          fieldsFlat: selection.map(({ field }) => ({
+            path: [],
+            field: (0, import_entity.is)(field, import_column.Column) ? (0, import_alias.aliasedTableColumn)(field, tableAlias) : field
+          })),
+          joins,
+          where,
+          limit,
+          offset,
+          orderBy,
+          setOperators: []
+        });
+      }
+      return {
+        tableTsKey: tableConfig.tsName,
+        sql: result,
+        selection
+      };
+    }
+  }
+
+  class SQLiteSyncDialect extends SQLiteDialect {
+    static [import_entity.entityKind] = "SQLiteSyncDialect";
+    migrate(migrations, session, config) {
+      const migrationsTable = config === undefined ? "__drizzle_migrations" : typeof config === "string" ? "__drizzle_migrations" : config.migrationsTable ?? "__drizzle_migrations";
+      const migrationTableCreate = import_sql2.sql`
+			CREATE TABLE IF NOT EXISTS ${import_sql2.sql.identifier(migrationsTable)} (
+				id SERIAL PRIMARY KEY,
+				hash text NOT NULL,
+				created_at numeric
+			)
+		`;
+      session.run(migrationTableCreate);
+      const dbMigrations = session.values(import_sql2.sql`SELECT id, hash, created_at FROM ${import_sql2.sql.identifier(migrationsTable)} ORDER BY created_at DESC LIMIT 1`);
+      const lastDbMigration = dbMigrations[0] ?? undefined;
+      session.run(import_sql2.sql`BEGIN`);
+      try {
+        for (const migration of migrations) {
+          if (!lastDbMigration || Number(lastDbMigration[2]) < migration.folderMillis) {
+            for (const stmt of migration.sql) {
+              session.run(import_sql2.sql.raw(stmt));
+            }
+            session.run(import_sql2.sql`INSERT INTO ${import_sql2.sql.identifier(migrationsTable)} ("hash", "created_at") VALUES(${migration.hash}, ${migration.folderMillis})`);
+          }
+        }
+        session.run(import_sql2.sql`COMMIT`);
+      } catch (e) {
+        session.run(import_sql2.sql`ROLLBACK`);
+        throw e;
+      }
+    }
+  }
+
+  class SQLiteAsyncDialect extends SQLiteDialect {
+    static [import_entity.entityKind] = "SQLiteAsyncDialect";
+    async migrate(migrations, session, config) {
+      const migrationsTable = config === undefined ? "__drizzle_migrations" : typeof config === "string" ? "__drizzle_migrations" : config.migrationsTable ?? "__drizzle_migrations";
+      const migrationTableCreate = import_sql2.sql`
+			CREATE TABLE IF NOT EXISTS ${import_sql2.sql.identifier(migrationsTable)} (
+				id SERIAL PRIMARY KEY,
+				hash text NOT NULL,
+				created_at numeric
+			)
+		`;
+      await session.run(migrationTableCreate);
+      const dbMigrations = await session.values(import_sql2.sql`SELECT id, hash, created_at FROM ${import_sql2.sql.identifier(migrationsTable)} ORDER BY created_at DESC LIMIT 1`);
+      const lastDbMigration = dbMigrations[0] ?? undefined;
+      await session.transaction(async (tx) => {
+        for (const migration of migrations) {
+          if (!lastDbMigration || Number(lastDbMigration[2]) < migration.folderMillis) {
+            for (const stmt of migration.sql) {
+              await tx.run(import_sql2.sql.raw(stmt));
+            }
+            await tx.run(import_sql2.sql`INSERT INTO ${import_sql2.sql.identifier(migrationsTable)} ("hash", "created_at") VALUES(${migration.hash}, ${migration.folderMillis})`);
+          }
+        }
+      });
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/query-builders/query-builder.cjs
+var require_query_builder = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var query_builder_exports = {};
+  __export(query_builder_exports, {
+    TypedQueryBuilder: () => TypedQueryBuilder
+  });
+  module.exports = __toCommonJS(query_builder_exports);
+  var import_entity = require_entity();
+
+  class TypedQueryBuilder {
+    static [import_entity.entityKind] = "TypedQueryBuilder";
+    getSelectedFields() {
+      return this._.selectedFields;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/select.cjs
+var require_select2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except2, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except2)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var select_exports = {};
+  __export(select_exports, {
+    SQLiteSelectBase: () => SQLiteSelectBase,
+    SQLiteSelectBuilder: () => SQLiteSelectBuilder,
+    SQLiteSelectQueryBuilderBase: () => SQLiteSelectQueryBuilderBase,
+    except: () => except,
+    intersect: () => intersect,
+    union: () => union,
+    unionAll: () => unionAll
+  });
+  module.exports = __toCommonJS(select_exports);
+  var import_entity = require_entity();
+  var import_query_builder = require_query_builder();
+  var import_query_promise = require_query_promise();
+  var import_selection_proxy = require_selection_proxy();
+  var import_sql = require_sql2();
+  var import_subquery = require_subquery();
+  var import_table = require_table();
+  var import_utils = require_utils();
+  var import_view_common = require_view_common();
+  var import_utils2 = require_utils3();
+  var import_view_base = require_view_base();
+
+  class SQLiteSelectBuilder {
+    static [import_entity.entityKind] = "SQLiteSelectBuilder";
+    fields;
+    session;
+    dialect;
+    withList;
+    distinct;
+    constructor(config) {
+      this.fields = config.fields;
+      this.session = config.session;
+      this.dialect = config.dialect;
+      this.withList = config.withList;
+      this.distinct = config.distinct;
+    }
+    from(source) {
+      const isPartialSelect = !!this.fields;
+      let fields;
+      if (this.fields) {
+        fields = this.fields;
+      } else if ((0, import_entity.is)(source, import_subquery.Subquery)) {
+        fields = Object.fromEntries(Object.keys(source._.selectedFields).map((key) => [key, source[key]]));
+      } else if ((0, import_entity.is)(source, import_view_base.SQLiteViewBase)) {
+        fields = source[import_view_common.ViewBaseConfig].selectedFields;
+      } else if ((0, import_entity.is)(source, import_sql.SQL)) {
+        fields = {};
+      } else {
+        fields = (0, import_utils.getTableColumns)(source);
+      }
+      return new SQLiteSelectBase({
+        table: source,
+        fields,
+        isPartialSelect,
+        session: this.session,
+        dialect: this.dialect,
+        withList: this.withList,
+        distinct: this.distinct
+      });
+    }
+  }
+
+  class SQLiteSelectQueryBuilderBase extends import_query_builder.TypedQueryBuilder {
+    static [import_entity.entityKind] = "SQLiteSelectQueryBuilder";
+    _;
+    config;
+    joinsNotNullableMap;
+    tableName;
+    isPartialSelect;
+    session;
+    dialect;
+    cacheConfig = undefined;
+    usedTables = /* @__PURE__ */ new Set;
+    constructor({ table, fields, isPartialSelect, session, dialect, withList, distinct }) {
+      super();
+      this.config = {
+        withList,
+        table,
+        fields: { ...fields },
+        distinct,
+        setOperators: []
+      };
+      this.isPartialSelect = isPartialSelect;
+      this.session = session;
+      this.dialect = dialect;
+      this._ = {
+        selectedFields: fields,
+        config: this.config
+      };
+      this.tableName = (0, import_utils.getTableLikeName)(table);
+      this.joinsNotNullableMap = typeof this.tableName === "string" ? { [this.tableName]: true } : {};
+      for (const item of (0, import_utils2.extractUsedTable)(table))
+        this.usedTables.add(item);
+    }
+    getUsedTables() {
+      return [...this.usedTables];
+    }
+    createJoin(joinType) {
+      return (table, on) => {
+        const baseTableName = this.tableName;
+        const tableName = (0, import_utils.getTableLikeName)(table);
+        for (const item of (0, import_utils2.extractUsedTable)(table))
+          this.usedTables.add(item);
+        if (typeof tableName === "string" && this.config.joins?.some((join) => join.alias === tableName)) {
+          throw new Error(`Alias "${tableName}" is already used in this query`);
+        }
+        if (!this.isPartialSelect) {
+          if (Object.keys(this.joinsNotNullableMap).length === 1 && typeof baseTableName === "string") {
+            this.config.fields = {
+              [baseTableName]: this.config.fields
+            };
+          }
+          if (typeof tableName === "string" && !(0, import_entity.is)(table, import_sql.SQL)) {
+            const selection = (0, import_entity.is)(table, import_subquery.Subquery) ? table._.selectedFields : (0, import_entity.is)(table, import_sql.View) ? table[import_view_common.ViewBaseConfig].selectedFields : table[import_table.Table.Symbol.Columns];
+            this.config.fields[tableName] = selection;
+          }
+        }
+        if (typeof on === "function") {
+          on = on(new Proxy(this.config.fields, new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+        }
+        if (!this.config.joins) {
+          this.config.joins = [];
+        }
+        this.config.joins.push({ on, table, joinType, alias: tableName });
+        if (typeof tableName === "string") {
+          switch (joinType) {
+            case "left": {
+              this.joinsNotNullableMap[tableName] = false;
+              break;
+            }
+            case "right": {
+              this.joinsNotNullableMap = Object.fromEntries(Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false]));
+              this.joinsNotNullableMap[tableName] = true;
+              break;
+            }
+            case "cross":
+            case "inner": {
+              this.joinsNotNullableMap[tableName] = true;
+              break;
+            }
+            case "full": {
+              this.joinsNotNullableMap = Object.fromEntries(Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false]));
+              this.joinsNotNullableMap[tableName] = false;
+              break;
+            }
+          }
+        }
+        return this;
+      };
+    }
+    leftJoin = this.createJoin("left");
+    rightJoin = this.createJoin("right");
+    innerJoin = this.createJoin("inner");
+    fullJoin = this.createJoin("full");
+    crossJoin = this.createJoin("cross");
+    createSetOperator(type, isAll) {
+      return (rightSelection) => {
+        const rightSelect = typeof rightSelection === "function" ? rightSelection(getSQLiteSetOperators()) : rightSelection;
+        if (!(0, import_utils.haveSameKeys)(this.getSelectedFields(), rightSelect.getSelectedFields())) {
+          throw new Error("Set operator error (union / intersect / except): selected fields are not the same or are in a different order");
+        }
+        this.config.setOperators.push({ type, isAll, rightSelect });
+        return this;
+      };
+    }
+    union = this.createSetOperator("union", false);
+    unionAll = this.createSetOperator("union", true);
+    intersect = this.createSetOperator("intersect", false);
+    except = this.createSetOperator("except", false);
+    addSetOperators(setOperators) {
+      this.config.setOperators.push(...setOperators);
+      return this;
+    }
+    where(where) {
+      if (typeof where === "function") {
+        where = where(new Proxy(this.config.fields, new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+      }
+      this.config.where = where;
+      return this;
+    }
+    having(having) {
+      if (typeof having === "function") {
+        having = having(new Proxy(this.config.fields, new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+      }
+      this.config.having = having;
+      return this;
+    }
+    groupBy(...columns) {
+      if (typeof columns[0] === "function") {
+        const groupBy = columns[0](new Proxy(this.config.fields, new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+        this.config.groupBy = Array.isArray(groupBy) ? groupBy : [groupBy];
+      } else {
+        this.config.groupBy = columns;
+      }
+      return this;
+    }
+    orderBy(...columns) {
+      if (typeof columns[0] === "function") {
+        const orderBy = columns[0](new Proxy(this.config.fields, new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+        const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+        if (this.config.setOperators.length > 0) {
+          this.config.setOperators.at(-1).orderBy = orderByArray;
+        } else {
+          this.config.orderBy = orderByArray;
+        }
+      } else {
+        const orderByArray = columns;
+        if (this.config.setOperators.length > 0) {
+          this.config.setOperators.at(-1).orderBy = orderByArray;
+        } else {
+          this.config.orderBy = orderByArray;
+        }
+      }
+      return this;
+    }
+    limit(limit) {
+      if (this.config.setOperators.length > 0) {
+        this.config.setOperators.at(-1).limit = limit;
+      } else {
+        this.config.limit = limit;
+      }
+      return this;
+    }
+    offset(offset) {
+      if (this.config.setOperators.length > 0) {
+        this.config.setOperators.at(-1).offset = offset;
+      } else {
+        this.config.offset = offset;
+      }
+      return this;
+    }
+    getSQL() {
+      return this.dialect.buildSelectQuery(this.config);
+    }
+    toSQL() {
+      const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+      return rest;
+    }
+    as(alias) {
+      const usedTables = [];
+      usedTables.push(...(0, import_utils2.extractUsedTable)(this.config.table));
+      if (this.config.joins) {
+        for (const it of this.config.joins)
+          usedTables.push(...(0, import_utils2.extractUsedTable)(it.table));
+      }
+      return new Proxy(new import_subquery.Subquery(this.getSQL(), this.config.fields, alias, false, [...new Set(usedTables)]), new import_selection_proxy.SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+    }
+    getSelectedFields() {
+      return new Proxy(this.config.fields, new import_selection_proxy.SelectionProxyHandler({ alias: this.tableName, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+    }
+    $dynamic() {
+      return this;
+    }
+  }
+
+  class SQLiteSelectBase extends SQLiteSelectQueryBuilderBase {
+    static [import_entity.entityKind] = "SQLiteSelect";
+    _prepare(isOneTimeQuery = true) {
+      if (!this.session) {
+        throw new Error("Cannot execute a query on a query builder. Please use a database instance instead.");
+      }
+      const fieldsList = (0, import_utils.orderSelectedFields)(this.config.fields);
+      const query = this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), fieldsList, "all", true, undefined, {
+        type: "select",
+        tables: [...this.usedTables]
+      }, this.cacheConfig);
+      query.joinsNotNullableMap = this.joinsNotNullableMap;
+      return query;
+    }
+    $withCache(config) {
+      this.cacheConfig = config === undefined ? { config: {}, enable: true, autoInvalidate: true } : config === false ? { enable: false } : { enable: true, autoInvalidate: true, ...config };
+      return this;
+    }
+    prepare() {
+      return this._prepare(false);
+    }
+    run = (placeholderValues) => {
+      return this._prepare().run(placeholderValues);
+    };
+    all = (placeholderValues) => {
+      return this._prepare().all(placeholderValues);
+    };
+    get = (placeholderValues) => {
+      return this._prepare().get(placeholderValues);
+    };
+    values = (placeholderValues) => {
+      return this._prepare().values(placeholderValues);
+    };
+    async execute() {
+      return this.all();
+    }
+  }
+  (0, import_utils.applyMixins)(SQLiteSelectBase, [import_query_promise.QueryPromise]);
+  function createSetOperator(type, isAll) {
+    return (leftSelect, rightSelect, ...restSelects) => {
+      const setOperators = [rightSelect, ...restSelects].map((select) => ({
+        type,
+        isAll,
+        rightSelect: select
+      }));
+      for (const setOperator of setOperators) {
+        if (!(0, import_utils.haveSameKeys)(leftSelect.getSelectedFields(), setOperator.rightSelect.getSelectedFields())) {
+          throw new Error("Set operator error (union / intersect / except): selected fields are not the same or are in a different order");
+        }
+      }
+      return leftSelect.addSetOperators(setOperators);
+    };
+  }
+  var getSQLiteSetOperators = () => ({
+    union,
+    unionAll,
+    intersect,
+    except
+  });
+  var union = createSetOperator("union", false);
+  var unionAll = createSetOperator("union", true);
+  var intersect = createSetOperator("intersect", false);
+  var except = createSetOperator("except", false);
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/query-builder.cjs
+var require_query_builder2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var query_builder_exports = {};
+  __export(query_builder_exports, {
+    QueryBuilder: () => QueryBuilder
+  });
+  module.exports = __toCommonJS(query_builder_exports);
+  var import_entity = require_entity();
+  var import_selection_proxy = require_selection_proxy();
+  var import_dialect = require_dialect();
+  var import_subquery = require_subquery();
+  var import_select = require_select2();
+
+  class QueryBuilder {
+    static [import_entity.entityKind] = "SQLiteQueryBuilder";
+    dialect;
+    dialectConfig;
+    constructor(dialect) {
+      this.dialect = (0, import_entity.is)(dialect, import_dialect.SQLiteDialect) ? dialect : undefined;
+      this.dialectConfig = (0, import_entity.is)(dialect, import_dialect.SQLiteDialect) ? undefined : dialect;
+    }
+    $with = (alias, selection) => {
+      const queryBuilder = this;
+      const as = (qb) => {
+        if (typeof qb === "function") {
+          qb = qb(queryBuilder);
+        }
+        return new Proxy(new import_subquery.WithSubquery(qb.getSQL(), selection ?? ("getSelectedFields" in qb ? qb.getSelectedFields() ?? {} : {}), alias, true), new import_selection_proxy.SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+      };
+      return { as };
+    };
+    with(...queries) {
+      const self2 = this;
+      function select(fields) {
+        return new import_select.SQLiteSelectBuilder({
+          fields: fields ?? undefined,
+          session: undefined,
+          dialect: self2.getDialect(),
+          withList: queries
+        });
+      }
+      function selectDistinct(fields) {
+        return new import_select.SQLiteSelectBuilder({
+          fields: fields ?? undefined,
+          session: undefined,
+          dialect: self2.getDialect(),
+          withList: queries,
+          distinct: true
+        });
+      }
+      return { select, selectDistinct };
+    }
+    select(fields) {
+      return new import_select.SQLiteSelectBuilder({ fields: fields ?? undefined, session: undefined, dialect: this.getDialect() });
+    }
+    selectDistinct(fields) {
+      return new import_select.SQLiteSelectBuilder({
+        fields: fields ?? undefined,
+        session: undefined,
+        dialect: this.getDialect(),
+        distinct: true
+      });
+    }
+    getDialect() {
+      if (!this.dialect) {
+        this.dialect = new import_dialect.SQLiteSyncDialect(this.dialectConfig);
+      }
+      return this.dialect;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/insert.cjs
+var require_insert = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var insert_exports = {};
+  __export(insert_exports, {
+    SQLiteInsertBase: () => SQLiteInsertBase,
+    SQLiteInsertBuilder: () => SQLiteInsertBuilder
+  });
+  module.exports = __toCommonJS(insert_exports);
+  var import_entity = require_entity();
+  var import_query_promise = require_query_promise();
+  var import_sql = require_sql2();
+  var import_table = require_table3();
+  var import_table2 = require_table();
+  var import_utils = require_utils();
+  var import_utils2 = require_utils3();
+  var import_query_builder = require_query_builder2();
+
+  class SQLiteInsertBuilder {
+    constructor(table, session, dialect, withList) {
+      this.table = table;
+      this.session = session;
+      this.dialect = dialect;
+      this.withList = withList;
+    }
+    static [import_entity.entityKind] = "SQLiteInsertBuilder";
+    values(values) {
+      values = Array.isArray(values) ? values : [values];
+      if (values.length === 0) {
+        throw new Error("values() must be called with at least one value");
+      }
+      const mappedValues = values.map((entry) => {
+        const result = {};
+        const cols = this.table[import_table2.Table.Symbol.Columns];
+        for (const colKey of Object.keys(entry)) {
+          const colValue = entry[colKey];
+          result[colKey] = (0, import_entity.is)(colValue, import_sql.SQL) ? colValue : new import_sql.Param(colValue, cols[colKey]);
+        }
+        return result;
+      });
+      return new SQLiteInsertBase(this.table, mappedValues, this.session, this.dialect, this.withList);
+    }
+    select(selectQuery) {
+      const select = typeof selectQuery === "function" ? selectQuery(new import_query_builder.QueryBuilder) : selectQuery;
+      if (!(0, import_entity.is)(select, import_sql.SQL) && !(0, import_utils.haveSameKeys)(this.table[import_table2.Columns], select._.selectedFields)) {
+        throw new Error("Insert select error: selected fields are not the same or are in a different order compared to the table definition");
+      }
+      return new SQLiteInsertBase(this.table, select, this.session, this.dialect, this.withList, true);
+    }
+  }
+
+  class SQLiteInsertBase extends import_query_promise.QueryPromise {
+    constructor(table, values, session, dialect, withList, select) {
+      super();
+      this.session = session;
+      this.dialect = dialect;
+      this.config = { table, values, withList, select };
+    }
+    static [import_entity.entityKind] = "SQLiteInsert";
+    config;
+    returning(fields = this.config.table[import_table.SQLiteTable.Symbol.Columns]) {
+      this.config.returning = (0, import_utils.orderSelectedFields)(fields);
+      return this;
+    }
+    onConflictDoNothing(config = {}) {
+      if (!this.config.onConflict)
+        this.config.onConflict = [];
+      if (config.target === undefined) {
+        this.config.onConflict.push(import_sql.sql` on conflict do nothing`);
+      } else {
+        const targetSql = Array.isArray(config.target) ? import_sql.sql`${config.target}` : import_sql.sql`${[config.target]}`;
+        const whereSql = config.where ? import_sql.sql` where ${config.where}` : import_sql.sql``;
+        this.config.onConflict.push(import_sql.sql` on conflict ${targetSql} do nothing${whereSql}`);
+      }
+      return this;
+    }
+    onConflictDoUpdate(config) {
+      if (config.where && (config.targetWhere || config.setWhere)) {
+        throw new Error('You cannot use both "where" and "targetWhere"/"setWhere" at the same time - "where" is deprecated, use "targetWhere" or "setWhere" instead.');
+      }
+      if (!this.config.onConflict)
+        this.config.onConflict = [];
+      const whereSql = config.where ? import_sql.sql` where ${config.where}` : undefined;
+      const targetWhereSql = config.targetWhere ? import_sql.sql` where ${config.targetWhere}` : undefined;
+      const setWhereSql = config.setWhere ? import_sql.sql` where ${config.setWhere}` : undefined;
+      const targetSql = Array.isArray(config.target) ? import_sql.sql`${config.target}` : import_sql.sql`${[config.target]}`;
+      const setSql = this.dialect.buildUpdateSet(this.config.table, (0, import_utils.mapUpdateSet)(this.config.table, config.set));
+      this.config.onConflict.push(import_sql.sql` on conflict ${targetSql}${targetWhereSql} do update set ${setSql}${whereSql}${setWhereSql}`);
+      return this;
+    }
+    getSQL() {
+      return this.dialect.buildInsertQuery(this.config);
+    }
+    toSQL() {
+      const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+      return rest;
+    }
+    _prepare(isOneTimeQuery = true) {
+      return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
+        type: "insert",
+        tables: (0, import_utils2.extractUsedTable)(this.config.table)
+      });
+    }
+    prepare() {
+      return this._prepare(false);
+    }
+    run = (placeholderValues) => {
+      return this._prepare().run(placeholderValues);
+    };
+    all = (placeholderValues) => {
+      return this._prepare().all(placeholderValues);
+    };
+    get = (placeholderValues) => {
+      return this._prepare().get(placeholderValues);
+    };
+    values = (placeholderValues) => {
+      return this._prepare().values(placeholderValues);
+    };
+    async execute() {
+      return this.config.returning ? this.all() : this.run();
+    }
+    $dynamic() {
+      return this;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/select.types.cjs
+var require_select_types = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var select_types_exports = {};
+  module.exports = __toCommonJS(select_types_exports);
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/update.cjs
+var require_update = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var update_exports = {};
+  __export(update_exports, {
+    SQLiteUpdateBase: () => SQLiteUpdateBase,
+    SQLiteUpdateBuilder: () => SQLiteUpdateBuilder
+  });
+  module.exports = __toCommonJS(update_exports);
+  var import_entity = require_entity();
+  var import_query_promise = require_query_promise();
+  var import_selection_proxy = require_selection_proxy();
+  var import_table = require_table3();
+  var import_subquery = require_subquery();
+  var import_table2 = require_table();
+  var import_utils = require_utils();
+  var import_view_common = require_view_common();
+  var import_utils2 = require_utils3();
+  var import_view_base = require_view_base();
+
+  class SQLiteUpdateBuilder {
+    constructor(table, session, dialect, withList) {
+      this.table = table;
+      this.session = session;
+      this.dialect = dialect;
+      this.withList = withList;
+    }
+    static [import_entity.entityKind] = "SQLiteUpdateBuilder";
+    set(values) {
+      return new SQLiteUpdateBase(this.table, (0, import_utils.mapUpdateSet)(this.table, values), this.session, this.dialect, this.withList);
+    }
+  }
+
+  class SQLiteUpdateBase extends import_query_promise.QueryPromise {
+    constructor(table, set, session, dialect, withList) {
+      super();
+      this.session = session;
+      this.dialect = dialect;
+      this.config = { set, table, withList, joins: [] };
+    }
+    static [import_entity.entityKind] = "SQLiteUpdate";
+    config;
+    from(source) {
+      this.config.from = source;
+      return this;
+    }
+    createJoin(joinType) {
+      return (table, on) => {
+        const tableName = (0, import_utils.getTableLikeName)(table);
+        if (typeof tableName === "string" && this.config.joins.some((join) => join.alias === tableName)) {
+          throw new Error(`Alias "${tableName}" is already used in this query`);
+        }
+        if (typeof on === "function") {
+          const from = this.config.from ? (0, import_entity.is)(table, import_table.SQLiteTable) ? table[import_table2.Table.Symbol.Columns] : (0, import_entity.is)(table, import_subquery.Subquery) ? table._.selectedFields : (0, import_entity.is)(table, import_view_base.SQLiteViewBase) ? table[import_view_common.ViewBaseConfig].selectedFields : undefined : undefined;
+          on = on(new Proxy(this.config.table[import_table2.Table.Symbol.Columns], new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })), from && new Proxy(from, new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+        }
+        this.config.joins.push({ on, table, joinType, alias: tableName });
+        return this;
+      };
+    }
+    leftJoin = this.createJoin("left");
+    rightJoin = this.createJoin("right");
+    innerJoin = this.createJoin("inner");
+    fullJoin = this.createJoin("full");
+    where(where) {
+      this.config.where = where;
+      return this;
+    }
+    orderBy(...columns) {
+      if (typeof columns[0] === "function") {
+        const orderBy = columns[0](new Proxy(this.config.table[import_table2.Table.Symbol.Columns], new import_selection_proxy.SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+        const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+        this.config.orderBy = orderByArray;
+      } else {
+        const orderByArray = columns;
+        this.config.orderBy = orderByArray;
+      }
+      return this;
+    }
+    limit(limit) {
+      this.config.limit = limit;
+      return this;
+    }
+    returning(fields = this.config.table[import_table.SQLiteTable.Symbol.Columns]) {
+      this.config.returning = (0, import_utils.orderSelectedFields)(fields);
+      return this;
+    }
+    getSQL() {
+      return this.dialect.buildUpdateQuery(this.config);
+    }
+    toSQL() {
+      const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+      return rest;
+    }
+    _prepare(isOneTimeQuery = true) {
+      return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
+        type: "insert",
+        tables: (0, import_utils2.extractUsedTable)(this.config.table)
+      });
+    }
+    prepare() {
+      return this._prepare(false);
+    }
+    run = (placeholderValues) => {
+      return this._prepare().run(placeholderValues);
+    };
+    all = (placeholderValues) => {
+      return this._prepare().all(placeholderValues);
+    };
+    get = (placeholderValues) => {
+      return this._prepare().get(placeholderValues);
+    };
+    values = (placeholderValues) => {
+      return this._prepare().values(placeholderValues);
+    };
+    async execute() {
+      return this.config.returning ? this.all() : this.run();
+    }
+    $dynamic() {
+      return this;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/index.cjs
+var require_query_builders = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var query_builders_exports = {};
+  module.exports = __toCommonJS(query_builders_exports);
+  __reExport(query_builders_exports, require_delete(), module.exports);
+  __reExport(query_builders_exports, require_insert(), module.exports);
+  __reExport(query_builders_exports, require_query_builder2(), module.exports);
+  __reExport(query_builders_exports, require_select2(), module.exports);
+  __reExport(query_builders_exports, require_select_types(), module.exports);
+  __reExport(query_builders_exports, require_update(), module.exports);
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/count.cjs
+var require_count = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var count_exports = {};
+  __export(count_exports, {
+    SQLiteCountBuilder: () => SQLiteCountBuilder
+  });
+  module.exports = __toCommonJS(count_exports);
+  var import_entity = require_entity();
+  var import_sql = require_sql2();
+
+  class SQLiteCountBuilder extends import_sql.SQL {
+    constructor(params) {
+      super(SQLiteCountBuilder.buildEmbeddedCount(params.source, params.filters).queryChunks);
+      this.params = params;
+      this.session = params.session;
+      this.sql = SQLiteCountBuilder.buildCount(params.source, params.filters);
+    }
+    sql;
+    static [import_entity.entityKind] = "SQLiteCountBuilderAsync";
+    [Symbol.toStringTag] = "SQLiteCountBuilderAsync";
+    session;
+    static buildEmbeddedCount(source, filters) {
+      return import_sql.sql`(select count(*) from ${source}${import_sql.sql.raw(" where ").if(filters)}${filters})`;
+    }
+    static buildCount(source, filters) {
+      return import_sql.sql`select count(*) from ${source}${import_sql.sql.raw(" where ").if(filters)}${filters}`;
+    }
+    then(onfulfilled, onrejected) {
+      return Promise.resolve(this.session.count(this.sql)).then(onfulfilled, onrejected);
+    }
+    catch(onRejected) {
+      return this.then(undefined, onRejected);
+    }
+    finally(onFinally) {
+      return this.then((value) => {
+        onFinally?.();
+        return value;
+      }, (reason) => {
+        onFinally?.();
+        throw reason;
+      });
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/query.cjs
+var require_query = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var query_exports = {};
+  __export(query_exports, {
+    RelationalQueryBuilder: () => RelationalQueryBuilder,
+    SQLiteRelationalQuery: () => SQLiteRelationalQuery,
+    SQLiteSyncRelationalQuery: () => SQLiteSyncRelationalQuery
+  });
+  module.exports = __toCommonJS(query_exports);
+  var import_entity = require_entity();
+  var import_query_promise = require_query_promise();
+  var import_relations = require_relations();
+
+  class RelationalQueryBuilder {
+    constructor(mode, fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session) {
+      this.mode = mode;
+      this.fullSchema = fullSchema;
+      this.schema = schema;
+      this.tableNamesMap = tableNamesMap;
+      this.table = table;
+      this.tableConfig = tableConfig;
+      this.dialect = dialect;
+      this.session = session;
+    }
+    static [import_entity.entityKind] = "SQLiteAsyncRelationalQueryBuilder";
+    findMany(config) {
+      return this.mode === "sync" ? new SQLiteSyncRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? config : {}, "many") : new SQLiteRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? config : {}, "many");
+    }
+    findFirst(config) {
+      return this.mode === "sync" ? new SQLiteSyncRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? { ...config, limit: 1 } : { limit: 1 }, "first") : new SQLiteRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? { ...config, limit: 1 } : { limit: 1 }, "first");
+    }
+  }
+
+  class SQLiteRelationalQuery extends import_query_promise.QueryPromise {
+    constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, config, mode) {
+      super();
+      this.fullSchema = fullSchema;
+      this.schema = schema;
+      this.tableNamesMap = tableNamesMap;
+      this.table = table;
+      this.tableConfig = tableConfig;
+      this.dialect = dialect;
+      this.session = session;
+      this.config = config;
+      this.mode = mode;
+    }
+    static [import_entity.entityKind] = "SQLiteAsyncRelationalQuery";
+    mode;
+    getSQL() {
+      return this.dialect.buildRelationalQuery({
+        fullSchema: this.fullSchema,
+        schema: this.schema,
+        tableNamesMap: this.tableNamesMap,
+        table: this.table,
+        tableConfig: this.tableConfig,
+        queryConfig: this.config,
+        tableAlias: this.tableConfig.tsName
+      }).sql;
+    }
+    _prepare(isOneTimeQuery = false) {
+      const { query, builtQuery } = this._toSQL();
+      return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](builtQuery, undefined, this.mode === "first" ? "get" : "all", true, (rawRows, mapColumnValue) => {
+        const rows = rawRows.map((row) => (0, import_relations.mapRelationalRow)(this.schema, this.tableConfig, row, query.selection, mapColumnValue));
+        if (this.mode === "first") {
+          return rows[0];
+        }
+        return rows;
+      });
+    }
+    prepare() {
+      return this._prepare(false);
+    }
+    _toSQL() {
+      const query = this.dialect.buildRelationalQuery({
+        fullSchema: this.fullSchema,
+        schema: this.schema,
+        tableNamesMap: this.tableNamesMap,
+        table: this.table,
+        tableConfig: this.tableConfig,
+        queryConfig: this.config,
+        tableAlias: this.tableConfig.tsName
+      });
+      const builtQuery = this.dialect.sqlToQuery(query.sql);
+      return { query, builtQuery };
+    }
+    toSQL() {
+      return this._toSQL().builtQuery;
+    }
+    executeRaw() {
+      if (this.mode === "first") {
+        return this._prepare(false).get();
+      }
+      return this._prepare(false).all();
+    }
+    async execute() {
+      return this.executeRaw();
+    }
+  }
+
+  class SQLiteSyncRelationalQuery extends SQLiteRelationalQuery {
+    static [import_entity.entityKind] = "SQLiteSyncRelationalQuery";
+    sync() {
+      return this.executeRaw();
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/raw.cjs
+var require_raw = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var raw_exports = {};
+  __export(raw_exports, {
+    SQLiteRaw: () => SQLiteRaw
+  });
+  module.exports = __toCommonJS(raw_exports);
+  var import_entity = require_entity();
+  var import_query_promise = require_query_promise();
+
+  class SQLiteRaw extends import_query_promise.QueryPromise {
+    constructor(execute, getSQL, action, dialect, mapBatchResult) {
+      super();
+      this.execute = execute;
+      this.getSQL = getSQL;
+      this.dialect = dialect;
+      this.mapBatchResult = mapBatchResult;
+      this.config = { action };
+    }
+    static [import_entity.entityKind] = "SQLiteRaw";
+    config;
+    getQuery() {
+      return { ...this.dialect.sqlToQuery(this.getSQL()), method: this.config.action };
+    }
+    mapResult(result, isFromBatch) {
+      return isFromBatch ? this.mapBatchResult(result) : result;
+    }
+    _prepare() {
+      return this;
+    }
+    isResponseInArrayMode() {
+      return false;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/db.cjs
+var require_db = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var db_exports = {};
+  __export(db_exports, {
+    BaseSQLiteDatabase: () => BaseSQLiteDatabase,
+    withReplicas: () => withReplicas
+  });
+  module.exports = __toCommonJS(db_exports);
+  var import_entity = require_entity();
+  var import_selection_proxy = require_selection_proxy();
+  var import_sql = require_sql2();
+  var import_query_builders = require_query_builders();
+  var import_subquery = require_subquery();
+  var import_count = require_count();
+  var import_query = require_query();
+  var import_raw = require_raw();
+
+  class BaseSQLiteDatabase {
+    constructor(resultKind, dialect, session, schema) {
+      this.resultKind = resultKind;
+      this.dialect = dialect;
+      this.session = session;
+      this._ = schema ? {
+        schema: schema.schema,
+        fullSchema: schema.fullSchema,
+        tableNamesMap: schema.tableNamesMap
+      } : {
+        schema: undefined,
+        fullSchema: {},
+        tableNamesMap: {}
+      };
+      this.query = {};
+      const query = this.query;
+      if (this._.schema) {
+        for (const [tableName, columns] of Object.entries(this._.schema)) {
+          query[tableName] = new import_query.RelationalQueryBuilder(resultKind, schema.fullSchema, this._.schema, this._.tableNamesMap, schema.fullSchema[tableName], columns, dialect, session);
+        }
+      }
+      this.$cache = { invalidate: async (_params) => {} };
+    }
+    static [import_entity.entityKind] = "BaseSQLiteDatabase";
+    query;
+    $with = (alias, selection) => {
+      const self2 = this;
+      const as = (qb) => {
+        if (typeof qb === "function") {
+          qb = qb(new import_query_builders.QueryBuilder(self2.dialect));
+        }
+        return new Proxy(new import_subquery.WithSubquery(qb.getSQL(), selection ?? ("getSelectedFields" in qb ? qb.getSelectedFields() ?? {} : {}), alias, true), new import_selection_proxy.SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+      };
+      return { as };
+    };
+    $count(source, filters) {
+      return new import_count.SQLiteCountBuilder({ source, filters, session: this.session });
+    }
+    with(...queries) {
+      const self2 = this;
+      function select(fields) {
+        return new import_query_builders.SQLiteSelectBuilder({
+          fields: fields ?? undefined,
+          session: self2.session,
+          dialect: self2.dialect,
+          withList: queries
+        });
+      }
+      function selectDistinct(fields) {
+        return new import_query_builders.SQLiteSelectBuilder({
+          fields: fields ?? undefined,
+          session: self2.session,
+          dialect: self2.dialect,
+          withList: queries,
+          distinct: true
+        });
+      }
+      function update(table) {
+        return new import_query_builders.SQLiteUpdateBuilder(table, self2.session, self2.dialect, queries);
+      }
+      function insert(into) {
+        return new import_query_builders.SQLiteInsertBuilder(into, self2.session, self2.dialect, queries);
+      }
+      function delete_(from) {
+        return new import_query_builders.SQLiteDeleteBase(from, self2.session, self2.dialect, queries);
+      }
+      return { select, selectDistinct, update, insert, delete: delete_ };
+    }
+    select(fields) {
+      return new import_query_builders.SQLiteSelectBuilder({ fields: fields ?? undefined, session: this.session, dialect: this.dialect });
+    }
+    selectDistinct(fields) {
+      return new import_query_builders.SQLiteSelectBuilder({
+        fields: fields ?? undefined,
+        session: this.session,
+        dialect: this.dialect,
+        distinct: true
+      });
+    }
+    update(table) {
+      return new import_query_builders.SQLiteUpdateBuilder(table, this.session, this.dialect);
+    }
+    $cache;
+    insert(into) {
+      return new import_query_builders.SQLiteInsertBuilder(into, this.session, this.dialect);
+    }
+    delete(from) {
+      return new import_query_builders.SQLiteDeleteBase(from, this.session, this.dialect);
+    }
+    run(query) {
+      const sequel = typeof query === "string" ? import_sql.sql.raw(query) : query.getSQL();
+      if (this.resultKind === "async") {
+        return new import_raw.SQLiteRaw(async () => this.session.run(sequel), () => sequel, "run", this.dialect, this.session.extractRawRunValueFromBatchResult.bind(this.session));
+      }
+      return this.session.run(sequel);
+    }
+    all(query) {
+      const sequel = typeof query === "string" ? import_sql.sql.raw(query) : query.getSQL();
+      if (this.resultKind === "async") {
+        return new import_raw.SQLiteRaw(async () => this.session.all(sequel), () => sequel, "all", this.dialect, this.session.extractRawAllValueFromBatchResult.bind(this.session));
+      }
+      return this.session.all(sequel);
+    }
+    get(query) {
+      const sequel = typeof query === "string" ? import_sql.sql.raw(query) : query.getSQL();
+      if (this.resultKind === "async") {
+        return new import_raw.SQLiteRaw(async () => this.session.get(sequel), () => sequel, "get", this.dialect, this.session.extractRawGetValueFromBatchResult.bind(this.session));
+      }
+      return this.session.get(sequel);
+    }
+    values(query) {
+      const sequel = typeof query === "string" ? import_sql.sql.raw(query) : query.getSQL();
+      if (this.resultKind === "async") {
+        return new import_raw.SQLiteRaw(async () => this.session.values(sequel), () => sequel, "values", this.dialect, this.session.extractRawValuesValueFromBatchResult.bind(this.session));
+      }
+      return this.session.values(sequel);
+    }
+    transaction(transaction, config) {
+      return this.session.transaction(transaction, config);
+    }
+  }
+  var withReplicas = (primary, replicas, getReplica = () => replicas[Math.floor(Math.random() * replicas.length)]) => {
+    const select = (...args) => getReplica(replicas).select(...args);
+    const selectDistinct = (...args) => getReplica(replicas).selectDistinct(...args);
+    const $count = (...args) => getReplica(replicas).$count(...args);
+    const $with = (...args) => getReplica(replicas).with(...args);
+    const update = (...args) => primary.update(...args);
+    const insert = (...args) => primary.insert(...args);
+    const $delete = (...args) => primary.delete(...args);
+    const run = (...args) => primary.run(...args);
+    const all = (...args) => primary.all(...args);
+    const get = (...args) => primary.get(...args);
+    const values = (...args) => primary.values(...args);
+    const transaction = (...args) => primary.transaction(...args);
+    return {
+      ...primary,
+      update,
+      insert,
+      delete: $delete,
+      run,
+      all,
+      get,
+      values,
+      transaction,
+      $primary: primary,
+      $replicas: replicas,
+      select,
+      selectDistinct,
+      $count,
+      with: $with,
+      get query() {
+        return getReplica(replicas).query;
+      }
+    };
+  };
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/alias.cjs
+var require_alias2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var alias_exports = {};
+  __export(alias_exports, {
+    alias: () => alias
+  });
+  module.exports = __toCommonJS(alias_exports);
+  var import_alias = require_alias();
+  function alias(table, alias2) {
+    return new Proxy(table, new import_alias.TableAliasProxyHandler(alias2, false));
+  }
+});
+
+// ../node_modules/drizzle-orm/cache/core/cache.cjs
+var require_cache = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var cache_exports = {};
+  __export(cache_exports, {
+    Cache: () => Cache,
+    NoopCache: () => NoopCache,
+    hashQuery: () => hashQuery
+  });
+  module.exports = __toCommonJS(cache_exports);
+  var import_entity = require_entity();
+
+  class Cache {
+    static [import_entity.entityKind] = "Cache";
+  }
+
+  class NoopCache extends Cache {
+    strategy() {
+      return "all";
+    }
+    static [import_entity.entityKind] = "NoopCache";
+    async get(_key) {
+      return;
+    }
+    async put(_hashedQuery, _response, _tables, _config) {}
+    async onMutate(_params) {}
+  }
+  async function hashQuery(sql, params) {
+    const dataToHash = `${sql}-${JSON.stringify(params)}`;
+    const encoder = new TextEncoder;
+    const data = encoder.encode(dataToHash);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    const hashArray = [...new Uint8Array(hashBuffer)];
+    const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    return hashHex;
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/session.cjs
+var require_session = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var session_exports = {};
+  __export(session_exports, {
+    ExecuteResultSync: () => ExecuteResultSync,
+    SQLitePreparedQuery: () => SQLitePreparedQuery,
+    SQLiteSession: () => SQLiteSession,
+    SQLiteTransaction: () => SQLiteTransaction
+  });
+  module.exports = __toCommonJS(session_exports);
+  var import_cache = require_cache();
+  var import_entity = require_entity();
+  var import_errors = require_errors2();
+  var import_query_promise = require_query_promise();
+  var import_db = require_db();
+
+  class ExecuteResultSync extends import_query_promise.QueryPromise {
+    constructor(resultCb) {
+      super();
+      this.resultCb = resultCb;
+    }
+    static [import_entity.entityKind] = "ExecuteResultSync";
+    async execute() {
+      return this.resultCb();
+    }
+    sync() {
+      return this.resultCb();
+    }
+  }
+
+  class SQLitePreparedQuery {
+    constructor(mode, executeMethod, query, cache, queryMetadata, cacheConfig) {
+      this.mode = mode;
+      this.executeMethod = executeMethod;
+      this.query = query;
+      this.cache = cache;
+      this.queryMetadata = queryMetadata;
+      this.cacheConfig = cacheConfig;
+      if (cache && cache.strategy() === "all" && cacheConfig === undefined) {
+        this.cacheConfig = { enable: true, autoInvalidate: true };
+      }
+      if (!this.cacheConfig?.enable) {
+        this.cacheConfig = undefined;
+      }
+    }
+    static [import_entity.entityKind] = "PreparedQuery";
+    joinsNotNullableMap;
+    async queryWithCache(queryString, params, query) {
+      if (this.cache === undefined || (0, import_entity.is)(this.cache, import_cache.NoopCache) || this.queryMetadata === undefined) {
+        try {
+          return await query();
+        } catch (e) {
+          throw new import_errors.DrizzleQueryError(queryString, params, e);
+        }
+      }
+      if (this.cacheConfig && !this.cacheConfig.enable) {
+        try {
+          return await query();
+        } catch (e) {
+          throw new import_errors.DrizzleQueryError(queryString, params, e);
+        }
+      }
+      if ((this.queryMetadata.type === "insert" || this.queryMetadata.type === "update" || this.queryMetadata.type === "delete") && this.queryMetadata.tables.length > 0) {
+        try {
+          const [res] = await Promise.all([
+            query(),
+            this.cache.onMutate({ tables: this.queryMetadata.tables })
+          ]);
+          return res;
+        } catch (e) {
+          throw new import_errors.DrizzleQueryError(queryString, params, e);
+        }
+      }
+      if (!this.cacheConfig) {
+        try {
+          return await query();
+        } catch (e) {
+          throw new import_errors.DrizzleQueryError(queryString, params, e);
+        }
+      }
+      if (this.queryMetadata.type === "select") {
+        const fromCache = await this.cache.get(this.cacheConfig.tag ?? await (0, import_cache.hashQuery)(queryString, params), this.queryMetadata.tables, this.cacheConfig.tag !== undefined, this.cacheConfig.autoInvalidate);
+        if (fromCache === undefined) {
+          let result;
+          try {
+            result = await query();
+          } catch (e) {
+            throw new import_errors.DrizzleQueryError(queryString, params, e);
+          }
+          await this.cache.put(this.cacheConfig.tag ?? await (0, import_cache.hashQuery)(queryString, params), result, this.cacheConfig.autoInvalidate ? this.queryMetadata.tables : [], this.cacheConfig.tag !== undefined, this.cacheConfig.config);
+          return result;
+        }
+        return fromCache;
+      }
+      try {
+        return await query();
+      } catch (e) {
+        throw new import_errors.DrizzleQueryError(queryString, params, e);
+      }
+    }
+    getQuery() {
+      return this.query;
+    }
+    mapRunResult(result, _isFromBatch) {
+      return result;
+    }
+    mapAllResult(_result, _isFromBatch) {
+      throw new Error("Not implemented");
+    }
+    mapGetResult(_result, _isFromBatch) {
+      throw new Error("Not implemented");
+    }
+    execute(placeholderValues) {
+      if (this.mode === "async") {
+        return this[this.executeMethod](placeholderValues);
+      }
+      return new ExecuteResultSync(() => this[this.executeMethod](placeholderValues));
+    }
+    mapResult(response, isFromBatch) {
+      switch (this.executeMethod) {
+        case "run": {
+          return this.mapRunResult(response, isFromBatch);
+        }
+        case "all": {
+          return this.mapAllResult(response, isFromBatch);
+        }
+        case "get": {
+          return this.mapGetResult(response, isFromBatch);
+        }
+      }
+    }
+  }
+
+  class SQLiteSession {
+    constructor(dialect) {
+      this.dialect = dialect;
+    }
+    static [import_entity.entityKind] = "SQLiteSession";
+    prepareOneTimeQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig) {
+      return this.prepareQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig);
+    }
+    run(query) {
+      const staticQuery = this.dialect.sqlToQuery(query);
+      try {
+        return this.prepareOneTimeQuery(staticQuery, undefined, "run", false).run();
+      } catch (err) {
+        throw new import_errors.DrizzleError({ cause: err, message: `Failed to run the query '${staticQuery.sql}'` });
+      }
+    }
+    extractRawRunValueFromBatchResult(result) {
+      return result;
+    }
+    all(query) {
+      return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).all();
+    }
+    extractRawAllValueFromBatchResult(_result) {
+      throw new Error("Not implemented");
+    }
+    get(query) {
+      return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).get();
+    }
+    extractRawGetValueFromBatchResult(_result) {
+      throw new Error("Not implemented");
+    }
+    values(query) {
+      return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).values();
+    }
+    async count(sql) {
+      const result = await this.values(sql);
+      return result[0][0];
+    }
+    extractRawValuesValueFromBatchResult(_result) {
+      throw new Error("Not implemented");
+    }
+  }
+
+  class SQLiteTransaction extends import_db.BaseSQLiteDatabase {
+    constructor(resultType, dialect, session, schema, nestedIndex = 0) {
+      super(resultType, dialect, session, schema);
+      this.schema = schema;
+      this.nestedIndex = nestedIndex;
+    }
+    static [import_entity.entityKind] = "SQLiteTransaction";
+    rollback() {
+      throw new import_errors.TransactionRollbackError;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/subquery.cjs
+var require_subquery2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var subquery_exports = {};
+  module.exports = __toCommonJS(subquery_exports);
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/view.cjs
+var require_view = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var view_exports = {};
+  __export(view_exports, {
+    ManualViewBuilder: () => ManualViewBuilder,
+    SQLiteView: () => SQLiteView,
+    ViewBuilder: () => ViewBuilder,
+    ViewBuilderCore: () => ViewBuilderCore,
+    sqliteView: () => sqliteView,
+    view: () => view
+  });
+  module.exports = __toCommonJS(view_exports);
+  var import_entity = require_entity();
+  var import_selection_proxy = require_selection_proxy();
+  var import_utils = require_utils();
+  var import_query_builder = require_query_builder2();
+  var import_table = require_table3();
+  var import_view_base = require_view_base();
+
+  class ViewBuilderCore {
+    constructor(name) {
+      this.name = name;
+    }
+    static [import_entity.entityKind] = "SQLiteViewBuilderCore";
+    config = {};
+  }
+
+  class ViewBuilder extends ViewBuilderCore {
+    static [import_entity.entityKind] = "SQLiteViewBuilder";
+    as(qb) {
+      if (typeof qb === "function") {
+        qb = qb(new import_query_builder.QueryBuilder);
+      }
+      const selectionProxy = new import_selection_proxy.SelectionProxyHandler({
+        alias: this.name,
+        sqlBehavior: "error",
+        sqlAliasedBehavior: "alias",
+        replaceOriginalName: true
+      });
+      const aliasedSelectedFields = qb.getSelectedFields();
+      return new Proxy(new SQLiteView({
+        config: {
+          name: this.name,
+          schema: undefined,
+          selectedFields: aliasedSelectedFields,
+          query: qb.getSQL().inlineParams()
+        }
+      }), selectionProxy);
+    }
+  }
+
+  class ManualViewBuilder extends ViewBuilderCore {
+    static [import_entity.entityKind] = "SQLiteManualViewBuilder";
+    columns;
+    constructor(name, columns) {
+      super(name);
+      this.columns = (0, import_utils.getTableColumns)((0, import_table.sqliteTable)(name, columns));
+    }
+    existing() {
+      return new Proxy(new SQLiteView({
+        config: {
+          name: this.name,
+          schema: undefined,
+          selectedFields: this.columns,
+          query: undefined
+        }
+      }), new import_selection_proxy.SelectionProxyHandler({
+        alias: this.name,
+        sqlBehavior: "error",
+        sqlAliasedBehavior: "alias",
+        replaceOriginalName: true
+      }));
+    }
+    as(query) {
+      return new Proxy(new SQLiteView({
+        config: {
+          name: this.name,
+          schema: undefined,
+          selectedFields: this.columns,
+          query: query.inlineParams()
+        }
+      }), new import_selection_proxy.SelectionProxyHandler({
+        alias: this.name,
+        sqlBehavior: "error",
+        sqlAliasedBehavior: "alias",
+        replaceOriginalName: true
+      }));
+    }
+  }
+
+  class SQLiteView extends import_view_base.SQLiteViewBase {
+    static [import_entity.entityKind] = "SQLiteView";
+    constructor({ config }) {
+      super(config);
+    }
+  }
+  function sqliteView(name, selection) {
+    if (selection) {
+      return new ManualViewBuilder(name, selection);
+    }
+    return new ViewBuilder(name);
+  }
+  var view = sqliteView;
+});
+
+// ../node_modules/drizzle-orm/sqlite-core/index.cjs
+var require_sqlite_core = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var sqlite_core_exports = {};
+  module.exports = __toCommonJS(sqlite_core_exports);
+  __reExport(sqlite_core_exports, require_alias2(), module.exports);
+  __reExport(sqlite_core_exports, require_checks(), module.exports);
+  __reExport(sqlite_core_exports, require_columns(), module.exports);
+  __reExport(sqlite_core_exports, require_db(), module.exports);
+  __reExport(sqlite_core_exports, require_dialect(), module.exports);
+  __reExport(sqlite_core_exports, require_foreign_keys2(), module.exports);
+  __reExport(sqlite_core_exports, require_indexes(), module.exports);
+  __reExport(sqlite_core_exports, require_primary_keys2(), module.exports);
+  __reExport(sqlite_core_exports, require_query_builders(), module.exports);
+  __reExport(sqlite_core_exports, require_session(), module.exports);
+  __reExport(sqlite_core_exports, require_subquery2(), module.exports);
+  __reExport(sqlite_core_exports, require_table3(), module.exports);
+  __reExport(sqlite_core_exports, require_unique_constraint2(), module.exports);
+  __reExport(sqlite_core_exports, require_utils3(), module.exports);
+  __reExport(sqlite_core_exports, require_view(), module.exports);
+});
+
+// ../node_modules/drizzle-orm/bun-sqlite/session.cjs
+var require_session2 = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var session_exports = {};
+  __export(session_exports, {
+    PreparedQuery: () => PreparedQuery,
+    SQLiteBunSession: () => SQLiteBunSession,
+    SQLiteBunTransaction: () => SQLiteBunTransaction
+  });
+  module.exports = __toCommonJS(session_exports);
+  var import_entity = require_entity();
+  var import_logger = require_logger();
+  var import_sql = require_sql2();
+  var import_sqlite_core = require_sqlite_core();
+  var import_session = require_session();
+  var import_utils = require_utils();
+
+  class SQLiteBunSession extends import_session.SQLiteSession {
+    constructor(client, dialect, schema, options = {}) {
+      super(dialect);
+      this.client = client;
+      this.schema = schema;
+      this.logger = options.logger ?? new import_logger.NoopLogger;
+    }
+    static [import_entity.entityKind] = "SQLiteBunSession";
+    logger;
+    exec(query) {
+      this.client.exec(query);
+    }
+    prepareQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper) {
+      const stmt = this.client.prepare(query.sql);
+      return new PreparedQuery(stmt, query, this.logger, fields, executeMethod, isResponseInArrayMode, customResultMapper);
+    }
+    transaction(transaction, config = {}) {
+      const tx = new SQLiteBunTransaction("sync", this.dialect, this, this.schema);
+      let result;
+      const nativeTx = this.client.transaction(() => {
+        result = transaction(tx);
+      });
+      nativeTx[config.behavior ?? "deferred"]();
+      return result;
+    }
+  }
+
+  class SQLiteBunTransaction extends import_sqlite_core.SQLiteTransaction {
+    static [import_entity.entityKind] = "SQLiteBunTransaction";
+    transaction(transaction) {
+      const savepointName = `sp${this.nestedIndex}`;
+      const tx = new SQLiteBunTransaction("sync", this.dialect, this.session, this.schema, this.nestedIndex + 1);
+      this.session.run(import_sql.sql.raw(`savepoint ${savepointName}`));
+      try {
+        const result = transaction(tx);
+        this.session.run(import_sql.sql.raw(`release savepoint ${savepointName}`));
+        return result;
+      } catch (err) {
+        this.session.run(import_sql.sql.raw(`rollback to savepoint ${savepointName}`));
+        throw err;
+      }
+    }
+  }
+
+  class PreparedQuery extends import_session.SQLitePreparedQuery {
+    constructor(stmt, query, logger, fields, executeMethod, _isResponseInArrayMode, customResultMapper) {
+      super("sync", executeMethod, query);
+      this.stmt = stmt;
+      this.logger = logger;
+      this.fields = fields;
+      this._isResponseInArrayMode = _isResponseInArrayMode;
+      this.customResultMapper = customResultMapper;
+    }
+    static [import_entity.entityKind] = "SQLiteBunPreparedQuery";
+    run(placeholderValues) {
+      const params = (0, import_sql.fillPlaceholders)(this.query.params, placeholderValues ?? {});
+      this.logger.logQuery(this.query.sql, params);
+      return this.stmt.run(...params);
+    }
+    all(placeholderValues) {
+      const { fields, query, logger, joinsNotNullableMap, stmt, customResultMapper } = this;
+      if (!fields && !customResultMapper) {
+        const params = (0, import_sql.fillPlaceholders)(query.params, placeholderValues ?? {});
+        logger.logQuery(query.sql, params);
+        return stmt.all(...params);
+      }
+      const rows = this.values(placeholderValues);
+      if (customResultMapper) {
+        return customResultMapper(rows);
+      }
+      return rows.map((row) => (0, import_utils.mapResultRow)(fields, row, joinsNotNullableMap));
+    }
+    get(placeholderValues) {
+      const params = (0, import_sql.fillPlaceholders)(this.query.params, placeholderValues ?? {});
+      this.logger.logQuery(this.query.sql, params);
+      const row = this.stmt.values(...params)[0];
+      if (!row) {
+        return;
+      }
+      const { fields, joinsNotNullableMap, customResultMapper } = this;
+      if (!fields && !customResultMapper) {
+        return row;
+      }
+      if (customResultMapper) {
+        return customResultMapper([row]);
+      }
+      return (0, import_utils.mapResultRow)(fields, row, joinsNotNullableMap);
+    }
+    values(placeholderValues) {
+      const params = (0, import_sql.fillPlaceholders)(this.query.params, placeholderValues ?? {});
+      this.logger.logQuery(this.query.sql, params);
+      return this.stmt.values(...params);
+    }
+    isResponseInArrayMode() {
+      return this._isResponseInArrayMode;
+    }
+  }
+});
+
+// ../node_modules/drizzle-orm/bun-sqlite/driver.cjs
+var require_driver = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var driver_exports = {};
+  __export(driver_exports, {
+    BunSQLiteDatabase: () => BunSQLiteDatabase,
+    drizzle: () => drizzle
+  });
+  module.exports = __toCommonJS(driver_exports);
+  var import_bun_sqlite = __require("bun:sqlite");
+  var import_entity = require_entity();
+  var import_logger = require_logger();
+  var import_relations = require_relations();
+  var import_db = require_db();
+  var import_dialect = require_dialect();
+  var import_utils = require_utils();
+  var import_session = require_session2();
+
+  class BunSQLiteDatabase extends import_db.BaseSQLiteDatabase {
+    static [import_entity.entityKind] = "BunSQLiteDatabase";
+  }
+  function construct(client, config = {}) {
+    const dialect = new import_dialect.SQLiteSyncDialect({ casing: config.casing });
+    let logger;
+    if (config.logger === true) {
+      logger = new import_logger.DefaultLogger;
+    } else if (config.logger !== false) {
+      logger = config.logger;
+    }
+    let schema;
+    if (config.schema) {
+      const tablesConfig = (0, import_relations.extractTablesRelationalConfig)(config.schema, import_relations.createTableRelationsHelpers);
+      schema = {
+        fullSchema: config.schema,
+        schema: tablesConfig.tables,
+        tableNamesMap: tablesConfig.tableNamesMap
+      };
+    }
+    const session = new import_session.SQLiteBunSession(client, dialect, schema, { logger });
+    const db = new BunSQLiteDatabase("sync", dialect, session, schema);
+    db.$client = client;
+    return db;
+  }
+  function drizzle(...params) {
+    if (params[0] === undefined || typeof params[0] === "string") {
+      const instance = params[0] === undefined ? new import_bun_sqlite.Database : new import_bun_sqlite.Database(params[0]);
+      return construct(instance, params[1]);
+    }
+    if ((0, import_utils.isConfig)(params[0])) {
+      const { connection, client, ...drizzleConfig } = params[0];
+      if (client)
+        return construct(client, drizzleConfig);
+      if (typeof connection === "object") {
+        const { source, ...opts } = connection;
+        const options = Object.values(opts).filter((v) => v !== undefined).length ? opts : undefined;
+        const instance2 = new import_bun_sqlite.Database(source, options);
+        return construct(instance2, drizzleConfig);
+      }
+      const instance = new import_bun_sqlite.Database(connection);
+      return construct(instance, drizzleConfig);
+    }
+    return construct(params[0], params[1]);
+  }
+  ((drizzle2) => {
+    function mock(config) {
+      return construct({}, config);
+    }
+    drizzle2.mock = mock;
+  })(drizzle || (drizzle = {}));
+});
+
+// ../node_modules/drizzle-orm/bun-sqlite/index.cjs
+var require_bun_sqlite = __commonJS(function(exports, module) {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var bun_sqlite_exports = {};
+  module.exports = __toCommonJS(bun_sqlite_exports);
+  __reExport(bun_sqlite_exports, require_driver(), module.exports);
+  __reExport(bun_sqlite_exports, require_session2(), module.exports);
+});
 
 // src/schema.ts
 var exports_schema = {};
@@ -36,3846 +16466,9 @@ __export(exports_schema, {
 });
 
 // src/vercel-handler.ts
-import { Database as Database2 } from "bun:sqlite";
-
-// ../node_modules/drizzle-orm/bun-sqlite/driver.js
-import { Database } from "bun:sqlite";
-
-// ../node_modules/drizzle-orm/entity.js
-var entityKind = Symbol.for("drizzle:entityKind");
-var hasOwnEntityKind = Symbol.for("drizzle:hasOwnEntityKind");
-function is(value, type) {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
-  if (value instanceof type) {
-    return true;
-  }
-  if (!Object.prototype.hasOwnProperty.call(type, entityKind)) {
-    throw new Error(`Class "${type.name ?? "<unknown>"}" doesn't look like a Drizzle entity. If this is incorrect and the class is provided by Drizzle, please report this as a bug.`);
-  }
-  let cls = Object.getPrototypeOf(value).constructor;
-  if (cls) {
-    while (cls) {
-      if (entityKind in cls && cls[entityKind] === type[entityKind]) {
-        return true;
-      }
-      cls = Object.getPrototypeOf(cls);
-    }
-  }
-  return false;
-}
-
-// ../node_modules/drizzle-orm/logger.js
-class ConsoleLogWriter {
-  static [entityKind] = "ConsoleLogWriter";
-  write(message) {
-    console.log(message);
-  }
-}
-
-class DefaultLogger {
-  static [entityKind] = "DefaultLogger";
-  writer;
-  constructor(config) {
-    this.writer = config?.writer ?? new ConsoleLogWriter;
-  }
-  logQuery(query, params) {
-    const stringifiedParams = params.map((p) => {
-      try {
-        return JSON.stringify(p);
-      } catch {
-        return String(p);
-      }
-    });
-    const paramsStr = stringifiedParams.length ? ` -- params: [${stringifiedParams.join(", ")}]` : "";
-    this.writer.write(`Query: ${query}${paramsStr}`);
-  }
-}
-
-class NoopLogger {
-  static [entityKind] = "NoopLogger";
-  logQuery() {}
-}
-
-// ../node_modules/drizzle-orm/table.utils.js
-var TableName = Symbol.for("drizzle:Name");
-
-// ../node_modules/drizzle-orm/table.js
-var Schema = Symbol.for("drizzle:Schema");
-var Columns = Symbol.for("drizzle:Columns");
-var ExtraConfigColumns = Symbol.for("drizzle:ExtraConfigColumns");
-var OriginalName = Symbol.for("drizzle:OriginalName");
-var BaseName = Symbol.for("drizzle:BaseName");
-var IsAlias = Symbol.for("drizzle:IsAlias");
-var ExtraConfigBuilder = Symbol.for("drizzle:ExtraConfigBuilder");
-var IsDrizzleTable = Symbol.for("drizzle:IsDrizzleTable");
-
-class Table {
-  static [entityKind] = "Table";
-  static Symbol = {
-    Name: TableName,
-    Schema,
-    OriginalName,
-    Columns,
-    ExtraConfigColumns,
-    BaseName,
-    IsAlias,
-    ExtraConfigBuilder
-  };
-  [TableName];
-  [OriginalName];
-  [Schema];
-  [Columns];
-  [ExtraConfigColumns];
-  [BaseName];
-  [IsAlias] = false;
-  [IsDrizzleTable] = true;
-  [ExtraConfigBuilder] = undefined;
-  constructor(name, schema, baseName) {
-    this[TableName] = this[OriginalName] = name;
-    this[Schema] = schema;
-    this[BaseName] = baseName;
-  }
-}
-function getTableName(table) {
-  return table[TableName];
-}
-function getTableUniqueName(table) {
-  return `${table[Schema] ?? "public"}.${table[TableName]}`;
-}
-
-// ../node_modules/drizzle-orm/column.js
-class Column {
-  constructor(table, config) {
-    this.table = table;
-    this.config = config;
-    this.name = config.name;
-    this.keyAsName = config.keyAsName;
-    this.notNull = config.notNull;
-    this.default = config.default;
-    this.defaultFn = config.defaultFn;
-    this.onUpdateFn = config.onUpdateFn;
-    this.hasDefault = config.hasDefault;
-    this.primary = config.primaryKey;
-    this.isUnique = config.isUnique;
-    this.uniqueName = config.uniqueName;
-    this.uniqueType = config.uniqueType;
-    this.dataType = config.dataType;
-    this.columnType = config.columnType;
-    this.generated = config.generated;
-    this.generatedIdentity = config.generatedIdentity;
-  }
-  static [entityKind] = "Column";
-  name;
-  keyAsName;
-  primary;
-  notNull;
-  default;
-  defaultFn;
-  onUpdateFn;
-  hasDefault;
-  isUnique;
-  uniqueName;
-  uniqueType;
-  dataType;
-  columnType;
-  enumValues = undefined;
-  generated = undefined;
-  generatedIdentity = undefined;
-  config;
-  mapFromDriverValue(value) {
-    return value;
-  }
-  mapToDriverValue(value) {
-    return value;
-  }
-  shouldDisableInsert() {
-    return this.config.generated !== undefined && this.config.generated.type !== "byDefault";
-  }
-}
-
-// ../node_modules/drizzle-orm/column-builder.js
-class ColumnBuilder {
-  static [entityKind] = "ColumnBuilder";
-  config;
-  constructor(name, dataType, columnType) {
-    this.config = {
-      name,
-      keyAsName: name === "",
-      notNull: false,
-      default: undefined,
-      hasDefault: false,
-      primaryKey: false,
-      isUnique: false,
-      uniqueName: undefined,
-      uniqueType: undefined,
-      dataType,
-      columnType,
-      generated: undefined
-    };
-  }
-  $type() {
-    return this;
-  }
-  notNull() {
-    this.config.notNull = true;
-    return this;
-  }
-  default(value) {
-    this.config.default = value;
-    this.config.hasDefault = true;
-    return this;
-  }
-  $defaultFn(fn) {
-    this.config.defaultFn = fn;
-    this.config.hasDefault = true;
-    return this;
-  }
-  $default = this.$defaultFn;
-  $onUpdateFn(fn) {
-    this.config.onUpdateFn = fn;
-    this.config.hasDefault = true;
-    return this;
-  }
-  $onUpdate = this.$onUpdateFn;
-  primaryKey() {
-    this.config.primaryKey = true;
-    this.config.notNull = true;
-    return this;
-  }
-  setName(name) {
-    if (this.config.name !== "")
-      return;
-    this.config.name = name;
-  }
-}
-
-// ../node_modules/drizzle-orm/tracing-utils.js
-function iife(fn, ...args) {
-  return fn(...args);
-}
-
-// ../node_modules/drizzle-orm/pg-core/columns/enum.js
-var isPgEnumSym = Symbol.for("drizzle:isPgEnum");
-function isPgEnum(obj) {
-  return !!obj && typeof obj === "function" && isPgEnumSym in obj && obj[isPgEnumSym] === true;
-}
-
-// ../node_modules/drizzle-orm/subquery.js
-class Subquery {
-  static [entityKind] = "Subquery";
-  constructor(sql, fields, alias, isWith = false, usedTables = []) {
-    this._ = {
-      brand: "Subquery",
-      sql,
-      selectedFields: fields,
-      alias,
-      isWith,
-      usedTables
-    };
-  }
-}
-
-class WithSubquery extends Subquery {
-  static [entityKind] = "WithSubquery";
-}
-
-// ../node_modules/drizzle-orm/version.js
-var version = "0.45.2";
-
-// ../node_modules/drizzle-orm/tracing.js
-var otel;
-var rawTracer;
-var tracer = {
-  startActiveSpan(name, fn) {
-    if (!otel) {
-      return fn();
-    }
-    if (!rawTracer) {
-      rawTracer = otel.trace.getTracer("drizzle-orm", version);
-    }
-    return iife((otel2, rawTracer2) => rawTracer2.startActiveSpan(name, (span) => {
-      try {
-        return fn(span);
-      } catch (e) {
-        span.setStatus({
-          code: otel2.SpanStatusCode.ERROR,
-          message: e instanceof Error ? e.message : "Unknown error"
-        });
-        throw e;
-      } finally {
-        span.end();
-      }
-    }), otel, rawTracer);
-  }
-};
-
-// ../node_modules/drizzle-orm/view-common.js
-var ViewBaseConfig = Symbol.for("drizzle:ViewBaseConfig");
-
-// ../node_modules/drizzle-orm/sql/sql.js
-function isSQLWrapper(value) {
-  return value !== null && value !== undefined && typeof value.getSQL === "function";
-}
-function mergeQueries(queries) {
-  const result = { sql: "", params: [] };
-  for (const query of queries) {
-    result.sql += query.sql;
-    result.params.push(...query.params);
-    if (query.typings?.length) {
-      if (!result.typings) {
-        result.typings = [];
-      }
-      result.typings.push(...query.typings);
-    }
-  }
-  return result;
-}
-
-class StringChunk {
-  static [entityKind] = "StringChunk";
-  value;
-  constructor(value) {
-    this.value = Array.isArray(value) ? value : [value];
-  }
-  getSQL() {
-    return new SQL([this]);
-  }
-}
-
-class SQL {
-  constructor(queryChunks) {
-    this.queryChunks = queryChunks;
-    for (const chunk of queryChunks) {
-      if (is(chunk, Table)) {
-        const schemaName = chunk[Table.Symbol.Schema];
-        this.usedTables.push(schemaName === undefined ? chunk[Table.Symbol.Name] : schemaName + "." + chunk[Table.Symbol.Name]);
-      }
-    }
-  }
-  static [entityKind] = "SQL";
-  decoder = noopDecoder;
-  shouldInlineParams = false;
-  usedTables = [];
-  append(query) {
-    this.queryChunks.push(...query.queryChunks);
-    return this;
-  }
-  toQuery(config) {
-    return tracer.startActiveSpan("drizzle.buildSQL", (span) => {
-      const query = this.buildQueryFromSourceParams(this.queryChunks, config);
-      span?.setAttributes({
-        "drizzle.query.text": query.sql,
-        "drizzle.query.params": JSON.stringify(query.params)
-      });
-      return query;
-    });
-  }
-  buildQueryFromSourceParams(chunks, _config) {
-    const config = Object.assign({}, _config, {
-      inlineParams: _config.inlineParams || this.shouldInlineParams,
-      paramStartIndex: _config.paramStartIndex || { value: 0 }
-    });
-    const {
-      casing,
-      escapeName,
-      escapeParam,
-      prepareTyping,
-      inlineParams,
-      paramStartIndex
-    } = config;
-    return mergeQueries(chunks.map((chunk) => {
-      if (is(chunk, StringChunk)) {
-        return { sql: chunk.value.join(""), params: [] };
-      }
-      if (is(chunk, Name)) {
-        return { sql: escapeName(chunk.value), params: [] };
-      }
-      if (chunk === undefined) {
-        return { sql: "", params: [] };
-      }
-      if (Array.isArray(chunk)) {
-        const result = [new StringChunk("(")];
-        for (const [i, p] of chunk.entries()) {
-          result.push(p);
-          if (i < chunk.length - 1) {
-            result.push(new StringChunk(", "));
-          }
-        }
-        result.push(new StringChunk(")"));
-        return this.buildQueryFromSourceParams(result, config);
-      }
-      if (is(chunk, SQL)) {
-        return this.buildQueryFromSourceParams(chunk.queryChunks, {
-          ...config,
-          inlineParams: inlineParams || chunk.shouldInlineParams
-        });
-      }
-      if (is(chunk, Table)) {
-        const schemaName = chunk[Table.Symbol.Schema];
-        const tableName = chunk[Table.Symbol.Name];
-        return {
-          sql: schemaName === undefined || chunk[IsAlias] ? escapeName(tableName) : escapeName(schemaName) + "." + escapeName(tableName),
-          params: []
-        };
-      }
-      if (is(chunk, Column)) {
-        const columnName = casing.getColumnCasing(chunk);
-        if (_config.invokeSource === "indexes") {
-          return { sql: escapeName(columnName), params: [] };
-        }
-        const schemaName = chunk.table[Table.Symbol.Schema];
-        return {
-          sql: chunk.table[IsAlias] || schemaName === undefined ? escapeName(chunk.table[Table.Symbol.Name]) + "." + escapeName(columnName) : escapeName(schemaName) + "." + escapeName(chunk.table[Table.Symbol.Name]) + "." + escapeName(columnName),
-          params: []
-        };
-      }
-      if (is(chunk, View)) {
-        const schemaName = chunk[ViewBaseConfig].schema;
-        const viewName = chunk[ViewBaseConfig].name;
-        return {
-          sql: schemaName === undefined || chunk[ViewBaseConfig].isAlias ? escapeName(viewName) : escapeName(schemaName) + "." + escapeName(viewName),
-          params: []
-        };
-      }
-      if (is(chunk, Param)) {
-        if (is(chunk.value, Placeholder)) {
-          return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
-        }
-        const mappedValue = chunk.value === null ? null : chunk.encoder.mapToDriverValue(chunk.value);
-        if (is(mappedValue, SQL)) {
-          return this.buildQueryFromSourceParams([mappedValue], config);
-        }
-        if (inlineParams) {
-          return { sql: this.mapInlineParam(mappedValue, config), params: [] };
-        }
-        let typings = ["none"];
-        if (prepareTyping) {
-          typings = [prepareTyping(chunk.encoder)];
-        }
-        return { sql: escapeParam(paramStartIndex.value++, mappedValue), params: [mappedValue], typings };
-      }
-      if (is(chunk, Placeholder)) {
-        return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
-      }
-      if (is(chunk, SQL.Aliased) && chunk.fieldAlias !== undefined) {
-        return { sql: escapeName(chunk.fieldAlias), params: [] };
-      }
-      if (is(chunk, Subquery)) {
-        if (chunk._.isWith) {
-          return { sql: escapeName(chunk._.alias), params: [] };
-        }
-        return this.buildQueryFromSourceParams([
-          new StringChunk("("),
-          chunk._.sql,
-          new StringChunk(") "),
-          new Name(chunk._.alias)
-        ], config);
-      }
-      if (isPgEnum(chunk)) {
-        if (chunk.schema) {
-          return { sql: escapeName(chunk.schema) + "." + escapeName(chunk.enumName), params: [] };
-        }
-        return { sql: escapeName(chunk.enumName), params: [] };
-      }
-      if (isSQLWrapper(chunk)) {
-        if (chunk.shouldOmitSQLParens?.()) {
-          return this.buildQueryFromSourceParams([chunk.getSQL()], config);
-        }
-        return this.buildQueryFromSourceParams([
-          new StringChunk("("),
-          chunk.getSQL(),
-          new StringChunk(")")
-        ], config);
-      }
-      if (inlineParams) {
-        return { sql: this.mapInlineParam(chunk, config), params: [] };
-      }
-      return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
-    }));
-  }
-  mapInlineParam(chunk, { escapeString }) {
-    if (chunk === null) {
-      return "null";
-    }
-    if (typeof chunk === "number" || typeof chunk === "boolean") {
-      return chunk.toString();
-    }
-    if (typeof chunk === "string") {
-      return escapeString(chunk);
-    }
-    if (typeof chunk === "object") {
-      const mappedValueAsString = chunk.toString();
-      if (mappedValueAsString === "[object Object]") {
-        return escapeString(JSON.stringify(chunk));
-      }
-      return escapeString(mappedValueAsString);
-    }
-    throw new Error("Unexpected param value: " + chunk);
-  }
-  getSQL() {
-    return this;
-  }
-  as(alias) {
-    if (alias === undefined) {
-      return this;
-    }
-    return new SQL.Aliased(this, alias);
-  }
-  mapWith(decoder) {
-    this.decoder = typeof decoder === "function" ? { mapFromDriverValue: decoder } : decoder;
-    return this;
-  }
-  inlineParams() {
-    this.shouldInlineParams = true;
-    return this;
-  }
-  if(condition) {
-    return condition ? this : undefined;
-  }
-}
-
-class Name {
-  constructor(value) {
-    this.value = value;
-  }
-  static [entityKind] = "Name";
-  brand;
-  getSQL() {
-    return new SQL([this]);
-  }
-}
-function isDriverValueEncoder(value) {
-  return typeof value === "object" && value !== null && "mapToDriverValue" in value && typeof value.mapToDriverValue === "function";
-}
-var noopDecoder = {
-  mapFromDriverValue: (value) => value
-};
-var noopEncoder = {
-  mapToDriverValue: (value) => value
-};
-var noopMapper = {
-  ...noopDecoder,
-  ...noopEncoder
-};
-
-class Param {
-  constructor(value, encoder = noopEncoder) {
-    this.value = value;
-    this.encoder = encoder;
-  }
-  static [entityKind] = "Param";
-  brand;
-  getSQL() {
-    return new SQL([this]);
-  }
-}
-function sql(strings, ...params) {
-  const queryChunks = [];
-  if (params.length > 0 || strings.length > 0 && strings[0] !== "") {
-    queryChunks.push(new StringChunk(strings[0]));
-  }
-  for (const [paramIndex, param2] of params.entries()) {
-    queryChunks.push(param2, new StringChunk(strings[paramIndex + 1]));
-  }
-  return new SQL(queryChunks);
-}
-((sql2) => {
-  function empty() {
-    return new SQL([]);
-  }
-  sql2.empty = empty;
-  function fromList(list) {
-    return new SQL(list);
-  }
-  sql2.fromList = fromList;
-  function raw(str) {
-    return new SQL([new StringChunk(str)]);
-  }
-  sql2.raw = raw;
-  function join(chunks, separator) {
-    const result = [];
-    for (const [i, chunk] of chunks.entries()) {
-      if (i > 0 && separator !== undefined) {
-        result.push(separator);
-      }
-      result.push(chunk);
-    }
-    return new SQL(result);
-  }
-  sql2.join = join;
-  function identifier(value) {
-    return new Name(value);
-  }
-  sql2.identifier = identifier;
-  function placeholder2(name2) {
-    return new Placeholder(name2);
-  }
-  sql2.placeholder = placeholder2;
-  function param2(value, encoder) {
-    return new Param(value, encoder);
-  }
-  sql2.param = param2;
-})(sql || (sql = {}));
-((SQL2) => {
-
-  class Aliased {
-    constructor(sql2, fieldAlias) {
-      this.sql = sql2;
-      this.fieldAlias = fieldAlias;
-    }
-    static [entityKind] = "SQL.Aliased";
-    isSelectionField = false;
-    getSQL() {
-      return this.sql;
-    }
-    clone() {
-      return new Aliased(this.sql, this.fieldAlias);
-    }
-  }
-  SQL2.Aliased = Aliased;
-})(SQL || (SQL = {}));
-
-class Placeholder {
-  constructor(name2) {
-    this.name = name2;
-  }
-  static [entityKind] = "Placeholder";
-  getSQL() {
-    return new SQL([this]);
-  }
-}
-function fillPlaceholders(params, values) {
-  return params.map((p) => {
-    if (is(p, Placeholder)) {
-      if (!(p.name in values)) {
-        throw new Error(`No value for placeholder "${p.name}" was provided`);
-      }
-      return values[p.name];
-    }
-    if (is(p, Param) && is(p.value, Placeholder)) {
-      if (!(p.value.name in values)) {
-        throw new Error(`No value for placeholder "${p.value.name}" was provided`);
-      }
-      return p.encoder.mapToDriverValue(values[p.value.name]);
-    }
-    return p;
-  });
-}
-var IsDrizzleView = Symbol.for("drizzle:IsDrizzleView");
-
-class View {
-  static [entityKind] = "View";
-  [ViewBaseConfig];
-  [IsDrizzleView] = true;
-  constructor({ name: name2, schema, selectedFields, query }) {
-    this[ViewBaseConfig] = {
-      name: name2,
-      originalName: name2,
-      schema,
-      selectedFields,
-      query,
-      isExisting: !query,
-      isAlias: false
-    };
-  }
-  getSQL() {
-    return new SQL([this]);
-  }
-}
-Column.prototype.getSQL = function() {
-  return new SQL([this]);
-};
-Table.prototype.getSQL = function() {
-  return new SQL([this]);
-};
-Subquery.prototype.getSQL = function() {
-  return new SQL([this]);
-};
-
-// ../node_modules/drizzle-orm/utils.js
-function mapResultRow(columns, row, joinsNotNullableMap) {
-  const nullifyMap = {};
-  const result = columns.reduce((result2, { path, field }, columnIndex) => {
-    let decoder;
-    if (is(field, Column)) {
-      decoder = field;
-    } else if (is(field, SQL)) {
-      decoder = field.decoder;
-    } else if (is(field, Subquery)) {
-      decoder = field._.sql.decoder;
-    } else {
-      decoder = field.sql.decoder;
-    }
-    let node = result2;
-    for (const [pathChunkIndex, pathChunk] of path.entries()) {
-      if (pathChunkIndex < path.length - 1) {
-        if (!(pathChunk in node)) {
-          node[pathChunk] = {};
-        }
-        node = node[pathChunk];
-      } else {
-        const rawValue = row[columnIndex];
-        const value = node[pathChunk] = rawValue === null ? null : decoder.mapFromDriverValue(rawValue);
-        if (joinsNotNullableMap && is(field, Column) && path.length === 2) {
-          const objectName = path[0];
-          if (!(objectName in nullifyMap)) {
-            nullifyMap[objectName] = value === null ? getTableName(field.table) : false;
-          } else if (typeof nullifyMap[objectName] === "string" && nullifyMap[objectName] !== getTableName(field.table)) {
-            nullifyMap[objectName] = false;
-          }
-        }
-      }
-    }
-    return result2;
-  }, {});
-  if (joinsNotNullableMap && Object.keys(nullifyMap).length > 0) {
-    for (const [objectName, tableName] of Object.entries(nullifyMap)) {
-      if (typeof tableName === "string" && !joinsNotNullableMap[tableName]) {
-        result[objectName] = null;
-      }
-    }
-  }
-  return result;
-}
-function orderSelectedFields(fields, pathPrefix) {
-  return Object.entries(fields).reduce((result, [name, field]) => {
-    if (typeof name !== "string") {
-      return result;
-    }
-    const newPath = pathPrefix ? [...pathPrefix, name] : [name];
-    if (is(field, Column) || is(field, SQL) || is(field, SQL.Aliased) || is(field, Subquery)) {
-      result.push({ path: newPath, field });
-    } else if (is(field, Table)) {
-      result.push(...orderSelectedFields(field[Table.Symbol.Columns], newPath));
-    } else {
-      result.push(...orderSelectedFields(field, newPath));
-    }
-    return result;
-  }, []);
-}
-function haveSameKeys(left, right) {
-  const leftKeys = Object.keys(left);
-  const rightKeys = Object.keys(right);
-  if (leftKeys.length !== rightKeys.length) {
-    return false;
-  }
-  for (const [index, key] of leftKeys.entries()) {
-    if (key !== rightKeys[index]) {
-      return false;
-    }
-  }
-  return true;
-}
-function mapUpdateSet(table, values) {
-  const entries = Object.entries(values).filter(([, value]) => value !== undefined).map(([key, value]) => {
-    if (is(value, SQL) || is(value, Column)) {
-      return [key, value];
-    } else {
-      return [key, new Param(value, table[Table.Symbol.Columns][key])];
-    }
-  });
-  if (entries.length === 0) {
-    throw new Error("No values to set");
-  }
-  return Object.fromEntries(entries);
-}
-function applyMixins(baseClass, extendedClasses) {
-  for (const extendedClass of extendedClasses) {
-    for (const name of Object.getOwnPropertyNames(extendedClass.prototype)) {
-      if (name === "constructor")
-        continue;
-      Object.defineProperty(baseClass.prototype, name, Object.getOwnPropertyDescriptor(extendedClass.prototype, name) || /* @__PURE__ */ Object.create(null));
-    }
-  }
-}
-function getTableColumns(table) {
-  return table[Table.Symbol.Columns];
-}
-function getTableLikeName(table) {
-  return is(table, Subquery) ? table._.alias : is(table, View) ? table[ViewBaseConfig].name : is(table, SQL) ? undefined : table[Table.Symbol.IsAlias] ? table[Table.Symbol.Name] : table[Table.Symbol.BaseName];
-}
-function getColumnNameAndConfig(a, b) {
-  return {
-    name: typeof a === "string" && a.length > 0 ? a : "",
-    config: typeof a === "object" ? a : b
-  };
-}
-function isConfig(data) {
-  if (typeof data !== "object" || data === null)
-    return false;
-  if (data.constructor.name !== "Object")
-    return false;
-  if ("logger" in data) {
-    const type = typeof data["logger"];
-    if (type !== "boolean" && (type !== "object" || typeof data["logger"]["logQuery"] !== "function") && type !== "undefined")
-      return false;
-    return true;
-  }
-  if ("schema" in data) {
-    const type = typeof data["schema"];
-    if (type !== "object" && type !== "undefined")
-      return false;
-    return true;
-  }
-  if ("casing" in data) {
-    const type = typeof data["casing"];
-    if (type !== "string" && type !== "undefined")
-      return false;
-    return true;
-  }
-  if ("mode" in data) {
-    if (data["mode"] !== "default" || data["mode"] !== "planetscale" || data["mode"] !== undefined)
-      return false;
-    return true;
-  }
-  if ("connection" in data) {
-    const type = typeof data["connection"];
-    if (type !== "string" && type !== "object" && type !== "undefined")
-      return false;
-    return true;
-  }
-  if ("client" in data) {
-    const type = typeof data["client"];
-    if (type !== "object" && type !== "function" && type !== "undefined")
-      return false;
-    return true;
-  }
-  if (Object.keys(data).length === 0)
-    return true;
-  return false;
-}
-var textDecoder = typeof TextDecoder === "undefined" ? null : new TextDecoder;
-
-// ../node_modules/drizzle-orm/pg-core/table.js
-var InlineForeignKeys = Symbol.for("drizzle:PgInlineForeignKeys");
-var EnableRLS = Symbol.for("drizzle:EnableRLS");
-
-class PgTable extends Table {
-  static [entityKind] = "PgTable";
-  static Symbol = Object.assign({}, Table.Symbol, {
-    InlineForeignKeys,
-    EnableRLS
-  });
-  [InlineForeignKeys] = [];
-  [EnableRLS] = false;
-  [Table.Symbol.ExtraConfigBuilder] = undefined;
-  [Table.Symbol.ExtraConfigColumns] = {};
-}
-
-// ../node_modules/drizzle-orm/pg-core/primary-keys.js
-class PrimaryKeyBuilder {
-  static [entityKind] = "PgPrimaryKeyBuilder";
-  columns;
-  name;
-  constructor(columns, name) {
-    this.columns = columns;
-    this.name = name;
-  }
-  build(table) {
-    return new PrimaryKey(table, this.columns, this.name);
-  }
-}
-
-class PrimaryKey {
-  constructor(table, columns, name) {
-    this.table = table;
-    this.columns = columns;
-    this.name = name;
-  }
-  static [entityKind] = "PgPrimaryKey";
-  columns;
-  name;
-  getName() {
-    return this.name ?? `${this.table[PgTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
-  }
-}
-
-// ../node_modules/drizzle-orm/sql/expressions/conditions.js
-function bindIfParam(value, column) {
-  if (isDriverValueEncoder(column) && !isSQLWrapper(value) && !is(value, Param) && !is(value, Placeholder) && !is(value, Column) && !is(value, Table) && !is(value, View)) {
-    return new Param(value, column);
-  }
-  return value;
-}
-var eq = (left, right) => {
-  return sql`${left} = ${bindIfParam(right, left)}`;
-};
-var ne = (left, right) => {
-  return sql`${left} <> ${bindIfParam(right, left)}`;
-};
-function and(...unfilteredConditions) {
-  const conditions = unfilteredConditions.filter((c) => c !== undefined);
-  if (conditions.length === 0) {
-    return;
-  }
-  if (conditions.length === 1) {
-    return new SQL(conditions);
-  }
-  return new SQL([
-    new StringChunk("("),
-    sql.join(conditions, new StringChunk(" and ")),
-    new StringChunk(")")
-  ]);
-}
-function or(...unfilteredConditions) {
-  const conditions = unfilteredConditions.filter((c) => c !== undefined);
-  if (conditions.length === 0) {
-    return;
-  }
-  if (conditions.length === 1) {
-    return new SQL(conditions);
-  }
-  return new SQL([
-    new StringChunk("("),
-    sql.join(conditions, new StringChunk(" or ")),
-    new StringChunk(")")
-  ]);
-}
-function not(condition) {
-  return sql`not ${condition}`;
-}
-var gt = (left, right) => {
-  return sql`${left} > ${bindIfParam(right, left)}`;
-};
-var gte = (left, right) => {
-  return sql`${left} >= ${bindIfParam(right, left)}`;
-};
-var lt = (left, right) => {
-  return sql`${left} < ${bindIfParam(right, left)}`;
-};
-var lte = (left, right) => {
-  return sql`${left} <= ${bindIfParam(right, left)}`;
-};
-function inArray(column, values) {
-  if (Array.isArray(values)) {
-    if (values.length === 0) {
-      return sql`false`;
-    }
-    return sql`${column} in ${values.map((v) => bindIfParam(v, column))}`;
-  }
-  return sql`${column} in ${bindIfParam(values, column)}`;
-}
-function notInArray(column, values) {
-  if (Array.isArray(values)) {
-    if (values.length === 0) {
-      return sql`true`;
-    }
-    return sql`${column} not in ${values.map((v) => bindIfParam(v, column))}`;
-  }
-  return sql`${column} not in ${bindIfParam(values, column)}`;
-}
-function isNull(value) {
-  return sql`${value} is null`;
-}
-function isNotNull(value) {
-  return sql`${value} is not null`;
-}
-function exists(subquery) {
-  return sql`exists ${subquery}`;
-}
-function notExists(subquery) {
-  return sql`not exists ${subquery}`;
-}
-function between(column, min, max) {
-  return sql`${column} between ${bindIfParam(min, column)} and ${bindIfParam(max, column)}`;
-}
-function notBetween(column, min, max) {
-  return sql`${column} not between ${bindIfParam(min, column)} and ${bindIfParam(max, column)}`;
-}
-function like(column, value) {
-  return sql`${column} like ${value}`;
-}
-function notLike(column, value) {
-  return sql`${column} not like ${value}`;
-}
-function ilike(column, value) {
-  return sql`${column} ilike ${value}`;
-}
-function notIlike(column, value) {
-  return sql`${column} not ilike ${value}`;
-}
-
-// ../node_modules/drizzle-orm/sql/expressions/select.js
-function asc(column) {
-  return sql`${column} asc`;
-}
-function desc(column) {
-  return sql`${column} desc`;
-}
-
-// ../node_modules/drizzle-orm/relations.js
-class Relation {
-  constructor(sourceTable, referencedTable, relationName) {
-    this.sourceTable = sourceTable;
-    this.referencedTable = referencedTable;
-    this.relationName = relationName;
-    this.referencedTableName = referencedTable[Table.Symbol.Name];
-  }
-  static [entityKind] = "Relation";
-  referencedTableName;
-  fieldName;
-}
-
-class Relations {
-  constructor(table, config) {
-    this.table = table;
-    this.config = config;
-  }
-  static [entityKind] = "Relations";
-}
-
-class One extends Relation {
-  constructor(sourceTable, referencedTable, config, isNullable) {
-    super(sourceTable, referencedTable, config?.relationName);
-    this.config = config;
-    this.isNullable = isNullable;
-  }
-  static [entityKind] = "One";
-  withFieldName(fieldName) {
-    const relation = new One(this.sourceTable, this.referencedTable, this.config, this.isNullable);
-    relation.fieldName = fieldName;
-    return relation;
-  }
-}
-
-class Many extends Relation {
-  constructor(sourceTable, referencedTable, config) {
-    super(sourceTable, referencedTable, config?.relationName);
-    this.config = config;
-  }
-  static [entityKind] = "Many";
-  withFieldName(fieldName) {
-    const relation = new Many(this.sourceTable, this.referencedTable, this.config);
-    relation.fieldName = fieldName;
-    return relation;
-  }
-}
-function getOperators() {
-  return {
-    and,
-    between,
-    eq,
-    exists,
-    gt,
-    gte,
-    ilike,
-    inArray,
-    isNull,
-    isNotNull,
-    like,
-    lt,
-    lte,
-    ne,
-    not,
-    notBetween,
-    notExists,
-    notLike,
-    notIlike,
-    notInArray,
-    or,
-    sql
-  };
-}
-function getOrderByOperators() {
-  return {
-    sql,
-    asc,
-    desc
-  };
-}
-function extractTablesRelationalConfig(schema, configHelpers) {
-  if (Object.keys(schema).length === 1 && "default" in schema && !is(schema["default"], Table)) {
-    schema = schema["default"];
-  }
-  const tableNamesMap = {};
-  const relationsBuffer = {};
-  const tablesConfig = {};
-  for (const [key, value] of Object.entries(schema)) {
-    if (is(value, Table)) {
-      const dbName = getTableUniqueName(value);
-      const bufferedRelations = relationsBuffer[dbName];
-      tableNamesMap[dbName] = key;
-      tablesConfig[key] = {
-        tsName: key,
-        dbName: value[Table.Symbol.Name],
-        schema: value[Table.Symbol.Schema],
-        columns: value[Table.Symbol.Columns],
-        relations: bufferedRelations?.relations ?? {},
-        primaryKey: bufferedRelations?.primaryKey ?? []
-      };
-      for (const column of Object.values(value[Table.Symbol.Columns])) {
-        if (column.primary) {
-          tablesConfig[key].primaryKey.push(column);
-        }
-      }
-      const extraConfig = value[Table.Symbol.ExtraConfigBuilder]?.(value[Table.Symbol.ExtraConfigColumns]);
-      if (extraConfig) {
-        for (const configEntry of Object.values(extraConfig)) {
-          if (is(configEntry, PrimaryKeyBuilder)) {
-            tablesConfig[key].primaryKey.push(...configEntry.columns);
-          }
-        }
-      }
-    } else if (is(value, Relations)) {
-      const dbName = getTableUniqueName(value.table);
-      const tableName = tableNamesMap[dbName];
-      const relations2 = value.config(configHelpers(value.table));
-      let primaryKey;
-      for (const [relationName, relation] of Object.entries(relations2)) {
-        if (tableName) {
-          const tableConfig = tablesConfig[tableName];
-          tableConfig.relations[relationName] = relation;
-          if (primaryKey) {
-            tableConfig.primaryKey.push(...primaryKey);
-          }
-        } else {
-          if (!(dbName in relationsBuffer)) {
-            relationsBuffer[dbName] = {
-              relations: {},
-              primaryKey
-            };
-          }
-          relationsBuffer[dbName].relations[relationName] = relation;
-        }
-      }
-    }
-  }
-  return { tables: tablesConfig, tableNamesMap };
-}
-function createOne(sourceTable) {
-  return function one(table, config) {
-    return new One(sourceTable, table, config, config?.fields.reduce((res, f) => res && f.notNull, true) ?? false);
-  };
-}
-function createMany(sourceTable) {
-  return function many(referencedTable, config) {
-    return new Many(sourceTable, referencedTable, config);
-  };
-}
-function normalizeRelation(schema, tableNamesMap, relation) {
-  if (is(relation, One) && relation.config) {
-    return {
-      fields: relation.config.fields,
-      references: relation.config.references
-    };
-  }
-  const referencedTableTsName = tableNamesMap[getTableUniqueName(relation.referencedTable)];
-  if (!referencedTableTsName) {
-    throw new Error(`Table "${relation.referencedTable[Table.Symbol.Name]}" not found in schema`);
-  }
-  const referencedTableConfig = schema[referencedTableTsName];
-  if (!referencedTableConfig) {
-    throw new Error(`Table "${referencedTableTsName}" not found in schema`);
-  }
-  const sourceTable = relation.sourceTable;
-  const sourceTableTsName = tableNamesMap[getTableUniqueName(sourceTable)];
-  if (!sourceTableTsName) {
-    throw new Error(`Table "${sourceTable[Table.Symbol.Name]}" not found in schema`);
-  }
-  const reverseRelations = [];
-  for (const referencedTableRelation of Object.values(referencedTableConfig.relations)) {
-    if (relation.relationName && relation !== referencedTableRelation && referencedTableRelation.relationName === relation.relationName || !relation.relationName && referencedTableRelation.referencedTable === relation.sourceTable) {
-      reverseRelations.push(referencedTableRelation);
-    }
-  }
-  if (reverseRelations.length > 1) {
-    throw relation.relationName ? new Error(`There are multiple relations with name "${relation.relationName}" in table "${referencedTableTsName}"`) : new Error(`There are multiple relations between "${referencedTableTsName}" and "${relation.sourceTable[Table.Symbol.Name]}". Please specify relation name`);
-  }
-  if (reverseRelations[0] && is(reverseRelations[0], One) && reverseRelations[0].config) {
-    return {
-      fields: reverseRelations[0].config.references,
-      references: reverseRelations[0].config.fields
-    };
-  }
-  throw new Error(`There is not enough information to infer relation "${sourceTableTsName}.${relation.fieldName}"`);
-}
-function createTableRelationsHelpers(sourceTable) {
-  return {
-    one: createOne(sourceTable),
-    many: createMany(sourceTable)
-  };
-}
-function mapRelationalRow(tablesConfig, tableConfig, row, buildQueryResultSelection, mapColumnValue = (value) => value) {
-  const result = {};
-  for (const [
-    selectionItemIndex,
-    selectionItem
-  ] of buildQueryResultSelection.entries()) {
-    if (selectionItem.isJson) {
-      const relation = tableConfig.relations[selectionItem.tsKey];
-      const rawSubRows = row[selectionItemIndex];
-      const subRows = typeof rawSubRows === "string" ? JSON.parse(rawSubRows) : rawSubRows;
-      result[selectionItem.tsKey] = is(relation, One) ? subRows && mapRelationalRow(tablesConfig, tablesConfig[selectionItem.relationTableTsKey], subRows, selectionItem.selection, mapColumnValue) : subRows.map((subRow) => mapRelationalRow(tablesConfig, tablesConfig[selectionItem.relationTableTsKey], subRow, selectionItem.selection, mapColumnValue));
-    } else {
-      const value = mapColumnValue(row[selectionItemIndex]);
-      const field = selectionItem.field;
-      let decoder;
-      if (is(field, Column)) {
-        decoder = field;
-      } else if (is(field, SQL)) {
-        decoder = field.decoder;
-      } else {
-        decoder = field.sql.decoder;
-      }
-      result[selectionItem.tsKey] = value === null ? null : decoder.mapFromDriverValue(value);
-    }
-  }
-  return result;
-}
-
-// ../node_modules/drizzle-orm/alias.js
-class ColumnAliasProxyHandler {
-  constructor(table) {
-    this.table = table;
-  }
-  static [entityKind] = "ColumnAliasProxyHandler";
-  get(columnObj, prop) {
-    if (prop === "table") {
-      return this.table;
-    }
-    return columnObj[prop];
-  }
-}
-
-class TableAliasProxyHandler {
-  constructor(alias, replaceOriginalName) {
-    this.alias = alias;
-    this.replaceOriginalName = replaceOriginalName;
-  }
-  static [entityKind] = "TableAliasProxyHandler";
-  get(target, prop) {
-    if (prop === Table.Symbol.IsAlias) {
-      return true;
-    }
-    if (prop === Table.Symbol.Name) {
-      return this.alias;
-    }
-    if (this.replaceOriginalName && prop === Table.Symbol.OriginalName) {
-      return this.alias;
-    }
-    if (prop === ViewBaseConfig) {
-      return {
-        ...target[ViewBaseConfig],
-        name: this.alias,
-        isAlias: true
-      };
-    }
-    if (prop === Table.Symbol.Columns) {
-      const columns = target[Table.Symbol.Columns];
-      if (!columns) {
-        return columns;
-      }
-      const proxiedColumns = {};
-      Object.keys(columns).map((key) => {
-        proxiedColumns[key] = new Proxy(columns[key], new ColumnAliasProxyHandler(new Proxy(target, this)));
-      });
-      return proxiedColumns;
-    }
-    const value = target[prop];
-    if (is(value, Column)) {
-      return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(target, this)));
-    }
-    return value;
-  }
-}
-function aliasedTable(table, tableAlias) {
-  return new Proxy(table, new TableAliasProxyHandler(tableAlias, false));
-}
-function aliasedTableColumn(column, tableAlias) {
-  return new Proxy(column, new ColumnAliasProxyHandler(new Proxy(column.table, new TableAliasProxyHandler(tableAlias, false))));
-}
-function mapColumnsInAliasedSQLToAlias(query, alias) {
-  return new SQL.Aliased(mapColumnsInSQLToAlias(query.sql, alias), query.fieldAlias);
-}
-function mapColumnsInSQLToAlias(query, alias) {
-  return sql.join(query.queryChunks.map((c) => {
-    if (is(c, Column)) {
-      return aliasedTableColumn(c, alias);
-    }
-    if (is(c, SQL)) {
-      return mapColumnsInSQLToAlias(c, alias);
-    }
-    if (is(c, SQL.Aliased)) {
-      return mapColumnsInAliasedSQLToAlias(c, alias);
-    }
-    return c;
-  }));
-}
-
-// ../node_modules/drizzle-orm/selection-proxy.js
-class SelectionProxyHandler {
-  static [entityKind] = "SelectionProxyHandler";
-  config;
-  constructor(config) {
-    this.config = { ...config };
-  }
-  get(subquery, prop) {
-    if (prop === "_") {
-      return {
-        ...subquery["_"],
-        selectedFields: new Proxy(subquery._.selectedFields, this)
-      };
-    }
-    if (prop === ViewBaseConfig) {
-      return {
-        ...subquery[ViewBaseConfig],
-        selectedFields: new Proxy(subquery[ViewBaseConfig].selectedFields, this)
-      };
-    }
-    if (typeof prop === "symbol") {
-      return subquery[prop];
-    }
-    const columns = is(subquery, Subquery) ? subquery._.selectedFields : is(subquery, View) ? subquery[ViewBaseConfig].selectedFields : subquery;
-    const value = columns[prop];
-    if (is(value, SQL.Aliased)) {
-      if (this.config.sqlAliasedBehavior === "sql" && !value.isSelectionField) {
-        return value.sql;
-      }
-      const newValue = value.clone();
-      newValue.isSelectionField = true;
-      return newValue;
-    }
-    if (is(value, SQL)) {
-      if (this.config.sqlBehavior === "sql") {
-        return value;
-      }
-      throw new Error(`You tried to reference "${prop}" field from a subquery, which is a raw SQL field, but it doesn't have an alias declared. Please add an alias to the field using ".as('alias')" method.`);
-    }
-    if (is(value, Column)) {
-      if (this.config.alias) {
-        return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(value.table, new TableAliasProxyHandler(this.config.alias, this.config.replaceOriginalName ?? false))));
-      }
-      return value;
-    }
-    if (typeof value !== "object" || value === null) {
-      return value;
-    }
-    return new Proxy(value, new SelectionProxyHandler(this.config));
-  }
-}
-
-// ../node_modules/drizzle-orm/query-promise.js
-class QueryPromise {
-  static [entityKind] = "QueryPromise";
-  [Symbol.toStringTag] = "QueryPromise";
-  catch(onRejected) {
-    return this.then(undefined, onRejected);
-  }
-  finally(onFinally) {
-    return this.then((value) => {
-      onFinally?.();
-      return value;
-    }, (reason) => {
-      onFinally?.();
-      throw reason;
-    });
-  }
-  then(onFulfilled, onRejected) {
-    return this.execute().then(onFulfilled, onRejected);
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/foreign-keys.js
-class ForeignKeyBuilder {
-  static [entityKind] = "SQLiteForeignKeyBuilder";
-  reference;
-  _onUpdate;
-  _onDelete;
-  constructor(config, actions) {
-    this.reference = () => {
-      const { name, columns, foreignColumns } = config();
-      return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
-    };
-    if (actions) {
-      this._onUpdate = actions.onUpdate;
-      this._onDelete = actions.onDelete;
-    }
-  }
-  onUpdate(action) {
-    this._onUpdate = action;
-    return this;
-  }
-  onDelete(action) {
-    this._onDelete = action;
-    return this;
-  }
-  build(table) {
-    return new ForeignKey(table, this);
-  }
-}
-
-class ForeignKey {
-  constructor(table, builder) {
-    this.table = table;
-    this.reference = builder.reference;
-    this.onUpdate = builder._onUpdate;
-    this.onDelete = builder._onDelete;
-  }
-  static [entityKind] = "SQLiteForeignKey";
-  reference;
-  onUpdate;
-  onDelete;
-  getName() {
-    const { name, columns, foreignColumns } = this.reference();
-    const columnNames = columns.map((column) => column.name);
-    const foreignColumnNames = foreignColumns.map((column) => column.name);
-    const chunks = [
-      this.table[TableName],
-      ...columnNames,
-      foreignColumns[0].table[TableName],
-      ...foreignColumnNames
-    ];
-    return name ?? `${chunks.join("_")}_fk`;
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/unique-constraint.js
-function uniqueKeyName(table, columns) {
-  return `${table[TableName]}_${columns.join("_")}_unique`;
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/common.js
-class SQLiteColumnBuilder extends ColumnBuilder {
-  static [entityKind] = "SQLiteColumnBuilder";
-  foreignKeyConfigs = [];
-  references(ref, actions = {}) {
-    this.foreignKeyConfigs.push({ ref, actions });
-    return this;
-  }
-  unique(name) {
-    this.config.isUnique = true;
-    this.config.uniqueName = name;
-    return this;
-  }
-  generatedAlwaysAs(as, config) {
-    this.config.generated = {
-      as,
-      type: "always",
-      mode: config?.mode ?? "virtual"
-    };
-    return this;
-  }
-  buildForeignKeys(column, table) {
-    return this.foreignKeyConfigs.map(({ ref, actions }) => {
-      return ((ref2, actions2) => {
-        const builder = new ForeignKeyBuilder(() => {
-          const foreignColumn = ref2();
-          return { columns: [column], foreignColumns: [foreignColumn] };
-        });
-        if (actions2.onUpdate) {
-          builder.onUpdate(actions2.onUpdate);
-        }
-        if (actions2.onDelete) {
-          builder.onDelete(actions2.onDelete);
-        }
-        return builder.build(table);
-      })(ref, actions);
-    });
-  }
-}
-
-class SQLiteColumn extends Column {
-  constructor(table, config) {
-    if (!config.uniqueName) {
-      config.uniqueName = uniqueKeyName(table, [config.name]);
-    }
-    super(table, config);
-    this.table = table;
-  }
-  static [entityKind] = "SQLiteColumn";
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/blob.js
-class SQLiteBigIntBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteBigIntBuilder";
-  constructor(name) {
-    super(name, "bigint", "SQLiteBigInt");
-  }
-  build(table) {
-    return new SQLiteBigInt(table, this.config);
-  }
-}
-
-class SQLiteBigInt extends SQLiteColumn {
-  static [entityKind] = "SQLiteBigInt";
-  getSQLType() {
-    return "blob";
-  }
-  mapFromDriverValue(value) {
-    if (typeof Buffer !== "undefined" && Buffer.from) {
-      const buf = Buffer.isBuffer(value) ? value : value instanceof ArrayBuffer ? Buffer.from(value) : value.buffer ? Buffer.from(value.buffer, value.byteOffset, value.byteLength) : Buffer.from(value);
-      return BigInt(buf.toString("utf8"));
-    }
-    return BigInt(textDecoder.decode(value));
-  }
-  mapToDriverValue(value) {
-    return Buffer.from(value.toString());
-  }
-}
-
-class SQLiteBlobJsonBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteBlobJsonBuilder";
-  constructor(name) {
-    super(name, "json", "SQLiteBlobJson");
-  }
-  build(table) {
-    return new SQLiteBlobJson(table, this.config);
-  }
-}
-
-class SQLiteBlobJson extends SQLiteColumn {
-  static [entityKind] = "SQLiteBlobJson";
-  getSQLType() {
-    return "blob";
-  }
-  mapFromDriverValue(value) {
-    if (typeof Buffer !== "undefined" && Buffer.from) {
-      const buf = Buffer.isBuffer(value) ? value : value instanceof ArrayBuffer ? Buffer.from(value) : value.buffer ? Buffer.from(value.buffer, value.byteOffset, value.byteLength) : Buffer.from(value);
-      return JSON.parse(buf.toString("utf8"));
-    }
-    return JSON.parse(textDecoder.decode(value));
-  }
-  mapToDriverValue(value) {
-    return Buffer.from(JSON.stringify(value));
-  }
-}
-
-class SQLiteBlobBufferBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteBlobBufferBuilder";
-  constructor(name) {
-    super(name, "buffer", "SQLiteBlobBuffer");
-  }
-  build(table) {
-    return new SQLiteBlobBuffer(table, this.config);
-  }
-}
-
-class SQLiteBlobBuffer extends SQLiteColumn {
-  static [entityKind] = "SQLiteBlobBuffer";
-  mapFromDriverValue(value) {
-    if (Buffer.isBuffer(value)) {
-      return value;
-    }
-    return Buffer.from(value);
-  }
-  getSQLType() {
-    return "blob";
-  }
-}
-function blob(a, b) {
-  const { name, config } = getColumnNameAndConfig(a, b);
-  if (config?.mode === "json") {
-    return new SQLiteBlobJsonBuilder(name);
-  }
-  if (config?.mode === "bigint") {
-    return new SQLiteBigIntBuilder(name);
-  }
-  return new SQLiteBlobBufferBuilder(name);
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/custom.js
-class SQLiteCustomColumnBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteCustomColumnBuilder";
-  constructor(name, fieldConfig, customTypeParams) {
-    super(name, "custom", "SQLiteCustomColumn");
-    this.config.fieldConfig = fieldConfig;
-    this.config.customTypeParams = customTypeParams;
-  }
-  build(table) {
-    return new SQLiteCustomColumn(table, this.config);
-  }
-}
-
-class SQLiteCustomColumn extends SQLiteColumn {
-  static [entityKind] = "SQLiteCustomColumn";
-  sqlName;
-  mapTo;
-  mapFrom;
-  constructor(table, config) {
-    super(table, config);
-    this.sqlName = config.customTypeParams.dataType(config.fieldConfig);
-    this.mapTo = config.customTypeParams.toDriver;
-    this.mapFrom = config.customTypeParams.fromDriver;
-  }
-  getSQLType() {
-    return this.sqlName;
-  }
-  mapFromDriverValue(value) {
-    return typeof this.mapFrom === "function" ? this.mapFrom(value) : value;
-  }
-  mapToDriverValue(value) {
-    return typeof this.mapTo === "function" ? this.mapTo(value) : value;
-  }
-}
-function customType(customTypeParams) {
-  return (a, b) => {
-    const { name, config } = getColumnNameAndConfig(a, b);
-    return new SQLiteCustomColumnBuilder(name, config, customTypeParams);
-  };
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/integer.js
-class SQLiteBaseIntegerBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteBaseIntegerBuilder";
-  constructor(name, dataType, columnType) {
-    super(name, dataType, columnType);
-    this.config.autoIncrement = false;
-  }
-  primaryKey(config) {
-    if (config?.autoIncrement) {
-      this.config.autoIncrement = true;
-    }
-    this.config.hasDefault = true;
-    return super.primaryKey();
-  }
-}
-
-class SQLiteBaseInteger extends SQLiteColumn {
-  static [entityKind] = "SQLiteBaseInteger";
-  autoIncrement = this.config.autoIncrement;
-  getSQLType() {
-    return "integer";
-  }
-}
-
-class SQLiteIntegerBuilder extends SQLiteBaseIntegerBuilder {
-  static [entityKind] = "SQLiteIntegerBuilder";
-  constructor(name) {
-    super(name, "number", "SQLiteInteger");
-  }
-  build(table) {
-    return new SQLiteInteger(table, this.config);
-  }
-}
-
-class SQLiteInteger extends SQLiteBaseInteger {
-  static [entityKind] = "SQLiteInteger";
-}
-
-class SQLiteTimestampBuilder extends SQLiteBaseIntegerBuilder {
-  static [entityKind] = "SQLiteTimestampBuilder";
-  constructor(name, mode) {
-    super(name, "date", "SQLiteTimestamp");
-    this.config.mode = mode;
-  }
-  defaultNow() {
-    return this.default(sql`(cast((julianday('now') - 2440587.5)*86400000 as integer))`);
-  }
-  build(table) {
-    return new SQLiteTimestamp(table, this.config);
-  }
-}
-
-class SQLiteTimestamp extends SQLiteBaseInteger {
-  static [entityKind] = "SQLiteTimestamp";
-  mode = this.config.mode;
-  mapFromDriverValue(value) {
-    if (this.config.mode === "timestamp") {
-      return new Date(value * 1000);
-    }
-    return new Date(value);
-  }
-  mapToDriverValue(value) {
-    const unix = value.getTime();
-    if (this.config.mode === "timestamp") {
-      return Math.floor(unix / 1000);
-    }
-    return unix;
-  }
-}
-
-class SQLiteBooleanBuilder extends SQLiteBaseIntegerBuilder {
-  static [entityKind] = "SQLiteBooleanBuilder";
-  constructor(name, mode) {
-    super(name, "boolean", "SQLiteBoolean");
-    this.config.mode = mode;
-  }
-  build(table) {
-    return new SQLiteBoolean(table, this.config);
-  }
-}
-
-class SQLiteBoolean extends SQLiteBaseInteger {
-  static [entityKind] = "SQLiteBoolean";
-  mode = this.config.mode;
-  mapFromDriverValue(value) {
-    return Number(value) === 1;
-  }
-  mapToDriverValue(value) {
-    return value ? 1 : 0;
-  }
-}
-function integer(a, b) {
-  const { name, config } = getColumnNameAndConfig(a, b);
-  if (config?.mode === "timestamp" || config?.mode === "timestamp_ms") {
-    return new SQLiteTimestampBuilder(name, config.mode);
-  }
-  if (config?.mode === "boolean") {
-    return new SQLiteBooleanBuilder(name, config.mode);
-  }
-  return new SQLiteIntegerBuilder(name);
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/numeric.js
-class SQLiteNumericBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteNumericBuilder";
-  constructor(name) {
-    super(name, "string", "SQLiteNumeric");
-  }
-  build(table) {
-    return new SQLiteNumeric(table, this.config);
-  }
-}
-
-class SQLiteNumeric extends SQLiteColumn {
-  static [entityKind] = "SQLiteNumeric";
-  mapFromDriverValue(value) {
-    if (typeof value === "string")
-      return value;
-    return String(value);
-  }
-  getSQLType() {
-    return "numeric";
-  }
-}
-
-class SQLiteNumericNumberBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteNumericNumberBuilder";
-  constructor(name) {
-    super(name, "number", "SQLiteNumericNumber");
-  }
-  build(table) {
-    return new SQLiteNumericNumber(table, this.config);
-  }
-}
-
-class SQLiteNumericNumber extends SQLiteColumn {
-  static [entityKind] = "SQLiteNumericNumber";
-  mapFromDriverValue(value) {
-    if (typeof value === "number")
-      return value;
-    return Number(value);
-  }
-  mapToDriverValue = String;
-  getSQLType() {
-    return "numeric";
-  }
-}
-
-class SQLiteNumericBigIntBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteNumericBigIntBuilder";
-  constructor(name) {
-    super(name, "bigint", "SQLiteNumericBigInt");
-  }
-  build(table) {
-    return new SQLiteNumericBigInt(table, this.config);
-  }
-}
-
-class SQLiteNumericBigInt extends SQLiteColumn {
-  static [entityKind] = "SQLiteNumericBigInt";
-  mapFromDriverValue = BigInt;
-  mapToDriverValue = String;
-  getSQLType() {
-    return "numeric";
-  }
-}
-function numeric(a, b) {
-  const { name, config } = getColumnNameAndConfig(a, b);
-  const mode = config?.mode;
-  return mode === "number" ? new SQLiteNumericNumberBuilder(name) : mode === "bigint" ? new SQLiteNumericBigIntBuilder(name) : new SQLiteNumericBuilder(name);
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/real.js
-class SQLiteRealBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteRealBuilder";
-  constructor(name) {
-    super(name, "number", "SQLiteReal");
-  }
-  build(table) {
-    return new SQLiteReal(table, this.config);
-  }
-}
-
-class SQLiteReal extends SQLiteColumn {
-  static [entityKind] = "SQLiteReal";
-  getSQLType() {
-    return "real";
-  }
-}
-function real(name) {
-  return new SQLiteRealBuilder(name ?? "");
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/text.js
-class SQLiteTextBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteTextBuilder";
-  constructor(name, config) {
-    super(name, "string", "SQLiteText");
-    this.config.enumValues = config.enum;
-    this.config.length = config.length;
-  }
-  build(table) {
-    return new SQLiteText(table, this.config);
-  }
-}
-
-class SQLiteText extends SQLiteColumn {
-  static [entityKind] = "SQLiteText";
-  enumValues = this.config.enumValues;
-  length = this.config.length;
-  constructor(table, config) {
-    super(table, config);
-  }
-  getSQLType() {
-    return `text${this.config.length ? `(${this.config.length})` : ""}`;
-  }
-}
-
-class SQLiteTextJsonBuilder extends SQLiteColumnBuilder {
-  static [entityKind] = "SQLiteTextJsonBuilder";
-  constructor(name) {
-    super(name, "json", "SQLiteTextJson");
-  }
-  build(table) {
-    return new SQLiteTextJson(table, this.config);
-  }
-}
-
-class SQLiteTextJson extends SQLiteColumn {
-  static [entityKind] = "SQLiteTextJson";
-  getSQLType() {
-    return "text";
-  }
-  mapFromDriverValue(value) {
-    return JSON.parse(value);
-  }
-  mapToDriverValue(value) {
-    return JSON.stringify(value);
-  }
-}
-function text(a, b = {}) {
-  const { name, config } = getColumnNameAndConfig(a, b);
-  if (config.mode === "json") {
-    return new SQLiteTextJsonBuilder(name);
-  }
-  return new SQLiteTextBuilder(name, config);
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/columns/all.js
-function getSQLiteColumnBuilders() {
-  return {
-    blob,
-    customType,
-    integer,
-    numeric,
-    real,
-    text
-  };
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/table.js
-var InlineForeignKeys2 = Symbol.for("drizzle:SQLiteInlineForeignKeys");
-
-class SQLiteTable extends Table {
-  static [entityKind] = "SQLiteTable";
-  static Symbol = Object.assign({}, Table.Symbol, {
-    InlineForeignKeys: InlineForeignKeys2
-  });
-  [Table.Symbol.Columns];
-  [InlineForeignKeys2] = [];
-  [Table.Symbol.ExtraConfigBuilder] = undefined;
-}
-function sqliteTableBase(name, columns, extraConfig, schema, baseName = name) {
-  const rawTable = new SQLiteTable(name, schema, baseName);
-  const parsedColumns = typeof columns === "function" ? columns(getSQLiteColumnBuilders()) : columns;
-  const builtColumns = Object.fromEntries(Object.entries(parsedColumns).map(([name2, colBuilderBase]) => {
-    const colBuilder = colBuilderBase;
-    colBuilder.setName(name2);
-    const column = colBuilder.build(rawTable);
-    rawTable[InlineForeignKeys2].push(...colBuilder.buildForeignKeys(column, rawTable));
-    return [name2, column];
-  }));
-  const table = Object.assign(rawTable, builtColumns);
-  table[Table.Symbol.Columns] = builtColumns;
-  table[Table.Symbol.ExtraConfigColumns] = builtColumns;
-  if (extraConfig) {
-    table[SQLiteTable.Symbol.ExtraConfigBuilder] = extraConfig;
-  }
-  return table;
-}
-var sqliteTable = (name, columns, extraConfig) => {
-  return sqliteTableBase(name, columns, extraConfig);
-};
-
-// ../node_modules/drizzle-orm/sqlite-core/utils.js
-function extractUsedTable(table) {
-  if (is(table, SQLiteTable)) {
-    return [`${table[Table.Symbol.BaseName]}`];
-  }
-  if (is(table, Subquery)) {
-    return table._.usedTables ?? [];
-  }
-  if (is(table, SQL)) {
-    return table.usedTables ?? [];
-  }
-  return [];
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/delete.js
-class SQLiteDeleteBase extends QueryPromise {
-  constructor(table, session, dialect, withList) {
-    super();
-    this.table = table;
-    this.session = session;
-    this.dialect = dialect;
-    this.config = { table, withList };
-  }
-  static [entityKind] = "SQLiteDelete";
-  config;
-  where(where) {
-    this.config.where = where;
-    return this;
-  }
-  orderBy(...columns) {
-    if (typeof columns[0] === "function") {
-      const orderBy = columns[0](new Proxy(this.config.table[Table.Symbol.Columns], new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
-      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
-      this.config.orderBy = orderByArray;
-    } else {
-      const orderByArray = columns;
-      this.config.orderBy = orderByArray;
-    }
-    return this;
-  }
-  limit(limit) {
-    this.config.limit = limit;
-    return this;
-  }
-  returning(fields = this.table[SQLiteTable.Symbol.Columns]) {
-    this.config.returning = orderSelectedFields(fields);
-    return this;
-  }
-  getSQL() {
-    return this.dialect.buildDeleteQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  _prepare(isOneTimeQuery = true) {
-    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
-      type: "delete",
-      tables: extractUsedTable(this.config.table)
-    });
-  }
-  prepare() {
-    return this._prepare(false);
-  }
-  run = (placeholderValues) => {
-    return this._prepare().run(placeholderValues);
-  };
-  all = (placeholderValues) => {
-    return this._prepare().all(placeholderValues);
-  };
-  get = (placeholderValues) => {
-    return this._prepare().get(placeholderValues);
-  };
-  values = (placeholderValues) => {
-    return this._prepare().values(placeholderValues);
-  };
-  async execute(placeholderValues) {
-    return this._prepare().execute(placeholderValues);
-  }
-  $dynamic() {
-    return this;
-  }
-}
-
-// ../node_modules/drizzle-orm/casing.js
-function toSnakeCase(input) {
-  const words = input.replace(/['\u2019]/g, "").match(/[\da-z]+|[A-Z]+(?![a-z])|[A-Z][\da-z]+/g) ?? [];
-  return words.map((word) => word.toLowerCase()).join("_");
-}
-function toCamelCase(input) {
-  const words = input.replace(/['\u2019]/g, "").match(/[\da-z]+|[A-Z]+(?![a-z])|[A-Z][\da-z]+/g) ?? [];
-  return words.reduce((acc, word, i) => {
-    const formattedWord = i === 0 ? word.toLowerCase() : `${word[0].toUpperCase()}${word.slice(1)}`;
-    return acc + formattedWord;
-  }, "");
-}
-function noopCase(input) {
-  return input;
-}
-
-class CasingCache {
-  static [entityKind] = "CasingCache";
-  cache = {};
-  cachedTables = {};
-  convert;
-  constructor(casing) {
-    this.convert = casing === "snake_case" ? toSnakeCase : casing === "camelCase" ? toCamelCase : noopCase;
-  }
-  getColumnCasing(column) {
-    if (!column.keyAsName)
-      return column.name;
-    const schema = column.table[Table.Symbol.Schema] ?? "public";
-    const tableName = column.table[Table.Symbol.OriginalName];
-    const key = `${schema}.${tableName}.${column.name}`;
-    if (!this.cache[key]) {
-      this.cacheTable(column.table);
-    }
-    return this.cache[key];
-  }
-  cacheTable(table) {
-    const schema = table[Table.Symbol.Schema] ?? "public";
-    const tableName = table[Table.Symbol.OriginalName];
-    const tableKey = `${schema}.${tableName}`;
-    if (!this.cachedTables[tableKey]) {
-      for (const column of Object.values(table[Table.Symbol.Columns])) {
-        const columnKey = `${tableKey}.${column.name}`;
-        this.cache[columnKey] = this.convert(column.name);
-      }
-      this.cachedTables[tableKey] = true;
-    }
-  }
-  clearCache() {
-    this.cache = {};
-    this.cachedTables = {};
-  }
-}
-
-// ../node_modules/drizzle-orm/errors.js
-class DrizzleError extends Error {
-  static [entityKind] = "DrizzleError";
-  constructor({ message, cause }) {
-    super(message);
-    this.name = "DrizzleError";
-    this.cause = cause;
-  }
-}
-
-class DrizzleQueryError extends Error {
-  constructor(query, params, cause) {
-    super(`Failed query: ${query}
-params: ${params}`);
-    this.query = query;
-    this.params = params;
-    this.cause = cause;
-    Error.captureStackTrace(this, DrizzleQueryError);
-    if (cause)
-      this.cause = cause;
-  }
-}
-
-class TransactionRollbackError extends DrizzleError {
-  static [entityKind] = "TransactionRollbackError";
-  constructor() {
-    super({ message: "Rollback" });
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/view-base.js
-class SQLiteViewBase extends View {
-  static [entityKind] = "SQLiteViewBase";
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/dialect.js
-class SQLiteDialect {
-  static [entityKind] = "SQLiteDialect";
-  casing;
-  constructor(config) {
-    this.casing = new CasingCache(config?.casing);
-  }
-  escapeName(name) {
-    return `"${name.replace(/"/g, '""')}"`;
-  }
-  escapeParam(_num) {
-    return "?";
-  }
-  escapeString(str) {
-    return `'${str.replace(/'/g, "''")}'`;
-  }
-  buildWithCTE(queries) {
-    if (!queries?.length)
-      return;
-    const withSqlChunks = [sql`with `];
-    for (const [i, w] of queries.entries()) {
-      withSqlChunks.push(sql`${sql.identifier(w._.alias)} as (${w._.sql})`);
-      if (i < queries.length - 1) {
-        withSqlChunks.push(sql`, `);
-      }
-    }
-    withSqlChunks.push(sql` `);
-    return sql.join(withSqlChunks);
-  }
-  buildDeleteQuery({
-    table,
-    where,
-    returning,
-    withList,
-    limit,
-    orderBy
-  }) {
-    const withSql = this.buildWithCTE(withList);
-    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
-    const whereSql = where ? sql` where ${where}` : undefined;
-    const orderBySql = this.buildOrderBy(orderBy);
-    const limitSql = this.buildLimit(limit);
-    return sql`${withSql}delete from ${table}${whereSql}${returningSql}${orderBySql}${limitSql}`;
-  }
-  buildUpdateSet(table, set) {
-    const tableColumns = table[Table.Symbol.Columns];
-    const columnNames = Object.keys(tableColumns).filter((colName) => set[colName] !== undefined || tableColumns[colName]?.onUpdateFn !== undefined);
-    const setSize = columnNames.length;
-    return sql.join(columnNames.flatMap((colName, i) => {
-      const col = tableColumns[colName];
-      const onUpdateFnResult = col.onUpdateFn?.();
-      const value = set[colName] ?? (is(onUpdateFnResult, SQL) ? onUpdateFnResult : sql.param(onUpdateFnResult, col));
-      const res = sql`${sql.identifier(this.casing.getColumnCasing(col))} = ${value}`;
-      if (i < setSize - 1) {
-        return [res, sql.raw(", ")];
-      }
-      return [res];
-    }));
-  }
-  buildUpdateQuery({
-    table,
-    set,
-    where,
-    returning,
-    withList,
-    joins,
-    from,
-    limit,
-    orderBy
-  }) {
-    const withSql = this.buildWithCTE(withList);
-    const setSql = this.buildUpdateSet(table, set);
-    const fromSql = from && sql.join([sql.raw(" from "), this.buildFromTable(from)]);
-    const joinsSql = this.buildJoins(joins);
-    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
-    const whereSql = where ? sql` where ${where}` : undefined;
-    const orderBySql = this.buildOrderBy(orderBy);
-    const limitSql = this.buildLimit(limit);
-    return sql`${withSql}update ${table} set ${setSql}${fromSql}${joinsSql}${whereSql}${returningSql}${orderBySql}${limitSql}`;
-  }
-  buildSelection(fields, { isSingleTable = false } = {}) {
-    const columnsLen = fields.length;
-    const chunks = fields.flatMap(({ field }, i) => {
-      const chunk = [];
-      if (is(field, SQL.Aliased) && field.isSelectionField) {
-        chunk.push(sql.identifier(field.fieldAlias));
-      } else if (is(field, SQL.Aliased) || is(field, SQL)) {
-        const query = is(field, SQL.Aliased) ? field.sql : field;
-        if (isSingleTable) {
-          chunk.push(new SQL(query.queryChunks.map((c) => {
-            if (is(c, Column)) {
-              return sql.identifier(this.casing.getColumnCasing(c));
-            }
-            return c;
-          })));
-        } else {
-          chunk.push(query);
-        }
-        if (is(field, SQL.Aliased)) {
-          chunk.push(sql` as ${sql.identifier(field.fieldAlias)}`);
-        }
-      } else if (is(field, Column)) {
-        const tableName = field.table[Table.Symbol.Name];
-        if (field.columnType === "SQLiteNumericBigInt") {
-          if (isSingleTable) {
-            chunk.push(sql`cast(${sql.identifier(this.casing.getColumnCasing(field))} as text)`);
-          } else {
-            chunk.push(sql`cast(${sql.identifier(tableName)}.${sql.identifier(this.casing.getColumnCasing(field))} as text)`);
-          }
-        } else {
-          if (isSingleTable) {
-            chunk.push(sql.identifier(this.casing.getColumnCasing(field)));
-          } else {
-            chunk.push(sql`${sql.identifier(tableName)}.${sql.identifier(this.casing.getColumnCasing(field))}`);
-          }
-        }
-      } else if (is(field, Subquery)) {
-        const entries = Object.entries(field._.selectedFields);
-        if (entries.length === 1) {
-          const entry = entries[0][1];
-          const fieldDecoder = is(entry, SQL) ? entry.decoder : is(entry, Column) ? { mapFromDriverValue: (v) => entry.mapFromDriverValue(v) } : entry.sql.decoder;
-          if (fieldDecoder)
-            field._.sql.decoder = fieldDecoder;
-        }
-        chunk.push(field);
-      }
-      if (i < columnsLen - 1) {
-        chunk.push(sql`, `);
-      }
-      return chunk;
-    });
-    return sql.join(chunks);
-  }
-  buildJoins(joins) {
-    if (!joins || joins.length === 0) {
-      return;
-    }
-    const joinsArray = [];
-    if (joins) {
-      for (const [index, joinMeta] of joins.entries()) {
-        if (index === 0) {
-          joinsArray.push(sql` `);
-        }
-        const table = joinMeta.table;
-        const onSql = joinMeta.on ? sql` on ${joinMeta.on}` : undefined;
-        if (is(table, SQLiteTable)) {
-          const tableName = table[SQLiteTable.Symbol.Name];
-          const tableSchema = table[SQLiteTable.Symbol.Schema];
-          const origTableName = table[SQLiteTable.Symbol.OriginalName];
-          const alias = tableName === origTableName ? undefined : joinMeta.alias;
-          joinsArray.push(sql`${sql.raw(joinMeta.joinType)} join ${tableSchema ? sql`${sql.identifier(tableSchema)}.` : undefined}${sql.identifier(origTableName)}${alias && sql` ${sql.identifier(alias)}`}${onSql}`);
-        } else {
-          joinsArray.push(sql`${sql.raw(joinMeta.joinType)} join ${table}${onSql}`);
-        }
-        if (index < joins.length - 1) {
-          joinsArray.push(sql` `);
-        }
-      }
-    }
-    return sql.join(joinsArray);
-  }
-  buildLimit(limit) {
-    return typeof limit === "object" || typeof limit === "number" && limit >= 0 ? sql` limit ${limit}` : undefined;
-  }
-  buildOrderBy(orderBy) {
-    const orderByList = [];
-    if (orderBy) {
-      for (const [index, orderByValue] of orderBy.entries()) {
-        orderByList.push(orderByValue);
-        if (index < orderBy.length - 1) {
-          orderByList.push(sql`, `);
-        }
-      }
-    }
-    return orderByList.length > 0 ? sql` order by ${sql.join(orderByList)}` : undefined;
-  }
-  buildFromTable(table) {
-    if (is(table, Table) && table[Table.Symbol.IsAlias]) {
-      return sql`${sql`${sql.identifier(table[Table.Symbol.Schema] ?? "")}.`.if(table[Table.Symbol.Schema])}${sql.identifier(table[Table.Symbol.OriginalName])} ${sql.identifier(table[Table.Symbol.Name])}`;
-    }
-    return table;
-  }
-  buildSelectQuery({
-    withList,
-    fields,
-    fieldsFlat,
-    where,
-    having,
-    table,
-    joins,
-    orderBy,
-    groupBy,
-    limit,
-    offset,
-    distinct,
-    setOperators
-  }) {
-    const fieldsList = fieldsFlat ?? orderSelectedFields(fields);
-    for (const f of fieldsList) {
-      if (is(f.field, Column) && getTableName(f.field.table) !== (is(table, Subquery) ? table._.alias : is(table, SQLiteViewBase) ? table[ViewBaseConfig].name : is(table, SQL) ? undefined : getTableName(table)) && !((table2) => joins?.some(({ alias }) => alias === (table2[Table.Symbol.IsAlias] ? getTableName(table2) : table2[Table.Symbol.BaseName])))(f.field.table)) {
-        const tableName = getTableName(f.field.table);
-        throw new Error(`Your "${f.path.join("->")}" field references a column "${tableName}"."${f.field.name}", but the table "${tableName}" is not part of the query! Did you forget to join it?`);
-      }
-    }
-    const isSingleTable = !joins || joins.length === 0;
-    const withSql = this.buildWithCTE(withList);
-    const distinctSql = distinct ? sql` distinct` : undefined;
-    const selection = this.buildSelection(fieldsList, { isSingleTable });
-    const tableSql = this.buildFromTable(table);
-    const joinsSql = this.buildJoins(joins);
-    const whereSql = where ? sql` where ${where}` : undefined;
-    const havingSql = having ? sql` having ${having}` : undefined;
-    const groupByList = [];
-    if (groupBy) {
-      for (const [index, groupByValue] of groupBy.entries()) {
-        groupByList.push(groupByValue);
-        if (index < groupBy.length - 1) {
-          groupByList.push(sql`, `);
-        }
-      }
-    }
-    const groupBySql = groupByList.length > 0 ? sql` group by ${sql.join(groupByList)}` : undefined;
-    const orderBySql = this.buildOrderBy(orderBy);
-    const limitSql = this.buildLimit(limit);
-    const offsetSql = offset ? sql` offset ${offset}` : undefined;
-    const finalQuery = sql`${withSql}select${distinctSql} ${selection} from ${tableSql}${joinsSql}${whereSql}${groupBySql}${havingSql}${orderBySql}${limitSql}${offsetSql}`;
-    if (setOperators.length > 0) {
-      return this.buildSetOperations(finalQuery, setOperators);
-    }
-    return finalQuery;
-  }
-  buildSetOperations(leftSelect, setOperators) {
-    const [setOperator, ...rest] = setOperators;
-    if (!setOperator) {
-      throw new Error("Cannot pass undefined values to any set operator");
-    }
-    if (rest.length === 0) {
-      return this.buildSetOperationQuery({ leftSelect, setOperator });
-    }
-    return this.buildSetOperations(this.buildSetOperationQuery({ leftSelect, setOperator }), rest);
-  }
-  buildSetOperationQuery({
-    leftSelect,
-    setOperator: { type, isAll, rightSelect, limit, orderBy, offset }
-  }) {
-    const leftChunk = sql`${leftSelect.getSQL()} `;
-    const rightChunk = sql`${rightSelect.getSQL()}`;
-    let orderBySql;
-    if (orderBy && orderBy.length > 0) {
-      const orderByValues = [];
-      for (const singleOrderBy of orderBy) {
-        if (is(singleOrderBy, SQLiteColumn)) {
-          orderByValues.push(sql.identifier(singleOrderBy.name));
-        } else if (is(singleOrderBy, SQL)) {
-          for (let i = 0;i < singleOrderBy.queryChunks.length; i++) {
-            const chunk = singleOrderBy.queryChunks[i];
-            if (is(chunk, SQLiteColumn)) {
-              singleOrderBy.queryChunks[i] = sql.identifier(this.casing.getColumnCasing(chunk));
-            }
-          }
-          orderByValues.push(sql`${singleOrderBy}`);
-        } else {
-          orderByValues.push(sql`${singleOrderBy}`);
-        }
-      }
-      orderBySql = sql` order by ${sql.join(orderByValues, sql`, `)}`;
-    }
-    const limitSql = typeof limit === "object" || typeof limit === "number" && limit >= 0 ? sql` limit ${limit}` : undefined;
-    const operatorChunk = sql.raw(`${type} ${isAll ? "all " : ""}`);
-    const offsetSql = offset ? sql` offset ${offset}` : undefined;
-    return sql`${leftChunk}${operatorChunk}${rightChunk}${orderBySql}${limitSql}${offsetSql}`;
-  }
-  buildInsertQuery({
-    table,
-    values: valuesOrSelect,
-    onConflict,
-    returning,
-    withList,
-    select
-  }) {
-    const valuesSqlList = [];
-    const columns = table[Table.Symbol.Columns];
-    const colEntries = Object.entries(columns).filter(([_, col]) => !col.shouldDisableInsert());
-    const insertOrder = colEntries.map(([, column]) => sql.identifier(this.casing.getColumnCasing(column)));
-    if (select) {
-      const select2 = valuesOrSelect;
-      if (is(select2, SQL)) {
-        valuesSqlList.push(select2);
-      } else {
-        valuesSqlList.push(select2.getSQL());
-      }
-    } else {
-      const values = valuesOrSelect;
-      valuesSqlList.push(sql.raw("values "));
-      for (const [valueIndex, value] of values.entries()) {
-        const valueList = [];
-        for (const [fieldName, col] of colEntries) {
-          const colValue = value[fieldName];
-          if (colValue === undefined || is(colValue, Param) && colValue.value === undefined) {
-            let defaultValue;
-            if (col.default !== null && col.default !== undefined) {
-              defaultValue = is(col.default, SQL) ? col.default : sql.param(col.default, col);
-            } else if (col.defaultFn !== undefined) {
-              const defaultFnResult = col.defaultFn();
-              defaultValue = is(defaultFnResult, SQL) ? defaultFnResult : sql.param(defaultFnResult, col);
-            } else if (!col.default && col.onUpdateFn !== undefined) {
-              const onUpdateFnResult = col.onUpdateFn();
-              defaultValue = is(onUpdateFnResult, SQL) ? onUpdateFnResult : sql.param(onUpdateFnResult, col);
-            } else {
-              defaultValue = sql`null`;
-            }
-            valueList.push(defaultValue);
-          } else {
-            valueList.push(colValue);
-          }
-        }
-        valuesSqlList.push(valueList);
-        if (valueIndex < values.length - 1) {
-          valuesSqlList.push(sql`, `);
-        }
-      }
-    }
-    const withSql = this.buildWithCTE(withList);
-    const valuesSql = sql.join(valuesSqlList);
-    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
-    const onConflictSql = onConflict?.length ? sql.join(onConflict) : undefined;
-    return sql`${withSql}insert into ${table} ${insertOrder} ${valuesSql}${onConflictSql}${returningSql}`;
-  }
-  sqlToQuery(sql2, invokeSource) {
-    return sql2.toQuery({
-      casing: this.casing,
-      escapeName: this.escapeName,
-      escapeParam: this.escapeParam,
-      escapeString: this.escapeString,
-      invokeSource
-    });
-  }
-  buildRelationalQuery({
-    fullSchema,
-    schema,
-    tableNamesMap,
-    table,
-    tableConfig,
-    queryConfig: config,
-    tableAlias,
-    nestedQueryRelation,
-    joinOn
-  }) {
-    let selection = [];
-    let limit, offset, orderBy = [], where;
-    const joins = [];
-    if (config === true) {
-      const selectionEntries = Object.entries(tableConfig.columns);
-      selection = selectionEntries.map(([key, value]) => ({
-        dbKey: value.name,
-        tsKey: key,
-        field: aliasedTableColumn(value, tableAlias),
-        relationTableTsKey: undefined,
-        isJson: false,
-        selection: []
-      }));
-    } else {
-      const aliasedColumns = Object.fromEntries(Object.entries(tableConfig.columns).map(([key, value]) => [
-        key,
-        aliasedTableColumn(value, tableAlias)
-      ]));
-      if (config.where) {
-        const whereSql = typeof config.where === "function" ? config.where(aliasedColumns, getOperators()) : config.where;
-        where = whereSql && mapColumnsInSQLToAlias(whereSql, tableAlias);
-      }
-      const fieldsSelection = [];
-      let selectedColumns = [];
-      if (config.columns) {
-        let isIncludeMode = false;
-        for (const [field, value] of Object.entries(config.columns)) {
-          if (value === undefined) {
-            continue;
-          }
-          if (field in tableConfig.columns) {
-            if (!isIncludeMode && value === true) {
-              isIncludeMode = true;
-            }
-            selectedColumns.push(field);
-          }
-        }
-        if (selectedColumns.length > 0) {
-          selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
-        }
-      } else {
-        selectedColumns = Object.keys(tableConfig.columns);
-      }
-      for (const field of selectedColumns) {
-        const column = tableConfig.columns[field];
-        fieldsSelection.push({ tsKey: field, value: column });
-      }
-      let selectedRelations = [];
-      if (config.with) {
-        selectedRelations = Object.entries(config.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({
-          tsKey,
-          queryConfig,
-          relation: tableConfig.relations[tsKey]
-        }));
-      }
-      let extras;
-      if (config.extras) {
-        extras = typeof config.extras === "function" ? config.extras(aliasedColumns, { sql }) : config.extras;
-        for (const [tsKey, value] of Object.entries(extras)) {
-          fieldsSelection.push({
-            tsKey,
-            value: mapColumnsInAliasedSQLToAlias(value, tableAlias)
-          });
-        }
-      }
-      for (const { tsKey, value } of fieldsSelection) {
-        selection.push({
-          dbKey: is(value, SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
-          tsKey,
-          field: is(value, Column) ? aliasedTableColumn(value, tableAlias) : value,
-          relationTableTsKey: undefined,
-          isJson: false,
-          selection: []
-        });
-      }
-      let orderByOrig = typeof config.orderBy === "function" ? config.orderBy(aliasedColumns, getOrderByOperators()) : config.orderBy ?? [];
-      if (!Array.isArray(orderByOrig)) {
-        orderByOrig = [orderByOrig];
-      }
-      orderBy = orderByOrig.map((orderByValue) => {
-        if (is(orderByValue, Column)) {
-          return aliasedTableColumn(orderByValue, tableAlias);
-        }
-        return mapColumnsInSQLToAlias(orderByValue, tableAlias);
-      });
-      limit = config.limit;
-      offset = config.offset;
-      for (const {
-        tsKey: selectedRelationTsKey,
-        queryConfig: selectedRelationConfigValue,
-        relation
-      } of selectedRelations) {
-        const normalizedRelation = normalizeRelation(schema, tableNamesMap, relation);
-        const relationTableName = getTableUniqueName(relation.referencedTable);
-        const relationTableTsName = tableNamesMap[relationTableName];
-        const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
-        const joinOn2 = and(...normalizedRelation.fields.map((field2, i) => eq(aliasedTableColumn(normalizedRelation.references[i], relationTableAlias), aliasedTableColumn(field2, tableAlias))));
-        const builtRelation = this.buildRelationalQuery({
-          fullSchema,
-          schema,
-          tableNamesMap,
-          table: fullSchema[relationTableTsName],
-          tableConfig: schema[relationTableTsName],
-          queryConfig: is(relation, One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
-          tableAlias: relationTableAlias,
-          joinOn: joinOn2,
-          nestedQueryRelation: relation
-        });
-        const field = sql`(${builtRelation.sql})`.as(selectedRelationTsKey);
-        selection.push({
-          dbKey: selectedRelationTsKey,
-          tsKey: selectedRelationTsKey,
-          field,
-          relationTableTsKey: relationTableTsName,
-          isJson: true,
-          selection: builtRelation.selection
-        });
-      }
-    }
-    if (selection.length === 0) {
-      throw new DrizzleError({
-        message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}"). You need to have at least one item in "columns", "with" or "extras". If you need to select all columns, omit the "columns" key or set it to undefined.`
-      });
-    }
-    let result;
-    where = and(joinOn, where);
-    if (nestedQueryRelation) {
-      let field = sql`json_array(${sql.join(selection.map(({ field: field2 }) => is(field2, SQLiteColumn) ? sql.identifier(this.casing.getColumnCasing(field2)) : is(field2, SQL.Aliased) ? field2.sql : field2), sql`, `)})`;
-      if (is(nestedQueryRelation, Many)) {
-        field = sql`coalesce(json_group_array(${field}), json_array())`;
-      }
-      const nestedSelection = [
-        {
-          dbKey: "data",
-          tsKey: "data",
-          field: field.as("data"),
-          isJson: true,
-          relationTableTsKey: tableConfig.tsName,
-          selection
-        }
-      ];
-      const needsSubquery = limit !== undefined || offset !== undefined || orderBy.length > 0;
-      if (needsSubquery) {
-        result = this.buildSelectQuery({
-          table: aliasedTable(table, tableAlias),
-          fields: {},
-          fieldsFlat: [
-            {
-              path: [],
-              field: sql.raw("*")
-            }
-          ],
-          where,
-          limit,
-          offset,
-          orderBy,
-          setOperators: []
-        });
-        where = undefined;
-        limit = undefined;
-        offset = undefined;
-        orderBy = undefined;
-      } else {
-        result = aliasedTable(table, tableAlias);
-      }
-      result = this.buildSelectQuery({
-        table: is(result, SQLiteTable) ? result : new Subquery(result, {}, tableAlias),
-        fields: {},
-        fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
-          path: [],
-          field: is(field2, Column) ? aliasedTableColumn(field2, tableAlias) : field2
-        })),
-        joins,
-        where,
-        limit,
-        offset,
-        orderBy,
-        setOperators: []
-      });
-    } else {
-      result = this.buildSelectQuery({
-        table: aliasedTable(table, tableAlias),
-        fields: {},
-        fieldsFlat: selection.map(({ field }) => ({
-          path: [],
-          field: is(field, Column) ? aliasedTableColumn(field, tableAlias) : field
-        })),
-        joins,
-        where,
-        limit,
-        offset,
-        orderBy,
-        setOperators: []
-      });
-    }
-    return {
-      tableTsKey: tableConfig.tsName,
-      sql: result,
-      selection
-    };
-  }
-}
-
-class SQLiteSyncDialect extends SQLiteDialect {
-  static [entityKind] = "SQLiteSyncDialect";
-  migrate(migrations, session, config) {
-    const migrationsTable = config === undefined ? "__drizzle_migrations" : typeof config === "string" ? "__drizzle_migrations" : config.migrationsTable ?? "__drizzle_migrations";
-    const migrationTableCreate = sql`
-			CREATE TABLE IF NOT EXISTS ${sql.identifier(migrationsTable)} (
-				id SERIAL PRIMARY KEY,
-				hash text NOT NULL,
-				created_at numeric
-			)
-		`;
-    session.run(migrationTableCreate);
-    const dbMigrations = session.values(sql`SELECT id, hash, created_at FROM ${sql.identifier(migrationsTable)} ORDER BY created_at DESC LIMIT 1`);
-    const lastDbMigration = dbMigrations[0] ?? undefined;
-    session.run(sql`BEGIN`);
-    try {
-      for (const migration of migrations) {
-        if (!lastDbMigration || Number(lastDbMigration[2]) < migration.folderMillis) {
-          for (const stmt of migration.sql) {
-            session.run(sql.raw(stmt));
-          }
-          session.run(sql`INSERT INTO ${sql.identifier(migrationsTable)} ("hash", "created_at") VALUES(${migration.hash}, ${migration.folderMillis})`);
-        }
-      }
-      session.run(sql`COMMIT`);
-    } catch (e) {
-      session.run(sql`ROLLBACK`);
-      throw e;
-    }
-  }
-}
-
-// ../node_modules/drizzle-orm/query-builders/query-builder.js
-class TypedQueryBuilder {
-  static [entityKind] = "TypedQueryBuilder";
-  getSelectedFields() {
-    return this._.selectedFields;
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/select.js
-class SQLiteSelectBuilder {
-  static [entityKind] = "SQLiteSelectBuilder";
-  fields;
-  session;
-  dialect;
-  withList;
-  distinct;
-  constructor(config) {
-    this.fields = config.fields;
-    this.session = config.session;
-    this.dialect = config.dialect;
-    this.withList = config.withList;
-    this.distinct = config.distinct;
-  }
-  from(source) {
-    const isPartialSelect = !!this.fields;
-    let fields;
-    if (this.fields) {
-      fields = this.fields;
-    } else if (is(source, Subquery)) {
-      fields = Object.fromEntries(Object.keys(source._.selectedFields).map((key) => [key, source[key]]));
-    } else if (is(source, SQLiteViewBase)) {
-      fields = source[ViewBaseConfig].selectedFields;
-    } else if (is(source, SQL)) {
-      fields = {};
-    } else {
-      fields = getTableColumns(source);
-    }
-    return new SQLiteSelectBase({
-      table: source,
-      fields,
-      isPartialSelect,
-      session: this.session,
-      dialect: this.dialect,
-      withList: this.withList,
-      distinct: this.distinct
-    });
-  }
-}
-
-class SQLiteSelectQueryBuilderBase extends TypedQueryBuilder {
-  static [entityKind] = "SQLiteSelectQueryBuilder";
-  _;
-  config;
-  joinsNotNullableMap;
-  tableName;
-  isPartialSelect;
-  session;
-  dialect;
-  cacheConfig = undefined;
-  usedTables = /* @__PURE__ */ new Set;
-  constructor({ table, fields, isPartialSelect, session, dialect, withList, distinct }) {
-    super();
-    this.config = {
-      withList,
-      table,
-      fields: { ...fields },
-      distinct,
-      setOperators: []
-    };
-    this.isPartialSelect = isPartialSelect;
-    this.session = session;
-    this.dialect = dialect;
-    this._ = {
-      selectedFields: fields,
-      config: this.config
-    };
-    this.tableName = getTableLikeName(table);
-    this.joinsNotNullableMap = typeof this.tableName === "string" ? { [this.tableName]: true } : {};
-    for (const item of extractUsedTable(table))
-      this.usedTables.add(item);
-  }
-  getUsedTables() {
-    return [...this.usedTables];
-  }
-  createJoin(joinType) {
-    return (table, on) => {
-      const baseTableName = this.tableName;
-      const tableName = getTableLikeName(table);
-      for (const item of extractUsedTable(table))
-        this.usedTables.add(item);
-      if (typeof tableName === "string" && this.config.joins?.some((join) => join.alias === tableName)) {
-        throw new Error(`Alias "${tableName}" is already used in this query`);
-      }
-      if (!this.isPartialSelect) {
-        if (Object.keys(this.joinsNotNullableMap).length === 1 && typeof baseTableName === "string") {
-          this.config.fields = {
-            [baseTableName]: this.config.fields
-          };
-        }
-        if (typeof tableName === "string" && !is(table, SQL)) {
-          const selection = is(table, Subquery) ? table._.selectedFields : is(table, View) ? table[ViewBaseConfig].selectedFields : table[Table.Symbol.Columns];
-          this.config.fields[tableName] = selection;
-        }
-      }
-      if (typeof on === "function") {
-        on = on(new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
-      }
-      if (!this.config.joins) {
-        this.config.joins = [];
-      }
-      this.config.joins.push({ on, table, joinType, alias: tableName });
-      if (typeof tableName === "string") {
-        switch (joinType) {
-          case "left": {
-            this.joinsNotNullableMap[tableName] = false;
-            break;
-          }
-          case "right": {
-            this.joinsNotNullableMap = Object.fromEntries(Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false]));
-            this.joinsNotNullableMap[tableName] = true;
-            break;
-          }
-          case "cross":
-          case "inner": {
-            this.joinsNotNullableMap[tableName] = true;
-            break;
-          }
-          case "full": {
-            this.joinsNotNullableMap = Object.fromEntries(Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false]));
-            this.joinsNotNullableMap[tableName] = false;
-            break;
-          }
-        }
-      }
-      return this;
-    };
-  }
-  leftJoin = this.createJoin("left");
-  rightJoin = this.createJoin("right");
-  innerJoin = this.createJoin("inner");
-  fullJoin = this.createJoin("full");
-  crossJoin = this.createJoin("cross");
-  createSetOperator(type, isAll) {
-    return (rightSelection) => {
-      const rightSelect = typeof rightSelection === "function" ? rightSelection(getSQLiteSetOperators()) : rightSelection;
-      if (!haveSameKeys(this.getSelectedFields(), rightSelect.getSelectedFields())) {
-        throw new Error("Set operator error (union / intersect / except): selected fields are not the same or are in a different order");
-      }
-      this.config.setOperators.push({ type, isAll, rightSelect });
-      return this;
-    };
-  }
-  union = this.createSetOperator("union", false);
-  unionAll = this.createSetOperator("union", true);
-  intersect = this.createSetOperator("intersect", false);
-  except = this.createSetOperator("except", false);
-  addSetOperators(setOperators) {
-    this.config.setOperators.push(...setOperators);
-    return this;
-  }
-  where(where) {
-    if (typeof where === "function") {
-      where = where(new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
-    }
-    this.config.where = where;
-    return this;
-  }
-  having(having) {
-    if (typeof having === "function") {
-      having = having(new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
-    }
-    this.config.having = having;
-    return this;
-  }
-  groupBy(...columns) {
-    if (typeof columns[0] === "function") {
-      const groupBy = columns[0](new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
-      this.config.groupBy = Array.isArray(groupBy) ? groupBy : [groupBy];
-    } else {
-      this.config.groupBy = columns;
-    }
-    return this;
-  }
-  orderBy(...columns) {
-    if (typeof columns[0] === "function") {
-      const orderBy = columns[0](new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
-      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
-      if (this.config.setOperators.length > 0) {
-        this.config.setOperators.at(-1).orderBy = orderByArray;
-      } else {
-        this.config.orderBy = orderByArray;
-      }
-    } else {
-      const orderByArray = columns;
-      if (this.config.setOperators.length > 0) {
-        this.config.setOperators.at(-1).orderBy = orderByArray;
-      } else {
-        this.config.orderBy = orderByArray;
-      }
-    }
-    return this;
-  }
-  limit(limit) {
-    if (this.config.setOperators.length > 0) {
-      this.config.setOperators.at(-1).limit = limit;
-    } else {
-      this.config.limit = limit;
-    }
-    return this;
-  }
-  offset(offset) {
-    if (this.config.setOperators.length > 0) {
-      this.config.setOperators.at(-1).offset = offset;
-    } else {
-      this.config.offset = offset;
-    }
-    return this;
-  }
-  getSQL() {
-    return this.dialect.buildSelectQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  as(alias) {
-    const usedTables = [];
-    usedTables.push(...extractUsedTable(this.config.table));
-    if (this.config.joins) {
-      for (const it of this.config.joins)
-        usedTables.push(...extractUsedTable(it.table));
-    }
-    return new Proxy(new Subquery(this.getSQL(), this.config.fields, alias, false, [...new Set(usedTables)]), new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
-  }
-  getSelectedFields() {
-    return new Proxy(this.config.fields, new SelectionProxyHandler({ alias: this.tableName, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
-  }
-  $dynamic() {
-    return this;
-  }
-}
-
-class SQLiteSelectBase extends SQLiteSelectQueryBuilderBase {
-  static [entityKind] = "SQLiteSelect";
-  _prepare(isOneTimeQuery = true) {
-    if (!this.session) {
-      throw new Error("Cannot execute a query on a query builder. Please use a database instance instead.");
-    }
-    const fieldsList = orderSelectedFields(this.config.fields);
-    const query = this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), fieldsList, "all", true, undefined, {
-      type: "select",
-      tables: [...this.usedTables]
-    }, this.cacheConfig);
-    query.joinsNotNullableMap = this.joinsNotNullableMap;
-    return query;
-  }
-  $withCache(config) {
-    this.cacheConfig = config === undefined ? { config: {}, enable: true, autoInvalidate: true } : config === false ? { enable: false } : { enable: true, autoInvalidate: true, ...config };
-    return this;
-  }
-  prepare() {
-    return this._prepare(false);
-  }
-  run = (placeholderValues) => {
-    return this._prepare().run(placeholderValues);
-  };
-  all = (placeholderValues) => {
-    return this._prepare().all(placeholderValues);
-  };
-  get = (placeholderValues) => {
-    return this._prepare().get(placeholderValues);
-  };
-  values = (placeholderValues) => {
-    return this._prepare().values(placeholderValues);
-  };
-  async execute() {
-    return this.all();
-  }
-}
-applyMixins(SQLiteSelectBase, [QueryPromise]);
-function createSetOperator(type, isAll) {
-  return (leftSelect, rightSelect, ...restSelects) => {
-    const setOperators = [rightSelect, ...restSelects].map((select) => ({
-      type,
-      isAll,
-      rightSelect: select
-    }));
-    for (const setOperator of setOperators) {
-      if (!haveSameKeys(leftSelect.getSelectedFields(), setOperator.rightSelect.getSelectedFields())) {
-        throw new Error("Set operator error (union / intersect / except): selected fields are not the same or are in a different order");
-      }
-    }
-    return leftSelect.addSetOperators(setOperators);
-  };
-}
-var getSQLiteSetOperators = () => ({
-  union,
-  unionAll,
-  intersect,
-  except
-});
-var union = createSetOperator("union", false);
-var unionAll = createSetOperator("union", true);
-var intersect = createSetOperator("intersect", false);
-var except = createSetOperator("except", false);
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/query-builder.js
-class QueryBuilder {
-  static [entityKind] = "SQLiteQueryBuilder";
-  dialect;
-  dialectConfig;
-  constructor(dialect) {
-    this.dialect = is(dialect, SQLiteDialect) ? dialect : undefined;
-    this.dialectConfig = is(dialect, SQLiteDialect) ? undefined : dialect;
-  }
-  $with = (alias, selection) => {
-    const queryBuilder = this;
-    const as = (qb) => {
-      if (typeof qb === "function") {
-        qb = qb(queryBuilder);
-      }
-      return new Proxy(new WithSubquery(qb.getSQL(), selection ?? ("getSelectedFields" in qb ? qb.getSelectedFields() ?? {} : {}), alias, true), new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
-    };
-    return { as };
-  };
-  with(...queries) {
-    const self = this;
-    function select(fields) {
-      return new SQLiteSelectBuilder({
-        fields: fields ?? undefined,
-        session: undefined,
-        dialect: self.getDialect(),
-        withList: queries
-      });
-    }
-    function selectDistinct(fields) {
-      return new SQLiteSelectBuilder({
-        fields: fields ?? undefined,
-        session: undefined,
-        dialect: self.getDialect(),
-        withList: queries,
-        distinct: true
-      });
-    }
-    return { select, selectDistinct };
-  }
-  select(fields) {
-    return new SQLiteSelectBuilder({ fields: fields ?? undefined, session: undefined, dialect: this.getDialect() });
-  }
-  selectDistinct(fields) {
-    return new SQLiteSelectBuilder({
-      fields: fields ?? undefined,
-      session: undefined,
-      dialect: this.getDialect(),
-      distinct: true
-    });
-  }
-  getDialect() {
-    if (!this.dialect) {
-      this.dialect = new SQLiteSyncDialect(this.dialectConfig);
-    }
-    return this.dialect;
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/insert.js
-class SQLiteInsertBuilder {
-  constructor(table, session, dialect, withList) {
-    this.table = table;
-    this.session = session;
-    this.dialect = dialect;
-    this.withList = withList;
-  }
-  static [entityKind] = "SQLiteInsertBuilder";
-  values(values) {
-    values = Array.isArray(values) ? values : [values];
-    if (values.length === 0) {
-      throw new Error("values() must be called with at least one value");
-    }
-    const mappedValues = values.map((entry) => {
-      const result = {};
-      const cols = this.table[Table.Symbol.Columns];
-      for (const colKey of Object.keys(entry)) {
-        const colValue = entry[colKey];
-        result[colKey] = is(colValue, SQL) ? colValue : new Param(colValue, cols[colKey]);
-      }
-      return result;
-    });
-    return new SQLiteInsertBase(this.table, mappedValues, this.session, this.dialect, this.withList);
-  }
-  select(selectQuery) {
-    const select = typeof selectQuery === "function" ? selectQuery(new QueryBuilder) : selectQuery;
-    if (!is(select, SQL) && !haveSameKeys(this.table[Columns], select._.selectedFields)) {
-      throw new Error("Insert select error: selected fields are not the same or are in a different order compared to the table definition");
-    }
-    return new SQLiteInsertBase(this.table, select, this.session, this.dialect, this.withList, true);
-  }
-}
-
-class SQLiteInsertBase extends QueryPromise {
-  constructor(table, values, session, dialect, withList, select) {
-    super();
-    this.session = session;
-    this.dialect = dialect;
-    this.config = { table, values, withList, select };
-  }
-  static [entityKind] = "SQLiteInsert";
-  config;
-  returning(fields = this.config.table[SQLiteTable.Symbol.Columns]) {
-    this.config.returning = orderSelectedFields(fields);
-    return this;
-  }
-  onConflictDoNothing(config = {}) {
-    if (!this.config.onConflict)
-      this.config.onConflict = [];
-    if (config.target === undefined) {
-      this.config.onConflict.push(sql` on conflict do nothing`);
-    } else {
-      const targetSql = Array.isArray(config.target) ? sql`${config.target}` : sql`${[config.target]}`;
-      const whereSql = config.where ? sql` where ${config.where}` : sql``;
-      this.config.onConflict.push(sql` on conflict ${targetSql} do nothing${whereSql}`);
-    }
-    return this;
-  }
-  onConflictDoUpdate(config) {
-    if (config.where && (config.targetWhere || config.setWhere)) {
-      throw new Error('You cannot use both "where" and "targetWhere"/"setWhere" at the same time - "where" is deprecated, use "targetWhere" or "setWhere" instead.');
-    }
-    if (!this.config.onConflict)
-      this.config.onConflict = [];
-    const whereSql = config.where ? sql` where ${config.where}` : undefined;
-    const targetWhereSql = config.targetWhere ? sql` where ${config.targetWhere}` : undefined;
-    const setWhereSql = config.setWhere ? sql` where ${config.setWhere}` : undefined;
-    const targetSql = Array.isArray(config.target) ? sql`${config.target}` : sql`${[config.target]}`;
-    const setSql = this.dialect.buildUpdateSet(this.config.table, mapUpdateSet(this.config.table, config.set));
-    this.config.onConflict.push(sql` on conflict ${targetSql}${targetWhereSql} do update set ${setSql}${whereSql}${setWhereSql}`);
-    return this;
-  }
-  getSQL() {
-    return this.dialect.buildInsertQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  _prepare(isOneTimeQuery = true) {
-    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
-      type: "insert",
-      tables: extractUsedTable(this.config.table)
-    });
-  }
-  prepare() {
-    return this._prepare(false);
-  }
-  run = (placeholderValues) => {
-    return this._prepare().run(placeholderValues);
-  };
-  all = (placeholderValues) => {
-    return this._prepare().all(placeholderValues);
-  };
-  get = (placeholderValues) => {
-    return this._prepare().get(placeholderValues);
-  };
-  values = (placeholderValues) => {
-    return this._prepare().values(placeholderValues);
-  };
-  async execute() {
-    return this.config.returning ? this.all() : this.run();
-  }
-  $dynamic() {
-    return this;
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/update.js
-class SQLiteUpdateBuilder {
-  constructor(table, session, dialect, withList) {
-    this.table = table;
-    this.session = session;
-    this.dialect = dialect;
-    this.withList = withList;
-  }
-  static [entityKind] = "SQLiteUpdateBuilder";
-  set(values) {
-    return new SQLiteUpdateBase(this.table, mapUpdateSet(this.table, values), this.session, this.dialect, this.withList);
-  }
-}
-
-class SQLiteUpdateBase extends QueryPromise {
-  constructor(table, set, session, dialect, withList) {
-    super();
-    this.session = session;
-    this.dialect = dialect;
-    this.config = { set, table, withList, joins: [] };
-  }
-  static [entityKind] = "SQLiteUpdate";
-  config;
-  from(source) {
-    this.config.from = source;
-    return this;
-  }
-  createJoin(joinType) {
-    return (table, on) => {
-      const tableName = getTableLikeName(table);
-      if (typeof tableName === "string" && this.config.joins.some((join) => join.alias === tableName)) {
-        throw new Error(`Alias "${tableName}" is already used in this query`);
-      }
-      if (typeof on === "function") {
-        const from = this.config.from ? is(table, SQLiteTable) ? table[Table.Symbol.Columns] : is(table, Subquery) ? table._.selectedFields : is(table, SQLiteViewBase) ? table[ViewBaseConfig].selectedFields : undefined : undefined;
-        on = on(new Proxy(this.config.table[Table.Symbol.Columns], new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })), from && new Proxy(from, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
-      }
-      this.config.joins.push({ on, table, joinType, alias: tableName });
-      return this;
-    };
-  }
-  leftJoin = this.createJoin("left");
-  rightJoin = this.createJoin("right");
-  innerJoin = this.createJoin("inner");
-  fullJoin = this.createJoin("full");
-  where(where) {
-    this.config.where = where;
-    return this;
-  }
-  orderBy(...columns) {
-    if (typeof columns[0] === "function") {
-      const orderBy = columns[0](new Proxy(this.config.table[Table.Symbol.Columns], new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
-      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
-      this.config.orderBy = orderByArray;
-    } else {
-      const orderByArray = columns;
-      this.config.orderBy = orderByArray;
-    }
-    return this;
-  }
-  limit(limit) {
-    this.config.limit = limit;
-    return this;
-  }
-  returning(fields = this.config.table[SQLiteTable.Symbol.Columns]) {
-    this.config.returning = orderSelectedFields(fields);
-    return this;
-  }
-  getSQL() {
-    return this.dialect.buildUpdateQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  _prepare(isOneTimeQuery = true) {
-    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
-      type: "insert",
-      tables: extractUsedTable(this.config.table)
-    });
-  }
-  prepare() {
-    return this._prepare(false);
-  }
-  run = (placeholderValues) => {
-    return this._prepare().run(placeholderValues);
-  };
-  all = (placeholderValues) => {
-    return this._prepare().all(placeholderValues);
-  };
-  get = (placeholderValues) => {
-    return this._prepare().get(placeholderValues);
-  };
-  values = (placeholderValues) => {
-    return this._prepare().values(placeholderValues);
-  };
-  async execute() {
-    return this.config.returning ? this.all() : this.run();
-  }
-  $dynamic() {
-    return this;
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/count.js
-class SQLiteCountBuilder extends SQL {
-  constructor(params) {
-    super(SQLiteCountBuilder.buildEmbeddedCount(params.source, params.filters).queryChunks);
-    this.params = params;
-    this.session = params.session;
-    this.sql = SQLiteCountBuilder.buildCount(params.source, params.filters);
-  }
-  sql;
-  static [entityKind] = "SQLiteCountBuilderAsync";
-  [Symbol.toStringTag] = "SQLiteCountBuilderAsync";
-  session;
-  static buildEmbeddedCount(source, filters) {
-    return sql`(select count(*) from ${source}${sql.raw(" where ").if(filters)}${filters})`;
-  }
-  static buildCount(source, filters) {
-    return sql`select count(*) from ${source}${sql.raw(" where ").if(filters)}${filters}`;
-  }
-  then(onfulfilled, onrejected) {
-    return Promise.resolve(this.session.count(this.sql)).then(onfulfilled, onrejected);
-  }
-  catch(onRejected) {
-    return this.then(undefined, onRejected);
-  }
-  finally(onFinally) {
-    return this.then((value) => {
-      onFinally?.();
-      return value;
-    }, (reason) => {
-      onFinally?.();
-      throw reason;
-    });
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/query.js
-class RelationalQueryBuilder {
-  constructor(mode, fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session) {
-    this.mode = mode;
-    this.fullSchema = fullSchema;
-    this.schema = schema;
-    this.tableNamesMap = tableNamesMap;
-    this.table = table;
-    this.tableConfig = tableConfig;
-    this.dialect = dialect;
-    this.session = session;
-  }
-  static [entityKind] = "SQLiteAsyncRelationalQueryBuilder";
-  findMany(config) {
-    return this.mode === "sync" ? new SQLiteSyncRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? config : {}, "many") : new SQLiteRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? config : {}, "many");
-  }
-  findFirst(config) {
-    return this.mode === "sync" ? new SQLiteSyncRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? { ...config, limit: 1 } : { limit: 1 }, "first") : new SQLiteRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? { ...config, limit: 1 } : { limit: 1 }, "first");
-  }
-}
-
-class SQLiteRelationalQuery extends QueryPromise {
-  constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, config, mode) {
-    super();
-    this.fullSchema = fullSchema;
-    this.schema = schema;
-    this.tableNamesMap = tableNamesMap;
-    this.table = table;
-    this.tableConfig = tableConfig;
-    this.dialect = dialect;
-    this.session = session;
-    this.config = config;
-    this.mode = mode;
-  }
-  static [entityKind] = "SQLiteAsyncRelationalQuery";
-  mode;
-  getSQL() {
-    return this.dialect.buildRelationalQuery({
-      fullSchema: this.fullSchema,
-      schema: this.schema,
-      tableNamesMap: this.tableNamesMap,
-      table: this.table,
-      tableConfig: this.tableConfig,
-      queryConfig: this.config,
-      tableAlias: this.tableConfig.tsName
-    }).sql;
-  }
-  _prepare(isOneTimeQuery = false) {
-    const { query, builtQuery } = this._toSQL();
-    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](builtQuery, undefined, this.mode === "first" ? "get" : "all", true, (rawRows, mapColumnValue) => {
-      const rows = rawRows.map((row) => mapRelationalRow(this.schema, this.tableConfig, row, query.selection, mapColumnValue));
-      if (this.mode === "first") {
-        return rows[0];
-      }
-      return rows;
-    });
-  }
-  prepare() {
-    return this._prepare(false);
-  }
-  _toSQL() {
-    const query = this.dialect.buildRelationalQuery({
-      fullSchema: this.fullSchema,
-      schema: this.schema,
-      tableNamesMap: this.tableNamesMap,
-      table: this.table,
-      tableConfig: this.tableConfig,
-      queryConfig: this.config,
-      tableAlias: this.tableConfig.tsName
-    });
-    const builtQuery = this.dialect.sqlToQuery(query.sql);
-    return { query, builtQuery };
-  }
-  toSQL() {
-    return this._toSQL().builtQuery;
-  }
-  executeRaw() {
-    if (this.mode === "first") {
-      return this._prepare(false).get();
-    }
-    return this._prepare(false).all();
-  }
-  async execute() {
-    return this.executeRaw();
-  }
-}
-
-class SQLiteSyncRelationalQuery extends SQLiteRelationalQuery {
-  static [entityKind] = "SQLiteSyncRelationalQuery";
-  sync() {
-    return this.executeRaw();
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/query-builders/raw.js
-class SQLiteRaw extends QueryPromise {
-  constructor(execute, getSQL, action, dialect, mapBatchResult) {
-    super();
-    this.execute = execute;
-    this.getSQL = getSQL;
-    this.dialect = dialect;
-    this.mapBatchResult = mapBatchResult;
-    this.config = { action };
-  }
-  static [entityKind] = "SQLiteRaw";
-  config;
-  getQuery() {
-    return { ...this.dialect.sqlToQuery(this.getSQL()), method: this.config.action };
-  }
-  mapResult(result, isFromBatch) {
-    return isFromBatch ? this.mapBatchResult(result) : result;
-  }
-  _prepare() {
-    return this;
-  }
-  isResponseInArrayMode() {
-    return false;
-  }
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/db.js
-class BaseSQLiteDatabase {
-  constructor(resultKind, dialect, session, schema) {
-    this.resultKind = resultKind;
-    this.dialect = dialect;
-    this.session = session;
-    this._ = schema ? {
-      schema: schema.schema,
-      fullSchema: schema.fullSchema,
-      tableNamesMap: schema.tableNamesMap
-    } : {
-      schema: undefined,
-      fullSchema: {},
-      tableNamesMap: {}
-    };
-    this.query = {};
-    const query = this.query;
-    if (this._.schema) {
-      for (const [tableName, columns] of Object.entries(this._.schema)) {
-        query[tableName] = new RelationalQueryBuilder(resultKind, schema.fullSchema, this._.schema, this._.tableNamesMap, schema.fullSchema[tableName], columns, dialect, session);
-      }
-    }
-    this.$cache = { invalidate: async (_params) => {} };
-  }
-  static [entityKind] = "BaseSQLiteDatabase";
-  query;
-  $with = (alias, selection) => {
-    const self = this;
-    const as = (qb) => {
-      if (typeof qb === "function") {
-        qb = qb(new QueryBuilder(self.dialect));
-      }
-      return new Proxy(new WithSubquery(qb.getSQL(), selection ?? ("getSelectedFields" in qb ? qb.getSelectedFields() ?? {} : {}), alias, true), new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
-    };
-    return { as };
-  };
-  $count(source, filters) {
-    return new SQLiteCountBuilder({ source, filters, session: this.session });
-  }
-  with(...queries) {
-    const self = this;
-    function select(fields) {
-      return new SQLiteSelectBuilder({
-        fields: fields ?? undefined,
-        session: self.session,
-        dialect: self.dialect,
-        withList: queries
-      });
-    }
-    function selectDistinct(fields) {
-      return new SQLiteSelectBuilder({
-        fields: fields ?? undefined,
-        session: self.session,
-        dialect: self.dialect,
-        withList: queries,
-        distinct: true
-      });
-    }
-    function update(table) {
-      return new SQLiteUpdateBuilder(table, self.session, self.dialect, queries);
-    }
-    function insert(into) {
-      return new SQLiteInsertBuilder(into, self.session, self.dialect, queries);
-    }
-    function delete_(from) {
-      return new SQLiteDeleteBase(from, self.session, self.dialect, queries);
-    }
-    return { select, selectDistinct, update, insert, delete: delete_ };
-  }
-  select(fields) {
-    return new SQLiteSelectBuilder({ fields: fields ?? undefined, session: this.session, dialect: this.dialect });
-  }
-  selectDistinct(fields) {
-    return new SQLiteSelectBuilder({
-      fields: fields ?? undefined,
-      session: this.session,
-      dialect: this.dialect,
-      distinct: true
-    });
-  }
-  update(table) {
-    return new SQLiteUpdateBuilder(table, this.session, this.dialect);
-  }
-  $cache;
-  insert(into) {
-    return new SQLiteInsertBuilder(into, this.session, this.dialect);
-  }
-  delete(from) {
-    return new SQLiteDeleteBase(from, this.session, this.dialect);
-  }
-  run(query) {
-    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
-    if (this.resultKind === "async") {
-      return new SQLiteRaw(async () => this.session.run(sequel), () => sequel, "run", this.dialect, this.session.extractRawRunValueFromBatchResult.bind(this.session));
-    }
-    return this.session.run(sequel);
-  }
-  all(query) {
-    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
-    if (this.resultKind === "async") {
-      return new SQLiteRaw(async () => this.session.all(sequel), () => sequel, "all", this.dialect, this.session.extractRawAllValueFromBatchResult.bind(this.session));
-    }
-    return this.session.all(sequel);
-  }
-  get(query) {
-    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
-    if (this.resultKind === "async") {
-      return new SQLiteRaw(async () => this.session.get(sequel), () => sequel, "get", this.dialect, this.session.extractRawGetValueFromBatchResult.bind(this.session));
-    }
-    return this.session.get(sequel);
-  }
-  values(query) {
-    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
-    if (this.resultKind === "async") {
-      return new SQLiteRaw(async () => this.session.values(sequel), () => sequel, "values", this.dialect, this.session.extractRawValuesValueFromBatchResult.bind(this.session));
-    }
-    return this.session.values(sequel);
-  }
-  transaction(transaction, config) {
-    return this.session.transaction(transaction, config);
-  }
-}
-
-// ../node_modules/drizzle-orm/cache/core/cache.js
-class Cache {
-  static [entityKind] = "Cache";
-}
-
-class NoopCache extends Cache {
-  strategy() {
-    return "all";
-  }
-  static [entityKind] = "NoopCache";
-  async get(_key) {
-    return;
-  }
-  async put(_hashedQuery, _response, _tables, _config) {}
-  async onMutate(_params) {}
-}
-async function hashQuery(sql, params) {
-  const dataToHash = `${sql}-${JSON.stringify(params)}`;
-  const encoder = new TextEncoder;
-  const data = encoder.encode(dataToHash);
-  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-  const hashArray = [...new Uint8Array(hashBuffer)];
-  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-  return hashHex;
-}
-
-// ../node_modules/drizzle-orm/sqlite-core/session.js
-class ExecuteResultSync extends QueryPromise {
-  constructor(resultCb) {
-    super();
-    this.resultCb = resultCb;
-  }
-  static [entityKind] = "ExecuteResultSync";
-  async execute() {
-    return this.resultCb();
-  }
-  sync() {
-    return this.resultCb();
-  }
-}
-
-class SQLitePreparedQuery {
-  constructor(mode, executeMethod, query, cache, queryMetadata, cacheConfig) {
-    this.mode = mode;
-    this.executeMethod = executeMethod;
-    this.query = query;
-    this.cache = cache;
-    this.queryMetadata = queryMetadata;
-    this.cacheConfig = cacheConfig;
-    if (cache && cache.strategy() === "all" && cacheConfig === undefined) {
-      this.cacheConfig = { enable: true, autoInvalidate: true };
-    }
-    if (!this.cacheConfig?.enable) {
-      this.cacheConfig = undefined;
-    }
-  }
-  static [entityKind] = "PreparedQuery";
-  joinsNotNullableMap;
-  async queryWithCache(queryString, params, query) {
-    if (this.cache === undefined || is(this.cache, NoopCache) || this.queryMetadata === undefined) {
-      try {
-        return await query();
-      } catch (e) {
-        throw new DrizzleQueryError(queryString, params, e);
-      }
-    }
-    if (this.cacheConfig && !this.cacheConfig.enable) {
-      try {
-        return await query();
-      } catch (e) {
-        throw new DrizzleQueryError(queryString, params, e);
-      }
-    }
-    if ((this.queryMetadata.type === "insert" || this.queryMetadata.type === "update" || this.queryMetadata.type === "delete") && this.queryMetadata.tables.length > 0) {
-      try {
-        const [res] = await Promise.all([
-          query(),
-          this.cache.onMutate({ tables: this.queryMetadata.tables })
-        ]);
-        return res;
-      } catch (e) {
-        throw new DrizzleQueryError(queryString, params, e);
-      }
-    }
-    if (!this.cacheConfig) {
-      try {
-        return await query();
-      } catch (e) {
-        throw new DrizzleQueryError(queryString, params, e);
-      }
-    }
-    if (this.queryMetadata.type === "select") {
-      const fromCache = await this.cache.get(this.cacheConfig.tag ?? await hashQuery(queryString, params), this.queryMetadata.tables, this.cacheConfig.tag !== undefined, this.cacheConfig.autoInvalidate);
-      if (fromCache === undefined) {
-        let result;
-        try {
-          result = await query();
-        } catch (e) {
-          throw new DrizzleQueryError(queryString, params, e);
-        }
-        await this.cache.put(this.cacheConfig.tag ?? await hashQuery(queryString, params), result, this.cacheConfig.autoInvalidate ? this.queryMetadata.tables : [], this.cacheConfig.tag !== undefined, this.cacheConfig.config);
-        return result;
-      }
-      return fromCache;
-    }
-    try {
-      return await query();
-    } catch (e) {
-      throw new DrizzleQueryError(queryString, params, e);
-    }
-  }
-  getQuery() {
-    return this.query;
-  }
-  mapRunResult(result, _isFromBatch) {
-    return result;
-  }
-  mapAllResult(_result, _isFromBatch) {
-    throw new Error("Not implemented");
-  }
-  mapGetResult(_result, _isFromBatch) {
-    throw new Error("Not implemented");
-  }
-  execute(placeholderValues) {
-    if (this.mode === "async") {
-      return this[this.executeMethod](placeholderValues);
-    }
-    return new ExecuteResultSync(() => this[this.executeMethod](placeholderValues));
-  }
-  mapResult(response, isFromBatch) {
-    switch (this.executeMethod) {
-      case "run": {
-        return this.mapRunResult(response, isFromBatch);
-      }
-      case "all": {
-        return this.mapAllResult(response, isFromBatch);
-      }
-      case "get": {
-        return this.mapGetResult(response, isFromBatch);
-      }
-    }
-  }
-}
-
-class SQLiteSession {
-  constructor(dialect) {
-    this.dialect = dialect;
-  }
-  static [entityKind] = "SQLiteSession";
-  prepareOneTimeQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig) {
-    return this.prepareQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig);
-  }
-  run(query) {
-    const staticQuery = this.dialect.sqlToQuery(query);
-    try {
-      return this.prepareOneTimeQuery(staticQuery, undefined, "run", false).run();
-    } catch (err) {
-      throw new DrizzleError({ cause: err, message: `Failed to run the query '${staticQuery.sql}'` });
-    }
-  }
-  extractRawRunValueFromBatchResult(result) {
-    return result;
-  }
-  all(query) {
-    return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).all();
-  }
-  extractRawAllValueFromBatchResult(_result) {
-    throw new Error("Not implemented");
-  }
-  get(query) {
-    return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).get();
-  }
-  extractRawGetValueFromBatchResult(_result) {
-    throw new Error("Not implemented");
-  }
-  values(query) {
-    return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).values();
-  }
-  async count(sql) {
-    const result = await this.values(sql);
-    return result[0][0];
-  }
-  extractRawValuesValueFromBatchResult(_result) {
-    throw new Error("Not implemented");
-  }
-}
-
-class SQLiteTransaction extends BaseSQLiteDatabase {
-  constructor(resultType, dialect, session, schema, nestedIndex = 0) {
-    super(resultType, dialect, session, schema);
-    this.schema = schema;
-    this.nestedIndex = nestedIndex;
-  }
-  static [entityKind] = "SQLiteTransaction";
-  rollback() {
-    throw new TransactionRollbackError;
-  }
-}
-
-// ../node_modules/drizzle-orm/bun-sqlite/session.js
-class SQLiteBunSession extends SQLiteSession {
-  constructor(client, dialect, schema, options = {}) {
-    super(dialect);
-    this.client = client;
-    this.schema = schema;
-    this.logger = options.logger ?? new NoopLogger;
-  }
-  static [entityKind] = "SQLiteBunSession";
-  logger;
-  exec(query) {
-    this.client.exec(query);
-  }
-  prepareQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper) {
-    const stmt = this.client.prepare(query.sql);
-    return new PreparedQuery(stmt, query, this.logger, fields, executeMethod, isResponseInArrayMode, customResultMapper);
-  }
-  transaction(transaction, config = {}) {
-    const tx = new SQLiteBunTransaction("sync", this.dialect, this, this.schema);
-    let result;
-    const nativeTx = this.client.transaction(() => {
-      result = transaction(tx);
-    });
-    nativeTx[config.behavior ?? "deferred"]();
-    return result;
-  }
-}
-
-class SQLiteBunTransaction extends SQLiteTransaction {
-  static [entityKind] = "SQLiteBunTransaction";
-  transaction(transaction) {
-    const savepointName = `sp${this.nestedIndex}`;
-    const tx = new SQLiteBunTransaction("sync", this.dialect, this.session, this.schema, this.nestedIndex + 1);
-    this.session.run(sql.raw(`savepoint ${savepointName}`));
-    try {
-      const result = transaction(tx);
-      this.session.run(sql.raw(`release savepoint ${savepointName}`));
-      return result;
-    } catch (err) {
-      this.session.run(sql.raw(`rollback to savepoint ${savepointName}`));
-      throw err;
-    }
-  }
-}
-
-class PreparedQuery extends SQLitePreparedQuery {
-  constructor(stmt, query, logger, fields, executeMethod, _isResponseInArrayMode, customResultMapper) {
-    super("sync", executeMethod, query);
-    this.stmt = stmt;
-    this.logger = logger;
-    this.fields = fields;
-    this._isResponseInArrayMode = _isResponseInArrayMode;
-    this.customResultMapper = customResultMapper;
-  }
-  static [entityKind] = "SQLiteBunPreparedQuery";
-  run(placeholderValues) {
-    const params = fillPlaceholders(this.query.params, placeholderValues ?? {});
-    this.logger.logQuery(this.query.sql, params);
-    return this.stmt.run(...params);
-  }
-  all(placeholderValues) {
-    const { fields, query, logger, joinsNotNullableMap, stmt, customResultMapper } = this;
-    if (!fields && !customResultMapper) {
-      const params = fillPlaceholders(query.params, placeholderValues ?? {});
-      logger.logQuery(query.sql, params);
-      return stmt.all(...params);
-    }
-    const rows = this.values(placeholderValues);
-    if (customResultMapper) {
-      return customResultMapper(rows);
-    }
-    return rows.map((row) => mapResultRow(fields, row, joinsNotNullableMap));
-  }
-  get(placeholderValues) {
-    const params = fillPlaceholders(this.query.params, placeholderValues ?? {});
-    this.logger.logQuery(this.query.sql, params);
-    const row = this.stmt.values(...params)[0];
-    if (!row) {
-      return;
-    }
-    const { fields, joinsNotNullableMap, customResultMapper } = this;
-    if (!fields && !customResultMapper) {
-      return row;
-    }
-    if (customResultMapper) {
-      return customResultMapper([row]);
-    }
-    return mapResultRow(fields, row, joinsNotNullableMap);
-  }
-  values(placeholderValues) {
-    const params = fillPlaceholders(this.query.params, placeholderValues ?? {});
-    this.logger.logQuery(this.query.sql, params);
-    return this.stmt.values(...params);
-  }
-  isResponseInArrayMode() {
-    return this._isResponseInArrayMode;
-  }
-}
-
-// ../node_modules/drizzle-orm/bun-sqlite/driver.js
-class BunSQLiteDatabase extends BaseSQLiteDatabase {
-  static [entityKind] = "BunSQLiteDatabase";
-}
-function construct(client, config = {}) {
-  const dialect = new SQLiteSyncDialect({ casing: config.casing });
-  let logger;
-  if (config.logger === true) {
-    logger = new DefaultLogger;
-  } else if (config.logger !== false) {
-    logger = config.logger;
-  }
-  let schema;
-  if (config.schema) {
-    const tablesConfig = extractTablesRelationalConfig(config.schema, createTableRelationsHelpers);
-    schema = {
-      fullSchema: config.schema,
-      schema: tablesConfig.tables,
-      tableNamesMap: tablesConfig.tableNamesMap
-    };
-  }
-  const session = new SQLiteBunSession(client, dialect, schema, { logger });
-  const db = new BunSQLiteDatabase("sync", dialect, session, schema);
-  db.$client = client;
-  return db;
-}
-function drizzle(...params) {
-  if (params[0] === undefined || typeof params[0] === "string") {
-    const instance = params[0] === undefined ? new Database : new Database(params[0]);
-    return construct(instance, params[1]);
-  }
-  if (isConfig(params[0])) {
-    const { connection, client, ...drizzleConfig } = params[0];
-    if (client)
-      return construct(client, drizzleConfig);
-    if (typeof connection === "object") {
-      const { source, ...opts } = connection;
-      const options = Object.values(opts).filter((v) => v !== undefined).length ? opts : undefined;
-      const instance2 = new Database(source, options);
-      return construct(instance2, drizzleConfig);
-    }
-    const instance = new Database(connection);
-    return construct(instance, drizzleConfig);
-  }
-  return construct(params[0], params[1]);
-}
-((drizzle2) => {
-  function mock(config) {
-    return construct({}, config);
-  }
-  drizzle2.mock = mock;
-})(drizzle || (drizzle = {}));
-
-// src/vercel-handler.ts
-import * as fs from "fs";
+import * as fs2 from "fs";
 import * as os from "os";
-import * as path from "path";
+import * as path2 from "path";
 
 // ../node_modules/zod/v4/core/core.js
 var _a;
@@ -4550,7 +17143,7 @@ var string = (params) => {
   const regex = params ? `[\\s\\S]{${params?.minimum ?? 0},${params?.maximum ?? ""}}` : `[\\s\\S]*`;
   return new RegExp(`^${regex}$`);
 };
-var integer2 = /^-?\d+$/;
+var integer = /^-?\d+$/;
 var number = /^-?\d+(?:\.\d+)?$/;
 var boolean = /^(?:true|false)$/i;
 var lowercase = /^[^A-Z]*$/;
@@ -4658,7 +17251,7 @@ var $ZodCheckNumberFormat = /* @__PURE__ */ $constructor("$ZodCheckNumberFormat"
     bag.minimum = minimum;
     bag.maximum = maximum;
     if (isInt)
-      bag.pattern = integer2;
+      bag.pattern = integer;
   });
   inst._zod.check = (payload) => {
     const input = payload.value;
@@ -4984,7 +17577,7 @@ class Doc {
 }
 
 // ../node_modules/zod/v4/core/versions.js
-var version2 = {
+var version = {
   major: 4,
   minor: 4,
   patch: 3
@@ -4996,7 +17589,7 @@ var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   inst ?? (inst = {});
   inst._zod.def = def;
   inst._zod.bag = inst._zod.bag || {};
-  inst._zod.version = version2;
+  inst._zod.version = version;
   const checks = [...inst._zod.def.checks ?? []];
   if (inst._zod.traits.has("$ZodCheck")) {
     checks.unshift(inst);
@@ -7576,7 +20169,7 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
       return array(this);
     },
     or(arg) {
-      return union2([this, arg]);
+      return union([this, arg]);
     },
     and(arg) {
       return intersection(this, arg);
@@ -7980,7 +20573,7 @@ var ZodUnion = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
   inst._zod.processJSONSchema = (ctx, json, params) => unionProcessor(inst, ctx, json, params);
   inst.options = def.options;
 });
-function union2(options, params) {
+function union(options, params) {
   return new ZodUnion({
     type: "union",
     options,
@@ -8245,9 +20838,3715 @@ function defineAction(def) {
 // src/admin-auth.ts
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 
+// ../node_modules/drizzle-orm/entity.js
+var entityKind = Symbol.for("drizzle:entityKind");
+var hasOwnEntityKind = Symbol.for("drizzle:hasOwnEntityKind");
+function is(value, type) {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  if (value instanceof type) {
+    return true;
+  }
+  if (!Object.prototype.hasOwnProperty.call(type, entityKind)) {
+    throw new Error(`Class "${type.name ?? "<unknown>"}" doesn't look like a Drizzle entity. If this is incorrect and the class is provided by Drizzle, please report this as a bug.`);
+  }
+  let cls = Object.getPrototypeOf(value).constructor;
+  if (cls) {
+    while (cls) {
+      if (entityKind in cls && cls[entityKind] === type[entityKind]) {
+        return true;
+      }
+      cls = Object.getPrototypeOf(cls);
+    }
+  }
+  return false;
+}
+
+// ../node_modules/drizzle-orm/column.js
+class Column {
+  constructor(table, config) {
+    this.table = table;
+    this.config = config;
+    this.name = config.name;
+    this.keyAsName = config.keyAsName;
+    this.notNull = config.notNull;
+    this.default = config.default;
+    this.defaultFn = config.defaultFn;
+    this.onUpdateFn = config.onUpdateFn;
+    this.hasDefault = config.hasDefault;
+    this.primary = config.primaryKey;
+    this.isUnique = config.isUnique;
+    this.uniqueName = config.uniqueName;
+    this.uniqueType = config.uniqueType;
+    this.dataType = config.dataType;
+    this.columnType = config.columnType;
+    this.generated = config.generated;
+    this.generatedIdentity = config.generatedIdentity;
+  }
+  static [entityKind] = "Column";
+  name;
+  keyAsName;
+  primary;
+  notNull;
+  default;
+  defaultFn;
+  onUpdateFn;
+  hasDefault;
+  isUnique;
+  uniqueName;
+  uniqueType;
+  dataType;
+  columnType;
+  enumValues = undefined;
+  generated = undefined;
+  generatedIdentity = undefined;
+  config;
+  mapFromDriverValue(value) {
+    return value;
+  }
+  mapToDriverValue(value) {
+    return value;
+  }
+  shouldDisableInsert() {
+    return this.config.generated !== undefined && this.config.generated.type !== "byDefault";
+  }
+}
+
+// ../node_modules/drizzle-orm/column-builder.js
+class ColumnBuilder {
+  static [entityKind] = "ColumnBuilder";
+  config;
+  constructor(name, dataType, columnType) {
+    this.config = {
+      name,
+      keyAsName: name === "",
+      notNull: false,
+      default: undefined,
+      hasDefault: false,
+      primaryKey: false,
+      isUnique: false,
+      uniqueName: undefined,
+      uniqueType: undefined,
+      dataType,
+      columnType,
+      generated: undefined
+    };
+  }
+  $type() {
+    return this;
+  }
+  notNull() {
+    this.config.notNull = true;
+    return this;
+  }
+  default(value) {
+    this.config.default = value;
+    this.config.hasDefault = true;
+    return this;
+  }
+  $defaultFn(fn) {
+    this.config.defaultFn = fn;
+    this.config.hasDefault = true;
+    return this;
+  }
+  $default = this.$defaultFn;
+  $onUpdateFn(fn) {
+    this.config.onUpdateFn = fn;
+    this.config.hasDefault = true;
+    return this;
+  }
+  $onUpdate = this.$onUpdateFn;
+  primaryKey() {
+    this.config.primaryKey = true;
+    this.config.notNull = true;
+    return this;
+  }
+  setName(name) {
+    if (this.config.name !== "")
+      return;
+    this.config.name = name;
+  }
+}
+
+// ../node_modules/drizzle-orm/table.utils.js
+var TableName = Symbol.for("drizzle:Name");
+
+// ../node_modules/drizzle-orm/tracing-utils.js
+function iife(fn, ...args) {
+  return fn(...args);
+}
+
+// ../node_modules/drizzle-orm/pg-core/columns/enum.js
+var isPgEnumSym = Symbol.for("drizzle:isPgEnum");
+function isPgEnum(obj) {
+  return !!obj && typeof obj === "function" && isPgEnumSym in obj && obj[isPgEnumSym] === true;
+}
+
+// ../node_modules/drizzle-orm/subquery.js
+class Subquery {
+  static [entityKind] = "Subquery";
+  constructor(sql, fields, alias, isWith = false, usedTables = []) {
+    this._ = {
+      brand: "Subquery",
+      sql,
+      selectedFields: fields,
+      alias,
+      isWith,
+      usedTables
+    };
+  }
+}
+
+class WithSubquery extends Subquery {
+  static [entityKind] = "WithSubquery";
+}
+
+// ../node_modules/drizzle-orm/version.js
+var version2 = "0.45.2";
+
+// ../node_modules/drizzle-orm/tracing.js
+var otel;
+var rawTracer;
+var tracer = {
+  startActiveSpan(name, fn) {
+    if (!otel) {
+      return fn();
+    }
+    if (!rawTracer) {
+      rawTracer = otel.trace.getTracer("drizzle-orm", version2);
+    }
+    return iife((otel2, rawTracer2) => rawTracer2.startActiveSpan(name, (span) => {
+      try {
+        return fn(span);
+      } catch (e) {
+        span.setStatus({
+          code: otel2.SpanStatusCode.ERROR,
+          message: e instanceof Error ? e.message : "Unknown error"
+        });
+        throw e;
+      } finally {
+        span.end();
+      }
+    }), otel, rawTracer);
+  }
+};
+
+// ../node_modules/drizzle-orm/view-common.js
+var ViewBaseConfig = Symbol.for("drizzle:ViewBaseConfig");
+
+// ../node_modules/drizzle-orm/table.js
+var Schema = Symbol.for("drizzle:Schema");
+var Columns = Symbol.for("drizzle:Columns");
+var ExtraConfigColumns = Symbol.for("drizzle:ExtraConfigColumns");
+var OriginalName = Symbol.for("drizzle:OriginalName");
+var BaseName = Symbol.for("drizzle:BaseName");
+var IsAlias = Symbol.for("drizzle:IsAlias");
+var ExtraConfigBuilder = Symbol.for("drizzle:ExtraConfigBuilder");
+var IsDrizzleTable = Symbol.for("drizzle:IsDrizzleTable");
+
+class Table {
+  static [entityKind] = "Table";
+  static Symbol = {
+    Name: TableName,
+    Schema,
+    OriginalName,
+    Columns,
+    ExtraConfigColumns,
+    BaseName,
+    IsAlias,
+    ExtraConfigBuilder
+  };
+  [TableName];
+  [OriginalName];
+  [Schema];
+  [Columns];
+  [ExtraConfigColumns];
+  [BaseName];
+  [IsAlias] = false;
+  [IsDrizzleTable] = true;
+  [ExtraConfigBuilder] = undefined;
+  constructor(name, schema, baseName) {
+    this[TableName] = this[OriginalName] = name;
+    this[Schema] = schema;
+    this[BaseName] = baseName;
+  }
+}
+function getTableName(table) {
+  return table[TableName];
+}
+function getTableUniqueName(table) {
+  return `${table[Schema] ?? "public"}.${table[TableName]}`;
+}
+
+// ../node_modules/drizzle-orm/sql/sql.js
+function isSQLWrapper(value) {
+  return value !== null && value !== undefined && typeof value.getSQL === "function";
+}
+function mergeQueries(queries) {
+  const result = { sql: "", params: [] };
+  for (const query of queries) {
+    result.sql += query.sql;
+    result.params.push(...query.params);
+    if (query.typings?.length) {
+      if (!result.typings) {
+        result.typings = [];
+      }
+      result.typings.push(...query.typings);
+    }
+  }
+  return result;
+}
+
+class StringChunk {
+  static [entityKind] = "StringChunk";
+  value;
+  constructor(value) {
+    this.value = Array.isArray(value) ? value : [value];
+  }
+  getSQL() {
+    return new SQL([this]);
+  }
+}
+
+class SQL {
+  constructor(queryChunks) {
+    this.queryChunks = queryChunks;
+    for (const chunk of queryChunks) {
+      if (is(chunk, Table)) {
+        const schemaName = chunk[Table.Symbol.Schema];
+        this.usedTables.push(schemaName === undefined ? chunk[Table.Symbol.Name] : schemaName + "." + chunk[Table.Symbol.Name]);
+      }
+    }
+  }
+  static [entityKind] = "SQL";
+  decoder = noopDecoder;
+  shouldInlineParams = false;
+  usedTables = [];
+  append(query) {
+    this.queryChunks.push(...query.queryChunks);
+    return this;
+  }
+  toQuery(config) {
+    return tracer.startActiveSpan("drizzle.buildSQL", (span) => {
+      const query = this.buildQueryFromSourceParams(this.queryChunks, config);
+      span?.setAttributes({
+        "drizzle.query.text": query.sql,
+        "drizzle.query.params": JSON.stringify(query.params)
+      });
+      return query;
+    });
+  }
+  buildQueryFromSourceParams(chunks, _config) {
+    const config = Object.assign({}, _config, {
+      inlineParams: _config.inlineParams || this.shouldInlineParams,
+      paramStartIndex: _config.paramStartIndex || { value: 0 }
+    });
+    const {
+      casing,
+      escapeName,
+      escapeParam,
+      prepareTyping,
+      inlineParams,
+      paramStartIndex
+    } = config;
+    return mergeQueries(chunks.map((chunk) => {
+      if (is(chunk, StringChunk)) {
+        return { sql: chunk.value.join(""), params: [] };
+      }
+      if (is(chunk, Name)) {
+        return { sql: escapeName(chunk.value), params: [] };
+      }
+      if (chunk === undefined) {
+        return { sql: "", params: [] };
+      }
+      if (Array.isArray(chunk)) {
+        const result = [new StringChunk("(")];
+        for (const [i, p] of chunk.entries()) {
+          result.push(p);
+          if (i < chunk.length - 1) {
+            result.push(new StringChunk(", "));
+          }
+        }
+        result.push(new StringChunk(")"));
+        return this.buildQueryFromSourceParams(result, config);
+      }
+      if (is(chunk, SQL)) {
+        return this.buildQueryFromSourceParams(chunk.queryChunks, {
+          ...config,
+          inlineParams: inlineParams || chunk.shouldInlineParams
+        });
+      }
+      if (is(chunk, Table)) {
+        const schemaName = chunk[Table.Symbol.Schema];
+        const tableName = chunk[Table.Symbol.Name];
+        return {
+          sql: schemaName === undefined || chunk[IsAlias] ? escapeName(tableName) : escapeName(schemaName) + "." + escapeName(tableName),
+          params: []
+        };
+      }
+      if (is(chunk, Column)) {
+        const columnName = casing.getColumnCasing(chunk);
+        if (_config.invokeSource === "indexes") {
+          return { sql: escapeName(columnName), params: [] };
+        }
+        const schemaName = chunk.table[Table.Symbol.Schema];
+        return {
+          sql: chunk.table[IsAlias] || schemaName === undefined ? escapeName(chunk.table[Table.Symbol.Name]) + "." + escapeName(columnName) : escapeName(schemaName) + "." + escapeName(chunk.table[Table.Symbol.Name]) + "." + escapeName(columnName),
+          params: []
+        };
+      }
+      if (is(chunk, View)) {
+        const schemaName = chunk[ViewBaseConfig].schema;
+        const viewName = chunk[ViewBaseConfig].name;
+        return {
+          sql: schemaName === undefined || chunk[ViewBaseConfig].isAlias ? escapeName(viewName) : escapeName(schemaName) + "." + escapeName(viewName),
+          params: []
+        };
+      }
+      if (is(chunk, Param)) {
+        if (is(chunk.value, Placeholder)) {
+          return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
+        }
+        const mappedValue = chunk.value === null ? null : chunk.encoder.mapToDriverValue(chunk.value);
+        if (is(mappedValue, SQL)) {
+          return this.buildQueryFromSourceParams([mappedValue], config);
+        }
+        if (inlineParams) {
+          return { sql: this.mapInlineParam(mappedValue, config), params: [] };
+        }
+        let typings = ["none"];
+        if (prepareTyping) {
+          typings = [prepareTyping(chunk.encoder)];
+        }
+        return { sql: escapeParam(paramStartIndex.value++, mappedValue), params: [mappedValue], typings };
+      }
+      if (is(chunk, Placeholder)) {
+        return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
+      }
+      if (is(chunk, SQL.Aliased) && chunk.fieldAlias !== undefined) {
+        return { sql: escapeName(chunk.fieldAlias), params: [] };
+      }
+      if (is(chunk, Subquery)) {
+        if (chunk._.isWith) {
+          return { sql: escapeName(chunk._.alias), params: [] };
+        }
+        return this.buildQueryFromSourceParams([
+          new StringChunk("("),
+          chunk._.sql,
+          new StringChunk(") "),
+          new Name(chunk._.alias)
+        ], config);
+      }
+      if (isPgEnum(chunk)) {
+        if (chunk.schema) {
+          return { sql: escapeName(chunk.schema) + "." + escapeName(chunk.enumName), params: [] };
+        }
+        return { sql: escapeName(chunk.enumName), params: [] };
+      }
+      if (isSQLWrapper(chunk)) {
+        if (chunk.shouldOmitSQLParens?.()) {
+          return this.buildQueryFromSourceParams([chunk.getSQL()], config);
+        }
+        return this.buildQueryFromSourceParams([
+          new StringChunk("("),
+          chunk.getSQL(),
+          new StringChunk(")")
+        ], config);
+      }
+      if (inlineParams) {
+        return { sql: this.mapInlineParam(chunk, config), params: [] };
+      }
+      return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk], typings: ["none"] };
+    }));
+  }
+  mapInlineParam(chunk, { escapeString }) {
+    if (chunk === null) {
+      return "null";
+    }
+    if (typeof chunk === "number" || typeof chunk === "boolean") {
+      return chunk.toString();
+    }
+    if (typeof chunk === "string") {
+      return escapeString(chunk);
+    }
+    if (typeof chunk === "object") {
+      const mappedValueAsString = chunk.toString();
+      if (mappedValueAsString === "[object Object]") {
+        return escapeString(JSON.stringify(chunk));
+      }
+      return escapeString(mappedValueAsString);
+    }
+    throw new Error("Unexpected param value: " + chunk);
+  }
+  getSQL() {
+    return this;
+  }
+  as(alias) {
+    if (alias === undefined) {
+      return this;
+    }
+    return new SQL.Aliased(this, alias);
+  }
+  mapWith(decoder) {
+    this.decoder = typeof decoder === "function" ? { mapFromDriverValue: decoder } : decoder;
+    return this;
+  }
+  inlineParams() {
+    this.shouldInlineParams = true;
+    return this;
+  }
+  if(condition) {
+    return condition ? this : undefined;
+  }
+}
+
+class Name {
+  constructor(value) {
+    this.value = value;
+  }
+  static [entityKind] = "Name";
+  brand;
+  getSQL() {
+    return new SQL([this]);
+  }
+}
+function isDriverValueEncoder(value) {
+  return typeof value === "object" && value !== null && "mapToDriverValue" in value && typeof value.mapToDriverValue === "function";
+}
+var noopDecoder = {
+  mapFromDriverValue: (value) => value
+};
+var noopEncoder = {
+  mapToDriverValue: (value) => value
+};
+var noopMapper = {
+  ...noopDecoder,
+  ...noopEncoder
+};
+
+class Param {
+  constructor(value, encoder = noopEncoder) {
+    this.value = value;
+    this.encoder = encoder;
+  }
+  static [entityKind] = "Param";
+  brand;
+  getSQL() {
+    return new SQL([this]);
+  }
+}
+function sql(strings, ...params) {
+  const queryChunks = [];
+  if (params.length > 0 || strings.length > 0 && strings[0] !== "") {
+    queryChunks.push(new StringChunk(strings[0]));
+  }
+  for (const [paramIndex, param2] of params.entries()) {
+    queryChunks.push(param2, new StringChunk(strings[paramIndex + 1]));
+  }
+  return new SQL(queryChunks);
+}
+((sql2) => {
+  function empty() {
+    return new SQL([]);
+  }
+  sql2.empty = empty;
+  function fromList(list) {
+    return new SQL(list);
+  }
+  sql2.fromList = fromList;
+  function raw(str) {
+    return new SQL([new StringChunk(str)]);
+  }
+  sql2.raw = raw;
+  function join(chunks, separator) {
+    const result = [];
+    for (const [i, chunk] of chunks.entries()) {
+      if (i > 0 && separator !== undefined) {
+        result.push(separator);
+      }
+      result.push(chunk);
+    }
+    return new SQL(result);
+  }
+  sql2.join = join;
+  function identifier(value) {
+    return new Name(value);
+  }
+  sql2.identifier = identifier;
+  function placeholder2(name2) {
+    return new Placeholder(name2);
+  }
+  sql2.placeholder = placeholder2;
+  function param2(value, encoder) {
+    return new Param(value, encoder);
+  }
+  sql2.param = param2;
+})(sql || (sql = {}));
+((SQL2) => {
+
+  class Aliased {
+    constructor(sql2, fieldAlias) {
+      this.sql = sql2;
+      this.fieldAlias = fieldAlias;
+    }
+    static [entityKind] = "SQL.Aliased";
+    isSelectionField = false;
+    getSQL() {
+      return this.sql;
+    }
+    clone() {
+      return new Aliased(this.sql, this.fieldAlias);
+    }
+  }
+  SQL2.Aliased = Aliased;
+})(SQL || (SQL = {}));
+
+class Placeholder {
+  constructor(name2) {
+    this.name = name2;
+  }
+  static [entityKind] = "Placeholder";
+  getSQL() {
+    return new SQL([this]);
+  }
+}
+function fillPlaceholders(params, values) {
+  return params.map((p) => {
+    if (is(p, Placeholder)) {
+      if (!(p.name in values)) {
+        throw new Error(`No value for placeholder "${p.name}" was provided`);
+      }
+      return values[p.name];
+    }
+    if (is(p, Param) && is(p.value, Placeholder)) {
+      if (!(p.value.name in values)) {
+        throw new Error(`No value for placeholder "${p.value.name}" was provided`);
+      }
+      return p.encoder.mapToDriverValue(values[p.value.name]);
+    }
+    return p;
+  });
+}
+var IsDrizzleView = Symbol.for("drizzle:IsDrizzleView");
+
+class View {
+  static [entityKind] = "View";
+  [ViewBaseConfig];
+  [IsDrizzleView] = true;
+  constructor({ name: name2, schema, selectedFields, query }) {
+    this[ViewBaseConfig] = {
+      name: name2,
+      originalName: name2,
+      schema,
+      selectedFields,
+      query,
+      isExisting: !query,
+      isAlias: false
+    };
+  }
+  getSQL() {
+    return new SQL([this]);
+  }
+}
+Column.prototype.getSQL = function() {
+  return new SQL([this]);
+};
+Table.prototype.getSQL = function() {
+  return new SQL([this]);
+};
+Subquery.prototype.getSQL = function() {
+  return new SQL([this]);
+};
+
+// ../node_modules/drizzle-orm/alias.js
+class ColumnAliasProxyHandler {
+  constructor(table) {
+    this.table = table;
+  }
+  static [entityKind] = "ColumnAliasProxyHandler";
+  get(columnObj, prop) {
+    if (prop === "table") {
+      return this.table;
+    }
+    return columnObj[prop];
+  }
+}
+
+class TableAliasProxyHandler {
+  constructor(alias, replaceOriginalName) {
+    this.alias = alias;
+    this.replaceOriginalName = replaceOriginalName;
+  }
+  static [entityKind] = "TableAliasProxyHandler";
+  get(target, prop) {
+    if (prop === Table.Symbol.IsAlias) {
+      return true;
+    }
+    if (prop === Table.Symbol.Name) {
+      return this.alias;
+    }
+    if (this.replaceOriginalName && prop === Table.Symbol.OriginalName) {
+      return this.alias;
+    }
+    if (prop === ViewBaseConfig) {
+      return {
+        ...target[ViewBaseConfig],
+        name: this.alias,
+        isAlias: true
+      };
+    }
+    if (prop === Table.Symbol.Columns) {
+      const columns = target[Table.Symbol.Columns];
+      if (!columns) {
+        return columns;
+      }
+      const proxiedColumns = {};
+      Object.keys(columns).map((key) => {
+        proxiedColumns[key] = new Proxy(columns[key], new ColumnAliasProxyHandler(new Proxy(target, this)));
+      });
+      return proxiedColumns;
+    }
+    const value = target[prop];
+    if (is(value, Column)) {
+      return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(target, this)));
+    }
+    return value;
+  }
+}
+function aliasedTable(table, tableAlias) {
+  return new Proxy(table, new TableAliasProxyHandler(tableAlias, false));
+}
+function aliasedTableColumn(column, tableAlias) {
+  return new Proxy(column, new ColumnAliasProxyHandler(new Proxy(column.table, new TableAliasProxyHandler(tableAlias, false))));
+}
+function mapColumnsInAliasedSQLToAlias(query, alias) {
+  return new SQL.Aliased(mapColumnsInSQLToAlias(query.sql, alias), query.fieldAlias);
+}
+function mapColumnsInSQLToAlias(query, alias) {
+  return sql.join(query.queryChunks.map((c) => {
+    if (is(c, Column)) {
+      return aliasedTableColumn(c, alias);
+    }
+    if (is(c, SQL)) {
+      return mapColumnsInSQLToAlias(c, alias);
+    }
+    if (is(c, SQL.Aliased)) {
+      return mapColumnsInAliasedSQLToAlias(c, alias);
+    }
+    return c;
+  }));
+}
+
+// ../node_modules/drizzle-orm/errors.js
+class DrizzleError extends Error {
+  static [entityKind] = "DrizzleError";
+  constructor({ message, cause }) {
+    super(message);
+    this.name = "DrizzleError";
+    this.cause = cause;
+  }
+}
+
+class DrizzleQueryError extends Error {
+  constructor(query, params, cause) {
+    super(`Failed query: ${query}
+params: ${params}`);
+    this.query = query;
+    this.params = params;
+    this.cause = cause;
+    Error.captureStackTrace(this, DrizzleQueryError);
+    if (cause)
+      this.cause = cause;
+  }
+}
+
+class TransactionRollbackError extends DrizzleError {
+  static [entityKind] = "TransactionRollbackError";
+  constructor() {
+    super({ message: "Rollback" });
+  }
+}
+
+// ../node_modules/drizzle-orm/logger.js
+class ConsoleLogWriter {
+  static [entityKind] = "ConsoleLogWriter";
+  write(message) {
+    console.log(message);
+  }
+}
+
+class DefaultLogger {
+  static [entityKind] = "DefaultLogger";
+  writer;
+  constructor(config) {
+    this.writer = config?.writer ?? new ConsoleLogWriter;
+  }
+  logQuery(query, params) {
+    const stringifiedParams = params.map((p) => {
+      try {
+        return JSON.stringify(p);
+      } catch {
+        return String(p);
+      }
+    });
+    const paramsStr = stringifiedParams.length ? ` -- params: [${stringifiedParams.join(", ")}]` : "";
+    this.writer.write(`Query: ${query}${paramsStr}`);
+  }
+}
+
+class NoopLogger {
+  static [entityKind] = "NoopLogger";
+  logQuery() {}
+}
+
+// ../node_modules/drizzle-orm/query-promise.js
+class QueryPromise {
+  static [entityKind] = "QueryPromise";
+  [Symbol.toStringTag] = "QueryPromise";
+  catch(onRejected) {
+    return this.then(undefined, onRejected);
+  }
+  finally(onFinally) {
+    return this.then((value) => {
+      onFinally?.();
+      return value;
+    }, (reason) => {
+      onFinally?.();
+      throw reason;
+    });
+  }
+  then(onFulfilled, onRejected) {
+    return this.execute().then(onFulfilled, onRejected);
+  }
+}
+
+// ../node_modules/drizzle-orm/utils.js
+function mapResultRow(columns, row, joinsNotNullableMap) {
+  const nullifyMap = {};
+  const result = columns.reduce((result2, { path, field }, columnIndex) => {
+    let decoder;
+    if (is(field, Column)) {
+      decoder = field;
+    } else if (is(field, SQL)) {
+      decoder = field.decoder;
+    } else if (is(field, Subquery)) {
+      decoder = field._.sql.decoder;
+    } else {
+      decoder = field.sql.decoder;
+    }
+    let node = result2;
+    for (const [pathChunkIndex, pathChunk] of path.entries()) {
+      if (pathChunkIndex < path.length - 1) {
+        if (!(pathChunk in node)) {
+          node[pathChunk] = {};
+        }
+        node = node[pathChunk];
+      } else {
+        const rawValue = row[columnIndex];
+        const value = node[pathChunk] = rawValue === null ? null : decoder.mapFromDriverValue(rawValue);
+        if (joinsNotNullableMap && is(field, Column) && path.length === 2) {
+          const objectName = path[0];
+          if (!(objectName in nullifyMap)) {
+            nullifyMap[objectName] = value === null ? getTableName(field.table) : false;
+          } else if (typeof nullifyMap[objectName] === "string" && nullifyMap[objectName] !== getTableName(field.table)) {
+            nullifyMap[objectName] = false;
+          }
+        }
+      }
+    }
+    return result2;
+  }, {});
+  if (joinsNotNullableMap && Object.keys(nullifyMap).length > 0) {
+    for (const [objectName, tableName] of Object.entries(nullifyMap)) {
+      if (typeof tableName === "string" && !joinsNotNullableMap[tableName]) {
+        result[objectName] = null;
+      }
+    }
+  }
+  return result;
+}
+function orderSelectedFields(fields, pathPrefix) {
+  return Object.entries(fields).reduce((result, [name, field]) => {
+    if (typeof name !== "string") {
+      return result;
+    }
+    const newPath = pathPrefix ? [...pathPrefix, name] : [name];
+    if (is(field, Column) || is(field, SQL) || is(field, SQL.Aliased) || is(field, Subquery)) {
+      result.push({ path: newPath, field });
+    } else if (is(field, Table)) {
+      result.push(...orderSelectedFields(field[Table.Symbol.Columns], newPath));
+    } else {
+      result.push(...orderSelectedFields(field, newPath));
+    }
+    return result;
+  }, []);
+}
+function haveSameKeys(left, right) {
+  const leftKeys = Object.keys(left);
+  const rightKeys = Object.keys(right);
+  if (leftKeys.length !== rightKeys.length) {
+    return false;
+  }
+  for (const [index, key] of leftKeys.entries()) {
+    if (key !== rightKeys[index]) {
+      return false;
+    }
+  }
+  return true;
+}
+function mapUpdateSet(table, values) {
+  const entries = Object.entries(values).filter(([, value]) => value !== undefined).map(([key, value]) => {
+    if (is(value, SQL) || is(value, Column)) {
+      return [key, value];
+    } else {
+      return [key, new Param(value, table[Table.Symbol.Columns][key])];
+    }
+  });
+  if (entries.length === 0) {
+    throw new Error("No values to set");
+  }
+  return Object.fromEntries(entries);
+}
+function applyMixins(baseClass, extendedClasses) {
+  for (const extendedClass of extendedClasses) {
+    for (const name of Object.getOwnPropertyNames(extendedClass.prototype)) {
+      if (name === "constructor")
+        continue;
+      Object.defineProperty(baseClass.prototype, name, Object.getOwnPropertyDescriptor(extendedClass.prototype, name) || /* @__PURE__ */ Object.create(null));
+    }
+  }
+}
+function getTableColumns(table) {
+  return table[Table.Symbol.Columns];
+}
+function getTableLikeName(table) {
+  return is(table, Subquery) ? table._.alias : is(table, View) ? table[ViewBaseConfig].name : is(table, SQL) ? undefined : table[Table.Symbol.IsAlias] ? table[Table.Symbol.Name] : table[Table.Symbol.BaseName];
+}
+function getColumnNameAndConfig(a, b) {
+  return {
+    name: typeof a === "string" && a.length > 0 ? a : "",
+    config: typeof a === "object" ? a : b
+  };
+}
+function isConfig(data) {
+  if (typeof data !== "object" || data === null)
+    return false;
+  if (data.constructor.name !== "Object")
+    return false;
+  if ("logger" in data) {
+    const type = typeof data["logger"];
+    if (type !== "boolean" && (type !== "object" || typeof data["logger"]["logQuery"] !== "function") && type !== "undefined")
+      return false;
+    return true;
+  }
+  if ("schema" in data) {
+    const type = typeof data["schema"];
+    if (type !== "object" && type !== "undefined")
+      return false;
+    return true;
+  }
+  if ("casing" in data) {
+    const type = typeof data["casing"];
+    if (type !== "string" && type !== "undefined")
+      return false;
+    return true;
+  }
+  if ("mode" in data) {
+    if (data["mode"] !== "default" || data["mode"] !== "planetscale" || data["mode"] !== undefined)
+      return false;
+    return true;
+  }
+  if ("connection" in data) {
+    const type = typeof data["connection"];
+    if (type !== "string" && type !== "object" && type !== "undefined")
+      return false;
+    return true;
+  }
+  if ("client" in data) {
+    const type = typeof data["client"];
+    if (type !== "object" && type !== "function" && type !== "undefined")
+      return false;
+    return true;
+  }
+  if (Object.keys(data).length === 0)
+    return true;
+  return false;
+}
+var textDecoder = typeof TextDecoder === "undefined" ? null : new TextDecoder;
+
+// ../node_modules/drizzle-orm/pg-core/table.js
+var InlineForeignKeys = Symbol.for("drizzle:PgInlineForeignKeys");
+var EnableRLS = Symbol.for("drizzle:EnableRLS");
+
+class PgTable extends Table {
+  static [entityKind] = "PgTable";
+  static Symbol = Object.assign({}, Table.Symbol, {
+    InlineForeignKeys,
+    EnableRLS
+  });
+  [InlineForeignKeys] = [];
+  [EnableRLS] = false;
+  [Table.Symbol.ExtraConfigBuilder] = undefined;
+  [Table.Symbol.ExtraConfigColumns] = {};
+}
+
+// ../node_modules/drizzle-orm/pg-core/primary-keys.js
+class PrimaryKeyBuilder {
+  static [entityKind] = "PgPrimaryKeyBuilder";
+  columns;
+  name;
+  constructor(columns, name) {
+    this.columns = columns;
+    this.name = name;
+  }
+  build(table) {
+    return new PrimaryKey(table, this.columns, this.name);
+  }
+}
+
+class PrimaryKey {
+  constructor(table, columns, name) {
+    this.table = table;
+    this.columns = columns;
+    this.name = name;
+  }
+  static [entityKind] = "PgPrimaryKey";
+  columns;
+  name;
+  getName() {
+    return this.name ?? `${this.table[PgTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
+  }
+}
+
+// ../node_modules/drizzle-orm/sql/expressions/conditions.js
+function bindIfParam(value, column) {
+  if (isDriverValueEncoder(column) && !isSQLWrapper(value) && !is(value, Param) && !is(value, Placeholder) && !is(value, Column) && !is(value, Table) && !is(value, View)) {
+    return new Param(value, column);
+  }
+  return value;
+}
+var eq = (left, right) => {
+  return sql`${left} = ${bindIfParam(right, left)}`;
+};
+var ne = (left, right) => {
+  return sql`${left} <> ${bindIfParam(right, left)}`;
+};
+function and(...unfilteredConditions) {
+  const conditions = unfilteredConditions.filter((c) => c !== undefined);
+  if (conditions.length === 0) {
+    return;
+  }
+  if (conditions.length === 1) {
+    return new SQL(conditions);
+  }
+  return new SQL([
+    new StringChunk("("),
+    sql.join(conditions, new StringChunk(" and ")),
+    new StringChunk(")")
+  ]);
+}
+function or(...unfilteredConditions) {
+  const conditions = unfilteredConditions.filter((c) => c !== undefined);
+  if (conditions.length === 0) {
+    return;
+  }
+  if (conditions.length === 1) {
+    return new SQL(conditions);
+  }
+  return new SQL([
+    new StringChunk("("),
+    sql.join(conditions, new StringChunk(" or ")),
+    new StringChunk(")")
+  ]);
+}
+function not(condition) {
+  return sql`not ${condition}`;
+}
+var gt = (left, right) => {
+  return sql`${left} > ${bindIfParam(right, left)}`;
+};
+var gte = (left, right) => {
+  return sql`${left} >= ${bindIfParam(right, left)}`;
+};
+var lt = (left, right) => {
+  return sql`${left} < ${bindIfParam(right, left)}`;
+};
+var lte = (left, right) => {
+  return sql`${left} <= ${bindIfParam(right, left)}`;
+};
+function inArray(column, values) {
+  if (Array.isArray(values)) {
+    if (values.length === 0) {
+      return sql`false`;
+    }
+    return sql`${column} in ${values.map((v) => bindIfParam(v, column))}`;
+  }
+  return sql`${column} in ${bindIfParam(values, column)}`;
+}
+function notInArray(column, values) {
+  if (Array.isArray(values)) {
+    if (values.length === 0) {
+      return sql`true`;
+    }
+    return sql`${column} not in ${values.map((v) => bindIfParam(v, column))}`;
+  }
+  return sql`${column} not in ${bindIfParam(values, column)}`;
+}
+function isNull(value) {
+  return sql`${value} is null`;
+}
+function isNotNull(value) {
+  return sql`${value} is not null`;
+}
+function exists(subquery) {
+  return sql`exists ${subquery}`;
+}
+function notExists(subquery) {
+  return sql`not exists ${subquery}`;
+}
+function between(column, min, max) {
+  return sql`${column} between ${bindIfParam(min, column)} and ${bindIfParam(max, column)}`;
+}
+function notBetween(column, min, max) {
+  return sql`${column} not between ${bindIfParam(min, column)} and ${bindIfParam(max, column)}`;
+}
+function like(column, value) {
+  return sql`${column} like ${value}`;
+}
+function notLike(column, value) {
+  return sql`${column} not like ${value}`;
+}
+function ilike(column, value) {
+  return sql`${column} ilike ${value}`;
+}
+function notIlike(column, value) {
+  return sql`${column} not ilike ${value}`;
+}
+
+// ../node_modules/drizzle-orm/sql/expressions/select.js
+function asc(column) {
+  return sql`${column} asc`;
+}
+function desc(column) {
+  return sql`${column} desc`;
+}
+
+// ../node_modules/drizzle-orm/relations.js
+class Relation {
+  constructor(sourceTable, referencedTable, relationName) {
+    this.sourceTable = sourceTable;
+    this.referencedTable = referencedTable;
+    this.relationName = relationName;
+    this.referencedTableName = referencedTable[Table.Symbol.Name];
+  }
+  static [entityKind] = "Relation";
+  referencedTableName;
+  fieldName;
+}
+
+class Relations {
+  constructor(table, config) {
+    this.table = table;
+    this.config = config;
+  }
+  static [entityKind] = "Relations";
+}
+
+class One extends Relation {
+  constructor(sourceTable, referencedTable, config, isNullable) {
+    super(sourceTable, referencedTable, config?.relationName);
+    this.config = config;
+    this.isNullable = isNullable;
+  }
+  static [entityKind] = "One";
+  withFieldName(fieldName) {
+    const relation = new One(this.sourceTable, this.referencedTable, this.config, this.isNullable);
+    relation.fieldName = fieldName;
+    return relation;
+  }
+}
+
+class Many extends Relation {
+  constructor(sourceTable, referencedTable, config) {
+    super(sourceTable, referencedTable, config?.relationName);
+    this.config = config;
+  }
+  static [entityKind] = "Many";
+  withFieldName(fieldName) {
+    const relation = new Many(this.sourceTable, this.referencedTable, this.config);
+    relation.fieldName = fieldName;
+    return relation;
+  }
+}
+function getOperators() {
+  return {
+    and,
+    between,
+    eq,
+    exists,
+    gt,
+    gte,
+    ilike,
+    inArray,
+    isNull,
+    isNotNull,
+    like,
+    lt,
+    lte,
+    ne,
+    not,
+    notBetween,
+    notExists,
+    notLike,
+    notIlike,
+    notInArray,
+    or,
+    sql
+  };
+}
+function getOrderByOperators() {
+  return {
+    sql,
+    asc,
+    desc
+  };
+}
+function extractTablesRelationalConfig(schema, configHelpers) {
+  if (Object.keys(schema).length === 1 && "default" in schema && !is(schema["default"], Table)) {
+    schema = schema["default"];
+  }
+  const tableNamesMap = {};
+  const relationsBuffer = {};
+  const tablesConfig = {};
+  for (const [key, value] of Object.entries(schema)) {
+    if (is(value, Table)) {
+      const dbName = getTableUniqueName(value);
+      const bufferedRelations = relationsBuffer[dbName];
+      tableNamesMap[dbName] = key;
+      tablesConfig[key] = {
+        tsName: key,
+        dbName: value[Table.Symbol.Name],
+        schema: value[Table.Symbol.Schema],
+        columns: value[Table.Symbol.Columns],
+        relations: bufferedRelations?.relations ?? {},
+        primaryKey: bufferedRelations?.primaryKey ?? []
+      };
+      for (const column of Object.values(value[Table.Symbol.Columns])) {
+        if (column.primary) {
+          tablesConfig[key].primaryKey.push(column);
+        }
+      }
+      const extraConfig = value[Table.Symbol.ExtraConfigBuilder]?.(value[Table.Symbol.ExtraConfigColumns]);
+      if (extraConfig) {
+        for (const configEntry of Object.values(extraConfig)) {
+          if (is(configEntry, PrimaryKeyBuilder)) {
+            tablesConfig[key].primaryKey.push(...configEntry.columns);
+          }
+        }
+      }
+    } else if (is(value, Relations)) {
+      const dbName = getTableUniqueName(value.table);
+      const tableName = tableNamesMap[dbName];
+      const relations2 = value.config(configHelpers(value.table));
+      let primaryKey;
+      for (const [relationName, relation] of Object.entries(relations2)) {
+        if (tableName) {
+          const tableConfig = tablesConfig[tableName];
+          tableConfig.relations[relationName] = relation;
+          if (primaryKey) {
+            tableConfig.primaryKey.push(...primaryKey);
+          }
+        } else {
+          if (!(dbName in relationsBuffer)) {
+            relationsBuffer[dbName] = {
+              relations: {},
+              primaryKey
+            };
+          }
+          relationsBuffer[dbName].relations[relationName] = relation;
+        }
+      }
+    }
+  }
+  return { tables: tablesConfig, tableNamesMap };
+}
+function createOne(sourceTable) {
+  return function one(table, config) {
+    return new One(sourceTable, table, config, config?.fields.reduce((res, f) => res && f.notNull, true) ?? false);
+  };
+}
+function createMany(sourceTable) {
+  return function many(referencedTable, config) {
+    return new Many(sourceTable, referencedTable, config);
+  };
+}
+function normalizeRelation(schema, tableNamesMap, relation) {
+  if (is(relation, One) && relation.config) {
+    return {
+      fields: relation.config.fields,
+      references: relation.config.references
+    };
+  }
+  const referencedTableTsName = tableNamesMap[getTableUniqueName(relation.referencedTable)];
+  if (!referencedTableTsName) {
+    throw new Error(`Table "${relation.referencedTable[Table.Symbol.Name]}" not found in schema`);
+  }
+  const referencedTableConfig = schema[referencedTableTsName];
+  if (!referencedTableConfig) {
+    throw new Error(`Table "${referencedTableTsName}" not found in schema`);
+  }
+  const sourceTable = relation.sourceTable;
+  const sourceTableTsName = tableNamesMap[getTableUniqueName(sourceTable)];
+  if (!sourceTableTsName) {
+    throw new Error(`Table "${sourceTable[Table.Symbol.Name]}" not found in schema`);
+  }
+  const reverseRelations = [];
+  for (const referencedTableRelation of Object.values(referencedTableConfig.relations)) {
+    if (relation.relationName && relation !== referencedTableRelation && referencedTableRelation.relationName === relation.relationName || !relation.relationName && referencedTableRelation.referencedTable === relation.sourceTable) {
+      reverseRelations.push(referencedTableRelation);
+    }
+  }
+  if (reverseRelations.length > 1) {
+    throw relation.relationName ? new Error(`There are multiple relations with name "${relation.relationName}" in table "${referencedTableTsName}"`) : new Error(`There are multiple relations between "${referencedTableTsName}" and "${relation.sourceTable[Table.Symbol.Name]}". Please specify relation name`);
+  }
+  if (reverseRelations[0] && is(reverseRelations[0], One) && reverseRelations[0].config) {
+    return {
+      fields: reverseRelations[0].config.references,
+      references: reverseRelations[0].config.fields
+    };
+  }
+  throw new Error(`There is not enough information to infer relation "${sourceTableTsName}.${relation.fieldName}"`);
+}
+function createTableRelationsHelpers(sourceTable) {
+  return {
+    one: createOne(sourceTable),
+    many: createMany(sourceTable)
+  };
+}
+function mapRelationalRow(tablesConfig, tableConfig, row, buildQueryResultSelection, mapColumnValue = (value) => value) {
+  const result = {};
+  for (const [
+    selectionItemIndex,
+    selectionItem
+  ] of buildQueryResultSelection.entries()) {
+    if (selectionItem.isJson) {
+      const relation = tableConfig.relations[selectionItem.tsKey];
+      const rawSubRows = row[selectionItemIndex];
+      const subRows = typeof rawSubRows === "string" ? JSON.parse(rawSubRows) : rawSubRows;
+      result[selectionItem.tsKey] = is(relation, One) ? subRows && mapRelationalRow(tablesConfig, tablesConfig[selectionItem.relationTableTsKey], subRows, selectionItem.selection, mapColumnValue) : subRows.map((subRow) => mapRelationalRow(tablesConfig, tablesConfig[selectionItem.relationTableTsKey], subRow, selectionItem.selection, mapColumnValue));
+    } else {
+      const value = mapColumnValue(row[selectionItemIndex]);
+      const field = selectionItem.field;
+      let decoder;
+      if (is(field, Column)) {
+        decoder = field;
+      } else if (is(field, SQL)) {
+        decoder = field.decoder;
+      } else {
+        decoder = field.sql.decoder;
+      }
+      result[selectionItem.tsKey] = value === null ? null : decoder.mapFromDriverValue(value);
+    }
+  }
+  return result;
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/foreign-keys.js
+class ForeignKeyBuilder {
+  static [entityKind] = "SQLiteForeignKeyBuilder";
+  reference;
+  _onUpdate;
+  _onDelete;
+  constructor(config, actions) {
+    this.reference = () => {
+      const { name, columns, foreignColumns } = config();
+      return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
+    };
+    if (actions) {
+      this._onUpdate = actions.onUpdate;
+      this._onDelete = actions.onDelete;
+    }
+  }
+  onUpdate(action) {
+    this._onUpdate = action;
+    return this;
+  }
+  onDelete(action) {
+    this._onDelete = action;
+    return this;
+  }
+  build(table) {
+    return new ForeignKey(table, this);
+  }
+}
+
+class ForeignKey {
+  constructor(table, builder) {
+    this.table = table;
+    this.reference = builder.reference;
+    this.onUpdate = builder._onUpdate;
+    this.onDelete = builder._onDelete;
+  }
+  static [entityKind] = "SQLiteForeignKey";
+  reference;
+  onUpdate;
+  onDelete;
+  getName() {
+    const { name, columns, foreignColumns } = this.reference();
+    const columnNames = columns.map((column) => column.name);
+    const foreignColumnNames = foreignColumns.map((column) => column.name);
+    const chunks = [
+      this.table[TableName],
+      ...columnNames,
+      foreignColumns[0].table[TableName],
+      ...foreignColumnNames
+    ];
+    return name ?? `${chunks.join("_")}_fk`;
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/unique-constraint.js
+function uniqueKeyName(table, columns) {
+  return `${table[TableName]}_${columns.join("_")}_unique`;
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/common.js
+class SQLiteColumnBuilder extends ColumnBuilder {
+  static [entityKind] = "SQLiteColumnBuilder";
+  foreignKeyConfigs = [];
+  references(ref, actions = {}) {
+    this.foreignKeyConfigs.push({ ref, actions });
+    return this;
+  }
+  unique(name) {
+    this.config.isUnique = true;
+    this.config.uniqueName = name;
+    return this;
+  }
+  generatedAlwaysAs(as, config) {
+    this.config.generated = {
+      as,
+      type: "always",
+      mode: config?.mode ?? "virtual"
+    };
+    return this;
+  }
+  buildForeignKeys(column, table) {
+    return this.foreignKeyConfigs.map(({ ref, actions }) => {
+      return ((ref2, actions2) => {
+        const builder = new ForeignKeyBuilder(() => {
+          const foreignColumn = ref2();
+          return { columns: [column], foreignColumns: [foreignColumn] };
+        });
+        if (actions2.onUpdate) {
+          builder.onUpdate(actions2.onUpdate);
+        }
+        if (actions2.onDelete) {
+          builder.onDelete(actions2.onDelete);
+        }
+        return builder.build(table);
+      })(ref, actions);
+    });
+  }
+}
+
+class SQLiteColumn extends Column {
+  constructor(table, config) {
+    if (!config.uniqueName) {
+      config.uniqueName = uniqueKeyName(table, [config.name]);
+    }
+    super(table, config);
+    this.table = table;
+  }
+  static [entityKind] = "SQLiteColumn";
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/blob.js
+class SQLiteBigIntBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteBigIntBuilder";
+  constructor(name) {
+    super(name, "bigint", "SQLiteBigInt");
+  }
+  build(table) {
+    return new SQLiteBigInt(table, this.config);
+  }
+}
+
+class SQLiteBigInt extends SQLiteColumn {
+  static [entityKind] = "SQLiteBigInt";
+  getSQLType() {
+    return "blob";
+  }
+  mapFromDriverValue(value) {
+    if (typeof Buffer !== "undefined" && Buffer.from) {
+      const buf = Buffer.isBuffer(value) ? value : value instanceof ArrayBuffer ? Buffer.from(value) : value.buffer ? Buffer.from(value.buffer, value.byteOffset, value.byteLength) : Buffer.from(value);
+      return BigInt(buf.toString("utf8"));
+    }
+    return BigInt(textDecoder.decode(value));
+  }
+  mapToDriverValue(value) {
+    return Buffer.from(value.toString());
+  }
+}
+
+class SQLiteBlobJsonBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteBlobJsonBuilder";
+  constructor(name) {
+    super(name, "json", "SQLiteBlobJson");
+  }
+  build(table) {
+    return new SQLiteBlobJson(table, this.config);
+  }
+}
+
+class SQLiteBlobJson extends SQLiteColumn {
+  static [entityKind] = "SQLiteBlobJson";
+  getSQLType() {
+    return "blob";
+  }
+  mapFromDriverValue(value) {
+    if (typeof Buffer !== "undefined" && Buffer.from) {
+      const buf = Buffer.isBuffer(value) ? value : value instanceof ArrayBuffer ? Buffer.from(value) : value.buffer ? Buffer.from(value.buffer, value.byteOffset, value.byteLength) : Buffer.from(value);
+      return JSON.parse(buf.toString("utf8"));
+    }
+    return JSON.parse(textDecoder.decode(value));
+  }
+  mapToDriverValue(value) {
+    return Buffer.from(JSON.stringify(value));
+  }
+}
+
+class SQLiteBlobBufferBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteBlobBufferBuilder";
+  constructor(name) {
+    super(name, "buffer", "SQLiteBlobBuffer");
+  }
+  build(table) {
+    return new SQLiteBlobBuffer(table, this.config);
+  }
+}
+
+class SQLiteBlobBuffer extends SQLiteColumn {
+  static [entityKind] = "SQLiteBlobBuffer";
+  mapFromDriverValue(value) {
+    if (Buffer.isBuffer(value)) {
+      return value;
+    }
+    return Buffer.from(value);
+  }
+  getSQLType() {
+    return "blob";
+  }
+}
+function blob(a, b) {
+  const { name, config } = getColumnNameAndConfig(a, b);
+  if (config?.mode === "json") {
+    return new SQLiteBlobJsonBuilder(name);
+  }
+  if (config?.mode === "bigint") {
+    return new SQLiteBigIntBuilder(name);
+  }
+  return new SQLiteBlobBufferBuilder(name);
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/custom.js
+class SQLiteCustomColumnBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteCustomColumnBuilder";
+  constructor(name, fieldConfig, customTypeParams) {
+    super(name, "custom", "SQLiteCustomColumn");
+    this.config.fieldConfig = fieldConfig;
+    this.config.customTypeParams = customTypeParams;
+  }
+  build(table) {
+    return new SQLiteCustomColumn(table, this.config);
+  }
+}
+
+class SQLiteCustomColumn extends SQLiteColumn {
+  static [entityKind] = "SQLiteCustomColumn";
+  sqlName;
+  mapTo;
+  mapFrom;
+  constructor(table, config) {
+    super(table, config);
+    this.sqlName = config.customTypeParams.dataType(config.fieldConfig);
+    this.mapTo = config.customTypeParams.toDriver;
+    this.mapFrom = config.customTypeParams.fromDriver;
+  }
+  getSQLType() {
+    return this.sqlName;
+  }
+  mapFromDriverValue(value) {
+    return typeof this.mapFrom === "function" ? this.mapFrom(value) : value;
+  }
+  mapToDriverValue(value) {
+    return typeof this.mapTo === "function" ? this.mapTo(value) : value;
+  }
+}
+function customType(customTypeParams) {
+  return (a, b) => {
+    const { name, config } = getColumnNameAndConfig(a, b);
+    return new SQLiteCustomColumnBuilder(name, config, customTypeParams);
+  };
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/integer.js
+class SQLiteBaseIntegerBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteBaseIntegerBuilder";
+  constructor(name, dataType, columnType) {
+    super(name, dataType, columnType);
+    this.config.autoIncrement = false;
+  }
+  primaryKey(config) {
+    if (config?.autoIncrement) {
+      this.config.autoIncrement = true;
+    }
+    this.config.hasDefault = true;
+    return super.primaryKey();
+  }
+}
+
+class SQLiteBaseInteger extends SQLiteColumn {
+  static [entityKind] = "SQLiteBaseInteger";
+  autoIncrement = this.config.autoIncrement;
+  getSQLType() {
+    return "integer";
+  }
+}
+
+class SQLiteIntegerBuilder extends SQLiteBaseIntegerBuilder {
+  static [entityKind] = "SQLiteIntegerBuilder";
+  constructor(name) {
+    super(name, "number", "SQLiteInteger");
+  }
+  build(table) {
+    return new SQLiteInteger(table, this.config);
+  }
+}
+
+class SQLiteInteger extends SQLiteBaseInteger {
+  static [entityKind] = "SQLiteInteger";
+}
+
+class SQLiteTimestampBuilder extends SQLiteBaseIntegerBuilder {
+  static [entityKind] = "SQLiteTimestampBuilder";
+  constructor(name, mode) {
+    super(name, "date", "SQLiteTimestamp");
+    this.config.mode = mode;
+  }
+  defaultNow() {
+    return this.default(sql`(cast((julianday('now') - 2440587.5)*86400000 as integer))`);
+  }
+  build(table) {
+    return new SQLiteTimestamp(table, this.config);
+  }
+}
+
+class SQLiteTimestamp extends SQLiteBaseInteger {
+  static [entityKind] = "SQLiteTimestamp";
+  mode = this.config.mode;
+  mapFromDriverValue(value) {
+    if (this.config.mode === "timestamp") {
+      return new Date(value * 1000);
+    }
+    return new Date(value);
+  }
+  mapToDriverValue(value) {
+    const unix = value.getTime();
+    if (this.config.mode === "timestamp") {
+      return Math.floor(unix / 1000);
+    }
+    return unix;
+  }
+}
+
+class SQLiteBooleanBuilder extends SQLiteBaseIntegerBuilder {
+  static [entityKind] = "SQLiteBooleanBuilder";
+  constructor(name, mode) {
+    super(name, "boolean", "SQLiteBoolean");
+    this.config.mode = mode;
+  }
+  build(table) {
+    return new SQLiteBoolean(table, this.config);
+  }
+}
+
+class SQLiteBoolean extends SQLiteBaseInteger {
+  static [entityKind] = "SQLiteBoolean";
+  mode = this.config.mode;
+  mapFromDriverValue(value) {
+    return Number(value) === 1;
+  }
+  mapToDriverValue(value) {
+    return value ? 1 : 0;
+  }
+}
+function integer2(a, b) {
+  const { name, config } = getColumnNameAndConfig(a, b);
+  if (config?.mode === "timestamp" || config?.mode === "timestamp_ms") {
+    return new SQLiteTimestampBuilder(name, config.mode);
+  }
+  if (config?.mode === "boolean") {
+    return new SQLiteBooleanBuilder(name, config.mode);
+  }
+  return new SQLiteIntegerBuilder(name);
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/numeric.js
+class SQLiteNumericBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteNumericBuilder";
+  constructor(name) {
+    super(name, "string", "SQLiteNumeric");
+  }
+  build(table) {
+    return new SQLiteNumeric(table, this.config);
+  }
+}
+
+class SQLiteNumeric extends SQLiteColumn {
+  static [entityKind] = "SQLiteNumeric";
+  mapFromDriverValue(value) {
+    if (typeof value === "string")
+      return value;
+    return String(value);
+  }
+  getSQLType() {
+    return "numeric";
+  }
+}
+
+class SQLiteNumericNumberBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteNumericNumberBuilder";
+  constructor(name) {
+    super(name, "number", "SQLiteNumericNumber");
+  }
+  build(table) {
+    return new SQLiteNumericNumber(table, this.config);
+  }
+}
+
+class SQLiteNumericNumber extends SQLiteColumn {
+  static [entityKind] = "SQLiteNumericNumber";
+  mapFromDriverValue(value) {
+    if (typeof value === "number")
+      return value;
+    return Number(value);
+  }
+  mapToDriverValue = String;
+  getSQLType() {
+    return "numeric";
+  }
+}
+
+class SQLiteNumericBigIntBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteNumericBigIntBuilder";
+  constructor(name) {
+    super(name, "bigint", "SQLiteNumericBigInt");
+  }
+  build(table) {
+    return new SQLiteNumericBigInt(table, this.config);
+  }
+}
+
+class SQLiteNumericBigInt extends SQLiteColumn {
+  static [entityKind] = "SQLiteNumericBigInt";
+  mapFromDriverValue = BigInt;
+  mapToDriverValue = String;
+  getSQLType() {
+    return "numeric";
+  }
+}
+function numeric(a, b) {
+  const { name, config } = getColumnNameAndConfig(a, b);
+  const mode = config?.mode;
+  return mode === "number" ? new SQLiteNumericNumberBuilder(name) : mode === "bigint" ? new SQLiteNumericBigIntBuilder(name) : new SQLiteNumericBuilder(name);
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/real.js
+class SQLiteRealBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteRealBuilder";
+  constructor(name) {
+    super(name, "number", "SQLiteReal");
+  }
+  build(table) {
+    return new SQLiteReal(table, this.config);
+  }
+}
+
+class SQLiteReal extends SQLiteColumn {
+  static [entityKind] = "SQLiteReal";
+  getSQLType() {
+    return "real";
+  }
+}
+function real(name) {
+  return new SQLiteRealBuilder(name ?? "");
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/text.js
+class SQLiteTextBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteTextBuilder";
+  constructor(name, config) {
+    super(name, "string", "SQLiteText");
+    this.config.enumValues = config.enum;
+    this.config.length = config.length;
+  }
+  build(table) {
+    return new SQLiteText(table, this.config);
+  }
+}
+
+class SQLiteText extends SQLiteColumn {
+  static [entityKind] = "SQLiteText";
+  enumValues = this.config.enumValues;
+  length = this.config.length;
+  constructor(table, config) {
+    super(table, config);
+  }
+  getSQLType() {
+    return `text${this.config.length ? `(${this.config.length})` : ""}`;
+  }
+}
+
+class SQLiteTextJsonBuilder extends SQLiteColumnBuilder {
+  static [entityKind] = "SQLiteTextJsonBuilder";
+  constructor(name) {
+    super(name, "json", "SQLiteTextJson");
+  }
+  build(table) {
+    return new SQLiteTextJson(table, this.config);
+  }
+}
+
+class SQLiteTextJson extends SQLiteColumn {
+  static [entityKind] = "SQLiteTextJson";
+  getSQLType() {
+    return "text";
+  }
+  mapFromDriverValue(value) {
+    return JSON.parse(value);
+  }
+  mapToDriverValue(value) {
+    return JSON.stringify(value);
+  }
+}
+function text(a, b = {}) {
+  const { name, config } = getColumnNameAndConfig(a, b);
+  if (config.mode === "json") {
+    return new SQLiteTextJsonBuilder(name);
+  }
+  return new SQLiteTextBuilder(name, config);
+}
+
+// ../node_modules/drizzle-orm/selection-proxy.js
+class SelectionProxyHandler {
+  static [entityKind] = "SelectionProxyHandler";
+  config;
+  constructor(config) {
+    this.config = { ...config };
+  }
+  get(subquery, prop) {
+    if (prop === "_") {
+      return {
+        ...subquery["_"],
+        selectedFields: new Proxy(subquery._.selectedFields, this)
+      };
+    }
+    if (prop === ViewBaseConfig) {
+      return {
+        ...subquery[ViewBaseConfig],
+        selectedFields: new Proxy(subquery[ViewBaseConfig].selectedFields, this)
+      };
+    }
+    if (typeof prop === "symbol") {
+      return subquery[prop];
+    }
+    const columns = is(subquery, Subquery) ? subquery._.selectedFields : is(subquery, View) ? subquery[ViewBaseConfig].selectedFields : subquery;
+    const value = columns[prop];
+    if (is(value, SQL.Aliased)) {
+      if (this.config.sqlAliasedBehavior === "sql" && !value.isSelectionField) {
+        return value.sql;
+      }
+      const newValue = value.clone();
+      newValue.isSelectionField = true;
+      return newValue;
+    }
+    if (is(value, SQL)) {
+      if (this.config.sqlBehavior === "sql") {
+        return value;
+      }
+      throw new Error(`You tried to reference "${prop}" field from a subquery, which is a raw SQL field, but it doesn't have an alias declared. Please add an alias to the field using ".as('alias')" method.`);
+    }
+    if (is(value, Column)) {
+      if (this.config.alias) {
+        return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(value.table, new TableAliasProxyHandler(this.config.alias, this.config.replaceOriginalName ?? false))));
+      }
+      return value;
+    }
+    if (typeof value !== "object" || value === null) {
+      return value;
+    }
+    return new Proxy(value, new SelectionProxyHandler(this.config));
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/columns/all.js
+function getSQLiteColumnBuilders() {
+  return {
+    blob,
+    customType,
+    integer: integer2,
+    numeric,
+    real,
+    text
+  };
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/table.js
+var InlineForeignKeys2 = Symbol.for("drizzle:SQLiteInlineForeignKeys");
+
+class SQLiteTable extends Table {
+  static [entityKind] = "SQLiteTable";
+  static Symbol = Object.assign({}, Table.Symbol, {
+    InlineForeignKeys: InlineForeignKeys2
+  });
+  [Table.Symbol.Columns];
+  [InlineForeignKeys2] = [];
+  [Table.Symbol.ExtraConfigBuilder] = undefined;
+}
+function sqliteTableBase(name, columns, extraConfig, schema, baseName = name) {
+  const rawTable = new SQLiteTable(name, schema, baseName);
+  const parsedColumns = typeof columns === "function" ? columns(getSQLiteColumnBuilders()) : columns;
+  const builtColumns = Object.fromEntries(Object.entries(parsedColumns).map(([name2, colBuilderBase]) => {
+    const colBuilder = colBuilderBase;
+    colBuilder.setName(name2);
+    const column = colBuilder.build(rawTable);
+    rawTable[InlineForeignKeys2].push(...colBuilder.buildForeignKeys(column, rawTable));
+    return [name2, column];
+  }));
+  const table = Object.assign(rawTable, builtColumns);
+  table[Table.Symbol.Columns] = builtColumns;
+  table[Table.Symbol.ExtraConfigColumns] = builtColumns;
+  if (extraConfig) {
+    table[SQLiteTable.Symbol.ExtraConfigBuilder] = extraConfig;
+  }
+  return table;
+}
+var sqliteTable = (name, columns, extraConfig) => {
+  return sqliteTableBase(name, columns, extraConfig);
+};
+
+// ../node_modules/drizzle-orm/sqlite-core/utils.js
+function extractUsedTable(table) {
+  if (is(table, SQLiteTable)) {
+    return [`${table[Table.Symbol.BaseName]}`];
+  }
+  if (is(table, Subquery)) {
+    return table._.usedTables ?? [];
+  }
+  if (is(table, SQL)) {
+    return table.usedTables ?? [];
+  }
+  return [];
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/delete.js
+class SQLiteDeleteBase extends QueryPromise {
+  constructor(table, session, dialect, withList) {
+    super();
+    this.table = table;
+    this.session = session;
+    this.dialect = dialect;
+    this.config = { table, withList };
+  }
+  static [entityKind] = "SQLiteDelete";
+  config;
+  where(where) {
+    this.config.where = where;
+    return this;
+  }
+  orderBy(...columns) {
+    if (typeof columns[0] === "function") {
+      const orderBy = columns[0](new Proxy(this.config.table[Table.Symbol.Columns], new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+      this.config.orderBy = orderByArray;
+    } else {
+      const orderByArray = columns;
+      this.config.orderBy = orderByArray;
+    }
+    return this;
+  }
+  limit(limit) {
+    this.config.limit = limit;
+    return this;
+  }
+  returning(fields = this.table[SQLiteTable.Symbol.Columns]) {
+    this.config.returning = orderSelectedFields(fields);
+    return this;
+  }
+  getSQL() {
+    return this.dialect.buildDeleteQuery(this.config);
+  }
+  toSQL() {
+    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+    return rest;
+  }
+  _prepare(isOneTimeQuery = true) {
+    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
+      type: "delete",
+      tables: extractUsedTable(this.config.table)
+    });
+  }
+  prepare() {
+    return this._prepare(false);
+  }
+  run = (placeholderValues) => {
+    return this._prepare().run(placeholderValues);
+  };
+  all = (placeholderValues) => {
+    return this._prepare().all(placeholderValues);
+  };
+  get = (placeholderValues) => {
+    return this._prepare().get(placeholderValues);
+  };
+  values = (placeholderValues) => {
+    return this._prepare().values(placeholderValues);
+  };
+  async execute(placeholderValues) {
+    return this._prepare().execute(placeholderValues);
+  }
+  $dynamic() {
+    return this;
+  }
+}
+
+// ../node_modules/drizzle-orm/casing.js
+function toSnakeCase(input) {
+  const words = input.replace(/['\u2019]/g, "").match(/[\da-z]+|[A-Z]+(?![a-z])|[A-Z][\da-z]+/g) ?? [];
+  return words.map((word) => word.toLowerCase()).join("_");
+}
+function toCamelCase(input) {
+  const words = input.replace(/['\u2019]/g, "").match(/[\da-z]+|[A-Z]+(?![a-z])|[A-Z][\da-z]+/g) ?? [];
+  return words.reduce((acc, word, i) => {
+    const formattedWord = i === 0 ? word.toLowerCase() : `${word[0].toUpperCase()}${word.slice(1)}`;
+    return acc + formattedWord;
+  }, "");
+}
+function noopCase(input) {
+  return input;
+}
+
+class CasingCache {
+  static [entityKind] = "CasingCache";
+  cache = {};
+  cachedTables = {};
+  convert;
+  constructor(casing) {
+    this.convert = casing === "snake_case" ? toSnakeCase : casing === "camelCase" ? toCamelCase : noopCase;
+  }
+  getColumnCasing(column) {
+    if (!column.keyAsName)
+      return column.name;
+    const schema = column.table[Table.Symbol.Schema] ?? "public";
+    const tableName = column.table[Table.Symbol.OriginalName];
+    const key = `${schema}.${tableName}.${column.name}`;
+    if (!this.cache[key]) {
+      this.cacheTable(column.table);
+    }
+    return this.cache[key];
+  }
+  cacheTable(table) {
+    const schema = table[Table.Symbol.Schema] ?? "public";
+    const tableName = table[Table.Symbol.OriginalName];
+    const tableKey = `${schema}.${tableName}`;
+    if (!this.cachedTables[tableKey]) {
+      for (const column of Object.values(table[Table.Symbol.Columns])) {
+        const columnKey = `${tableKey}.${column.name}`;
+        this.cache[columnKey] = this.convert(column.name);
+      }
+      this.cachedTables[tableKey] = true;
+    }
+  }
+  clearCache() {
+    this.cache = {};
+    this.cachedTables = {};
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/view-base.js
+class SQLiteViewBase extends View {
+  static [entityKind] = "SQLiteViewBase";
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/dialect.js
+class SQLiteDialect {
+  static [entityKind] = "SQLiteDialect";
+  casing;
+  constructor(config) {
+    this.casing = new CasingCache(config?.casing);
+  }
+  escapeName(name) {
+    return `"${name.replace(/"/g, '""')}"`;
+  }
+  escapeParam(_num) {
+    return "?";
+  }
+  escapeString(str) {
+    return `'${str.replace(/'/g, "''")}'`;
+  }
+  buildWithCTE(queries) {
+    if (!queries?.length)
+      return;
+    const withSqlChunks = [sql`with `];
+    for (const [i, w] of queries.entries()) {
+      withSqlChunks.push(sql`${sql.identifier(w._.alias)} as (${w._.sql})`);
+      if (i < queries.length - 1) {
+        withSqlChunks.push(sql`, `);
+      }
+    }
+    withSqlChunks.push(sql` `);
+    return sql.join(withSqlChunks);
+  }
+  buildDeleteQuery({
+    table,
+    where,
+    returning,
+    withList,
+    limit,
+    orderBy
+  }) {
+    const withSql = this.buildWithCTE(withList);
+    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
+    const whereSql = where ? sql` where ${where}` : undefined;
+    const orderBySql = this.buildOrderBy(orderBy);
+    const limitSql = this.buildLimit(limit);
+    return sql`${withSql}delete from ${table}${whereSql}${returningSql}${orderBySql}${limitSql}`;
+  }
+  buildUpdateSet(table, set) {
+    const tableColumns = table[Table.Symbol.Columns];
+    const columnNames = Object.keys(tableColumns).filter((colName) => set[colName] !== undefined || tableColumns[colName]?.onUpdateFn !== undefined);
+    const setSize = columnNames.length;
+    return sql.join(columnNames.flatMap((colName, i) => {
+      const col = tableColumns[colName];
+      const onUpdateFnResult = col.onUpdateFn?.();
+      const value = set[colName] ?? (is(onUpdateFnResult, SQL) ? onUpdateFnResult : sql.param(onUpdateFnResult, col));
+      const res = sql`${sql.identifier(this.casing.getColumnCasing(col))} = ${value}`;
+      if (i < setSize - 1) {
+        return [res, sql.raw(", ")];
+      }
+      return [res];
+    }));
+  }
+  buildUpdateQuery({
+    table,
+    set,
+    where,
+    returning,
+    withList,
+    joins,
+    from,
+    limit,
+    orderBy
+  }) {
+    const withSql = this.buildWithCTE(withList);
+    const setSql = this.buildUpdateSet(table, set);
+    const fromSql = from && sql.join([sql.raw(" from "), this.buildFromTable(from)]);
+    const joinsSql = this.buildJoins(joins);
+    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
+    const whereSql = where ? sql` where ${where}` : undefined;
+    const orderBySql = this.buildOrderBy(orderBy);
+    const limitSql = this.buildLimit(limit);
+    return sql`${withSql}update ${table} set ${setSql}${fromSql}${joinsSql}${whereSql}${returningSql}${orderBySql}${limitSql}`;
+  }
+  buildSelection(fields, { isSingleTable = false } = {}) {
+    const columnsLen = fields.length;
+    const chunks = fields.flatMap(({ field }, i) => {
+      const chunk = [];
+      if (is(field, SQL.Aliased) && field.isSelectionField) {
+        chunk.push(sql.identifier(field.fieldAlias));
+      } else if (is(field, SQL.Aliased) || is(field, SQL)) {
+        const query = is(field, SQL.Aliased) ? field.sql : field;
+        if (isSingleTable) {
+          chunk.push(new SQL(query.queryChunks.map((c) => {
+            if (is(c, Column)) {
+              return sql.identifier(this.casing.getColumnCasing(c));
+            }
+            return c;
+          })));
+        } else {
+          chunk.push(query);
+        }
+        if (is(field, SQL.Aliased)) {
+          chunk.push(sql` as ${sql.identifier(field.fieldAlias)}`);
+        }
+      } else if (is(field, Column)) {
+        const tableName = field.table[Table.Symbol.Name];
+        if (field.columnType === "SQLiteNumericBigInt") {
+          if (isSingleTable) {
+            chunk.push(sql`cast(${sql.identifier(this.casing.getColumnCasing(field))} as text)`);
+          } else {
+            chunk.push(sql`cast(${sql.identifier(tableName)}.${sql.identifier(this.casing.getColumnCasing(field))} as text)`);
+          }
+        } else {
+          if (isSingleTable) {
+            chunk.push(sql.identifier(this.casing.getColumnCasing(field)));
+          } else {
+            chunk.push(sql`${sql.identifier(tableName)}.${sql.identifier(this.casing.getColumnCasing(field))}`);
+          }
+        }
+      } else if (is(field, Subquery)) {
+        const entries = Object.entries(field._.selectedFields);
+        if (entries.length === 1) {
+          const entry = entries[0][1];
+          const fieldDecoder = is(entry, SQL) ? entry.decoder : is(entry, Column) ? { mapFromDriverValue: (v) => entry.mapFromDriverValue(v) } : entry.sql.decoder;
+          if (fieldDecoder)
+            field._.sql.decoder = fieldDecoder;
+        }
+        chunk.push(field);
+      }
+      if (i < columnsLen - 1) {
+        chunk.push(sql`, `);
+      }
+      return chunk;
+    });
+    return sql.join(chunks);
+  }
+  buildJoins(joins) {
+    if (!joins || joins.length === 0) {
+      return;
+    }
+    const joinsArray = [];
+    if (joins) {
+      for (const [index, joinMeta] of joins.entries()) {
+        if (index === 0) {
+          joinsArray.push(sql` `);
+        }
+        const table = joinMeta.table;
+        const onSql = joinMeta.on ? sql` on ${joinMeta.on}` : undefined;
+        if (is(table, SQLiteTable)) {
+          const tableName = table[SQLiteTable.Symbol.Name];
+          const tableSchema = table[SQLiteTable.Symbol.Schema];
+          const origTableName = table[SQLiteTable.Symbol.OriginalName];
+          const alias = tableName === origTableName ? undefined : joinMeta.alias;
+          joinsArray.push(sql`${sql.raw(joinMeta.joinType)} join ${tableSchema ? sql`${sql.identifier(tableSchema)}.` : undefined}${sql.identifier(origTableName)}${alias && sql` ${sql.identifier(alias)}`}${onSql}`);
+        } else {
+          joinsArray.push(sql`${sql.raw(joinMeta.joinType)} join ${table}${onSql}`);
+        }
+        if (index < joins.length - 1) {
+          joinsArray.push(sql` `);
+        }
+      }
+    }
+    return sql.join(joinsArray);
+  }
+  buildLimit(limit) {
+    return typeof limit === "object" || typeof limit === "number" && limit >= 0 ? sql` limit ${limit}` : undefined;
+  }
+  buildOrderBy(orderBy) {
+    const orderByList = [];
+    if (orderBy) {
+      for (const [index, orderByValue] of orderBy.entries()) {
+        orderByList.push(orderByValue);
+        if (index < orderBy.length - 1) {
+          orderByList.push(sql`, `);
+        }
+      }
+    }
+    return orderByList.length > 0 ? sql` order by ${sql.join(orderByList)}` : undefined;
+  }
+  buildFromTable(table) {
+    if (is(table, Table) && table[Table.Symbol.IsAlias]) {
+      return sql`${sql`${sql.identifier(table[Table.Symbol.Schema] ?? "")}.`.if(table[Table.Symbol.Schema])}${sql.identifier(table[Table.Symbol.OriginalName])} ${sql.identifier(table[Table.Symbol.Name])}`;
+    }
+    return table;
+  }
+  buildSelectQuery({
+    withList,
+    fields,
+    fieldsFlat,
+    where,
+    having,
+    table,
+    joins,
+    orderBy,
+    groupBy,
+    limit,
+    offset,
+    distinct,
+    setOperators
+  }) {
+    const fieldsList = fieldsFlat ?? orderSelectedFields(fields);
+    for (const f of fieldsList) {
+      if (is(f.field, Column) && getTableName(f.field.table) !== (is(table, Subquery) ? table._.alias : is(table, SQLiteViewBase) ? table[ViewBaseConfig].name : is(table, SQL) ? undefined : getTableName(table)) && !((table2) => joins?.some(({ alias }) => alias === (table2[Table.Symbol.IsAlias] ? getTableName(table2) : table2[Table.Symbol.BaseName])))(f.field.table)) {
+        const tableName = getTableName(f.field.table);
+        throw new Error(`Your "${f.path.join("->")}" field references a column "${tableName}"."${f.field.name}", but the table "${tableName}" is not part of the query! Did you forget to join it?`);
+      }
+    }
+    const isSingleTable = !joins || joins.length === 0;
+    const withSql = this.buildWithCTE(withList);
+    const distinctSql = distinct ? sql` distinct` : undefined;
+    const selection = this.buildSelection(fieldsList, { isSingleTable });
+    const tableSql = this.buildFromTable(table);
+    const joinsSql = this.buildJoins(joins);
+    const whereSql = where ? sql` where ${where}` : undefined;
+    const havingSql = having ? sql` having ${having}` : undefined;
+    const groupByList = [];
+    if (groupBy) {
+      for (const [index, groupByValue] of groupBy.entries()) {
+        groupByList.push(groupByValue);
+        if (index < groupBy.length - 1) {
+          groupByList.push(sql`, `);
+        }
+      }
+    }
+    const groupBySql = groupByList.length > 0 ? sql` group by ${sql.join(groupByList)}` : undefined;
+    const orderBySql = this.buildOrderBy(orderBy);
+    const limitSql = this.buildLimit(limit);
+    const offsetSql = offset ? sql` offset ${offset}` : undefined;
+    const finalQuery = sql`${withSql}select${distinctSql} ${selection} from ${tableSql}${joinsSql}${whereSql}${groupBySql}${havingSql}${orderBySql}${limitSql}${offsetSql}`;
+    if (setOperators.length > 0) {
+      return this.buildSetOperations(finalQuery, setOperators);
+    }
+    return finalQuery;
+  }
+  buildSetOperations(leftSelect, setOperators) {
+    const [setOperator, ...rest] = setOperators;
+    if (!setOperator) {
+      throw new Error("Cannot pass undefined values to any set operator");
+    }
+    if (rest.length === 0) {
+      return this.buildSetOperationQuery({ leftSelect, setOperator });
+    }
+    return this.buildSetOperations(this.buildSetOperationQuery({ leftSelect, setOperator }), rest);
+  }
+  buildSetOperationQuery({
+    leftSelect,
+    setOperator: { type, isAll, rightSelect, limit, orderBy, offset }
+  }) {
+    const leftChunk = sql`${leftSelect.getSQL()} `;
+    const rightChunk = sql`${rightSelect.getSQL()}`;
+    let orderBySql;
+    if (orderBy && orderBy.length > 0) {
+      const orderByValues = [];
+      for (const singleOrderBy of orderBy) {
+        if (is(singleOrderBy, SQLiteColumn)) {
+          orderByValues.push(sql.identifier(singleOrderBy.name));
+        } else if (is(singleOrderBy, SQL)) {
+          for (let i = 0;i < singleOrderBy.queryChunks.length; i++) {
+            const chunk = singleOrderBy.queryChunks[i];
+            if (is(chunk, SQLiteColumn)) {
+              singleOrderBy.queryChunks[i] = sql.identifier(this.casing.getColumnCasing(chunk));
+            }
+          }
+          orderByValues.push(sql`${singleOrderBy}`);
+        } else {
+          orderByValues.push(sql`${singleOrderBy}`);
+        }
+      }
+      orderBySql = sql` order by ${sql.join(orderByValues, sql`, `)}`;
+    }
+    const limitSql = typeof limit === "object" || typeof limit === "number" && limit >= 0 ? sql` limit ${limit}` : undefined;
+    const operatorChunk = sql.raw(`${type} ${isAll ? "all " : ""}`);
+    const offsetSql = offset ? sql` offset ${offset}` : undefined;
+    return sql`${leftChunk}${operatorChunk}${rightChunk}${orderBySql}${limitSql}${offsetSql}`;
+  }
+  buildInsertQuery({
+    table,
+    values: valuesOrSelect,
+    onConflict,
+    returning,
+    withList,
+    select
+  }) {
+    const valuesSqlList = [];
+    const columns = table[Table.Symbol.Columns];
+    const colEntries = Object.entries(columns).filter(([_, col]) => !col.shouldDisableInsert());
+    const insertOrder = colEntries.map(([, column]) => sql.identifier(this.casing.getColumnCasing(column)));
+    if (select) {
+      const select2 = valuesOrSelect;
+      if (is(select2, SQL)) {
+        valuesSqlList.push(select2);
+      } else {
+        valuesSqlList.push(select2.getSQL());
+      }
+    } else {
+      const values = valuesOrSelect;
+      valuesSqlList.push(sql.raw("values "));
+      for (const [valueIndex, value] of values.entries()) {
+        const valueList = [];
+        for (const [fieldName, col] of colEntries) {
+          const colValue = value[fieldName];
+          if (colValue === undefined || is(colValue, Param) && colValue.value === undefined) {
+            let defaultValue;
+            if (col.default !== null && col.default !== undefined) {
+              defaultValue = is(col.default, SQL) ? col.default : sql.param(col.default, col);
+            } else if (col.defaultFn !== undefined) {
+              const defaultFnResult = col.defaultFn();
+              defaultValue = is(defaultFnResult, SQL) ? defaultFnResult : sql.param(defaultFnResult, col);
+            } else if (!col.default && col.onUpdateFn !== undefined) {
+              const onUpdateFnResult = col.onUpdateFn();
+              defaultValue = is(onUpdateFnResult, SQL) ? onUpdateFnResult : sql.param(onUpdateFnResult, col);
+            } else {
+              defaultValue = sql`null`;
+            }
+            valueList.push(defaultValue);
+          } else {
+            valueList.push(colValue);
+          }
+        }
+        valuesSqlList.push(valueList);
+        if (valueIndex < values.length - 1) {
+          valuesSqlList.push(sql`, `);
+        }
+      }
+    }
+    const withSql = this.buildWithCTE(withList);
+    const valuesSql = sql.join(valuesSqlList);
+    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : undefined;
+    const onConflictSql = onConflict?.length ? sql.join(onConflict) : undefined;
+    return sql`${withSql}insert into ${table} ${insertOrder} ${valuesSql}${onConflictSql}${returningSql}`;
+  }
+  sqlToQuery(sql2, invokeSource) {
+    return sql2.toQuery({
+      casing: this.casing,
+      escapeName: this.escapeName,
+      escapeParam: this.escapeParam,
+      escapeString: this.escapeString,
+      invokeSource
+    });
+  }
+  buildRelationalQuery({
+    fullSchema,
+    schema,
+    tableNamesMap,
+    table,
+    tableConfig,
+    queryConfig: config,
+    tableAlias,
+    nestedQueryRelation,
+    joinOn
+  }) {
+    let selection = [];
+    let limit, offset, orderBy = [], where;
+    const joins = [];
+    if (config === true) {
+      const selectionEntries = Object.entries(tableConfig.columns);
+      selection = selectionEntries.map(([key, value]) => ({
+        dbKey: value.name,
+        tsKey: key,
+        field: aliasedTableColumn(value, tableAlias),
+        relationTableTsKey: undefined,
+        isJson: false,
+        selection: []
+      }));
+    } else {
+      const aliasedColumns = Object.fromEntries(Object.entries(tableConfig.columns).map(([key, value]) => [
+        key,
+        aliasedTableColumn(value, tableAlias)
+      ]));
+      if (config.where) {
+        const whereSql = typeof config.where === "function" ? config.where(aliasedColumns, getOperators()) : config.where;
+        where = whereSql && mapColumnsInSQLToAlias(whereSql, tableAlias);
+      }
+      const fieldsSelection = [];
+      let selectedColumns = [];
+      if (config.columns) {
+        let isIncludeMode = false;
+        for (const [field, value] of Object.entries(config.columns)) {
+          if (value === undefined) {
+            continue;
+          }
+          if (field in tableConfig.columns) {
+            if (!isIncludeMode && value === true) {
+              isIncludeMode = true;
+            }
+            selectedColumns.push(field);
+          }
+        }
+        if (selectedColumns.length > 0) {
+          selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
+        }
+      } else {
+        selectedColumns = Object.keys(tableConfig.columns);
+      }
+      for (const field of selectedColumns) {
+        const column = tableConfig.columns[field];
+        fieldsSelection.push({ tsKey: field, value: column });
+      }
+      let selectedRelations = [];
+      if (config.with) {
+        selectedRelations = Object.entries(config.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({
+          tsKey,
+          queryConfig,
+          relation: tableConfig.relations[tsKey]
+        }));
+      }
+      let extras;
+      if (config.extras) {
+        extras = typeof config.extras === "function" ? config.extras(aliasedColumns, { sql }) : config.extras;
+        for (const [tsKey, value] of Object.entries(extras)) {
+          fieldsSelection.push({
+            tsKey,
+            value: mapColumnsInAliasedSQLToAlias(value, tableAlias)
+          });
+        }
+      }
+      for (const { tsKey, value } of fieldsSelection) {
+        selection.push({
+          dbKey: is(value, SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
+          tsKey,
+          field: is(value, Column) ? aliasedTableColumn(value, tableAlias) : value,
+          relationTableTsKey: undefined,
+          isJson: false,
+          selection: []
+        });
+      }
+      let orderByOrig = typeof config.orderBy === "function" ? config.orderBy(aliasedColumns, getOrderByOperators()) : config.orderBy ?? [];
+      if (!Array.isArray(orderByOrig)) {
+        orderByOrig = [orderByOrig];
+      }
+      orderBy = orderByOrig.map((orderByValue) => {
+        if (is(orderByValue, Column)) {
+          return aliasedTableColumn(orderByValue, tableAlias);
+        }
+        return mapColumnsInSQLToAlias(orderByValue, tableAlias);
+      });
+      limit = config.limit;
+      offset = config.offset;
+      for (const {
+        tsKey: selectedRelationTsKey,
+        queryConfig: selectedRelationConfigValue,
+        relation
+      } of selectedRelations) {
+        const normalizedRelation = normalizeRelation(schema, tableNamesMap, relation);
+        const relationTableName = getTableUniqueName(relation.referencedTable);
+        const relationTableTsName = tableNamesMap[relationTableName];
+        const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
+        const joinOn2 = and(...normalizedRelation.fields.map((field2, i) => eq(aliasedTableColumn(normalizedRelation.references[i], relationTableAlias), aliasedTableColumn(field2, tableAlias))));
+        const builtRelation = this.buildRelationalQuery({
+          fullSchema,
+          schema,
+          tableNamesMap,
+          table: fullSchema[relationTableTsName],
+          tableConfig: schema[relationTableTsName],
+          queryConfig: is(relation, One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
+          tableAlias: relationTableAlias,
+          joinOn: joinOn2,
+          nestedQueryRelation: relation
+        });
+        const field = sql`(${builtRelation.sql})`.as(selectedRelationTsKey);
+        selection.push({
+          dbKey: selectedRelationTsKey,
+          tsKey: selectedRelationTsKey,
+          field,
+          relationTableTsKey: relationTableTsName,
+          isJson: true,
+          selection: builtRelation.selection
+        });
+      }
+    }
+    if (selection.length === 0) {
+      throw new DrizzleError({
+        message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}"). You need to have at least one item in "columns", "with" or "extras". If you need to select all columns, omit the "columns" key or set it to undefined.`
+      });
+    }
+    let result;
+    where = and(joinOn, where);
+    if (nestedQueryRelation) {
+      let field = sql`json_array(${sql.join(selection.map(({ field: field2 }) => is(field2, SQLiteColumn) ? sql.identifier(this.casing.getColumnCasing(field2)) : is(field2, SQL.Aliased) ? field2.sql : field2), sql`, `)})`;
+      if (is(nestedQueryRelation, Many)) {
+        field = sql`coalesce(json_group_array(${field}), json_array())`;
+      }
+      const nestedSelection = [
+        {
+          dbKey: "data",
+          tsKey: "data",
+          field: field.as("data"),
+          isJson: true,
+          relationTableTsKey: tableConfig.tsName,
+          selection
+        }
+      ];
+      const needsSubquery = limit !== undefined || offset !== undefined || orderBy.length > 0;
+      if (needsSubquery) {
+        result = this.buildSelectQuery({
+          table: aliasedTable(table, tableAlias),
+          fields: {},
+          fieldsFlat: [
+            {
+              path: [],
+              field: sql.raw("*")
+            }
+          ],
+          where,
+          limit,
+          offset,
+          orderBy,
+          setOperators: []
+        });
+        where = undefined;
+        limit = undefined;
+        offset = undefined;
+        orderBy = undefined;
+      } else {
+        result = aliasedTable(table, tableAlias);
+      }
+      result = this.buildSelectQuery({
+        table: is(result, SQLiteTable) ? result : new Subquery(result, {}, tableAlias),
+        fields: {},
+        fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
+          path: [],
+          field: is(field2, Column) ? aliasedTableColumn(field2, tableAlias) : field2
+        })),
+        joins,
+        where,
+        limit,
+        offset,
+        orderBy,
+        setOperators: []
+      });
+    } else {
+      result = this.buildSelectQuery({
+        table: aliasedTable(table, tableAlias),
+        fields: {},
+        fieldsFlat: selection.map(({ field }) => ({
+          path: [],
+          field: is(field, Column) ? aliasedTableColumn(field, tableAlias) : field
+        })),
+        joins,
+        where,
+        limit,
+        offset,
+        orderBy,
+        setOperators: []
+      });
+    }
+    return {
+      tableTsKey: tableConfig.tsName,
+      sql: result,
+      selection
+    };
+  }
+}
+
+class SQLiteSyncDialect extends SQLiteDialect {
+  static [entityKind] = "SQLiteSyncDialect";
+  migrate(migrations, session, config) {
+    const migrationsTable = config === undefined ? "__drizzle_migrations" : typeof config === "string" ? "__drizzle_migrations" : config.migrationsTable ?? "__drizzle_migrations";
+    const migrationTableCreate = sql`
+			CREATE TABLE IF NOT EXISTS ${sql.identifier(migrationsTable)} (
+				id SERIAL PRIMARY KEY,
+				hash text NOT NULL,
+				created_at numeric
+			)
+		`;
+    session.run(migrationTableCreate);
+    const dbMigrations = session.values(sql`SELECT id, hash, created_at FROM ${sql.identifier(migrationsTable)} ORDER BY created_at DESC LIMIT 1`);
+    const lastDbMigration = dbMigrations[0] ?? undefined;
+    session.run(sql`BEGIN`);
+    try {
+      for (const migration of migrations) {
+        if (!lastDbMigration || Number(lastDbMigration[2]) < migration.folderMillis) {
+          for (const stmt of migration.sql) {
+            session.run(sql.raw(stmt));
+          }
+          session.run(sql`INSERT INTO ${sql.identifier(migrationsTable)} ("hash", "created_at") VALUES(${migration.hash}, ${migration.folderMillis})`);
+        }
+      }
+      session.run(sql`COMMIT`);
+    } catch (e) {
+      session.run(sql`ROLLBACK`);
+      throw e;
+    }
+  }
+}
+
+class SQLiteAsyncDialect extends SQLiteDialect {
+  static [entityKind] = "SQLiteAsyncDialect";
+  async migrate(migrations, session, config) {
+    const migrationsTable = config === undefined ? "__drizzle_migrations" : typeof config === "string" ? "__drizzle_migrations" : config.migrationsTable ?? "__drizzle_migrations";
+    const migrationTableCreate = sql`
+			CREATE TABLE IF NOT EXISTS ${sql.identifier(migrationsTable)} (
+				id SERIAL PRIMARY KEY,
+				hash text NOT NULL,
+				created_at numeric
+			)
+		`;
+    await session.run(migrationTableCreate);
+    const dbMigrations = await session.values(sql`SELECT id, hash, created_at FROM ${sql.identifier(migrationsTable)} ORDER BY created_at DESC LIMIT 1`);
+    const lastDbMigration = dbMigrations[0] ?? undefined;
+    await session.transaction(async (tx) => {
+      for (const migration of migrations) {
+        if (!lastDbMigration || Number(lastDbMigration[2]) < migration.folderMillis) {
+          for (const stmt of migration.sql) {
+            await tx.run(sql.raw(stmt));
+          }
+          await tx.run(sql`INSERT INTO ${sql.identifier(migrationsTable)} ("hash", "created_at") VALUES(${migration.hash}, ${migration.folderMillis})`);
+        }
+      }
+    });
+  }
+}
+
+// ../node_modules/drizzle-orm/query-builders/query-builder.js
+class TypedQueryBuilder {
+  static [entityKind] = "TypedQueryBuilder";
+  getSelectedFields() {
+    return this._.selectedFields;
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/select.js
+class SQLiteSelectBuilder {
+  static [entityKind] = "SQLiteSelectBuilder";
+  fields;
+  session;
+  dialect;
+  withList;
+  distinct;
+  constructor(config) {
+    this.fields = config.fields;
+    this.session = config.session;
+    this.dialect = config.dialect;
+    this.withList = config.withList;
+    this.distinct = config.distinct;
+  }
+  from(source) {
+    const isPartialSelect = !!this.fields;
+    let fields;
+    if (this.fields) {
+      fields = this.fields;
+    } else if (is(source, Subquery)) {
+      fields = Object.fromEntries(Object.keys(source._.selectedFields).map((key) => [key, source[key]]));
+    } else if (is(source, SQLiteViewBase)) {
+      fields = source[ViewBaseConfig].selectedFields;
+    } else if (is(source, SQL)) {
+      fields = {};
+    } else {
+      fields = getTableColumns(source);
+    }
+    return new SQLiteSelectBase({
+      table: source,
+      fields,
+      isPartialSelect,
+      session: this.session,
+      dialect: this.dialect,
+      withList: this.withList,
+      distinct: this.distinct
+    });
+  }
+}
+
+class SQLiteSelectQueryBuilderBase extends TypedQueryBuilder {
+  static [entityKind] = "SQLiteSelectQueryBuilder";
+  _;
+  config;
+  joinsNotNullableMap;
+  tableName;
+  isPartialSelect;
+  session;
+  dialect;
+  cacheConfig = undefined;
+  usedTables = /* @__PURE__ */ new Set;
+  constructor({ table, fields, isPartialSelect, session, dialect, withList, distinct }) {
+    super();
+    this.config = {
+      withList,
+      table,
+      fields: { ...fields },
+      distinct,
+      setOperators: []
+    };
+    this.isPartialSelect = isPartialSelect;
+    this.session = session;
+    this.dialect = dialect;
+    this._ = {
+      selectedFields: fields,
+      config: this.config
+    };
+    this.tableName = getTableLikeName(table);
+    this.joinsNotNullableMap = typeof this.tableName === "string" ? { [this.tableName]: true } : {};
+    for (const item of extractUsedTable(table))
+      this.usedTables.add(item);
+  }
+  getUsedTables() {
+    return [...this.usedTables];
+  }
+  createJoin(joinType) {
+    return (table, on) => {
+      const baseTableName = this.tableName;
+      const tableName = getTableLikeName(table);
+      for (const item of extractUsedTable(table))
+        this.usedTables.add(item);
+      if (typeof tableName === "string" && this.config.joins?.some((join) => join.alias === tableName)) {
+        throw new Error(`Alias "${tableName}" is already used in this query`);
+      }
+      if (!this.isPartialSelect) {
+        if (Object.keys(this.joinsNotNullableMap).length === 1 && typeof baseTableName === "string") {
+          this.config.fields = {
+            [baseTableName]: this.config.fields
+          };
+        }
+        if (typeof tableName === "string" && !is(table, SQL)) {
+          const selection = is(table, Subquery) ? table._.selectedFields : is(table, View) ? table[ViewBaseConfig].selectedFields : table[Table.Symbol.Columns];
+          this.config.fields[tableName] = selection;
+        }
+      }
+      if (typeof on === "function") {
+        on = on(new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+      }
+      if (!this.config.joins) {
+        this.config.joins = [];
+      }
+      this.config.joins.push({ on, table, joinType, alias: tableName });
+      if (typeof tableName === "string") {
+        switch (joinType) {
+          case "left": {
+            this.joinsNotNullableMap[tableName] = false;
+            break;
+          }
+          case "right": {
+            this.joinsNotNullableMap = Object.fromEntries(Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false]));
+            this.joinsNotNullableMap[tableName] = true;
+            break;
+          }
+          case "cross":
+          case "inner": {
+            this.joinsNotNullableMap[tableName] = true;
+            break;
+          }
+          case "full": {
+            this.joinsNotNullableMap = Object.fromEntries(Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false]));
+            this.joinsNotNullableMap[tableName] = false;
+            break;
+          }
+        }
+      }
+      return this;
+    };
+  }
+  leftJoin = this.createJoin("left");
+  rightJoin = this.createJoin("right");
+  innerJoin = this.createJoin("inner");
+  fullJoin = this.createJoin("full");
+  crossJoin = this.createJoin("cross");
+  createSetOperator(type, isAll) {
+    return (rightSelection) => {
+      const rightSelect = typeof rightSelection === "function" ? rightSelection(getSQLiteSetOperators()) : rightSelection;
+      if (!haveSameKeys(this.getSelectedFields(), rightSelect.getSelectedFields())) {
+        throw new Error("Set operator error (union / intersect / except): selected fields are not the same or are in a different order");
+      }
+      this.config.setOperators.push({ type, isAll, rightSelect });
+      return this;
+    };
+  }
+  union = this.createSetOperator("union", false);
+  unionAll = this.createSetOperator("union", true);
+  intersect = this.createSetOperator("intersect", false);
+  except = this.createSetOperator("except", false);
+  addSetOperators(setOperators) {
+    this.config.setOperators.push(...setOperators);
+    return this;
+  }
+  where(where) {
+    if (typeof where === "function") {
+      where = where(new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+    }
+    this.config.where = where;
+    return this;
+  }
+  having(having) {
+    if (typeof having === "function") {
+      having = having(new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+    }
+    this.config.having = having;
+    return this;
+  }
+  groupBy(...columns) {
+    if (typeof columns[0] === "function") {
+      const groupBy = columns[0](new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+      this.config.groupBy = Array.isArray(groupBy) ? groupBy : [groupBy];
+    } else {
+      this.config.groupBy = columns;
+    }
+    return this;
+  }
+  orderBy(...columns) {
+    if (typeof columns[0] === "function") {
+      const orderBy = columns[0](new Proxy(this.config.fields, new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+      if (this.config.setOperators.length > 0) {
+        this.config.setOperators.at(-1).orderBy = orderByArray;
+      } else {
+        this.config.orderBy = orderByArray;
+      }
+    } else {
+      const orderByArray = columns;
+      if (this.config.setOperators.length > 0) {
+        this.config.setOperators.at(-1).orderBy = orderByArray;
+      } else {
+        this.config.orderBy = orderByArray;
+      }
+    }
+    return this;
+  }
+  limit(limit) {
+    if (this.config.setOperators.length > 0) {
+      this.config.setOperators.at(-1).limit = limit;
+    } else {
+      this.config.limit = limit;
+    }
+    return this;
+  }
+  offset(offset) {
+    if (this.config.setOperators.length > 0) {
+      this.config.setOperators.at(-1).offset = offset;
+    } else {
+      this.config.offset = offset;
+    }
+    return this;
+  }
+  getSQL() {
+    return this.dialect.buildSelectQuery(this.config);
+  }
+  toSQL() {
+    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+    return rest;
+  }
+  as(alias) {
+    const usedTables = [];
+    usedTables.push(...extractUsedTable(this.config.table));
+    if (this.config.joins) {
+      for (const it of this.config.joins)
+        usedTables.push(...extractUsedTable(it.table));
+    }
+    return new Proxy(new Subquery(this.getSQL(), this.config.fields, alias, false, [...new Set(usedTables)]), new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+  }
+  getSelectedFields() {
+    return new Proxy(this.config.fields, new SelectionProxyHandler({ alias: this.tableName, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+  }
+  $dynamic() {
+    return this;
+  }
+}
+
+class SQLiteSelectBase extends SQLiteSelectQueryBuilderBase {
+  static [entityKind] = "SQLiteSelect";
+  _prepare(isOneTimeQuery = true) {
+    if (!this.session) {
+      throw new Error("Cannot execute a query on a query builder. Please use a database instance instead.");
+    }
+    const fieldsList = orderSelectedFields(this.config.fields);
+    const query = this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), fieldsList, "all", true, undefined, {
+      type: "select",
+      tables: [...this.usedTables]
+    }, this.cacheConfig);
+    query.joinsNotNullableMap = this.joinsNotNullableMap;
+    return query;
+  }
+  $withCache(config) {
+    this.cacheConfig = config === undefined ? { config: {}, enable: true, autoInvalidate: true } : config === false ? { enable: false } : { enable: true, autoInvalidate: true, ...config };
+    return this;
+  }
+  prepare() {
+    return this._prepare(false);
+  }
+  run = (placeholderValues) => {
+    return this._prepare().run(placeholderValues);
+  };
+  all = (placeholderValues) => {
+    return this._prepare().all(placeholderValues);
+  };
+  get = (placeholderValues) => {
+    return this._prepare().get(placeholderValues);
+  };
+  values = (placeholderValues) => {
+    return this._prepare().values(placeholderValues);
+  };
+  async execute() {
+    return this.all();
+  }
+}
+applyMixins(SQLiteSelectBase, [QueryPromise]);
+function createSetOperator(type, isAll) {
+  return (leftSelect, rightSelect, ...restSelects) => {
+    const setOperators = [rightSelect, ...restSelects].map((select) => ({
+      type,
+      isAll,
+      rightSelect: select
+    }));
+    for (const setOperator of setOperators) {
+      if (!haveSameKeys(leftSelect.getSelectedFields(), setOperator.rightSelect.getSelectedFields())) {
+        throw new Error("Set operator error (union / intersect / except): selected fields are not the same or are in a different order");
+      }
+    }
+    return leftSelect.addSetOperators(setOperators);
+  };
+}
+var getSQLiteSetOperators = () => ({
+  union: union2,
+  unionAll,
+  intersect,
+  except
+});
+var union2 = createSetOperator("union", false);
+var unionAll = createSetOperator("union", true);
+var intersect = createSetOperator("intersect", false);
+var except = createSetOperator("except", false);
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/query-builder.js
+class QueryBuilder {
+  static [entityKind] = "SQLiteQueryBuilder";
+  dialect;
+  dialectConfig;
+  constructor(dialect) {
+    this.dialect = is(dialect, SQLiteDialect) ? dialect : undefined;
+    this.dialectConfig = is(dialect, SQLiteDialect) ? undefined : dialect;
+  }
+  $with = (alias, selection) => {
+    const queryBuilder = this;
+    const as = (qb) => {
+      if (typeof qb === "function") {
+        qb = qb(queryBuilder);
+      }
+      return new Proxy(new WithSubquery(qb.getSQL(), selection ?? ("getSelectedFields" in qb ? qb.getSelectedFields() ?? {} : {}), alias, true), new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+    };
+    return { as };
+  };
+  with(...queries) {
+    const self2 = this;
+    function select(fields) {
+      return new SQLiteSelectBuilder({
+        fields: fields ?? undefined,
+        session: undefined,
+        dialect: self2.getDialect(),
+        withList: queries
+      });
+    }
+    function selectDistinct(fields) {
+      return new SQLiteSelectBuilder({
+        fields: fields ?? undefined,
+        session: undefined,
+        dialect: self2.getDialect(),
+        withList: queries,
+        distinct: true
+      });
+    }
+    return { select, selectDistinct };
+  }
+  select(fields) {
+    return new SQLiteSelectBuilder({ fields: fields ?? undefined, session: undefined, dialect: this.getDialect() });
+  }
+  selectDistinct(fields) {
+    return new SQLiteSelectBuilder({
+      fields: fields ?? undefined,
+      session: undefined,
+      dialect: this.getDialect(),
+      distinct: true
+    });
+  }
+  getDialect() {
+    if (!this.dialect) {
+      this.dialect = new SQLiteSyncDialect(this.dialectConfig);
+    }
+    return this.dialect;
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/insert.js
+class SQLiteInsertBuilder {
+  constructor(table, session, dialect, withList) {
+    this.table = table;
+    this.session = session;
+    this.dialect = dialect;
+    this.withList = withList;
+  }
+  static [entityKind] = "SQLiteInsertBuilder";
+  values(values) {
+    values = Array.isArray(values) ? values : [values];
+    if (values.length === 0) {
+      throw new Error("values() must be called with at least one value");
+    }
+    const mappedValues = values.map((entry) => {
+      const result = {};
+      const cols = this.table[Table.Symbol.Columns];
+      for (const colKey of Object.keys(entry)) {
+        const colValue = entry[colKey];
+        result[colKey] = is(colValue, SQL) ? colValue : new Param(colValue, cols[colKey]);
+      }
+      return result;
+    });
+    return new SQLiteInsertBase(this.table, mappedValues, this.session, this.dialect, this.withList);
+  }
+  select(selectQuery) {
+    const select = typeof selectQuery === "function" ? selectQuery(new QueryBuilder) : selectQuery;
+    if (!is(select, SQL) && !haveSameKeys(this.table[Columns], select._.selectedFields)) {
+      throw new Error("Insert select error: selected fields are not the same or are in a different order compared to the table definition");
+    }
+    return new SQLiteInsertBase(this.table, select, this.session, this.dialect, this.withList, true);
+  }
+}
+
+class SQLiteInsertBase extends QueryPromise {
+  constructor(table, values, session, dialect, withList, select) {
+    super();
+    this.session = session;
+    this.dialect = dialect;
+    this.config = { table, values, withList, select };
+  }
+  static [entityKind] = "SQLiteInsert";
+  config;
+  returning(fields = this.config.table[SQLiteTable.Symbol.Columns]) {
+    this.config.returning = orderSelectedFields(fields);
+    return this;
+  }
+  onConflictDoNothing(config = {}) {
+    if (!this.config.onConflict)
+      this.config.onConflict = [];
+    if (config.target === undefined) {
+      this.config.onConflict.push(sql` on conflict do nothing`);
+    } else {
+      const targetSql = Array.isArray(config.target) ? sql`${config.target}` : sql`${[config.target]}`;
+      const whereSql = config.where ? sql` where ${config.where}` : sql``;
+      this.config.onConflict.push(sql` on conflict ${targetSql} do nothing${whereSql}`);
+    }
+    return this;
+  }
+  onConflictDoUpdate(config) {
+    if (config.where && (config.targetWhere || config.setWhere)) {
+      throw new Error('You cannot use both "where" and "targetWhere"/"setWhere" at the same time - "where" is deprecated, use "targetWhere" or "setWhere" instead.');
+    }
+    if (!this.config.onConflict)
+      this.config.onConflict = [];
+    const whereSql = config.where ? sql` where ${config.where}` : undefined;
+    const targetWhereSql = config.targetWhere ? sql` where ${config.targetWhere}` : undefined;
+    const setWhereSql = config.setWhere ? sql` where ${config.setWhere}` : undefined;
+    const targetSql = Array.isArray(config.target) ? sql`${config.target}` : sql`${[config.target]}`;
+    const setSql = this.dialect.buildUpdateSet(this.config.table, mapUpdateSet(this.config.table, config.set));
+    this.config.onConflict.push(sql` on conflict ${targetSql}${targetWhereSql} do update set ${setSql}${whereSql}${setWhereSql}`);
+    return this;
+  }
+  getSQL() {
+    return this.dialect.buildInsertQuery(this.config);
+  }
+  toSQL() {
+    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+    return rest;
+  }
+  _prepare(isOneTimeQuery = true) {
+    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
+      type: "insert",
+      tables: extractUsedTable(this.config.table)
+    });
+  }
+  prepare() {
+    return this._prepare(false);
+  }
+  run = (placeholderValues) => {
+    return this._prepare().run(placeholderValues);
+  };
+  all = (placeholderValues) => {
+    return this._prepare().all(placeholderValues);
+  };
+  get = (placeholderValues) => {
+    return this._prepare().get(placeholderValues);
+  };
+  values = (placeholderValues) => {
+    return this._prepare().values(placeholderValues);
+  };
+  async execute() {
+    return this.config.returning ? this.all() : this.run();
+  }
+  $dynamic() {
+    return this;
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/update.js
+class SQLiteUpdateBuilder {
+  constructor(table, session, dialect, withList) {
+    this.table = table;
+    this.session = session;
+    this.dialect = dialect;
+    this.withList = withList;
+  }
+  static [entityKind] = "SQLiteUpdateBuilder";
+  set(values) {
+    return new SQLiteUpdateBase(this.table, mapUpdateSet(this.table, values), this.session, this.dialect, this.withList);
+  }
+}
+
+class SQLiteUpdateBase extends QueryPromise {
+  constructor(table, set, session, dialect, withList) {
+    super();
+    this.session = session;
+    this.dialect = dialect;
+    this.config = { set, table, withList, joins: [] };
+  }
+  static [entityKind] = "SQLiteUpdate";
+  config;
+  from(source) {
+    this.config.from = source;
+    return this;
+  }
+  createJoin(joinType) {
+    return (table, on) => {
+      const tableName = getTableLikeName(table);
+      if (typeof tableName === "string" && this.config.joins.some((join) => join.alias === tableName)) {
+        throw new Error(`Alias "${tableName}" is already used in this query`);
+      }
+      if (typeof on === "function") {
+        const from = this.config.from ? is(table, SQLiteTable) ? table[Table.Symbol.Columns] : is(table, Subquery) ? table._.selectedFields : is(table, SQLiteViewBase) ? table[ViewBaseConfig].selectedFields : undefined : undefined;
+        on = on(new Proxy(this.config.table[Table.Symbol.Columns], new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })), from && new Proxy(from, new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })));
+      }
+      this.config.joins.push({ on, table, joinType, alias: tableName });
+      return this;
+    };
+  }
+  leftJoin = this.createJoin("left");
+  rightJoin = this.createJoin("right");
+  innerJoin = this.createJoin("inner");
+  fullJoin = this.createJoin("full");
+  where(where) {
+    this.config.where = where;
+    return this;
+  }
+  orderBy(...columns) {
+    if (typeof columns[0] === "function") {
+      const orderBy = columns[0](new Proxy(this.config.table[Table.Symbol.Columns], new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })));
+      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+      this.config.orderBy = orderByArray;
+    } else {
+      const orderByArray = columns;
+      this.config.orderBy = orderByArray;
+    }
+    return this;
+  }
+  limit(limit) {
+    this.config.limit = limit;
+    return this;
+  }
+  returning(fields = this.config.table[SQLiteTable.Symbol.Columns]) {
+    this.config.returning = orderSelectedFields(fields);
+    return this;
+  }
+  getSQL() {
+    return this.dialect.buildUpdateQuery(this.config);
+  }
+  toSQL() {
+    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+    return rest;
+  }
+  _prepare(isOneTimeQuery = true) {
+    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](this.dialect.sqlToQuery(this.getSQL()), this.config.returning, this.config.returning ? "all" : "run", true, undefined, {
+      type: "insert",
+      tables: extractUsedTable(this.config.table)
+    });
+  }
+  prepare() {
+    return this._prepare(false);
+  }
+  run = (placeholderValues) => {
+    return this._prepare().run(placeholderValues);
+  };
+  all = (placeholderValues) => {
+    return this._prepare().all(placeholderValues);
+  };
+  get = (placeholderValues) => {
+    return this._prepare().get(placeholderValues);
+  };
+  values = (placeholderValues) => {
+    return this._prepare().values(placeholderValues);
+  };
+  async execute() {
+    return this.config.returning ? this.all() : this.run();
+  }
+  $dynamic() {
+    return this;
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/count.js
+class SQLiteCountBuilder extends SQL {
+  constructor(params) {
+    super(SQLiteCountBuilder.buildEmbeddedCount(params.source, params.filters).queryChunks);
+    this.params = params;
+    this.session = params.session;
+    this.sql = SQLiteCountBuilder.buildCount(params.source, params.filters);
+  }
+  sql;
+  static [entityKind] = "SQLiteCountBuilderAsync";
+  [Symbol.toStringTag] = "SQLiteCountBuilderAsync";
+  session;
+  static buildEmbeddedCount(source, filters) {
+    return sql`(select count(*) from ${source}${sql.raw(" where ").if(filters)}${filters})`;
+  }
+  static buildCount(source, filters) {
+    return sql`select count(*) from ${source}${sql.raw(" where ").if(filters)}${filters}`;
+  }
+  then(onfulfilled, onrejected) {
+    return Promise.resolve(this.session.count(this.sql)).then(onfulfilled, onrejected);
+  }
+  catch(onRejected) {
+    return this.then(undefined, onRejected);
+  }
+  finally(onFinally) {
+    return this.then((value) => {
+      onFinally?.();
+      return value;
+    }, (reason) => {
+      onFinally?.();
+      throw reason;
+    });
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/query.js
+class RelationalQueryBuilder {
+  constructor(mode, fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session) {
+    this.mode = mode;
+    this.fullSchema = fullSchema;
+    this.schema = schema;
+    this.tableNamesMap = tableNamesMap;
+    this.table = table;
+    this.tableConfig = tableConfig;
+    this.dialect = dialect;
+    this.session = session;
+  }
+  static [entityKind] = "SQLiteAsyncRelationalQueryBuilder";
+  findMany(config) {
+    return this.mode === "sync" ? new SQLiteSyncRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? config : {}, "many") : new SQLiteRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? config : {}, "many");
+  }
+  findFirst(config) {
+    return this.mode === "sync" ? new SQLiteSyncRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? { ...config, limit: 1 } : { limit: 1 }, "first") : new SQLiteRelationalQuery(this.fullSchema, this.schema, this.tableNamesMap, this.table, this.tableConfig, this.dialect, this.session, config ? { ...config, limit: 1 } : { limit: 1 }, "first");
+  }
+}
+
+class SQLiteRelationalQuery extends QueryPromise {
+  constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, config, mode) {
+    super();
+    this.fullSchema = fullSchema;
+    this.schema = schema;
+    this.tableNamesMap = tableNamesMap;
+    this.table = table;
+    this.tableConfig = tableConfig;
+    this.dialect = dialect;
+    this.session = session;
+    this.config = config;
+    this.mode = mode;
+  }
+  static [entityKind] = "SQLiteAsyncRelationalQuery";
+  mode;
+  getSQL() {
+    return this.dialect.buildRelationalQuery({
+      fullSchema: this.fullSchema,
+      schema: this.schema,
+      tableNamesMap: this.tableNamesMap,
+      table: this.table,
+      tableConfig: this.tableConfig,
+      queryConfig: this.config,
+      tableAlias: this.tableConfig.tsName
+    }).sql;
+  }
+  _prepare(isOneTimeQuery = false) {
+    const { query, builtQuery } = this._toSQL();
+    return this.session[isOneTimeQuery ? "prepareOneTimeQuery" : "prepareQuery"](builtQuery, undefined, this.mode === "first" ? "get" : "all", true, (rawRows, mapColumnValue) => {
+      const rows = rawRows.map((row) => mapRelationalRow(this.schema, this.tableConfig, row, query.selection, mapColumnValue));
+      if (this.mode === "first") {
+        return rows[0];
+      }
+      return rows;
+    });
+  }
+  prepare() {
+    return this._prepare(false);
+  }
+  _toSQL() {
+    const query = this.dialect.buildRelationalQuery({
+      fullSchema: this.fullSchema,
+      schema: this.schema,
+      tableNamesMap: this.tableNamesMap,
+      table: this.table,
+      tableConfig: this.tableConfig,
+      queryConfig: this.config,
+      tableAlias: this.tableConfig.tsName
+    });
+    const builtQuery = this.dialect.sqlToQuery(query.sql);
+    return { query, builtQuery };
+  }
+  toSQL() {
+    return this._toSQL().builtQuery;
+  }
+  executeRaw() {
+    if (this.mode === "first") {
+      return this._prepare(false).get();
+    }
+    return this._prepare(false).all();
+  }
+  async execute() {
+    return this.executeRaw();
+  }
+}
+
+class SQLiteSyncRelationalQuery extends SQLiteRelationalQuery {
+  static [entityKind] = "SQLiteSyncRelationalQuery";
+  sync() {
+    return this.executeRaw();
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/query-builders/raw.js
+class SQLiteRaw extends QueryPromise {
+  constructor(execute, getSQL, action, dialect, mapBatchResult) {
+    super();
+    this.execute = execute;
+    this.getSQL = getSQL;
+    this.dialect = dialect;
+    this.mapBatchResult = mapBatchResult;
+    this.config = { action };
+  }
+  static [entityKind] = "SQLiteRaw";
+  config;
+  getQuery() {
+    return { ...this.dialect.sqlToQuery(this.getSQL()), method: this.config.action };
+  }
+  mapResult(result, isFromBatch) {
+    return isFromBatch ? this.mapBatchResult(result) : result;
+  }
+  _prepare() {
+    return this;
+  }
+  isResponseInArrayMode() {
+    return false;
+  }
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/db.js
+class BaseSQLiteDatabase {
+  constructor(resultKind, dialect, session, schema) {
+    this.resultKind = resultKind;
+    this.dialect = dialect;
+    this.session = session;
+    this._ = schema ? {
+      schema: schema.schema,
+      fullSchema: schema.fullSchema,
+      tableNamesMap: schema.tableNamesMap
+    } : {
+      schema: undefined,
+      fullSchema: {},
+      tableNamesMap: {}
+    };
+    this.query = {};
+    const query = this.query;
+    if (this._.schema) {
+      for (const [tableName, columns] of Object.entries(this._.schema)) {
+        query[tableName] = new RelationalQueryBuilder(resultKind, schema.fullSchema, this._.schema, this._.tableNamesMap, schema.fullSchema[tableName], columns, dialect, session);
+      }
+    }
+    this.$cache = { invalidate: async (_params) => {} };
+  }
+  static [entityKind] = "BaseSQLiteDatabase";
+  query;
+  $with = (alias, selection) => {
+    const self2 = this;
+    const as = (qb) => {
+      if (typeof qb === "function") {
+        qb = qb(new QueryBuilder(self2.dialect));
+      }
+      return new Proxy(new WithSubquery(qb.getSQL(), selection ?? ("getSelectedFields" in qb ? qb.getSelectedFields() ?? {} : {}), alias, true), new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" }));
+    };
+    return { as };
+  };
+  $count(source, filters) {
+    return new SQLiteCountBuilder({ source, filters, session: this.session });
+  }
+  with(...queries) {
+    const self2 = this;
+    function select(fields) {
+      return new SQLiteSelectBuilder({
+        fields: fields ?? undefined,
+        session: self2.session,
+        dialect: self2.dialect,
+        withList: queries
+      });
+    }
+    function selectDistinct(fields) {
+      return new SQLiteSelectBuilder({
+        fields: fields ?? undefined,
+        session: self2.session,
+        dialect: self2.dialect,
+        withList: queries,
+        distinct: true
+      });
+    }
+    function update(table) {
+      return new SQLiteUpdateBuilder(table, self2.session, self2.dialect, queries);
+    }
+    function insert(into) {
+      return new SQLiteInsertBuilder(into, self2.session, self2.dialect, queries);
+    }
+    function delete_(from) {
+      return new SQLiteDeleteBase(from, self2.session, self2.dialect, queries);
+    }
+    return { select, selectDistinct, update, insert, delete: delete_ };
+  }
+  select(fields) {
+    return new SQLiteSelectBuilder({ fields: fields ?? undefined, session: this.session, dialect: this.dialect });
+  }
+  selectDistinct(fields) {
+    return new SQLiteSelectBuilder({
+      fields: fields ?? undefined,
+      session: this.session,
+      dialect: this.dialect,
+      distinct: true
+    });
+  }
+  update(table) {
+    return new SQLiteUpdateBuilder(table, this.session, this.dialect);
+  }
+  $cache;
+  insert(into) {
+    return new SQLiteInsertBuilder(into, this.session, this.dialect);
+  }
+  delete(from) {
+    return new SQLiteDeleteBase(from, this.session, this.dialect);
+  }
+  run(query) {
+    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
+    if (this.resultKind === "async") {
+      return new SQLiteRaw(async () => this.session.run(sequel), () => sequel, "run", this.dialect, this.session.extractRawRunValueFromBatchResult.bind(this.session));
+    }
+    return this.session.run(sequel);
+  }
+  all(query) {
+    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
+    if (this.resultKind === "async") {
+      return new SQLiteRaw(async () => this.session.all(sequel), () => sequel, "all", this.dialect, this.session.extractRawAllValueFromBatchResult.bind(this.session));
+    }
+    return this.session.all(sequel);
+  }
+  get(query) {
+    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
+    if (this.resultKind === "async") {
+      return new SQLiteRaw(async () => this.session.get(sequel), () => sequel, "get", this.dialect, this.session.extractRawGetValueFromBatchResult.bind(this.session));
+    }
+    return this.session.get(sequel);
+  }
+  values(query) {
+    const sequel = typeof query === "string" ? sql.raw(query) : query.getSQL();
+    if (this.resultKind === "async") {
+      return new SQLiteRaw(async () => this.session.values(sequel), () => sequel, "values", this.dialect, this.session.extractRawValuesValueFromBatchResult.bind(this.session));
+    }
+    return this.session.values(sequel);
+  }
+  transaction(transaction, config) {
+    return this.session.transaction(transaction, config);
+  }
+}
+
+// ../node_modules/drizzle-orm/cache/core/cache.js
+class Cache {
+  static [entityKind] = "Cache";
+}
+
+class NoopCache extends Cache {
+  strategy() {
+    return "all";
+  }
+  static [entityKind] = "NoopCache";
+  async get(_key) {
+    return;
+  }
+  async put(_hashedQuery, _response, _tables, _config) {}
+  async onMutate(_params) {}
+}
+async function hashQuery(sql, params) {
+  const dataToHash = `${sql}-${JSON.stringify(params)}`;
+  const encoder = new TextEncoder;
+  const data = encoder.encode(dataToHash);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  const hashArray = [...new Uint8Array(hashBuffer)];
+  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+  return hashHex;
+}
+
+// ../node_modules/drizzle-orm/sqlite-core/session.js
+class ExecuteResultSync extends QueryPromise {
+  constructor(resultCb) {
+    super();
+    this.resultCb = resultCb;
+  }
+  static [entityKind] = "ExecuteResultSync";
+  async execute() {
+    return this.resultCb();
+  }
+  sync() {
+    return this.resultCb();
+  }
+}
+
+class SQLitePreparedQuery {
+  constructor(mode, executeMethod, query, cache, queryMetadata, cacheConfig) {
+    this.mode = mode;
+    this.executeMethod = executeMethod;
+    this.query = query;
+    this.cache = cache;
+    this.queryMetadata = queryMetadata;
+    this.cacheConfig = cacheConfig;
+    if (cache && cache.strategy() === "all" && cacheConfig === undefined) {
+      this.cacheConfig = { enable: true, autoInvalidate: true };
+    }
+    if (!this.cacheConfig?.enable) {
+      this.cacheConfig = undefined;
+    }
+  }
+  static [entityKind] = "PreparedQuery";
+  joinsNotNullableMap;
+  async queryWithCache(queryString, params, query) {
+    if (this.cache === undefined || is(this.cache, NoopCache) || this.queryMetadata === undefined) {
+      try {
+        return await query();
+      } catch (e) {
+        throw new DrizzleQueryError(queryString, params, e);
+      }
+    }
+    if (this.cacheConfig && !this.cacheConfig.enable) {
+      try {
+        return await query();
+      } catch (e) {
+        throw new DrizzleQueryError(queryString, params, e);
+      }
+    }
+    if ((this.queryMetadata.type === "insert" || this.queryMetadata.type === "update" || this.queryMetadata.type === "delete") && this.queryMetadata.tables.length > 0) {
+      try {
+        const [res] = await Promise.all([
+          query(),
+          this.cache.onMutate({ tables: this.queryMetadata.tables })
+        ]);
+        return res;
+      } catch (e) {
+        throw new DrizzleQueryError(queryString, params, e);
+      }
+    }
+    if (!this.cacheConfig) {
+      try {
+        return await query();
+      } catch (e) {
+        throw new DrizzleQueryError(queryString, params, e);
+      }
+    }
+    if (this.queryMetadata.type === "select") {
+      const fromCache = await this.cache.get(this.cacheConfig.tag ?? await hashQuery(queryString, params), this.queryMetadata.tables, this.cacheConfig.tag !== undefined, this.cacheConfig.autoInvalidate);
+      if (fromCache === undefined) {
+        let result;
+        try {
+          result = await query();
+        } catch (e) {
+          throw new DrizzleQueryError(queryString, params, e);
+        }
+        await this.cache.put(this.cacheConfig.tag ?? await hashQuery(queryString, params), result, this.cacheConfig.autoInvalidate ? this.queryMetadata.tables : [], this.cacheConfig.tag !== undefined, this.cacheConfig.config);
+        return result;
+      }
+      return fromCache;
+    }
+    try {
+      return await query();
+    } catch (e) {
+      throw new DrizzleQueryError(queryString, params, e);
+    }
+  }
+  getQuery() {
+    return this.query;
+  }
+  mapRunResult(result, _isFromBatch) {
+    return result;
+  }
+  mapAllResult(_result, _isFromBatch) {
+    throw new Error("Not implemented");
+  }
+  mapGetResult(_result, _isFromBatch) {
+    throw new Error("Not implemented");
+  }
+  execute(placeholderValues) {
+    if (this.mode === "async") {
+      return this[this.executeMethod](placeholderValues);
+    }
+    return new ExecuteResultSync(() => this[this.executeMethod](placeholderValues));
+  }
+  mapResult(response, isFromBatch) {
+    switch (this.executeMethod) {
+      case "run": {
+        return this.mapRunResult(response, isFromBatch);
+      }
+      case "all": {
+        return this.mapAllResult(response, isFromBatch);
+      }
+      case "get": {
+        return this.mapGetResult(response, isFromBatch);
+      }
+    }
+  }
+}
+
+class SQLiteSession {
+  constructor(dialect) {
+    this.dialect = dialect;
+  }
+  static [entityKind] = "SQLiteSession";
+  prepareOneTimeQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig) {
+    return this.prepareQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig);
+  }
+  run(query) {
+    const staticQuery = this.dialect.sqlToQuery(query);
+    try {
+      return this.prepareOneTimeQuery(staticQuery, undefined, "run", false).run();
+    } catch (err) {
+      throw new DrizzleError({ cause: err, message: `Failed to run the query '${staticQuery.sql}'` });
+    }
+  }
+  extractRawRunValueFromBatchResult(result) {
+    return result;
+  }
+  all(query) {
+    return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).all();
+  }
+  extractRawAllValueFromBatchResult(_result) {
+    throw new Error("Not implemented");
+  }
+  get(query) {
+    return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).get();
+  }
+  extractRawGetValueFromBatchResult(_result) {
+    throw new Error("Not implemented");
+  }
+  values(query) {
+    return this.prepareOneTimeQuery(this.dialect.sqlToQuery(query), undefined, "run", false).values();
+  }
+  async count(sql) {
+    const result = await this.values(sql);
+    return result[0][0];
+  }
+  extractRawValuesValueFromBatchResult(_result) {
+    throw new Error("Not implemented");
+  }
+}
+
+class SQLiteTransaction extends BaseSQLiteDatabase {
+  constructor(resultType, dialect, session, schema, nestedIndex = 0) {
+    super(resultType, dialect, session, schema);
+    this.schema = schema;
+    this.nestedIndex = nestedIndex;
+  }
+  static [entityKind] = "SQLiteTransaction";
+  rollback() {
+    throw new TransactionRollbackError;
+  }
+}
+
 // src/schema.ts
 var products = sqliteTable("products", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   tagline: text("tagline").notNull().default(""),
@@ -8260,22 +24559,22 @@ var products = sqliteTable("products", {
   features: text("features").notNull().default("[]"),
   priceLabel: text("price_label").notNull().default(""),
   imageKey: text("image_key").notNull().default(""),
-  sortOrder: integer("sort_order").notNull().default(0),
-  isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  sortOrder: integer2("sort_order").notNull().default(0),
+  isPublished: integer2("is_published", { mode: "boolean" }).notNull().default(true),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var waitlist = sqliteTable("waitlist", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   email: text("email").notNull(),
   interest: text("interest").notNull().default("general"),
   note: text("note").notNull().default(""),
   status: text("status", { enum: ["new", "contacted", "archived"] }).notNull().default("new"),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var inquiries = sqliteTable("inquiries", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   email: text("email").notNull(),
   subject: text("subject").notNull().default(""),
@@ -8284,11 +24583,11 @@ var inquiries = sqliteTable("inquiries", {
   emailStatus: text("email_status", {
     enum: ["queued", "sent", "failed", "not_emailed"]
   }).notNull().default("not_emailed"),
-  emailedAt: integer("emailed_at", { mode: "timestamp_ms" }),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  emailedAt: integer2("emailed_at", { mode: "timestamp_ms" }),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var apiConnections = sqliteTable("api_connections", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   provider: text("provider").notNull().default(""),
   purpose: text("purpose").notNull().default(""),
@@ -8298,60 +24597,60 @@ var apiConnections = sqliteTable("api_connections", {
     enum: ["not_connected", "planned", "connected"]
   }).notNull().default("not_connected"),
   notes: text("notes").notNull().default(""),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var announcements = sqliteTable("announcements", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   title: text("title").notNull(),
   body: text("body").notNull().default(""),
-  isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  isPublished: integer2("is_published", { mode: "boolean" }).notNull().default(true),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var teamMembers = sqliteTable("team_members", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   role: text("role").notNull(),
   division: text("division").notNull().default(""),
   bio: text("bio").notNull().default(""),
-  isFounder: integer("is_founder", { mode: "boolean" }).notNull().default(false),
-  sortOrder: integer("sort_order").notNull().default(0),
-  isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  isFounder: integer2("is_founder", { mode: "boolean" }).notNull().default(false),
+  sortOrder: integer2("sort_order").notNull().default(0),
+  isPublished: integer2("is_published", { mode: "boolean" }).notNull().default(true),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var researchFields = sqliteTable("research_fields", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull().unique(),
   family: text("family").notNull().default(""),
   description: text("description").notNull().default(""),
   status: text("status", {
     enum: ["proposed", "planned", "active"]
   }).notNull().default("proposed"),
-  sortOrder: integer("sort_order").notNull().default(0),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  sortOrder: integer2("sort_order").notNull().default(0),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var agents = sqliteTable("agents", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   code: text("code").notNull().unique(),
   name: text("name").notNull(),
   division: text("division").notNull(),
   skill: text("skill").notNull().default(""),
   mandate: text("mandate").notNull().default(""),
-  isLeader: integer("is_leader", { mode: "boolean" }).notNull().default(false),
+  isLeader: integer2("is_leader", { mode: "boolean" }).notNull().default(false),
   reportsTo: text("reports_to").notNull().default(""),
   knowledge: text("knowledge").notNull().default(""),
   customInstructions: text("custom_instructions").notNull().default(""),
   status: text("status", { enum: ["ready", "standby", "paused"] }).notNull().default("ready"),
-  sortOrder: integer("sort_order").notNull().default(0),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  sortOrder: integer2("sort_order").notNull().default(0),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var agentTasks = sqliteTable("agent_tasks", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  agentId: integer("agent_id"),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
+  agentId: integer2("agent_id"),
   division: text("division").notNull().default(""),
   command: text("command").notNull(),
   source: text("source", { enum: ["text", "voice"] }).notNull().default("text"),
@@ -8359,11 +24658,11 @@ var agentTasks = sqliteTable("agent_tasks", {
     enum: ["queued", "in_progress", "done", "cancelled"]
   }).notNull().default("queued"),
   resultNote: text("result_note").notNull().default(""),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var bots = sqliteTable("bots", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   registryId: text("registry_id").notNull().unique(),
   name: text("name").notNull(),
   departmentCode: text("department_code").notNull().default(""),
@@ -8376,20 +24675,20 @@ var bots = sqliteTable("bots", {
   expertiseTarget: text("expertise_target").notNull().default(""),
   modelRoute: text("model_route").notNull().default(""),
   registryStatus: text("registry_status").notNull().default("draft_unvalidated"),
-  enabled: integer("enabled", { mode: "boolean" }).notNull().default(false),
-  voiceEnabled: integer("voice_enabled", { mode: "boolean" }).notNull().default(false),
+  enabled: integer2("enabled", { mode: "boolean" }).notNull().default(false),
+  voiceEnabled: integer2("voice_enabled", { mode: "boolean" }).notNull().default(false),
   knowledgeBaseRefs: text("knowledge_base_refs").notNull().default("[]"),
   requestedTools: text("requested_tools").notNull().default("[]"),
   grantedTools: text("granted_tools").notNull().default("[]"),
   humanApprovalRequiredFor: text("human_approval_required_for").notNull().default("[]"),
   systemPrompt: text("system_prompt").notNull().default(""),
   evaluationCriteria: text("evaluation_criteria").notNull().default("[]"),
-  sortOrder: integer("sort_order").notNull().default(0),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  sortOrder: integer2("sort_order").notNull().default(0),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var botTasks = sqliteTable("bot_tasks", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   botRegistryId: text("bot_registry_id"),
   scope: text("scope", { enum: ["master", "department", "team", "bot"] }).notNull().default("master"),
   departmentCode: text("department_code").notNull().default(""),
@@ -8408,11 +24707,11 @@ var botTasks = sqliteTable("bot_tasks", {
   }).notNull().default("pending_approval"),
   decisionNote: text("decision_note").notNull().default(""),
   resultNote: text("result_note").notNull().default(""),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var services = sqliteTable("services", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
   title: text("title").notNull(),
   category: text("category").notNull().default("General"),
@@ -8420,13 +24719,13 @@ var services = sqliteTable("services", {
   description: text("description").notNull().default(""),
   includes: text("includes").notNull().default("[]"),
   imageKey: text("image_key").notNull().default(""),
-  sortOrder: integer("sort_order").notNull().default(0),
-  isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  sortOrder: integer2("sort_order").notNull().default(0),
+  isPublished: integer2("is_published", { mode: "boolean" }).notNull().default(true),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var researchCollaborators = sqliteTable("research_collaborators", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   role: text("role").notNull().default(""),
   focus: text("focus").notNull().default(""),
@@ -8434,12 +24733,12 @@ var researchCollaborators = sqliteTable("research_collaborators", {
     enum: ["invited", "active", "alumni"]
   }).notNull().default("invited"),
   note: text("note").notNull().default(""),
-  sortOrder: integer("sort_order").notNull().default(0),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  sortOrder: integer2("sort_order").notNull().default(0),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var researchSubmissions = sqliteTable("research_submissions", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   email: text("email").notNull(),
   fieldName: text("field_name").notNull().default(""),
@@ -8452,11 +24751,11 @@ var researchSubmissions = sqliteTable("research_submissions", {
     enum: ["received", "reviewed", "archived"]
   }).notNull().default("received"),
   founderNote: text("founder_note").notNull().default(""),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var voiceCommands = sqliteTable("voice_commands", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   botRegistryId: text("bot_registry_id"),
   transcript: text("transcript").notNull().default(""),
   commandText: text("command_text").notNull().default(""),
@@ -8473,21 +24772,21 @@ var voiceCommands = sqliteTable("voice_commands", {
       "completed"
     ]
   }).notNull().default("received"),
-  taskId: integer("task_id"),
+  taskId: integer2("task_id"),
   error: text("error").notNull().default(""),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 var settings = sqliteTable("settings", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+  id: integer2("id").primaryKey({ autoIncrement: true }),
   announcementBar: text("announcement_bar").notNull().default(""),
   heroHeading: text("hero_heading").notNull().default(""),
   heroSub: text("hero_sub").notNull().default(""),
   siteTagline: text("site_tagline").notNull().default(""),
   founderPasscodeHash: text("founder_passcode_hash").notNull().default(""),
   pendingPasscodeHash: text("pending_passcode_hash").notNull().default(""),
-  pendingPasscodeEffectiveAt: integer("pending_passcode_effective_at").notNull().default(0),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+  pendingPasscodeEffectiveAt: integer2("pending_passcode_effective_at").notNull().default(0),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
 
 // src/admin-auth.ts
@@ -8518,8 +24817,31 @@ function requireAdminSession(ctx) {
     throw new AdminUnauthorizedError;
   }
 }
+var warnedDevSessionSecret = false;
+
+class AdminSecretMissingError extends Error {
+  status = 401;
+  constructor() {
+    super("Admin session secret is not configured in production.");
+    this.name = "AdminSecretMissingError";
+  }
+}
+function isProductionEnv() {
+  return process.env.VERCEL === "1";
+}
 function deriveSigningKey(passcodeHash) {
-  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim() || "unierax-local-session-salt";
+  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim() || "";
+  if (!envSecret) {
+    if (isProductionEnv()) {
+      console.error("[admin-auth] ADMIN_SESSION_SECRET is unset in production; failing closed (401).");
+      throw new AdminSecretMissingError;
+    }
+    if (!warnedDevSessionSecret) {
+      warnedDevSessionSecret = true;
+      console.warn("[admin-auth] ADMIN_SESSION_SECRET unset \u2014 using local dev-only fallback salt.");
+    }
+    return createHmac("sha256", "unierax-admin-session-v1").update(`${passcodeHash}:unierax-local-dev-only-salt`).digest();
+  }
   return createHmac("sha256", "unierax-admin-session-v1").update(`${passcodeHash}:${envSecret}`).digest();
 }
 function extractCookie(cookieHeader, name) {
@@ -8599,25 +24921,32 @@ function buildSessionCookieHeader(passcodeHash, isHttps) {
   return attrs.join("; ");
 }
 async function dispatchRpcAction(opts) {
-  const { actions, createCtx, actionName, rawArgs, cookieHeader, isHttps } = opts;
+  const { actions, createCtx, actionName, rawArgs, cookieHeader, isHttps, clientIp } = opts;
   if (!actionName || !Object.prototype.hasOwnProperty.call(actions, actionName)) {
     return { status: 404, body: { error: `Unknown action: ${actionName}` } };
   }
   try {
     const token = extractCookie(cookieHeader, ADMIN_SESSION_COOKIE);
-    const probeCtx = createCtx(false);
+    const probeCtx = createCtx(false, clientIp);
     const needsAuth = ADMIN_AUTH_REQUIRED_ACTIONS.has(actionName);
     let isAuthenticated = false;
     if (token || needsAuth) {
       const storedHash = await getActiveFounderPasscodeHash(probeCtx);
-      isAuthenticated = verifySessionToken(token, storedHash);
+      try {
+        isAuthenticated = verifySessionToken(token, storedHash);
+      } catch (err) {
+        if (err instanceof AdminSecretMissingError) {
+          return { status: 401, empty: true };
+        }
+        throw err;
+      }
     }
     if (needsAuth && !isAuthenticated) {
       return { status: 401, empty: true };
     }
     const def = actions[actionName];
     const parsedArgs = def.request.parse(rawArgs ?? {});
-    const ctx = createCtx(isAuthenticated);
+    const ctx = createCtx(isAuthenticated, clientIp);
     const result = await def.handler(ctx, parsedArgs);
     let setCookie;
     if (SESSION_ISSUING_ACTIONS.has(actionName) && result && typeof result === "object" && result.ok === true) {
@@ -8628,7 +24957,7 @@ async function dispatchRpcAction(opts) {
     }
     return { status: 200, body: result, setCookie };
   } catch (err) {
-    if (err instanceof AdminUnauthorizedError) {
+    if (err instanceof AdminUnauthorizedError || err instanceof AdminSecretMissingError) {
       return { status: 401, empty: true };
     }
     const message = err instanceof Error ? err.message : "Request failed.";
@@ -11429,6 +27758,19 @@ function toBotTask(row, botNameByRegistryId) {
     created_at: row.createdAt.toISOString()
   };
 }
+var PUBLIC_RATE_WINDOW_MS = 60000;
+var PUBLIC_RATE_MAX_PER_WINDOW = 5;
+var publicRateBuckets = new Map;
+function enforcePublicRateLimit(action, clientKey) {
+  const now = Date.now();
+  const key = `${action}:${clientKey}`;
+  const recent = (publicRateBuckets.get(key) ?? []).filter((ts) => now - ts < PUBLIC_RATE_WINDOW_MS);
+  if (recent.length >= PUBLIC_RATE_MAX_PER_WINDOW) {
+    throw new Error("Too many submissions right now. Please wait a minute and try again.");
+  }
+  recent.push(now);
+  publicRateBuckets.set(key, recent);
+}
 var Actions = {
   listProducts: defineAction({
     description: "Lists published UniEraX products with their live waitlist counts, in catalog order.",
@@ -11486,10 +27828,15 @@ var Actions = {
       name: string2().trim().min(1).max(80),
       email: string2().trim().email().max(120),
       interest: string2().trim().min(1).max(60).default("general"),
-      note: string2().trim().max(500).default("")
+      note: string2().trim().max(500).default(""),
+      website: string2().max(200).optional().default("")
     }),
     response: object({ id: number2() }),
     async handler(ctx, args) {
+      if (args.website && args.website.trim().length > 0) {
+        throw new Error("Submission rejected.");
+      }
+      enforcePublicRateLimit("joinWaitlist", ctx.clientIp || "global");
       const db = ctx.db();
       const existing = await db.select().from(waitlist).where(eq(waitlist.email, args.email));
       if (existing.some((e) => e.interest === args.interest)) {
@@ -11514,10 +27861,15 @@ var Actions = {
       name: string2().trim().min(1).max(80),
       email: string2().trim().email().max(120),
       subject: string2().trim().max(120).default(""),
-      message: string2().trim().min(1).max(2000)
+      message: string2().trim().min(1).max(2000),
+      website: string2().max(200).optional().default("")
     }),
     response: object({ id: number2() }),
     async handler(ctx, args) {
+      if (args.website && args.website.trim().length > 0) {
+        throw new Error("Submission rejected.");
+      }
+      enforcePublicRateLimit("submitInquiry", ctx.clientIp || "global");
       const db = ctx.db();
       const result = await db.insert(inquiries).values({
         name: args.name,
@@ -13654,28 +30006,2061 @@ ${args.notes}` : null,
   })
 };
 
+// ../node_modules/@libsql/core/lib-esm/api.js
+class LibsqlError extends Error {
+  code;
+  extendedCode;
+  rawCode;
+  constructor(message, code, extendedCode, rawCode, cause) {
+    if (code !== undefined) {
+      message = `${code}: ${message}`;
+    }
+    super(message, { cause });
+    this.code = code;
+    this.extendedCode = extendedCode;
+    this.rawCode = rawCode;
+    this.name = "LibsqlError";
+  }
+}
+
+class LibsqlBatchError extends LibsqlError {
+  statementIndex;
+  constructor(message, statementIndex, code, extendedCode, rawCode, cause) {
+    super(message, code, extendedCode, rawCode, cause);
+    this.statementIndex = statementIndex;
+    this.name = "LibsqlBatchError";
+  }
+}
+
+// ../node_modules/@libsql/core/lib-esm/uri.js
+function parseUri(text) {
+  const match = URI_RE.exec(text);
+  if (match === null) {
+    throw new LibsqlError(`The URL '${text}' is not in a valid format`, "URL_INVALID");
+  }
+  const groups = match.groups;
+  const scheme = groups["scheme"];
+  const authority = groups["authority"] !== undefined ? parseAuthority(groups["authority"]) : undefined;
+  const path = percentDecode(groups["path"]);
+  const query = groups["query"] !== undefined ? parseQuery(groups["query"]) : undefined;
+  const fragment = groups["fragment"] !== undefined ? percentDecode(groups["fragment"]) : undefined;
+  return { scheme, authority, path, query, fragment };
+}
+var URI_RE = (() => {
+  const SCHEME = "(?<scheme>[A-Za-z][A-Za-z.+-]*)";
+  const AUTHORITY = "(?<authority>[^/?#]*)";
+  const PATH = "(?<path>[^?#]*)";
+  const QUERY = "(?<query>[^#]*)";
+  const FRAGMENT = "(?<fragment>.*)";
+  return new RegExp(`^${SCHEME}:(//${AUTHORITY})?${PATH}(\\?${QUERY})?(#${FRAGMENT})?$`, "su");
+})();
+function parseAuthority(text) {
+  const match = AUTHORITY_RE.exec(text);
+  if (match === null) {
+    throw new LibsqlError("The authority part of the URL is not in a valid format", "URL_INVALID");
+  }
+  const groups = match.groups;
+  const host = percentDecode(groups["host_br"] ?? groups["host"]);
+  const port = groups["port"] ? parseInt(groups["port"], 10) : undefined;
+  const userinfo = groups["username"] !== undefined ? {
+    username: percentDecode(groups["username"]),
+    password: groups["password"] !== undefined ? percentDecode(groups["password"]) : undefined
+  } : undefined;
+  return { host, port, userinfo };
+}
+var AUTHORITY_RE = (() => {
+  return new RegExp(`^((?<username>[^:]*)(:(?<password>.*))?@)?((?<host>[^:\\[\\]]*)|(\\[(?<host_br>[^\\[\\]]*)\\]))(:(?<port>[0-9]*))?$`, "su");
+})();
+function parseQuery(text) {
+  const sequences = text.split("&");
+  const pairs = [];
+  for (const sequence of sequences) {
+    if (sequence === "") {
+      continue;
+    }
+    let key;
+    let value;
+    const splitIdx = sequence.indexOf("=");
+    if (splitIdx < 0) {
+      key = sequence;
+      value = "";
+    } else {
+      key = sequence.substring(0, splitIdx);
+      value = sequence.substring(splitIdx + 1);
+    }
+    pairs.push({
+      key: percentDecode(key.replaceAll("+", " ")),
+      value: percentDecode(value.replaceAll("+", " "))
+    });
+  }
+  return { pairs };
+}
+function percentDecode(text) {
+  try {
+    return decodeURIComponent(text);
+  } catch (e) {
+    if (e instanceof URIError) {
+      throw new LibsqlError(`URL component has invalid percent encoding: ${e}`, "URL_INVALID", undefined, undefined, e);
+    }
+    throw e;
+  }
+}
+function encodeBaseUrl(scheme, authority, path) {
+  if (authority === undefined) {
+    throw new LibsqlError(`URL with scheme ${JSON.stringify(scheme + ":")} requires authority (the "//" part)`, "URL_INVALID");
+  }
+  const schemeText = `${scheme}:`;
+  const hostText = encodeHost(authority.host);
+  const portText = encodePort(authority.port);
+  const userinfoText = encodeUserinfo(authority.userinfo);
+  const authorityText = `//${userinfoText}${hostText}${portText}`;
+  let pathText = path.split("/").map(encodeURIComponent).join("/");
+  if (pathText !== "" && !pathText.startsWith("/")) {
+    pathText = "/" + pathText;
+  }
+  return new URL(`${schemeText}${authorityText}${pathText}`);
+}
+function encodeHost(host) {
+  return host.includes(":") ? `[${encodeURI(host)}]` : encodeURI(host);
+}
+function encodePort(port) {
+  return port !== undefined ? `:${port}` : "";
+}
+function encodeUserinfo(userinfo) {
+  if (userinfo === undefined) {
+    return "";
+  }
+  const usernameText = encodeURIComponent(userinfo.username);
+  const passwordText = userinfo.password !== undefined ? `:${encodeURIComponent(userinfo.password)}` : "";
+  return `${usernameText}${passwordText}@`;
+}
+
+// ../node_modules/@libsql/core/lib-esm/util.js
+var import_js_base64 = __toESM(require_base64(), 1);
+var supportedUrlLink = "https://github.com/libsql/libsql-client-ts#supported-urls";
+function transactionModeToBegin(mode) {
+  if (mode === "write") {
+    return "BEGIN IMMEDIATE";
+  } else if (mode === "read") {
+    return "BEGIN TRANSACTION READONLY";
+  } else if (mode === "deferred") {
+    return "BEGIN DEFERRED";
+  } else {
+    throw RangeError('Unknown transaction mode, supported values are "write", "read" and "deferred"');
+  }
+}
+
+class ResultSetImpl {
+  columns;
+  columnTypes;
+  rows;
+  rowsAffected;
+  lastInsertRowid;
+  constructor(columns, columnTypes, rows, rowsAffected, lastInsertRowid) {
+    this.columns = columns;
+    this.columnTypes = columnTypes;
+    this.rows = rows;
+    this.rowsAffected = rowsAffected;
+    this.lastInsertRowid = lastInsertRowid;
+  }
+  toJSON() {
+    return {
+      columns: this.columns,
+      columnTypes: this.columnTypes,
+      rows: this.rows.map(rowToJson),
+      rowsAffected: this.rowsAffected,
+      lastInsertRowid: this.lastInsertRowid !== undefined ? "" + this.lastInsertRowid : null
+    };
+  }
+}
+function rowToJson(row) {
+  return Array.prototype.map.call(row, valueToJson);
+}
+function valueToJson(value) {
+  if (typeof value === "bigint") {
+    return "" + value;
+  } else if (value instanceof ArrayBuffer) {
+    return import_js_base64.Base64.fromUint8Array(new Uint8Array(value));
+  } else {
+    return value;
+  }
+}
+
+// ../node_modules/@libsql/core/lib-esm/config.js
+var inMemoryMode = ":memory:";
+function isInMemoryConfig(config) {
+  return config.scheme === "file" && (config.path === ":memory:" || config.path.startsWith(":memory:?"));
+}
+function expandConfig(config, preferHttp) {
+  if (typeof config !== "object") {
+    throw new TypeError(`Expected client configuration as object, got ${typeof config}`);
+  }
+  let { url, authToken, tls, intMode, concurrency } = config;
+  concurrency = Math.max(0, concurrency || 20);
+  intMode ??= "number";
+  let connectionQueryParams = [];
+  if (url === inMemoryMode) {
+    url = "file::memory:";
+  }
+  const uri = parseUri(url);
+  const originalUriScheme = uri.scheme.toLowerCase();
+  const isInMemoryMode = originalUriScheme === "file" && uri.path === inMemoryMode && uri.authority === undefined;
+  let queryParamsDef;
+  if (isInMemoryMode) {
+    queryParamsDef = {
+      cache: {
+        values: ["shared", "private"],
+        update: (key, value) => connectionQueryParams.push(`${key}=${value}`)
+      }
+    };
+  } else {
+    queryParamsDef = {
+      tls: {
+        values: ["0", "1"],
+        update: (_, value) => tls = value === "1"
+      },
+      authToken: {
+        update: (_, value) => authToken = value
+      }
+    };
+  }
+  for (const { key, value } of uri.query?.pairs ?? []) {
+    if (!Object.hasOwn(queryParamsDef, key)) {
+      throw new LibsqlError(`Unsupported URL query parameter ${JSON.stringify(key)}`, "URL_PARAM_NOT_SUPPORTED");
+    }
+    const queryParamDef = queryParamsDef[key];
+    if (queryParamDef.values !== undefined && !queryParamDef.values.includes(value)) {
+      throw new LibsqlError(`Unknown value for the "${key}" query argument: ${JSON.stringify(value)}. Supported values are: [${queryParamDef.values.map((x) => '"' + x + '"').join(", ")}]`, "URL_INVALID");
+    }
+    if (queryParamDef.update !== undefined) {
+      queryParamDef?.update(key, value);
+    }
+  }
+  const connectionQueryParamsString = connectionQueryParams.length === 0 ? "" : `?${connectionQueryParams.join("&")}`;
+  const path = uri.path + connectionQueryParamsString;
+  let scheme;
+  if (originalUriScheme === "libsql") {
+    if (tls === false) {
+      if (uri.authority?.port === undefined) {
+        throw new LibsqlError('A "libsql:" URL with ?tls=0 must specify an explicit port', "URL_INVALID");
+      }
+      scheme = preferHttp ? "http" : "ws";
+    } else {
+      scheme = preferHttp ? "https" : "wss";
+    }
+  } else {
+    scheme = originalUriScheme;
+  }
+  if (scheme === "http" || scheme === "ws") {
+    tls ??= false;
+  } else {
+    tls ??= true;
+  }
+  if (scheme !== "http" && scheme !== "ws" && scheme !== "https" && scheme !== "wss" && scheme !== "file") {
+    throw new LibsqlError('The client supports only "libsql:", "wss:", "ws:", "https:", "http:" and "file:" URLs, ' + `got ${JSON.stringify(uri.scheme + ":")}. ` + `For more information, please read ${supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+  }
+  if (intMode !== "number" && intMode !== "bigint" && intMode !== "string") {
+    throw new TypeError(`Invalid value for intMode, expected "number", "bigint" or "string", got ${JSON.stringify(intMode)}`);
+  }
+  if (uri.fragment !== undefined) {
+    throw new LibsqlError(`URL fragments are not supported: ${JSON.stringify("#" + uri.fragment)}`, "URL_INVALID");
+  }
+  if (isInMemoryMode) {
+    return {
+      scheme: "file",
+      tls: false,
+      path,
+      intMode,
+      concurrency,
+      syncUrl: config.syncUrl,
+      syncInterval: config.syncInterval,
+      readYourWrites: config.readYourWrites,
+      offline: config.offline,
+      fetch: config.fetch,
+      timeout: config.timeout,
+      authToken: undefined,
+      encryptionKey: undefined,
+      remoteEncryptionKey: undefined,
+      authority: undefined
+    };
+  }
+  return {
+    scheme,
+    tls,
+    authority: uri.authority,
+    path,
+    authToken,
+    intMode,
+    concurrency,
+    encryptionKey: config.encryptionKey,
+    remoteEncryptionKey: config.remoteEncryptionKey,
+    syncUrl: config.syncUrl,
+    syncInterval: config.syncInterval,
+    readYourWrites: config.readYourWrites,
+    offline: config.offline,
+    fetch: config.fetch,
+    timeout: config.timeout
+  };
+}
+
+// ../node_modules/@libsql/client/lib-esm/sqlite3.js
+var import_libsql = __toESM(require_libsql(), 1);
+import { Buffer as Buffer2 } from "buffer";
+function _createClient(config) {
+  if (config.scheme !== "file") {
+    throw new LibsqlError(`URL scheme ${JSON.stringify(config.scheme + ":")} is not supported by the local sqlite3 client. ` + `For more information, please read ${supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+  }
+  const authority = config.authority;
+  if (authority !== undefined) {
+    const host = authority.host.toLowerCase();
+    if (host !== "" && host !== "localhost") {
+      throw new LibsqlError(`Invalid host in file URL: ${JSON.stringify(authority.host)}. ` + 'A "file:" URL with an absolute path should start with one slash ("file:/absolute/path.db") ' + 'or with three slashes ("file:///absolute/path.db"). ' + `For more information, please read ${supportedUrlLink}`, "URL_INVALID");
+    }
+    if (authority.port !== undefined) {
+      throw new LibsqlError("File URL cannot have a port", "URL_INVALID");
+    }
+    if (authority.userinfo !== undefined) {
+      throw new LibsqlError("File URL cannot have username and password", "URL_INVALID");
+    }
+  }
+  let isInMemory = isInMemoryConfig(config);
+  if (isInMemory && config.syncUrl) {
+    throw new LibsqlError(`Embedded replica must use file for local db but URI with in-memory mode were provided instead: ${config.path}`, "URL_INVALID");
+  }
+  let path = config.path;
+  if (isInMemory) {
+    path = `${config.scheme}:${config.path}`;
+  }
+  const maxConnections = isInMemory || config.syncUrl ? 1 : Math.max(1, config.concurrency);
+  const options = {
+    authToken: config.authToken,
+    encryptionKey: config.encryptionKey,
+    remoteEncryptionKey: config.remoteEncryptionKey,
+    syncUrl: config.syncUrl,
+    syncPeriod: config.syncInterval,
+    readYourWrites: config.readYourWrites,
+    offline: config.offline,
+    timeout: config.timeout
+  };
+  const pool = new ConnectionPool(path, options, maxConnections);
+  const db = pool.acquireSync();
+  try {
+    executeStmt(db, "SELECT 1 AS checkThatTheDatabaseCanBeOpened", config.intMode);
+  } catch (e) {
+    pool.close();
+    throw e;
+  }
+  pool.release(db);
+  return new Sqlite3Client(pool, config.intMode);
+}
+
+class ConnectionPool {
+  #path;
+  #options;
+  #maxConnections;
+  #idle;
+  #borrowed;
+  #heldByTransaction;
+  #waiters;
+  #closed;
+  constructor(path, options, maxConnections) {
+    this.#path = path;
+    this.#options = options;
+    this.#maxConnections = maxConnections;
+    this.#idle = [];
+    this.#borrowed = new Set;
+    this.#heldByTransaction = new Set;
+    this.#waiters = [];
+    this.#closed = false;
+  }
+  acquire(forTransaction = false) {
+    if (!this.#closed && this.#atLimit()) {
+      if (this.#heldByTransaction.size >= this.#maxConnections) {
+        return Promise.reject(new LibsqlError(this.#maxConnections === 1 ? "This client has a single connection, which an open transaction is holding. " + "In-memory databases and embedded replicas cannot have more than one. " + "Commit or roll back the transaction before using the client again." : `All ${this.#maxConnections} of this client's connections are held by open transactions. ` + "Commit or roll back one before using the client again, or raise `concurrency`.", "TRANSACTION_ACTIVE"));
+      }
+      return new Promise((resolve, reject) => this.#waiters.push({
+        resolve: (db) => {
+          if (forTransaction) {
+            this.#heldByTransaction.add(db);
+          }
+          resolve(db);
+        },
+        reject
+      }));
+    }
+    try {
+      return Promise.resolve(this.acquireSync(forTransaction));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+  acquireSync(forTransaction = false) {
+    this.#checkNotClosed();
+    const idle = this.#idle.pop();
+    const db = idle ?? new import_libsql.default(this.#path, this.#options);
+    this.#borrowed.add(db);
+    if (forTransaction) {
+      this.#heldByTransaction.add(db);
+    }
+    return db;
+  }
+  release(db) {
+    this.#borrowed.delete(db);
+    this.#heldByTransaction.delete(db);
+    if (db.open && db.inTransaction) {
+      try {
+        db.prepare("ROLLBACK").run();
+      } catch {
+        closeQuietly(db);
+        return;
+      }
+    }
+    if (this.#closed || !db.open) {
+      closeQuietly(db);
+      return;
+    }
+    const waiter = this.#waiters.shift();
+    if (waiter !== undefined) {
+      this.#borrowed.add(db);
+      waiter.resolve(db);
+    } else {
+      this.#idle.push(db);
+    }
+  }
+  close() {
+    this.#closed = true;
+    for (const db of this.#idle) {
+      closeQuietly(db);
+    }
+    this.#idle = [];
+    for (const db of this.#borrowed) {
+      closeQuietly(db);
+    }
+    this.#borrowed.clear();
+    this.#heldByTransaction.clear();
+    const waiters = this.#waiters;
+    this.#waiters = [];
+    for (const waiter of waiters) {
+      waiter.reject(new LibsqlError("The client is closed", "CLIENT_CLOSED"));
+    }
+  }
+  reopen() {
+    this.close();
+    this.#closed = false;
+  }
+  #atLimit() {
+    return this.#idle.length === 0 && this.#borrowed.size >= this.#maxConnections;
+  }
+  #checkNotClosed() {
+    if (this.#closed) {
+      throw new LibsqlError("The client is closed", "CLIENT_CLOSED");
+    }
+  }
+}
+function closeQuietly(db) {
+  try {
+    if (db.open) {
+      db.close();
+    }
+  } catch {}
+}
+
+class Sqlite3Client {
+  #pool;
+  #intMode;
+  closed;
+  protocol;
+  constructor(pool, intMode) {
+    this.#pool = pool;
+    this.#intMode = intMode;
+    this.closed = false;
+    this.protocol = "file";
+  }
+  async execute(stmtOrSql, args) {
+    let stmt;
+    if (typeof stmtOrSql === "string") {
+      stmt = {
+        sql: stmtOrSql,
+        args: args || []
+      };
+    } else {
+      stmt = stmtOrSql;
+    }
+    this.#checkNotClosed();
+    const db = await this.#pool.acquire();
+    try {
+      this.#checkUsable(db);
+      return executeStmt(db, stmt, this.#intMode);
+    } finally {
+      this.#pool.release(db);
+    }
+  }
+  async batch(stmts, mode = "deferred") {
+    this.#checkNotClosed();
+    const db = await this.#pool.acquire();
+    try {
+      this.#checkUsable(db);
+      executeStmt(db, transactionModeToBegin(mode), this.#intMode);
+      const resultSets = [];
+      for (let i = 0;i < stmts.length; i++) {
+        try {
+          if (!db.inTransaction) {
+            throw new LibsqlBatchError("The transaction has been rolled back", i, "TRANSACTION_CLOSED");
+          }
+          const stmt = stmts[i];
+          const normalizedStmt = Array.isArray(stmt) ? { sql: stmt[0], args: stmt[1] || [] } : stmt;
+          resultSets.push(executeStmt(db, normalizedStmt, this.#intMode));
+        } catch (e) {
+          if (e instanceof LibsqlBatchError) {
+            throw e;
+          }
+          if (e instanceof LibsqlError) {
+            throw new LibsqlBatchError(e.message, i, e.code, e.extendedCode, e.rawCode, e.cause instanceof Error ? e.cause : undefined);
+          }
+          throw e;
+        }
+      }
+      executeStmt(db, "COMMIT", this.#intMode);
+      return resultSets;
+    } finally {
+      this.#pool.release(db);
+    }
+  }
+  async migrate(stmts) {
+    this.#checkNotClosed();
+    const db = await this.#pool.acquire();
+    try {
+      this.#checkUsable(db);
+      executeStmt(db, "PRAGMA foreign_keys=off", this.#intMode);
+      executeStmt(db, transactionModeToBegin("deferred"), this.#intMode);
+      const resultSets = [];
+      for (let i = 0;i < stmts.length; i++) {
+        try {
+          if (!db.inTransaction) {
+            throw new LibsqlBatchError("The transaction has been rolled back", i, "TRANSACTION_CLOSED");
+          }
+          resultSets.push(executeStmt(db, stmts[i], this.#intMode));
+        } catch (e) {
+          if (e instanceof LibsqlBatchError) {
+            throw e;
+          }
+          if (e instanceof LibsqlError) {
+            throw new LibsqlBatchError(e.message, i, e.code, e.extendedCode, e.rawCode, e.cause instanceof Error ? e.cause : undefined);
+          }
+          throw e;
+        }
+      }
+      executeStmt(db, "COMMIT", this.#intMode);
+      return resultSets;
+    } finally {
+      if (db.inTransaction) {
+        executeStmt(db, "ROLLBACK", this.#intMode);
+      }
+      executeStmt(db, "PRAGMA foreign_keys=on", this.#intMode);
+      this.#pool.release(db);
+    }
+  }
+  async transaction(mode = "write") {
+    this.#checkNotClosed();
+    const db = await this.#pool.acquire(true);
+    try {
+      this.#checkUsable(db);
+      executeStmt(db, transactionModeToBegin(mode), this.#intMode);
+    } catch (e) {
+      this.#pool.release(db);
+      throw e;
+    }
+    return new Sqlite3Transaction(db, this.#intMode, (used) => this.#pool.release(used));
+  }
+  async executeMultiple(sql) {
+    this.#checkNotClosed();
+    const db = await this.#pool.acquire();
+    try {
+      this.#checkUsable(db);
+      return executeMultiple(db, sql);
+    } finally {
+      this.#pool.release(db);
+    }
+  }
+  async sync() {
+    this.#checkNotClosed();
+    const db = await this.#pool.acquire();
+    try {
+      this.#checkUsable(db);
+      const rep = await db.sync();
+      return {
+        frames_synced: rep.frames_synced,
+        frame_no: rep.frame_no
+      };
+    } finally {
+      this.#pool.release(db);
+    }
+  }
+  async reconnect() {
+    this.#pool.reopen();
+    this.closed = false;
+  }
+  close() {
+    this.closed = true;
+    this.#pool.close();
+  }
+  #checkNotClosed() {
+    if (this.closed) {
+      throw new LibsqlError("The client is closed", "CLIENT_CLOSED");
+    }
+  }
+  #checkUsable(db) {
+    this.#checkNotClosed();
+    if (!db.open) {
+      throw new LibsqlError("The connection was closed while this operation was in flight", "CLIENT_CLOSED");
+    }
+  }
+}
+
+class Sqlite3Transaction {
+  #database;
+  #intMode;
+  #release;
+  constructor(database, intMode, release) {
+    this.#database = database;
+    this.#intMode = intMode;
+    this.#release = release;
+  }
+  #settle() {
+    const db = this.#database;
+    if (db === null) {
+      return;
+    }
+    this.#database = null;
+    this.#release(db);
+  }
+  #getDatabase() {
+    this.#checkNotClosed();
+    return this.#database;
+  }
+  async execute(stmtOrSql, args) {
+    let stmt;
+    if (typeof stmtOrSql === "string") {
+      stmt = {
+        sql: stmtOrSql,
+        args: args || []
+      };
+    } else {
+      stmt = stmtOrSql;
+    }
+    return executeStmt(this.#getDatabase(), stmt, this.#intMode);
+  }
+  async batch(stmts) {
+    const resultSets = [];
+    for (let i = 0;i < stmts.length; i++) {
+      try {
+        const db = this.#getDatabase();
+        const stmt = stmts[i];
+        const normalizedStmt = Array.isArray(stmt) ? { sql: stmt[0], args: stmt[1] || [] } : stmt;
+        resultSets.push(executeStmt(db, normalizedStmt, this.#intMode));
+      } catch (e) {
+        if (e instanceof LibsqlBatchError) {
+          throw e;
+        }
+        if (e instanceof LibsqlError) {
+          throw new LibsqlBatchError(e.message, i, e.code, e.extendedCode, e.rawCode, e.cause instanceof Error ? e.cause : undefined);
+        }
+        throw e;
+      }
+    }
+    return resultSets;
+  }
+  async executeMultiple(sql) {
+    return executeMultiple(this.#getDatabase(), sql);
+  }
+  async rollback() {
+    const db = this.#database;
+    if (db === null || !db.open) {
+      this.#settle();
+      return;
+    }
+    try {
+      this.#checkNotClosed();
+      executeStmt(db, "ROLLBACK", this.#intMode);
+    } finally {
+      this.#settle();
+    }
+  }
+  async commit() {
+    try {
+      executeStmt(this.#getDatabase(), "COMMIT", this.#intMode);
+    } finally {
+      this.#settle();
+    }
+  }
+  close() {
+    const db = this.#database;
+    if (db === null) {
+      return;
+    }
+    try {
+      if (db.open && db.inTransaction) {
+        executeStmt(db, "ROLLBACK", this.#intMode);
+      }
+    } finally {
+      this.#settle();
+    }
+  }
+  get closed() {
+    const db = this.#database;
+    if (db === null || !db.open) {
+      return true;
+    }
+    return !db.inTransaction;
+  }
+  #checkNotClosed() {
+    if (this.closed) {
+      throw new LibsqlError("The transaction is closed", "TRANSACTION_CLOSED");
+    }
+  }
+}
+function executeStmt(db, stmt, intMode) {
+  let sql;
+  let args;
+  if (typeof stmt === "string") {
+    sql = stmt;
+    args = [];
+  } else {
+    sql = stmt.sql;
+    if (Array.isArray(stmt.args)) {
+      args = stmt.args.map((value) => valueToSql(value, intMode));
+    } else {
+      args = {};
+      for (const name in stmt.args) {
+        const argName = name[0] === "@" || name[0] === "$" || name[0] === ":" ? name.substring(1) : name;
+        args[argName] = valueToSql(stmt.args[name], intMode);
+      }
+    }
+  }
+  try {
+    const sqlStmt = db.prepare(sql);
+    sqlStmt.safeIntegers(true);
+    let returnsData = true;
+    try {
+      sqlStmt.raw(true);
+    } catch {
+      returnsData = false;
+    }
+    if (returnsData) {
+      const columns = Array.from(sqlStmt.columns().map((col) => col.name));
+      const columnTypes = Array.from(sqlStmt.columns().map((col) => col.type ?? ""));
+      const rows = sqlStmt.all(args).map((sqlRow) => {
+        return rowFromSql(sqlRow, columns, intMode);
+      });
+      const rowsAffected = 0;
+      const lastInsertRowid = undefined;
+      return new ResultSetImpl(columns, columnTypes, rows, rowsAffected, lastInsertRowid);
+    } else {
+      const info = sqlStmt.run(args);
+      const rowsAffected = info.changes;
+      const lastInsertRowid = BigInt(info.lastInsertRowid);
+      return new ResultSetImpl([], [], [], rowsAffected, lastInsertRowid);
+    }
+  } catch (e) {
+    throw mapSqliteError(e);
+  }
+}
+function rowFromSql(sqlRow, columns, intMode) {
+  const row = {};
+  Object.defineProperty(row, "length", { value: sqlRow.length });
+  for (let i = 0;i < sqlRow.length; ++i) {
+    const value = valueFromSql(sqlRow[i], intMode);
+    Object.defineProperty(row, i, { value });
+    const column = columns[i];
+    if (!Object.hasOwn(row, column)) {
+      Object.defineProperty(row, column, {
+        value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    }
+  }
+  return row;
+}
+function valueFromSql(sqlValue, intMode) {
+  if (typeof sqlValue === "bigint") {
+    if (intMode === "number") {
+      if (sqlValue < minSafeBigint || sqlValue > maxSafeBigint) {
+        throw new RangeError("Received integer which cannot be safely represented as a JavaScript number");
+      }
+      return Number(sqlValue);
+    } else if (intMode === "bigint") {
+      return sqlValue;
+    } else if (intMode === "string") {
+      return "" + sqlValue;
+    } else {
+      throw new Error("Invalid value for IntMode");
+    }
+  } else if (sqlValue instanceof Buffer2) {
+    return sqlValue.buffer;
+  }
+  return sqlValue;
+}
+var minSafeBigint = -9007199254740991n;
+var maxSafeBigint = 9007199254740991n;
+function valueToSql(value, intMode) {
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) {
+      throw new RangeError("Only finite numbers (not Infinity or NaN) can be passed as arguments");
+    }
+    return value;
+  } else if (typeof value === "bigint") {
+    if (value < minInteger || value > maxInteger) {
+      throw new RangeError("bigint is too large to be represented as a 64-bit integer and passed as argument");
+    }
+    return value;
+  } else if (typeof value === "boolean") {
+    switch (intMode) {
+      case "bigint":
+        return value ? 1n : 0n;
+      case "string":
+        return value ? "1" : "0";
+      default:
+        return value ? 1 : 0;
+    }
+  } else if (value instanceof ArrayBuffer) {
+    return Buffer2.from(value);
+  } else if (value instanceof Date) {
+    return value.valueOf();
+  } else if (value === undefined) {
+    throw new TypeError("undefined cannot be passed as argument to the database");
+  } else {
+    return value;
+  }
+}
+var minInteger = -9223372036854775808n;
+var maxInteger = 9223372036854775807n;
+function executeMultiple(db, sql) {
+  try {
+    db.exec(sql);
+  } catch (e) {
+    throw mapSqliteError(e);
+  }
+}
+function mapSqliteError(e) {
+  if (e instanceof import_libsql.default.SqliteError) {
+    const extendedCode = e.code;
+    const code = mapToBaseCode(e.rawCode);
+    return new LibsqlError(e.message, code, extendedCode, e.rawCode, e);
+  }
+  return e;
+}
+function mapToBaseCode(rawCode) {
+  if (rawCode === undefined) {
+    return "SQLITE_UNKNOWN";
+  }
+  const baseCode = rawCode & 255;
+  return sqliteErrorCodes[baseCode] ?? `SQLITE_UNKNOWN_${baseCode.toString()}`;
+}
+var sqliteErrorCodes = {
+  1: "SQLITE_ERROR",
+  2: "SQLITE_INTERNAL",
+  3: "SQLITE_PERM",
+  4: "SQLITE_ABORT",
+  5: "SQLITE_BUSY",
+  6: "SQLITE_LOCKED",
+  7: "SQLITE_NOMEM",
+  8: "SQLITE_READONLY",
+  9: "SQLITE_INTERRUPT",
+  10: "SQLITE_IOERR",
+  11: "SQLITE_CORRUPT",
+  12: "SQLITE_NOTFOUND",
+  13: "SQLITE_FULL",
+  14: "SQLITE_CANTOPEN",
+  15: "SQLITE_PROTOCOL",
+  16: "SQLITE_EMPTY",
+  17: "SQLITE_SCHEMA",
+  18: "SQLITE_TOOBIG",
+  19: "SQLITE_CONSTRAINT",
+  20: "SQLITE_MISMATCH",
+  21: "SQLITE_MISUSE",
+  22: "SQLITE_NOLFS",
+  23: "SQLITE_AUTH",
+  24: "SQLITE_FORMAT",
+  25: "SQLITE_RANGE",
+  26: "SQLITE_NOTADB",
+  27: "SQLITE_NOTICE",
+  28: "SQLITE_WARNING"
+};
+
+// ../node_modules/@libsql/client/lib-esm/ws.js
+var hrana2 = __toESM(require_lib_cjs(), 1);
+
+// ../node_modules/@libsql/client/lib-esm/hrana.js
+var hrana = __toESM(require_lib_cjs(), 1);
+class HranaTransaction {
+  #mode;
+  #version;
+  #started;
+  constructor(mode, version) {
+    this.#mode = mode;
+    this.#version = version;
+    this.#started = undefined;
+  }
+  execute(stmt) {
+    return this.batch([stmt]).then((results) => results[0]);
+  }
+  async batch(stmts) {
+    const stream = this._getStream();
+    if (stream.closed) {
+      throw new LibsqlError("Cannot execute statements because the transaction is closed", "TRANSACTION_CLOSED");
+    }
+    try {
+      const hranaStmts = stmts.map(stmtToHrana);
+      let rowsPromises;
+      if (this.#started === undefined) {
+        this._getSqlCache().apply(hranaStmts);
+        const batch = stream.batch(this.#version >= 3);
+        const beginStep = batch.step();
+        const beginPromise = beginStep.run(transactionModeToBegin(this.#mode));
+        let lastStep = beginStep;
+        rowsPromises = hranaStmts.map((hranaStmt) => {
+          const stmtStep = batch.step().condition(hrana.BatchCond.ok(lastStep));
+          if (this.#version >= 3) {
+            stmtStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+          }
+          const rowsPromise = stmtStep.query(hranaStmt);
+          rowsPromise.catch(() => {
+            return;
+          });
+          lastStep = stmtStep;
+          return rowsPromise;
+        });
+        this.#started = batch.execute().then(() => beginPromise).then(() => {
+          return;
+        });
+        try {
+          await this.#started;
+        } catch (e) {
+          this.close();
+          throw e;
+        }
+      } else {
+        if (this.#version < 3) {
+          await this.#started;
+        }
+        this._getSqlCache().apply(hranaStmts);
+        const batch = stream.batch(this.#version >= 3);
+        let lastStep = undefined;
+        rowsPromises = hranaStmts.map((hranaStmt) => {
+          const stmtStep = batch.step();
+          if (lastStep !== undefined) {
+            stmtStep.condition(hrana.BatchCond.ok(lastStep));
+          }
+          if (this.#version >= 3) {
+            stmtStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+          }
+          const rowsPromise = stmtStep.query(hranaStmt);
+          rowsPromise.catch(() => {
+            return;
+          });
+          lastStep = stmtStep;
+          return rowsPromise;
+        });
+        await batch.execute();
+      }
+      const resultSets = [];
+      for (let i = 0;i < rowsPromises.length; i++) {
+        try {
+          const rows = await rowsPromises[i];
+          if (rows === undefined) {
+            throw new LibsqlBatchError("Statement in a transaction was not executed, " + "probably because the transaction has been rolled back", i, "TRANSACTION_CLOSED");
+          }
+          resultSets.push(resultSetFromHrana(rows));
+        } catch (e) {
+          if (e instanceof LibsqlBatchError) {
+            throw e;
+          }
+          const mappedError = mapHranaError(e);
+          if (mappedError instanceof LibsqlError) {
+            throw new LibsqlBatchError(mappedError.message, i, mappedError.code, mappedError.extendedCode, mappedError.rawCode, mappedError.cause instanceof Error ? mappedError.cause : undefined);
+          }
+          throw mappedError;
+        }
+      }
+      return resultSets;
+    } catch (e) {
+      throw mapHranaError(e);
+    }
+  }
+  async executeMultiple(sql) {
+    const stream = this._getStream();
+    if (stream.closed) {
+      throw new LibsqlError("Cannot execute statements because the transaction is closed", "TRANSACTION_CLOSED");
+    }
+    try {
+      if (this.#started === undefined) {
+        this.#started = stream.run(transactionModeToBegin(this.#mode)).then(() => {
+          return;
+        });
+        try {
+          await this.#started;
+        } catch (e) {
+          this.close();
+          throw e;
+        }
+      } else {
+        await this.#started;
+      }
+      await stream.sequence(sql);
+    } catch (e) {
+      throw mapHranaError(e);
+    }
+  }
+  async rollback() {
+    try {
+      const stream = this._getStream();
+      if (stream.closed) {
+        return;
+      }
+      if (this.#started !== undefined) {} else {
+        return;
+      }
+      const promise = stream.run("ROLLBACK").catch((e) => {
+        throw mapHranaError(e);
+      });
+      stream.closeGracefully();
+      await promise;
+    } catch (e) {
+      throw mapHranaError(e);
+    } finally {
+      this.close();
+    }
+  }
+  async commit() {
+    try {
+      const stream = this._getStream();
+      if (stream.closed) {
+        throw new LibsqlError("Cannot commit the transaction because it is already closed", "TRANSACTION_CLOSED");
+      }
+      if (this.#started !== undefined) {
+        await this.#started;
+      } else {
+        return;
+      }
+      const promise = stream.run("COMMIT").catch((e) => {
+        throw mapHranaError(e);
+      });
+      stream.closeGracefully();
+      await promise;
+    } catch (e) {
+      throw mapHranaError(e);
+    } finally {
+      this.close();
+    }
+  }
+}
+async function executeHranaBatch(mode, version, batch, hranaStmts, disableForeignKeys = false) {
+  if (disableForeignKeys) {
+    batch.step().run("PRAGMA foreign_keys=off");
+  }
+  const beginStep = batch.step();
+  const beginPromise = beginStep.run(transactionModeToBegin(mode));
+  let lastStep = beginStep;
+  const stmtPromises = hranaStmts.map((hranaStmt) => {
+    const stmtStep = batch.step().condition(hrana.BatchCond.ok(lastStep));
+    if (version >= 3) {
+      stmtStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+    }
+    const stmtPromise = stmtStep.query(hranaStmt);
+    lastStep = stmtStep;
+    return stmtPromise;
+  });
+  const commitStep = batch.step().condition(hrana.BatchCond.ok(lastStep));
+  if (version >= 3) {
+    commitStep.condition(hrana.BatchCond.not(hrana.BatchCond.isAutocommit(batch)));
+  }
+  const commitPromise = commitStep.run("COMMIT");
+  const rollbackStep = batch.step().condition(hrana.BatchCond.not(hrana.BatchCond.ok(commitStep)));
+  rollbackStep.run("ROLLBACK").catch((_) => {
+    return;
+  });
+  if (disableForeignKeys) {
+    batch.step().run("PRAGMA foreign_keys=on");
+  }
+  await batch.execute();
+  const resultSets = [];
+  await beginPromise;
+  for (let i = 0;i < stmtPromises.length; i++) {
+    try {
+      const hranaRows = await stmtPromises[i];
+      if (hranaRows === undefined) {
+        throw new LibsqlBatchError("Statement in a batch was not executed, probably because the transaction has been rolled back", i, "TRANSACTION_CLOSED");
+      }
+      resultSets.push(resultSetFromHrana(hranaRows));
+    } catch (e) {
+      if (e instanceof LibsqlBatchError) {
+        throw e;
+      }
+      const mappedError = mapHranaError(e);
+      if (mappedError instanceof LibsqlError) {
+        throw new LibsqlBatchError(mappedError.message, i, mappedError.code, mappedError.extendedCode, mappedError.rawCode, mappedError.cause instanceof Error ? mappedError.cause : undefined);
+      }
+      throw mappedError;
+    }
+  }
+  await commitPromise;
+  return resultSets;
+}
+function stmtToHrana(stmt) {
+  let sql;
+  let args;
+  if (Array.isArray(stmt)) {
+    [sql, args] = stmt;
+  } else if (typeof stmt === "string") {
+    sql = stmt;
+  } else {
+    sql = stmt.sql;
+    args = stmt.args;
+  }
+  const hranaStmt = new hrana.Stmt(sql);
+  if (args) {
+    if (Array.isArray(args)) {
+      hranaStmt.bindIndexes(args);
+    } else {
+      for (const [key, value] of Object.entries(args)) {
+        hranaStmt.bindName(key, value);
+      }
+    }
+  }
+  return hranaStmt;
+}
+function resultSetFromHrana(hranaRows) {
+  const columns = hranaRows.columnNames.map((c) => c ?? "");
+  const columnTypes = hranaRows.columnDecltypes.map((c) => c ?? "");
+  const rows = hranaRows.rows;
+  const rowsAffected = hranaRows.affectedRowCount;
+  const lastInsertRowid = hranaRows.lastInsertRowid !== undefined ? hranaRows.lastInsertRowid : undefined;
+  return new ResultSetImpl(columns, columnTypes, rows, rowsAffected, lastInsertRowid);
+}
+function mapHranaError(e) {
+  if (e instanceof hrana.ClientError) {
+    const code = mapHranaErrorCode(e);
+    return new LibsqlError(e.message, code, undefined, undefined, e);
+  }
+  return e;
+}
+function mapHranaErrorCode(e) {
+  if (e instanceof hrana.ResponseError && e.code !== undefined) {
+    return e.code;
+  } else if (e instanceof hrana.ProtoError) {
+    return "HRANA_PROTO_ERROR";
+  } else if (e instanceof hrana.ClosedError) {
+    return e.cause instanceof hrana.ClientError ? mapHranaErrorCode(e.cause) : "HRANA_CLOSED_ERROR";
+  } else if (e instanceof hrana.WebSocketError) {
+    return "HRANA_WEBSOCKET_ERROR";
+  } else if (e instanceof hrana.HttpServerError) {
+    return "SERVER_ERROR";
+  } else if (e instanceof hrana.ProtocolVersionError) {
+    return "PROTOCOL_VERSION_ERROR";
+  } else if (e instanceof hrana.InternalError) {
+    return "INTERNAL_ERROR";
+  } else {
+    return "UNKNOWN";
+  }
+}
+
+// ../node_modules/@libsql/client/lib-esm/sql_cache.js
+class SqlCache {
+  #owner;
+  #sqls;
+  capacity;
+  constructor(owner, capacity) {
+    this.#owner = owner;
+    this.#sqls = new Lru;
+    this.capacity = capacity;
+  }
+  apply(hranaStmts) {
+    if (this.capacity <= 0) {
+      return;
+    }
+    const usedSqlObjs = new Set;
+    for (const hranaStmt of hranaStmts) {
+      if (typeof hranaStmt.sql !== "string") {
+        continue;
+      }
+      const sqlText = hranaStmt.sql;
+      if (sqlText.length >= 5000) {
+        continue;
+      }
+      let sqlObj = this.#sqls.get(sqlText);
+      if (sqlObj === undefined) {
+        while (this.#sqls.size + 1 > this.capacity) {
+          const [evictSqlText, evictSqlObj] = this.#sqls.peekLru();
+          if (usedSqlObjs.has(evictSqlObj)) {
+            break;
+          }
+          evictSqlObj.close();
+          this.#sqls.delete(evictSqlText);
+        }
+        if (this.#sqls.size + 1 <= this.capacity) {
+          sqlObj = this.#owner.storeSql(sqlText);
+          this.#sqls.set(sqlText, sqlObj);
+        }
+      }
+      if (sqlObj !== undefined) {
+        hranaStmt.sql = sqlObj;
+        usedSqlObjs.add(sqlObj);
+      }
+    }
+  }
+}
+
+class Lru {
+  #cache;
+  constructor() {
+    this.#cache = new Map;
+  }
+  get(key) {
+    const value = this.#cache.get(key);
+    if (value !== undefined) {
+      this.#cache.delete(key);
+      this.#cache.set(key, value);
+    }
+    return value;
+  }
+  set(key, value) {
+    this.#cache.set(key, value);
+  }
+  peekLru() {
+    for (const entry of this.#cache.entries()) {
+      return entry;
+    }
+    return;
+  }
+  delete(key) {
+    this.#cache.delete(key);
+  }
+  get size() {
+    return this.#cache.size;
+  }
+}
+
+// ../node_modules/@libsql/client/lib-esm/ws.js
+var import_promise_limit = __toESM(require_promise_limit(), 1);
+function _createClient2(config) {
+  if (config.scheme !== "wss" && config.scheme !== "ws") {
+    throw new LibsqlError('The WebSocket client supports only "libsql:", "wss:" and "ws:" URLs, ' + `got ${JSON.stringify(config.scheme + ":")}. For more information, please read ${supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+  }
+  if (config.encryptionKey !== undefined) {
+    throw new LibsqlError("Encryption key is not supported by the remote client.", "ENCRYPTION_KEY_NOT_SUPPORTED");
+  }
+  if (config.scheme === "ws" && config.tls) {
+    throw new LibsqlError(`A "ws:" URL cannot opt into TLS by using ?tls=1`, "URL_INVALID");
+  } else if (config.scheme === "wss" && !config.tls) {
+    throw new LibsqlError(`A "wss:" URL cannot opt out of TLS by using ?tls=0`, "URL_INVALID");
+  }
+  const url = encodeBaseUrl(config.scheme, config.authority, config.path);
+  let client;
+  try {
+    client = hrana2.openWs(url, config.authToken);
+  } catch (e) {
+    if (e instanceof hrana2.WebSocketUnsupportedError) {
+      const suggestedScheme = config.scheme === "wss" ? "https" : "http";
+      const suggestedUrl = encodeBaseUrl(suggestedScheme, config.authority, config.path);
+      throw new LibsqlError("This environment does not support WebSockets, please switch to the HTTP client by using " + `a "${suggestedScheme}:" URL (${JSON.stringify(suggestedUrl)}). ` + `For more information, please read ${supportedUrlLink}`, "WEBSOCKETS_NOT_SUPPORTED");
+    }
+    throw mapHranaError(e);
+  }
+  return new WsClient(client, url, config.authToken, config.intMode, config.concurrency);
+}
+var maxConnAgeMillis = 60 * 1000;
+var sqlCacheCapacity = 100;
+
+class WsClient {
+  #url;
+  #authToken;
+  #intMode;
+  #connState;
+  #futureConnState;
+  closed;
+  protocol;
+  #isSchemaDatabase;
+  #promiseLimitFunction;
+  constructor(client, url, authToken, intMode, concurrency) {
+    this.#url = url;
+    this.#authToken = authToken;
+    this.#intMode = intMode;
+    this.#connState = this.#openConn(client);
+    this.#futureConnState = undefined;
+    this.closed = false;
+    this.protocol = "ws";
+    this.#promiseLimitFunction = import_promise_limit.default(concurrency);
+  }
+  async limit(fn) {
+    return this.#promiseLimitFunction(fn);
+  }
+  async execute(stmtOrSql, args) {
+    let stmt;
+    if (typeof stmtOrSql === "string") {
+      stmt = {
+        sql: stmtOrSql,
+        args: args || []
+      };
+    } else {
+      stmt = stmtOrSql;
+    }
+    return this.limit(async () => {
+      const streamState = await this.#openStream();
+      try {
+        const hranaStmt = stmtToHrana(stmt);
+        streamState.conn.sqlCache.apply([hranaStmt]);
+        const hranaRowsPromise = streamState.stream.query(hranaStmt);
+        streamState.stream.closeGracefully();
+        const hranaRowsResult = await hranaRowsPromise;
+        return resultSetFromHrana(hranaRowsResult);
+      } catch (e) {
+        throw mapHranaError(e);
+      } finally {
+        this._closeStream(streamState);
+      }
+    });
+  }
+  async batch(stmts, mode = "deferred") {
+    return this.limit(async () => {
+      const streamState = await this.#openStream();
+      try {
+        const normalizedStmts = stmts.map((stmt) => {
+          if (Array.isArray(stmt)) {
+            return {
+              sql: stmt[0],
+              args: stmt[1] || []
+            };
+          }
+          return stmt;
+        });
+        const hranaStmts = normalizedStmts.map(stmtToHrana);
+        const version = await streamState.conn.client.getVersion();
+        streamState.conn.sqlCache.apply(hranaStmts);
+        const batch = streamState.stream.batch(version >= 3);
+        const resultsPromise = executeHranaBatch(mode, version, batch, hranaStmts);
+        const results = await resultsPromise;
+        return results;
+      } catch (e) {
+        throw mapHranaError(e);
+      } finally {
+        this._closeStream(streamState);
+      }
+    });
+  }
+  async migrate(stmts) {
+    return this.limit(async () => {
+      const streamState = await this.#openStream();
+      try {
+        const hranaStmts = stmts.map(stmtToHrana);
+        const version = await streamState.conn.client.getVersion();
+        const batch = streamState.stream.batch(version >= 3);
+        const resultsPromise = executeHranaBatch("deferred", version, batch, hranaStmts, true);
+        const results = await resultsPromise;
+        return results;
+      } catch (e) {
+        throw mapHranaError(e);
+      } finally {
+        this._closeStream(streamState);
+      }
+    });
+  }
+  async transaction(mode = "write") {
+    return this.limit(async () => {
+      const streamState = await this.#openStream();
+      try {
+        const version = await streamState.conn.client.getVersion();
+        return new WsTransaction(this, streamState, mode, version);
+      } catch (e) {
+        this._closeStream(streamState);
+        throw mapHranaError(e);
+      }
+    });
+  }
+  async executeMultiple(sql) {
+    return this.limit(async () => {
+      const streamState = await this.#openStream();
+      try {
+        const promise = streamState.stream.sequence(sql);
+        streamState.stream.closeGracefully();
+        await promise;
+      } catch (e) {
+        throw mapHranaError(e);
+      } finally {
+        this._closeStream(streamState);
+      }
+    });
+  }
+  sync() {
+    throw new LibsqlError("sync not supported in ws mode", "SYNC_NOT_SUPPORTED");
+  }
+  async#openStream() {
+    if (this.closed) {
+      throw new LibsqlError("The client is closed", "CLIENT_CLOSED");
+    }
+    const now = new Date;
+    const ageMillis = now.valueOf() - this.#connState.openTime.valueOf();
+    if (ageMillis > maxConnAgeMillis && this.#futureConnState === undefined) {
+      const futureConnState = this.#openConn();
+      this.#futureConnState = futureConnState;
+      futureConnState.client.getVersion().then((_version) => {
+        if (this.#connState !== futureConnState) {
+          if (this.#connState.streamStates.size === 0) {
+            this.#connState.client.close();
+          }
+        }
+        this.#connState = futureConnState;
+        this.#futureConnState = undefined;
+      }, (_e) => {
+        this.#futureConnState = undefined;
+      });
+    }
+    if (this.#connState.client.closed) {
+      try {
+        if (this.#futureConnState !== undefined) {
+          this.#connState = this.#futureConnState;
+        } else {
+          this.#connState = this.#openConn();
+        }
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    }
+    const connState = this.#connState;
+    try {
+      if (connState.useSqlCache === undefined) {
+        connState.useSqlCache = await connState.client.getVersion() >= 2;
+        if (connState.useSqlCache) {
+          connState.sqlCache.capacity = sqlCacheCapacity;
+        }
+      }
+      const stream = connState.client.openStream();
+      stream.intMode = this.#intMode;
+      const streamState = { conn: connState, stream };
+      connState.streamStates.add(streamState);
+      return streamState;
+    } catch (e) {
+      throw mapHranaError(e);
+    }
+  }
+  #openConn(client) {
+    try {
+      client ??= hrana2.openWs(this.#url, this.#authToken);
+      return {
+        client,
+        useSqlCache: undefined,
+        sqlCache: new SqlCache(client, 0),
+        openTime: new Date,
+        streamStates: new Set
+      };
+    } catch (e) {
+      throw mapHranaError(e);
+    }
+  }
+  async reconnect() {
+    try {
+      for (const st of Array.from(this.#connState.streamStates)) {
+        try {
+          st.stream.close();
+        } catch {}
+      }
+      this.#connState.client.close();
+    } catch {}
+    if (this.#futureConnState) {
+      try {
+        this.#futureConnState.client.close();
+      } catch {}
+      this.#futureConnState = undefined;
+    }
+    const next = this.#openConn();
+    const version = await next.client.getVersion();
+    next.useSqlCache = version >= 2;
+    if (next.useSqlCache) {
+      next.sqlCache.capacity = sqlCacheCapacity;
+    }
+    this.#connState = next;
+    this.closed = false;
+  }
+  _closeStream(streamState) {
+    streamState.stream.close();
+    const connState = streamState.conn;
+    connState.streamStates.delete(streamState);
+    if (connState.streamStates.size === 0 && connState !== this.#connState) {
+      connState.client.close();
+    }
+  }
+  close() {
+    this.#connState.client.close();
+    this.closed = true;
+    if (this.#futureConnState) {
+      try {
+        this.#futureConnState.client.close();
+      } catch {}
+      this.#futureConnState = undefined;
+    }
+    this.closed = true;
+  }
+}
+
+class WsTransaction extends HranaTransaction {
+  #client;
+  #streamState;
+  constructor(client, state, mode, version) {
+    super(mode, version);
+    this.#client = client;
+    this.#streamState = state;
+  }
+  _getStream() {
+    return this.#streamState.stream;
+  }
+  _getSqlCache() {
+    return this.#streamState.conn.sqlCache;
+  }
+  close() {
+    this.#client._closeStream(this.#streamState);
+  }
+  get closed() {
+    return this.#streamState.stream.closed;
+  }
+}
+
+// ../node_modules/@libsql/client/lib-esm/http.js
+var hrana3 = __toESM(require_lib_cjs(), 1);
+var import_promise_limit2 = __toESM(require_promise_limit(), 1);
+function _createClient3(config) {
+  if (config.scheme !== "https" && config.scheme !== "http") {
+    throw new LibsqlError('The HTTP client supports only "libsql:", "https:" and "http:" URLs, ' + `got ${JSON.stringify(config.scheme + ":")}. For more information, please read ${supportedUrlLink}`, "URL_SCHEME_NOT_SUPPORTED");
+  }
+  if (config.encryptionKey !== undefined) {
+    throw new LibsqlError("Encryption key is not supported by the remote client.", "ENCRYPTION_KEY_NOT_SUPPORTED");
+  }
+  if (config.scheme === "http" && config.tls) {
+    throw new LibsqlError(`A "http:" URL cannot opt into TLS by using ?tls=1`, "URL_INVALID");
+  } else if (config.scheme === "https" && !config.tls) {
+    throw new LibsqlError(`A "https:" URL cannot opt out of TLS by using ?tls=0`, "URL_INVALID");
+  }
+  const url = encodeBaseUrl(config.scheme, config.authority, config.path);
+  return new HttpClient(url, config.authToken, config.intMode, config.fetch, config.concurrency, config.remoteEncryptionKey);
+}
+var sqlCacheCapacity2 = 30;
+
+class HttpClient {
+  #client;
+  protocol;
+  #url;
+  #intMode;
+  #customFetch;
+  #concurrency;
+  #authToken;
+  #remoteEncryptionKey;
+  #promiseLimitFunction;
+  constructor(url, authToken, intMode, customFetch, concurrency, remoteEncryptionKey) {
+    this.#url = url;
+    this.#authToken = authToken;
+    this.#intMode = intMode;
+    this.#customFetch = customFetch;
+    this.#concurrency = concurrency;
+    this.#remoteEncryptionKey = remoteEncryptionKey;
+    this.#client = hrana3.openHttp(this.#url, this.#authToken, this.#customFetch, remoteEncryptionKey);
+    this.#client.intMode = this.#intMode;
+    this.protocol = "http";
+    this.#promiseLimitFunction = import_promise_limit2.default(this.#concurrency);
+  }
+  async limit(fn) {
+    return this.#promiseLimitFunction(fn);
+  }
+  async execute(stmtOrSql, args) {
+    let stmt;
+    if (typeof stmtOrSql === "string") {
+      stmt = {
+        sql: stmtOrSql,
+        args: args || []
+      };
+    } else {
+      stmt = stmtOrSql;
+    }
+    return this.limit(async () => {
+      try {
+        const hranaStmt = stmtToHrana(stmt);
+        let rowsPromise;
+        const stream = this.#client.openStream();
+        try {
+          rowsPromise = stream.query(hranaStmt);
+        } finally {
+          stream.closeGracefully();
+        }
+        const rowsResult = await rowsPromise;
+        return resultSetFromHrana(rowsResult);
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    });
+  }
+  async batch(stmts, mode = "deferred") {
+    return this.limit(async () => {
+      try {
+        const normalizedStmts = stmts.map((stmt) => {
+          if (Array.isArray(stmt)) {
+            return {
+              sql: stmt[0],
+              args: stmt[1] || []
+            };
+          }
+          return stmt;
+        });
+        const hranaStmts = normalizedStmts.map(stmtToHrana);
+        const version = await this.#client.getVersion();
+        let resultsPromise;
+        const stream = this.#client.openStream();
+        try {
+          const sqlCache = new SqlCache(stream, sqlCacheCapacity2);
+          sqlCache.apply(hranaStmts);
+          const batch = stream.batch(false);
+          resultsPromise = executeHranaBatch(mode, version, batch, hranaStmts);
+        } finally {
+          stream.closeGracefully();
+        }
+        const results = await resultsPromise;
+        return results;
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    });
+  }
+  async migrate(stmts) {
+    return this.limit(async () => {
+      try {
+        const hranaStmts = stmts.map(stmtToHrana);
+        const version = await this.#client.getVersion();
+        let resultsPromise;
+        const stream = this.#client.openStream();
+        try {
+          const batch = stream.batch(false);
+          resultsPromise = executeHranaBatch("deferred", version, batch, hranaStmts, true);
+        } finally {
+          stream.closeGracefully();
+        }
+        const results = await resultsPromise;
+        return results;
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    });
+  }
+  async transaction(mode = "write") {
+    return this.limit(async () => {
+      try {
+        const version = await this.#client.getVersion();
+        return new HttpTransaction(this.#client.openStream(), mode, version);
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    });
+  }
+  async executeMultiple(sql) {
+    return this.limit(async () => {
+      try {
+        let promise;
+        const stream = this.#client.openStream();
+        try {
+          promise = stream.sequence(sql);
+        } finally {
+          stream.closeGracefully();
+        }
+        await promise;
+      } catch (e) {
+        throw mapHranaError(e);
+      }
+    });
+  }
+  sync() {
+    throw new LibsqlError("sync not supported in http mode", "SYNC_NOT_SUPPORTED");
+  }
+  close() {
+    this.#client.close();
+  }
+  async reconnect() {
+    try {
+      if (!this.closed) {
+        this.#client.close();
+      }
+    } finally {
+      this.#client = hrana3.openHttp(this.#url, this.#authToken, this.#customFetch, this.#remoteEncryptionKey);
+      this.#client.intMode = this.#intMode;
+    }
+  }
+  get closed() {
+    return this.#client.closed;
+  }
+}
+
+class HttpTransaction extends HranaTransaction {
+  #stream;
+  #sqlCache;
+  constructor(stream, mode, version) {
+    super(mode, version);
+    this.#stream = stream;
+    this.#sqlCache = new SqlCache(stream, sqlCacheCapacity2);
+  }
+  _getStream() {
+    return this.#stream;
+  }
+  _getSqlCache() {
+    return this.#sqlCache;
+  }
+  close() {
+    this.#stream.close();
+  }
+  get closed() {
+    return this.#stream.closed;
+  }
+}
+
+// ../node_modules/@libsql/client/lib-esm/node.js
+function createClient(config) {
+  return _createClient4(expandConfig(config, true));
+}
+function _createClient4(config) {
+  if (config.scheme === "wss" || config.scheme === "ws") {
+    return _createClient2(config);
+  } else if (config.scheme === "https" || config.scheme === "http") {
+    return _createClient3(config);
+  } else {
+    return _createClient(config);
+  }
+}
+
+// ../node_modules/drizzle-orm/libsql/driver.js
+var import_client = __toESM(require_node2(), 1);
+
+// ../node_modules/drizzle-orm/libsql/session.js
+class LibSQLSession extends SQLiteSession {
+  constructor(client, dialect, schema, options, tx) {
+    super(dialect);
+    this.client = client;
+    this.schema = schema;
+    this.options = options;
+    this.tx = tx;
+    this.logger = options.logger ?? new NoopLogger;
+    this.cache = options.cache ?? new NoopCache;
+  }
+  static [entityKind] = "LibSQLSession";
+  logger;
+  cache;
+  prepareQuery(query, fields, executeMethod, isResponseInArrayMode, customResultMapper, queryMetadata, cacheConfig) {
+    return new LibSQLPreparedQuery(this.client, query, this.logger, this.cache, queryMetadata, cacheConfig, fields, this.tx, executeMethod, isResponseInArrayMode, customResultMapper);
+  }
+  async batch(queries) {
+    const preparedQueries = [];
+    const builtQueries = [];
+    for (const query of queries) {
+      const preparedQuery = query._prepare();
+      const builtQuery = preparedQuery.getQuery();
+      preparedQueries.push(preparedQuery);
+      builtQueries.push({ sql: builtQuery.sql, args: builtQuery.params });
+    }
+    const batchResults = await this.client.batch(builtQueries);
+    return batchResults.map((result, i) => preparedQueries[i].mapResult(result, true));
+  }
+  async migrate(queries) {
+    const preparedQueries = [];
+    const builtQueries = [];
+    for (const query of queries) {
+      const preparedQuery = query._prepare();
+      const builtQuery = preparedQuery.getQuery();
+      preparedQueries.push(preparedQuery);
+      builtQueries.push({ sql: builtQuery.sql, args: builtQuery.params });
+    }
+    const batchResults = await this.client.migrate(builtQueries);
+    return batchResults.map((result, i) => preparedQueries[i].mapResult(result, true));
+  }
+  async transaction(transaction, _config) {
+    const libsqlTx = await this.client.transaction();
+    const session = new LibSQLSession(this.client, this.dialect, this.schema, this.options, libsqlTx);
+    const tx = new LibSQLTransaction("async", this.dialect, session, this.schema);
+    try {
+      const result = await transaction(tx);
+      await libsqlTx.commit();
+      return result;
+    } catch (err) {
+      await libsqlTx.rollback();
+      throw err;
+    }
+  }
+  extractRawAllValueFromBatchResult(result) {
+    return result.rows;
+  }
+  extractRawGetValueFromBatchResult(result) {
+    return result.rows[0];
+  }
+  extractRawValuesValueFromBatchResult(result) {
+    return result.rows;
+  }
+}
+
+class LibSQLTransaction extends SQLiteTransaction {
+  static [entityKind] = "LibSQLTransaction";
+  async transaction(transaction) {
+    const savepointName = `sp${this.nestedIndex}`;
+    const tx = new LibSQLTransaction("async", this.dialect, this.session, this.schema, this.nestedIndex + 1);
+    await this.session.run(sql.raw(`savepoint ${savepointName}`));
+    try {
+      const result = await transaction(tx);
+      await this.session.run(sql.raw(`release savepoint ${savepointName}`));
+      return result;
+    } catch (err) {
+      await this.session.run(sql.raw(`rollback to savepoint ${savepointName}`));
+      throw err;
+    }
+  }
+}
+
+class LibSQLPreparedQuery extends SQLitePreparedQuery {
+  constructor(client, query, logger, cache, queryMetadata, cacheConfig, fields, tx, executeMethod, _isResponseInArrayMode, customResultMapper) {
+    super("async", executeMethod, query, cache, queryMetadata, cacheConfig);
+    this.client = client;
+    this.logger = logger;
+    this.fields = fields;
+    this.tx = tx;
+    this._isResponseInArrayMode = _isResponseInArrayMode;
+    this.customResultMapper = customResultMapper;
+    this.customResultMapper = customResultMapper;
+    this.fields = fields;
+  }
+  static [entityKind] = "LibSQLPreparedQuery";
+  async run(placeholderValues) {
+    const params = fillPlaceholders(this.query.params, placeholderValues ?? {});
+    this.logger.logQuery(this.query.sql, params);
+    return await this.queryWithCache(this.query.sql, params, async () => {
+      const stmt = { sql: this.query.sql, args: params };
+      return this.tx ? this.tx.execute(stmt) : this.client.execute(stmt);
+    });
+  }
+  async all(placeholderValues) {
+    const { fields, logger, query, tx, client, customResultMapper } = this;
+    if (!fields && !customResultMapper) {
+      const params = fillPlaceholders(query.params, placeholderValues ?? {});
+      logger.logQuery(query.sql, params);
+      return await this.queryWithCache(query.sql, params, async () => {
+        const stmt = { sql: query.sql, args: params };
+        return (tx ? tx.execute(stmt) : client.execute(stmt)).then(({ rows: rows2 }) => this.mapAllResult(rows2));
+      });
+    }
+    const rows = await this.values(placeholderValues);
+    return this.mapAllResult(rows);
+  }
+  mapAllResult(rows, isFromBatch) {
+    if (isFromBatch) {
+      rows = rows.rows;
+    }
+    if (!this.fields && !this.customResultMapper) {
+      return rows.map((row) => normalizeRow(row));
+    }
+    if (this.customResultMapper) {
+      return this.customResultMapper(rows, normalizeFieldValue);
+    }
+    return rows.map((row) => {
+      return mapResultRow(this.fields, Array.prototype.slice.call(row).map((v) => normalizeFieldValue(v)), this.joinsNotNullableMap);
+    });
+  }
+  async get(placeholderValues) {
+    const { fields, logger, query, tx, client, customResultMapper } = this;
+    if (!fields && !customResultMapper) {
+      const params = fillPlaceholders(query.params, placeholderValues ?? {});
+      logger.logQuery(query.sql, params);
+      return await this.queryWithCache(query.sql, params, async () => {
+        const stmt = { sql: query.sql, args: params };
+        return (tx ? tx.execute(stmt) : client.execute(stmt)).then(({ rows: rows2 }) => this.mapGetResult(rows2));
+      });
+    }
+    const rows = await this.values(placeholderValues);
+    return this.mapGetResult(rows);
+  }
+  mapGetResult(rows, isFromBatch) {
+    if (isFromBatch) {
+      rows = rows.rows;
+    }
+    const row = rows[0];
+    if (!this.fields && !this.customResultMapper) {
+      return normalizeRow(row);
+    }
+    if (!row) {
+      return;
+    }
+    if (this.customResultMapper) {
+      return this.customResultMapper(rows, normalizeFieldValue);
+    }
+    return mapResultRow(this.fields, Array.prototype.slice.call(row).map((v) => normalizeFieldValue(v)), this.joinsNotNullableMap);
+  }
+  async values(placeholderValues) {
+    const params = fillPlaceholders(this.query.params, placeholderValues ?? {});
+    this.logger.logQuery(this.query.sql, params);
+    return await this.queryWithCache(this.query.sql, params, async () => {
+      const stmt = { sql: this.query.sql, args: params };
+      return (this.tx ? this.tx.execute(stmt) : this.client.execute(stmt)).then(({ rows }) => rows);
+    });
+  }
+  isResponseInArrayMode() {
+    return this._isResponseInArrayMode;
+  }
+}
+function normalizeRow(obj) {
+  return Object.keys(obj).reduce((acc, key) => {
+    if (Object.prototype.propertyIsEnumerable.call(obj, key)) {
+      acc[key] = obj[key];
+    }
+    return acc;
+  }, {});
+}
+function normalizeFieldValue(value) {
+  if (typeof ArrayBuffer !== "undefined" && value instanceof ArrayBuffer) {
+    if (typeof Buffer !== "undefined") {
+      if (!(value instanceof Buffer)) {
+        return Buffer.from(value);
+      }
+      return value;
+    }
+    if (typeof TextDecoder !== "undefined") {
+      return new TextDecoder().decode(value);
+    }
+    throw new Error("TextDecoder is not available. Please provide either Buffer or TextDecoder polyfill.");
+  }
+  return value;
+}
+
+// ../node_modules/drizzle-orm/libsql/driver-core.js
+class LibSQLDatabase extends BaseSQLiteDatabase {
+  static [entityKind] = "LibSQLDatabase";
+  async batch(batch) {
+    return this.session.batch(batch);
+  }
+}
+function construct(client, config = {}) {
+  const dialect = new SQLiteAsyncDialect({ casing: config.casing });
+  let logger;
+  if (config.logger === true) {
+    logger = new DefaultLogger;
+  } else if (config.logger !== false) {
+    logger = config.logger;
+  }
+  let schema;
+  if (config.schema) {
+    const tablesConfig = extractTablesRelationalConfig(config.schema, createTableRelationsHelpers);
+    schema = {
+      fullSchema: config.schema,
+      schema: tablesConfig.tables,
+      tableNamesMap: tablesConfig.tableNamesMap
+    };
+  }
+  const session = new LibSQLSession(client, dialect, schema, { logger, cache: config.cache }, undefined);
+  const db = new LibSQLDatabase("async", dialect, session, schema);
+  db.$client = client;
+  db.$cache = config.cache;
+  if (db.$cache) {
+    db.$cache["invalidate"] = config.cache?.onMutate;
+  }
+  return db;
+}
+
+// ../node_modules/drizzle-orm/libsql/driver.js
+function drizzle(...params) {
+  if (typeof params[0] === "string") {
+    const instance = import_client.createClient({
+      url: params[0]
+    });
+    return construct(instance, params[1]);
+  }
+  if (isConfig(params[0])) {
+    const { connection, client, ...drizzleConfig } = params[0];
+    if (client)
+      return construct(client, drizzleConfig);
+    const instance = typeof connection === "string" ? import_client.createClient({ url: connection }) : import_client.createClient(connection);
+    return construct(instance, drizzleConfig);
+  }
+  return construct(params[0], params[1]);
+}
+((drizzle2) => {
+  function mock(config) {
+    return construct({}, config);
+  }
+  drizzle2.mock = mock;
+})(drizzle || (drizzle = {}));
+
+// src/db.ts
+import * as fs from "fs";
+import * as path from "path";
+class PersistentStorageNotConfiguredError extends Error {
+  constructor() {
+    super("Persistent database storage is not configured. Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in Vercel before accepting submissions.");
+    this.name = "PersistentStorageNotConfiguredError";
+  }
+}
+function isTursoConfigured() {
+  return Boolean(process.env.TURSO_DATABASE_URL?.trim());
+}
+var cachedLibsqlClient = null;
+var cachedLibsqlUrl = "";
+var cachedLibsqlDb = null;
+function getTursoDb() {
+  const url = process.env.TURSO_DATABASE_URL?.trim() || "";
+  if (!url) {
+    throw new PersistentStorageNotConfiguredError;
+  }
+  const authToken = process.env.TURSO_AUTH_TOKEN?.trim() || undefined;
+  const isRemote = /^libsql:|^https?:/i.test(url);
+  if (isRemote && !authToken) {
+    throw new Error("TURSO_AUTH_TOKEN must be set when using a remote TURSO_DATABASE_URL.");
+  }
+  if (!cachedLibsqlClient || cachedLibsqlUrl !== url) {
+    cachedLibsqlClient = createClient({ url, authToken });
+    cachedLibsqlUrl = url;
+    cachedLibsqlDb = drizzle(cachedLibsqlClient, { schema: exports_schema });
+  }
+  return cachedLibsqlDb;
+}
+function getLocalSqliteDb(dbPath, journalMode = "WAL") {
+  const { Database } = __require("bun:sqlite");
+  const { drizzle } = require_bun_sqlite();
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  const sqlite = new Database(dbPath);
+  sqlite.exec(`PRAGMA journal_mode = ${journalMode};`);
+  sqlite.exec("PRAGMA foreign_keys = ON;");
+  return drizzle(sqlite, { schema: exports_schema });
+}
+function resolveServerDb(opts) {
+  if (isTursoConfigured()) {
+    return getTursoDb();
+  }
+  if (opts.isServerless && process.env.VERCEL === "1") {
+    throw new PersistentStorageNotConfiguredError;
+  }
+  return getLocalSqliteDb(opts.localPath, opts.journalMode ?? "WAL");
+}
+
 // src/vercel-handler.ts
-var TMP_DB = path.join(os.tmpdir(), "unierax-app.db");
+var TMP_DB = path2.join(os.tmpdir(), "unierax-app.db");
 var BUNDLED_DB_PATHS = [
-  path.resolve(import.meta.dir, "..", "..", "app.db"),
-  path.resolve(import.meta.dir, "..", "website", "app.db"),
-  path.resolve(process.cwd(), "website", "app.db"),
-  path.resolve(process.cwd(), "app.db")
+  path2.resolve(import.meta.dir, "..", "..", "app.db"),
+  path2.resolve(import.meta.dir, "..", "website", "app.db"),
+  path2.resolve(process.cwd(), "website", "app.db"),
+  path2.resolve(process.cwd(), "app.db")
 ];
 function getDb() {
   const custom = process.env.DATABASE_PATH?.trim();
   const target = custom || TMP_DB;
-  if (!custom && !fs.existsSync(target)) {
-    const src = BUNDLED_DB_PATHS.find((p) => fs.existsSync(p));
+  if (!custom && process.env.VERCEL !== "1" && !fs2.existsSync(target)) {
+    const src = BUNDLED_DB_PATHS.find((p) => fs2.existsSync(p));
     if (src)
-      fs.copyFileSync(src, target);
+      fs2.copyFileSync(src, target);
   }
-  const sqlite = new Database2(target);
-  sqlite.exec("PRAGMA journal_mode = DELETE;");
-  sqlite.exec("PRAGMA foreign_keys = ON;");
-  return drizzle(sqlite, { schema: exports_schema });
+  return resolveServerDb({
+    localPath: target,
+    journalMode: "DELETE",
+    isServerless: true
+  });
 }
-function createCtx(isAdminAuthenticated) {
+function createCtx(isAdminAuthenticated, clientIp) {
   const db = getDb();
   return {
     db() {
@@ -13696,7 +32081,8 @@ function createCtx(isAdminAuthenticated) {
       }
     },
     invalidateQueries() {},
-    isAdminAuthenticated
+    isAdminAuthenticated,
+    clientIp
   };
 }
 async function handleVercelAction(request) {
@@ -13704,22 +32090,31 @@ async function handleVercelAction(request) {
   const actionName = typeof body?.action === "string" ? body.action : "";
   const url = new URL(request.url);
   const isHttps = url.protocol === "https:" || request.headers.get("x-forwarded-proto") === "https";
-  const out = await dispatchRpcAction({
-    actions: Actions,
-    createCtx,
-    actionName,
-    rawArgs: body?.args,
-    cookieHeader: request.headers.get("cookie") ?? undefined,
-    isHttps
-  });
-  const headers = new Headers;
-  if (out.setCookie) {
-    headers.set("Set-Cookie", out.setCookie);
+  const clientIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip")?.trim() || "serverless";
+  try {
+    const out = await dispatchRpcAction({
+      actions: Actions,
+      createCtx,
+      actionName,
+      rawArgs: body?.args,
+      cookieHeader: request.headers.get("cookie") ?? undefined,
+      isHttps,
+      clientIp
+    });
+    const headers = new Headers;
+    if (out.setCookie) {
+      headers.set("Set-Cookie", out.setCookie);
+    }
+    if (out.empty) {
+      return new Response(null, { status: out.status, headers });
+    }
+    return Response.json(out.body, { status: out.status, headers });
+  } catch (err) {
+    if (err instanceof PersistentStorageNotConfiguredError) {
+      return Response.json({ error: err.message }, { status: 503 });
+    }
+    return Response.json({ error: err instanceof Error ? err.message : "Service unavailable." }, { status: 500 });
   }
-  if (out.empty) {
-    return new Response(null, { status: out.status, headers });
-  }
-  return Response.json(out.body, { status: out.status, headers });
 }
 export {
   handleVercelAction

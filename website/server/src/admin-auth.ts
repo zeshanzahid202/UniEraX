@@ -36,8 +36,35 @@ export function requireAdminSession(ctx: Ctx): void {
   }
 }
 
+let warnedDevSessionSecret = false;
+
+export class AdminSecretMissingError extends Error {
+  readonly status = 401;
+  constructor() {
+    super("Admin session secret is not configured in production.");
+    this.name = "AdminSecretMissingError";
+  }
+}
+
+function isProductionEnv(): boolean {
+  return process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
+}
+
 function deriveSigningKey(passcodeHash: string): Buffer {
-  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim() || "unierax-local-session-salt";
+  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim() || "";
+  if (!envSecret) {
+    if (isProductionEnv()) {
+      console.error("[admin-auth] ADMIN_SESSION_SECRET is unset in production; failing closed (401).");
+      throw new AdminSecretMissingError();
+    }
+    if (!warnedDevSessionSecret) {
+      warnedDevSessionSecret = true;
+      console.warn("[admin-auth] ADMIN_SESSION_SECRET unset — using local dev-only fallback salt.");
+    }
+    return createHmac("sha256", "unierax-admin-session-v1")
+      .update(`${passcodeHash}:unierax-local-dev-only-salt`)
+      .digest();
+  }
   return createHmac("sha256", "unierax-admin-session-v1")
     .update(`${passcodeHash}:${envSecret}`)
     .digest();
@@ -137,25 +164,33 @@ export interface RpcDispatchResponse {
 /** Shared HTTP RPC dispatcher for both Express (`server.ts`) and Vercel (`vercel-handler.ts`). */
 export async function dispatchRpcAction(opts: {
   actions: ActionsModule;
-  createCtx: (isAdminAuthenticated: boolean) => Ctx;
+  createCtx: (isAdminAuthenticated: boolean, clientIp?: string) => Ctx;
   actionName: string;
   rawArgs: unknown;
   cookieHeader: string | undefined;
   isHttps: boolean;
+  clientIp?: string;
 }): Promise<RpcDispatchResponse> {
-  const { actions, createCtx, actionName, rawArgs, cookieHeader, isHttps } = opts;
+  const { actions, createCtx, actionName, rawArgs, cookieHeader, isHttps, clientIp } = opts;
   if (!actionName || !Object.prototype.hasOwnProperty.call(actions, actionName)) {
     return { status: 404, body: { error: `Unknown action: ${actionName}` } };
   }
 
   try {
     const token = extractCookie(cookieHeader, ADMIN_SESSION_COOKIE);
-    const probeCtx = createCtx(false);
+    const probeCtx = createCtx(false, clientIp);
     const needsAuth = ADMIN_AUTH_REQUIRED_ACTIONS.has(actionName);
     let isAuthenticated = false;
     if (token || needsAuth) {
       const storedHash = await getActiveFounderPasscodeHash(probeCtx);
-      isAuthenticated = verifySessionToken(token, storedHash);
+      try {
+        isAuthenticated = verifySessionToken(token, storedHash);
+      } catch (err) {
+        if (err instanceof AdminSecretMissingError) {
+          return { status: 401, empty: true };
+        }
+        throw err;
+      }
     }
 
     if (needsAuth && !isAuthenticated) {
@@ -164,7 +199,7 @@ export async function dispatchRpcAction(opts: {
 
     const def = actions[actionName]!;
     const parsedArgs = def.request.parse(rawArgs ?? {});
-    const ctx = createCtx(isAuthenticated);
+    const ctx = createCtx(isAuthenticated, clientIp);
     const result = await def.handler(ctx, parsedArgs as never);
 
     let setCookie: string | undefined;
@@ -182,7 +217,7 @@ export async function dispatchRpcAction(opts: {
 
     return { status: 200, body: result, setCookie };
   } catch (err) {
-    if (err instanceof AdminUnauthorizedError) {
+    if (err instanceof AdminUnauthorizedError || err instanceof AdminSecretMissingError) {
       return { status: 401, empty: true };
     }
     const message = err instanceof Error ? err.message : "Request failed.";

@@ -5,15 +5,14 @@
 //   GET  /uploads/*  — uploaded research submission attachments
 //   GET  /*          — static production client bundle (client/dist)
 
-import { Database } from "bun:sqlite";
-import { drizzle } from "drizzle-orm/bun-sqlite";
 import express from "express";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { Actions } from "./actions";
 import { dispatchRpcAction } from "./admin-auth";
+import { isTursoConfigured, resolveServerDb } from "./db";
+import type { BunSQLiteDatabase } from "drizzle-orm/bun-sqlite";
 import type { Ctx } from "./sdk-shim";
-import * as schema from "./schema";
 
 const WEBSITE_ROOT = path.resolve(import.meta.dir, "..", "..");
 const CLIENT_DIST = path.join(WEBSITE_ROOT, "client", "dist");
@@ -26,11 +25,11 @@ const PORT = Number(process.env.PORT?.trim() || "3000");
 
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
-const sqlite = new Database(DB_PATH);
-sqlite.exec("PRAGMA journal_mode = WAL;");
-sqlite.exec("PRAGMA foreign_keys = ON;");
-
-const db = drizzle(sqlite, { schema });
+const db = resolveServerDb({
+  localPath: DB_PATH,
+  journalMode: "WAL",
+  isServerless: false,
+});
 
 function safeUploadPath(key: string): string {
   const clean = key.replace(/\\/g, "/").replace(/^\/+/, "");
@@ -41,10 +40,10 @@ function safeUploadPath(key: string): string {
   return resolved;
 }
 
-function createCtx(isAdminAuthenticated: boolean): Ctx {
+function createCtx(isAdminAuthenticated: boolean, clientIp?: string): Ctx {
   return {
     db<TSchema extends Record<string, unknown>>() {
-      return db as unknown as ReturnType<Ctx["db"]> & ReturnType<typeof drizzle<TSchema>>;
+      return db as unknown as BunSQLiteDatabase<TSchema>;
     },
     blobs: {
       async put(key: string, data: Uint8Array) {
@@ -70,6 +69,7 @@ function createCtx(isAdminAuthenticated: boolean): Ctx {
       // Client-side React Query invalidates on mutation success.
     },
     isAdminAuthenticated,
+    clientIp,
   };
 }
 
@@ -82,7 +82,7 @@ app.get("/api/health", (_req, res) => {
     ok: true,
     status: "healthy",
     runtime: "bun",
-    database: path.basename(DB_PATH),
+    database: isTursoConfigured() ? "turso-libsql" : path.basename(DB_PATH),
   });
 });
 
@@ -92,6 +92,8 @@ app.post("/actions", async (req, res) => {
   const body = req.body as { action?: unknown; args?: unknown } | undefined;
   const actionName = typeof body?.action === "string" ? body.action : "";
   const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
+  const fwd = req.headers["x-forwarded-for"];
+  const clientIp = (typeof fwd === "string" ? fwd.split(",")[0]?.trim() : undefined) || req.ip || "local";
   const out = await dispatchRpcAction({
     actions: Actions,
     createCtx,
@@ -99,6 +101,7 @@ app.post("/actions", async (req, res) => {
     rawArgs: body?.args,
     cookieHeader: req.headers.cookie,
     isHttps,
+    clientIp,
   });
   if (out.setCookie) {
     res.setHeader("Set-Cookie", out.setCookie);

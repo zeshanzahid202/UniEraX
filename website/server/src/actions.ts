@@ -1218,6 +1218,24 @@ function toBotTask(
   };
 }
 
+/* ---------------- public form rate limiter ---------------- */
+const PUBLIC_RATE_WINDOW_MS = 60_000;
+const PUBLIC_RATE_MAX_PER_WINDOW = 5;
+const publicRateBuckets = new Map<string, number[]>();
+
+function enforcePublicRateLimit(action: string, clientKey: string): void {
+  const now = Date.now();
+  const key = `${action}:${clientKey}`;
+  const recent = (publicRateBuckets.get(key) ?? []).filter(
+    (ts) => now - ts < PUBLIC_RATE_WINDOW_MS,
+  );
+  if (recent.length >= PUBLIC_RATE_MAX_PER_WINDOW) {
+    throw new Error("Too many submissions right now. Please wait a minute and try again.");
+  }
+  recent.push(now);
+  publicRateBuckets.set(key, recent);
+}
+
 export const Actions = {
   // ---------- public ----------
 
@@ -1294,9 +1312,14 @@ export const Actions = {
       email: z.string().trim().email().max(120),
       interest: z.string().trim().min(1).max(60).default("general"),
       note: z.string().trim().max(500).default(""),
+      website: z.string().max(200).optional().default(""),
     }),
     response: z.object({ id: z.number() }),
     async handler(ctx, args) {
+      if (args.website && args.website.trim().length > 0) {
+        throw new Error("Submission rejected.");
+      }
+      enforcePublicRateLimit("joinWaitlist", ctx.clientIp || "global");
       const db = ctx.db<typeof schema>();
       const existing = await db
         .select()
@@ -1331,9 +1354,14 @@ export const Actions = {
       email: z.string().trim().email().max(120),
       subject: z.string().trim().max(120).default(""),
       message: z.string().trim().min(1).max(2000),
+      website: z.string().max(200).optional().default(""),
     }),
     response: z.object({ id: z.number() }),
     async handler(ctx, args) {
+      if (args.website && args.website.trim().length > 0) {
+        throw new Error("Submission rejected.");
+      }
+      enforcePublicRateLimit("submitInquiry", ctx.clientIp || "global");
       const db = ctx.db<typeof schema>();
       const result = await db
         .insert(schema.inquiries)
