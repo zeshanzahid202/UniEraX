@@ -11,20 +11,14 @@ import {
   type Product,
 } from "./shared";
 import { ConceptDiagram } from "./diagrams";
-import { PAGE_TITLES, eagerLazy, type PageKey } from "./home-blocks";
+import { PAGE_TITLES, type PageKey } from "./home-blocks";
 import { QSafePublicLaunch, QSafePublicSections } from "./qsafe-public";
 import { ContactForm } from "./contact";
 import { TeamSection } from "./team";
 import { SectionReference } from "./reference";
 import { SIX_PRODUCTS_SPEC } from "./products-data";
 
-const qsafeHubLazy = eagerLazy(async () => {
-  const m = await import("../../../q-safe/QSafeLabsHub");
-  return { default: m.QSafeLabsHub };
-});
-export const QSafeLabsHub = qsafeHubLazy.Component;
 const ImageCredits = lazy(() => import("./image-credits"));
-export const preloadQSafeLabsHub = qsafeHubLazy.preload;
 
 function spaClick(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
@@ -561,16 +555,16 @@ export function DirectPageView({
         <PageShell
           kicker="Q-Safe · Founder-Led Research"
           title={PAGE_TITLES.qsafe}
-          sub="Founder-led defensive post-quantum security research reviewed against public NIST guidance — targeting 2027 (date TBD). Public educational overview and 3 interactive browser labs are below; internal research notes remain behind the founder passcode."
-          audienceHint="Teams, developers, and learners exploring NIST post-quantum encryption standards."
+          sub="Separate from the six UniEraX software products: founder-led defensive post-quantum security research reviewed against public NIST guidance — targeting 2027 (date TBD). Research explanation and expandable topics only; no public lab or product claims."
+          audienceHint="Teams, developers, and readers exploring NIST post-quantum encryption standards."
           guide={
             <SectionReference
-              label="Q-Safe Lab Orientation"
-              what="3 client-side educational sandboxes (Quantum Bloch sphere, NIST ML-KEM, Defensive AI)."
-              who="Students, engineers, and security teams learning post-quantum migration hands-on."
-              example="Open the Post-Quantum Lab below and toggle 'Simulate Bit Flip' to inspect ML-KEM implicit rejection."
-              nextLabel="Jump to Interactive Labs ↓"
-              href="#qsafe-labs"
+              label="Q-Safe Research Orientation"
+              what="Founder-led research overview and expandable study topics covering post-quantum cryptography and defensive AI reliability."
+              who="Students, engineers, and security teams learning why post-quantum migration planning matters."
+              example="Expand the research topics below to read plain-language summaries of NIST FIPS 203, 204, and 205."
+              nextLabel="Jump to Research Topics ↓"
+              href="#qsafe-topics"
               accentColor="#00d9ff"
             />
           }
@@ -587,21 +581,6 @@ export function DirectPageView({
             </div>
             <QSafePublicLaunch onContact={() => onPage("contact")} />
             <QSafePublicSections onContact={() => onPage("contact")} />
-            <div id="qsafe-labs" className="scroll-mt-24 pt-4">
-              <Suspense
-                fallback={
-                  <div className="vault-panel p-7 sm:p-11">
-                    <span className="vault-chip">Q-Safe · Interactive Educational Wing · 2027 Target (Date TBD)</span>
-                    <h2 className="u-h2 mt-4 text-white">Interactive Guided Laboratories</h2>
-                    <p className="body-copy mt-3 max-w-2xl">
-                      Quantum Computing Lab, NIST Post-Quantum Cryptography Lab, and Defensive AI Security Lab — running client-side in your browser.
-                    </p>
-                  </div>
-                }
-              >
-                <QSafeLabsHub />
-              </Suspense>
-            </div>
           </div>
         </PageShell>
       );

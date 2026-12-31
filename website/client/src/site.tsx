@@ -25,12 +25,10 @@ import { SIX_PRODUCTS_SPEC } from "./products-data";
 import {
   FutureSection,
   GatesRoadmap,
-  PageSkeleton,
   StatusStrip,
   eagerLazy,
   type PageKey,
 } from "./home-blocks";
-import { QSafeLabsHub } from "./direct-pages";
 
 function handleSpaNav(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
@@ -816,12 +814,9 @@ function ProductPage({
       ) : null}
 
       {product.slug === "q-safe-research" ? (
-        <div id="qsafe-labs" className="mt-12 space-y-10 scroll-mt-24">
+        <div id="qsafe-topics" className="mt-12 space-y-10 scroll-mt-24">
           <QSafePublicLaunch onContact={() => onPage("contact")} />
           <QSafePublicSections onContact={() => onPage("contact")} />
-          <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
-            <QSafeLabsHub />
-          </Suspense>
         </div>
       ) : null}
     </main>

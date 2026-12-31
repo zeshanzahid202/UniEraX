@@ -10,7 +10,7 @@ import {
   preloadServicesView,
   preloadStrategyView,
 } from "./App";
-import { DIRECT_PAGE_KEYS, preloadQSafeLabsHub } from "./direct-pages";
+import { DIRECT_PAGE_KEYS } from "./direct-pages";
 import { preloadProductDetailSections } from "./site";
 import { parseRoutePath } from "./seo";
 import "./theme.css";
@@ -93,13 +93,9 @@ function preloadInitialRoute(pathname: string): Promise<unknown> | null {
   if (parsed.notFound) return null;
   if (parsed.productSlug) {
     void preloadProductDetailSections();
-    if (parsed.productSlug === "q-safe-research") {
-      void preloadQSafeLabsHub();
-    }
     return null;
   }
   if (parsed.page === "qsafe") {
-    void preloadQSafeLabsHub();
     return null;
   }
   if (parsed.page && !DIRECT_PAGE_KEYS.has(parsed.page)) {
