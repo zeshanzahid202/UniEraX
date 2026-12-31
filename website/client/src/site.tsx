@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { actionFields } from "./fields";
 import type { Actions } from "../../server/src/actions";
@@ -20,17 +20,16 @@ import { ConceptDiagram, type DiagramKind } from "./diagrams";
 import { ContactForm } from "./contact";
 import { Tilt } from "./tilt";
 import { QSafePublicLaunch, QSafePublicSections, QSafeTeaser } from "./qsafe-public";
+import { ArchHero, ProductsMegaMenu, StickyProductsShowcase } from "./phase1c";
 import { TeamSection } from "./team";
 import { SIX_PRODUCTS_SPEC } from "./products-data";
 import {
   FutureSection,
   GatesRoadmap,
-  PageSkeleton,
   StatusStrip,
   eagerLazy,
   type PageKey,
 } from "./home-blocks";
-import { QSafeLabsHub } from "./direct-pages";
 
 function handleSpaNav(e: MouseEvent<HTMLAnchorElement>, fn: () => void) {
   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
@@ -62,11 +61,6 @@ const PAGE_HREF: Record<PageKey, string> = {
   accessibility: "/accessibility",
   contribution: "/contribution",
 };
-
-const HeroPolyhedron = lazy(async () => {
-  const m = await import("./hero-3d");
-  return { default: m.HeroPolyhedron };
-});
 
 const productDetailLazy = eagerLazy(async () => {
   const m = await import("./product-pages");
@@ -261,7 +255,7 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
     title: "Explore",
     links: [
       { kind: "section", id: "products", label: "The 6 Products", hint: "Business OS · Creator Engine · OneCity · AURA SAFE · Trade OS · Trust Shield" },
-      { kind: "page", page: "qsafe", label: "Q-Safe Research (2027 Target)", hint: "Founder-led defensive research + interactive educational labs" },
+      { kind: "page", page: "qsafe", label: "Q-Safe Research (2027 Target)", hint: "Founder-led defensive research & expandable topics" },
       { kind: "page", page: "services", label: "All 20 Services", hint: "AI automation, React/Next.js apps, ERP, SEO & brand design" },
       { kind: "page", page: "careers", label: "Careers — Future Team Direction", hint: "Solo-built today; honest future hiring direction" },
       { kind: "page", page: "contact", label: "Contact Form", hint: "The one UniEraX contact form — emailed directly to the founder" },
@@ -303,10 +297,14 @@ const DRAWER_GROUPS: Array<{ title: string; links: DrawerLink[] }> = [
 ];
 
 export function SiteHeader({
+  products = [],
+  onOpenProduct,
   onPage,
   onSection,
   onHome,
 }: {
+  products?: Product[];
+  onOpenProduct?: (p: Product) => void;
   onPage: (p: PageKey) => void;
   onSection: (id: string) => void;
   onHome: () => void;
@@ -356,6 +354,21 @@ export function SiteHeader({
             className="hidden items-center gap-1 lg:flex lg:gap-2"
           >
             {PRIMARY_NAV.map((n) => {
+              if (n.page === "products") {
+                const commercial = products.filter(
+                  (p) => p.slug !== "digital-marketplace" && p.slug !== "q-safe-research",
+                );
+                return (
+                  <ProductsMegaMenu
+                    key={n.label}
+                    products={commercial}
+                    onOpenProduct={(p) =>
+                      onOpenProduct ? onOpenProduct(p) : onPage("products")
+                    }
+                    onPage={onPage}
+                  />
+                );
+              }
               const href = n.page ? PAGE_HREF[n.page] : `/#${n.id ?? ""}`;
               return (
                 <a
@@ -366,7 +379,7 @@ export function SiteHeader({
                       n.page ? onPage(n.page) : n.id ? onSection(n.id) : undefined,
                     )
                   }
-                  className="rounded-lg px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-[#e2e8f0] transition hover:text-[#00d9ff] lg:px-3"
+                  className="rounded-lg px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-[#e2e8f0] transition hover:text-[#00d9ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00d9ff] lg:px-3"
                 >
                   {n.label}
                 </a>
@@ -551,7 +564,7 @@ function getProductVisualProps(product: Product, compactDiagram = false) {
   };
 }
 
-function ProductCard({
+export function ProductCard({
   product,
   onOpen,
   featured = false,
@@ -816,12 +829,9 @@ function ProductPage({
       ) : null}
 
       {product.slug === "q-safe-research" ? (
-        <div id="qsafe-labs" className="mt-12 space-y-10 scroll-mt-24">
+        <div id="qsafe-topics" className="mt-12 space-y-10 scroll-mt-24">
           <QSafePublicLaunch onContact={() => onPage("contact")} />
           <QSafePublicSections onContact={() => onPage("contact")} />
-          <Suspense fallback={<PageSkeleton label="Q-Safe Guided Laboratories" />}>
-            <QSafeLabsHub />
-          </Suspense>
         </div>
       ) : null}
     </main>
@@ -914,128 +924,21 @@ export function SiteView({
   const commercialProducts = products.filter(
     (p) => p.slug !== "digital-marketplace" && p.slug !== "q-safe-research",
   );
-  const flagshipProduct = commercialProducts[0] ?? null;
-  const remainingProducts = commercialProducts.slice(1);
 
   return (
     <main id="top">
-      {/* 1. Hero — APPROVED Vercel-style minimal centered hero (fits cleanly above fold at 1280x800, 1440x900, 1920x842) */}
-      <section className="hero-minimal relative overflow-hidden pt-5 pb-6 sm:pt-7 sm:pb-8">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="u-kicker text-[#D4AF37]">
-              6 PLATFORMS · 1 ECOSYSTEM · HONEST PRE-LAUNCH
-            </p>
-            <h1 className="u-hero-title mt-2.5">
-              <span className="block text-white">{"A New Era. "}</span>
-              <span className="mt-0.5 block text-[#94A3B8]">Unlimited Possibilities.</span>
-            </h1>
-            <p className="body-copy mx-auto mt-3 max-w-2xl text-[#CBD5E1]">
-              {siteInfo?.hero_sub ||
-                "UniEraX builds six software platforms — Business OS, Creator Engine, OneCity, AURA SAFE, Trade OS and Trust Shield — alongside founder-led Q-Safe security research."}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#products"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#F4F7FA] px-5 py-2.5 text-sm font-bold text-[#080A0F] shadow-[0_8px_24px_rgba(255,255,255,0.08)] transition hover:bg-white"
-              >
-                Explore the 6 Products
-              </a>
-              <a
-                href="#waitlist"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0D1118] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[rgba(212,175,55,0.65)] hover:bg-[#131820]"
-              >
-                Join the Waitlist
-              </a>
-            </div>
-          </div>
+      {/* 1. Hero — Two-zone approved Arch Hero with real-data command panel */}
+      <ArchHero
+        products={commercialProducts}
+        heroSub={siteInfo?.hero_sub}
+        onOpenProduct={onOpenProduct}
+      />
 
-          <div className="relative mt-4 grid items-center gap-4 lg:mt-3 lg:grid-cols-[1fr_auto_1fr]">
-            <div className="hidden lg:block" aria-hidden="true" />
-
-            {/* Centered floating 3D faceted obsidian-and-gold polyhedron — viewport-scaled to never clip */}
-            <div className="relative mx-auto flex flex-col items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="hero-halo absolute inset-[-36px] rounded-full sm:inset-[-52px]"
-              />
-              <div className="relative h-[clamp(168px,22vh,228px)] w-[clamp(168px,22vh,228px)]">
-                <Suspense
-                  fallback={
-                    <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
-                      <svg viewBox="0 0 220 220" className="h-[85%] w-[85%]">
-                        <polygon
-                          points="110,16 190,62 190,158 110,204 30,158 30,62"
-                          fill="#101319"
-                          stroke="#D4AF37"
-                          strokeWidth="1.5"
-                        />
-                        <polyline
-                          points="30,62 110,98 190,62 110,16 110,98 110,204 30,158 110,98 190,158"
-                          fill="none"
-                          stroke="#D4AF37"
-                          strokeWidth="1.2"
-                          opacity="0.85"
-                        />
-                      </svg>
-                    </div>
-                  }
-                >
-                  <HeroPolyhedron />
-                </Suspense>
-              </div>
-              <div
-                aria-hidden="true"
-                className="hero-floor-shadow -mt-2 h-5 w-40 rounded-full sm:w-44"
-              />
-            </div>
-
-            <div className="space-y-0.5 text-center text-sm leading-relaxed text-[#CBD5E1] lg:justify-self-end lg:text-right">
-              <p className="font-semibold text-white">Built by one founder</p>
-              <p>Clear scope. Honest status.</p>
-              <p className="text-[#94A3B8]">Reviewed against public NIST guidance.</p>
-            </div>
-          </div>
-
-          <p className="mt-4 text-center text-xs font-medium tracking-wide text-[#94A3B8] sm:mt-5">
-            {`Founded by ${FOUNDER.name} · ${FOUNDER.location}`}
-          </p>
-        </div>
-      </section>
-
-      {/* 2. Six Commercial Products (§8) — Seamless #F5F1E8→#EFE9DC band */}
-      <section id="products" className="warm-section reveal-section scroll-mt-24 pt-36 pb-32">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="u-kicker text-[#8A6500]">
-                The Six Products
-              </p>
-              <h2 className="u-h2 mt-2 text-[#10151D]">
-                Six platforms built step by step
-              </h2>
-              <p className="warm-copy mt-3">
-                Four Phase 1 builds in active development, plus two Phase 2 selected ideas — honestly labelled before launch.
-              </p>
-            </div>
-            <p className="max-w-sm text-base leading-[1.68] text-[#2A3340]">
-              <strong className="text-[#10151D]">Built for:</strong> enterprises, agencies, city operators, campuses, exporters &amp; consumers. Open any platform to inspect its modules and workflow.
-            </p>
-          </div>
-
-          {flagshipProduct ? (
-            <div className="mt-9">
-              <ProductCard product={flagshipProduct} onOpen={onOpenProduct} featured />
-            </div>
-          ) : null}
-
-          <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {remainingProducts.map((p, idx) => (
-              <ProductCard key={p.id} product={p} onOpen={onOpenProduct} index={idx} />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. Sticky Six-Products Scroll Showcase (stacked on mobile, no sticky trap) */}
+      <StickyProductsShowcase
+        products={commercialProducts}
+        onOpenProduct={onOpenProduct}
+      />
 
       {/* 3. Core Services Highlights (DARK band) */}
       <section id="services" className="band-alt reveal-section scroll-mt-24 py-20">

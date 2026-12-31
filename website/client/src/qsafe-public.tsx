@@ -62,10 +62,10 @@ export function QSafePublicLaunch({
               Join Q-Safe Waitlist →
             </a>
             <a
-              href="#qsafe-labs"
+              href="#qsafe-topics"
               className="btn-sig inline-flex items-center rounded-xl px-6 py-3 text-sm"
             >
-              Jump to Interactive Labs ↓
+              Jump to Research Topics ↓
             </a>
             {onContact ? (
               <a
@@ -113,12 +113,12 @@ const GUIDED_JOURNEY: Array<{
   },
   {
     step: 3,
-    tag: "Step 3 · Quantum Sandbox · Client-Side",
-    title: "How Qubits & Quantum Gates Behave",
+    tag: "Step 3 · Quantum Threat Model · Research",
+    title: "Why Certain Math Problems Become Vulnerable",
     summary:
-      "Understanding post-quantum urgency starts with qubit state transitions. Our interactive Bloch sphere simulator lets learners apply single gates and inspect measurement odds directly.",
+      "Shor's algorithm threatens integer factorization and discrete logarithms that underpin RSA and ECC, while symmetric ciphers like AES-256 remain far more resilient with larger keys.",
     keyPoint:
-      "Honest scope: Educational browser simulator built for learning — not a quantum hardware benchmark.",
+      "Honest scope: Research explanation only — no product claims or benchmark lab hosted on this site.",
     diagram: "qsafe-quantum",
   },
   {
@@ -138,7 +138,7 @@ const GUIDED_JOURNEY: Array<{
     summary:
       "Everything feeds into practical hybrid key-exchange checklists and developer migration tooling targeting initial public publication in 2027.",
     keyPoint:
-      "Next step: Scroll to the 3 interactive client-side laboratories below.",
+      "Next step: Expand the Q-Safe research topics below for plain-language study notes.",
     diagram: "qsafe-vault",
   },
 ];
@@ -164,29 +164,56 @@ const QSAFE_PRINCIPLES = [
 const QSAFE_ROADMAP = [
   {
     phase: "Today · In Research",
-    title: "Educational Labs & NIST Alignment",
-    body: "Three browser sandboxes (Bloch sphere, PQC byte checks, AI smoothing curves) open publicly while internal notes remain behind the founder passcode.",
+    title: "Research Documentation & NIST Alignment",
+    body: "Plain-language research topics explain published NIST standards while internal notes remain behind the founder passcode.",
   },
   {
     phase: "Pre-Launch · Target",
     title: "Hybrid Migration Guides & Verification",
-    body: "Checking hybrid classical + ML-KEM tooling and developer migration checklists through staged quality gates.",
+    body: "Checking hybrid classical + ML-KEM guidance and developer migration checklists through staged quality gates.",
   },
   {
     phase: "2027 (Target · Date TBD)",
     title: "Initial Public Q-Safe Publication",
-    body: "Planned initial public release of documented tools and guides for waitlist members.",
+    body: "Planned initial public release of documented research guides for waitlist members.",
+  },
+];
+
+const QSAFE_TOPICS = [
+  {
+    id: "fips-203",
+    tag: "NIST FIPS 203 · Key Encapsulation",
+    title: "ML-KEM (Module-Lattice-Based Key Encapsulation)",
+    body: "Replaces RSA/ECDH key exchange with lattice-based math designed to resist future quantum attacks while running efficiently on standard CPUs. Q-Safe studies hybrid TLS and API key-exchange migration patterns.",
+  },
+  {
+    id: "fips-204",
+    tag: "NIST FIPS 204 · Digital Signatures",
+    title: "ML-DSA (Module-Lattice-Based Digital Signatures)",
+    body: "Used for code signing, certificates, and document authenticity. Q-Safe evaluates signature size trade-offs, payload budgets, and rotation timelines for web services and developer tooling.",
+  },
+  {
+    id: "fips-205",
+    tag: "NIST FIPS 205 · Hash-Based Signatures",
+    title: "SLH-DSA (Stateless Hash-Based Signatures)",
+    body: "Relies strictly on cryptographic hash assumptions rather than lattice math, offering conservative long-term fallback signing for firmware manifests and root trust records.",
+  },
+  {
+    id: "defensive-ai",
+    tag: "Defensive AI Reliability",
+    title: "Input Hardening, Calibration & Auditability",
+    body: "Strictly defensive research into perturbation robustness, confidence calibration, deterministic tool gates, and audit logging — zero offensive tooling or exploitation claims.",
   },
 ];
 
 const QSAFE_FAQ = [
   {
-    q: "Is Q-Safe a finished or shipped product today?",
-    a: "No. Q-Safe is in founder-led research targeting 2027 (exact date to be confirmed). Nothing is on sale today.",
+    q: "Is Q-Safe one of the six UniEraX products?",
+    a: "No. Q-Safe is a separate founder-led research initiative targeting 2027 (exact date TBD). It is not one of the six software products and nothing is on sale today.",
   },
   {
-    q: "What are the interactive laboratories on this page?",
-    a: "They are free browser-based educational sandboxes (Quantum, PQC, Defensive AI) running locally in JavaScript with no server tracking.",
+    q: "Does this website host an interactive quantum lab?",
+    a: "No. Per founder scope, this website presents Q-Safe as research explanation and expandable study topics only — no lab or product claims.",
   },
   {
     q: "Why are private research fields and notes locked?",
@@ -194,7 +221,7 @@ const QSAFE_FAQ = [
   },
   {
     q: "How do I follow updates or ask a question?",
-    a: "Join the Q-Safe waitlist on this page for 2027 release updates, or send a note via the single UniEraX contact form.",
+    a: "Join the waitlist for 2027 research updates, or send a note via the single UniEraX contact form.",
   },
 ];
 
@@ -204,7 +231,17 @@ export function QSafePublicSections({
   onContact?: () => void;
 }) {
   const [journeyStep, setJourneyStep] = useState(0);
+  const [openTopic, setOpenTopic] = useState<string | null>(QSAFE_TOPICS[0]?.id ?? null);
+  const [faqQuery, setFaqQuery] = useState("");
   const activeJourney = GUIDED_JOURNEY[journeyStep] ?? GUIDED_JOURNEY[0]!;
+  const trimmedFaq = faqQuery.trim().toLowerCase();
+  const visibleFaq = trimmedFaq
+    ? QSAFE_FAQ.filter(
+        (item) =>
+          item.q.toLowerCase().includes(trimmedFaq) ||
+          item.a.toLowerCase().includes(trimmedFaq),
+      )
+    : QSAFE_FAQ;
 
   return (
     <div className="mt-14 space-y-16 sm:space-y-20">
@@ -316,10 +353,10 @@ export function QSafePublicSections({
                   </button>
                 ) : (
                   <a
-                    href="#qsafe-labs"
+                    href="#qsafe-topics"
                     className="btn-gold inline-flex items-center rounded-xl px-5 py-2.5 text-sm"
                   >
-                    Next: Open Guided Interactive Labs ↓
+                    Next: Expand Research Topics ↓
                   </a>
                 )}
               </div>
@@ -342,6 +379,62 @@ export function QSafePublicSections({
                 <p className="body-copy mt-3 text-[#2A3340]">{pr.body}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="qsafe-topics" aria-label="Expandable Q-Safe research topics" className="reveal-section scroll-mt-24">
+        <div className="vault-panel rounded-[28px] p-7 sm:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="u-kicker text-[#e5c453]">Research Explanation Only · No Lab</p>
+              <h2 className="u-h2 mt-2 text-white">Expandable research topics</h2>
+            </div>
+            <span className="rounded-full border border-[rgba(0,217,255,0.4)] bg-[rgba(0,217,255,0.08)] px-3 py-1 font-mono text-xs font-bold text-[#bdf4ff] uppercase">
+              In Research · Not a Product
+            </span>
+          </div>
+          <div className="mt-7 space-y-3">
+            {QSAFE_TOPICS.map((topic) => {
+              const isOpen = openTopic === topic.id;
+              return (
+                <div
+                  key={topic.id}
+                  className="overflow-hidden rounded-2xl border border-[rgba(244,247,250,0.14)] bg-[#131820]"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`qsafe-topic-${topic.id}`}
+                    onClick={() => setOpenTopic(isOpen ? null : topic.id)}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-[rgba(0,217,255,0.05)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#00d9ff]"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#00d9ff] uppercase">
+                        {topic.tag}
+                      </p>
+                      <h3 className="mt-1 font-display text-lg font-bold text-[#f4f7fa]">
+                        {topic.title}
+                      </h3>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 font-mono text-lg font-bold text-[#d4af37]"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+                  {isOpen ? (
+                    <div
+                      id={`qsafe-topic-${topic.id}`}
+                      className="border-t border-[rgba(244,247,250,0.1)] px-6 py-5"
+                    >
+                      <p className="body-copy max-w-3xl text-[#e2e8f0]">{topic.body}</p>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -386,13 +479,41 @@ export function QSafePublicSections({
               </a>
             ) : null}
           </div>
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
-            {QSAFE_FAQ.map((item) => (
-              <article key={item.q} className="arctic-subcard rounded-2xl p-6">
-                <h3 className="u-card-title text-[#080a0f]">{item.q}</h3>
-                <p className="body-copy mt-2.5 text-[#1e293b]">{item.a}</p>
-              </article>
-            ))}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <label htmlFor="qsafe-faq-search" className="sr-only">
+              Search Q-Safe FAQ
+            </label>
+            <input
+              id="qsafe-faq-search"
+              type="search"
+              value={faqQuery}
+              onChange={(e) => setFaqQuery(e.target.value)}
+              placeholder="Search FAQ (e.g. product, lab, passcode, waitlist)…"
+              className="w-full max-w-md rounded-xl border border-[rgba(19,24,32,0.22)] bg-white px-4 py-2.5 text-sm text-[#080a0f] placeholder:text-[#64748b] focus:border-[#0e7490] focus:outline-none focus:ring-2 focus:ring-[#00d9ff]/40"
+            />
+            {faqQuery ? (
+              <button
+                type="button"
+                onClick={() => setFaqQuery("")}
+                className="rounded-xl border border-[rgba(19,24,32,0.2)] px-3.5 py-2 text-xs font-bold text-[#1e293b] hover:bg-[#e2e8f0]"
+              >
+                Clear
+              </button>
+            ) : null}
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {visibleFaq.length > 0 ? (
+              visibleFaq.map((item) => (
+                <article key={item.q} className="arctic-subcard rounded-2xl p-6">
+                  <h3 className="u-card-title text-[#080a0f]">{item.q}</h3>
+                  <p className="body-copy mt-2.5 text-[#1e293b]">{item.a}</p>
+                </article>
+              ))
+            ) : (
+              <p className="body-copy text-[#334155] md:col-span-2">
+                No FAQ entries match &ldquo;{faqQuery.trim()}&rdquo;. Clear the search to view all answers.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -419,7 +540,7 @@ export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
               Founder-led post-quantum security research
             </h2>
             <p className="body-copy max-w-2xl">
-              Separate from our six software platforms: Q-Safe researches quantum-safe cryptography reviewed against public NIST guidance and defensive AI robustness, with 3 interactive client-side educational labs open publicly while internal notes stay passcode-locked.
+              Separate from our six software platforms: Q-Safe is a founder-led research initiative covering post-quantum cryptography reviewed against public NIST guidance and defensive AI reliability. Public site shows research explanation and expandable topics only — internal notes stay passcode-locked.
             </p>
             <p className="text-sm font-medium text-[#a6b4c6]">
               <strong className="text-white">Built for:</strong> learners, developers and security teams exploring NIST post-quantum encryption standards.
@@ -430,7 +551,7 @@ export function QSafeTeaser({ onOpen }: { onOpen: () => void }) {
                 onClick={(e) => spaNav(e, onOpen)}
                 className="btn-gold inline-flex items-center rounded-xl px-6 py-3 text-sm"
               >
-                Explore Q-Safe &amp; Interactive Labs →
+                Explore Q-Safe Research →
               </a>
             </div>
           </div>

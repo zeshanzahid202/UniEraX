@@ -21,6 +21,7 @@ export interface Ctx {
   };
   invalidateQueries(): void;
   isAdminAuthenticated?: boolean;
+  clientIp?: string;
 }
 
 export interface ActionDefinition<

@@ -169,8 +169,8 @@ export function ConceptDiagram({
                 <circle cx="58" cy="20" r="3.5" fill="#d4af37" />
               </svg>
               <div className="min-w-0 space-y-1">
-                <p className="text-xs font-bold text-white">Interactive 3D Bloch Sphere</p>
-                <p className="text-[11px] text-[#94A3B8]">Gates: H, X, Y, Z, S with interactive θ / φ state angles</p>
+                <p className="text-xs font-bold text-white">Quantum State Notation (Research Overview)</p>
+                <p className="text-[11px] text-[#94A3B8]">Conceptual diagram illustrating single-qubit superposition notation</p>
               </div>
             </div>
           </div>

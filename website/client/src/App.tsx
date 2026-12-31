@@ -2,6 +2,7 @@ import { Suspense, lazy, startTransition, useCallback, useEffect, useState } fro
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { SiteFooter, SiteHeader, SiteView } from "./site";
+import { ScrollProgressPill, SideTextRails } from "./rails";
 import { PAGE_TITLES, PageSkeleton, eagerLazy, type PageKey } from "./home-blocks";
 import { DIRECT_PAGE_KEYS, DirectPageView, NotFoundPage } from "./direct-pages";
 import { PRODUCT_IMAGES, heroImg, type Product } from "./shared";
@@ -414,38 +415,7 @@ export function App() {
     [page, selectedSlug, view, notFound],
   );
 
-  /* P4: Delegated cursor-follow spotlight for all .glow-card surfaces (mouse-only, reduced-motion safe) */
-  useEffect(() => {
-    if (view !== "site") return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    let lastCard: HTMLElement | null = null;
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".glow-card") ?? null;
-      if (lastCard && lastCard !== card) {
-        lastCard.style.setProperty("--glow-op", "0");
-      }
-      lastCard = card;
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-      card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-      card.style.setProperty("--glow-op", "1");
-    };
-    const onLeave = () => {
-      if (lastCard) {
-        lastCard.style.setProperty("--glow-op", "0");
-        lastCard = null;
-      }
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
-    return () => {
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
-    };
-  }, [view]);
+  /* Cursor-follow spotlight removed per approved Phase 1 design lock (no delight gimmicks). */
 
   /* Scroll-triggered reveal observer across sections and card groups.
      Respects prefers-reduced-motion; animates transform/opacity only (0 CLS). */
@@ -645,12 +615,16 @@ export function App() {
 
   return (
     <div className="public-site relative z-10 min-h-screen text-[var(--text)]">
+      <SideTextRails />
+      <ScrollProgressPill />
       {announcementBar ? (
         <div className="bg-[linear-gradient(90deg,#ffb800,#ffc300)] px-4 py-2 text-center text-[13px] font-bold text-[#171106]">
           {announcementBar}
         </div>
       ) : null}
       <SiteHeader
+        products={products}
+        onOpenProduct={openProduct}
         onPage={openPage}
         onSection={openSection}
         onHome={openHome}
